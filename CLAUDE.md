@@ -121,3 +121,18 @@ Demande d'Arnaud : organisation, animations et charte de https://spira.ai/ adapt
 - « Gérer les cookies » : pied de page + page Confidentialité (§ 3.3-3.4). Le retrait efface les cookies `_ga`.
 - Testé en ligne (Playwright) : 1re visite / refus → aucun traceur ni cookie `_ga` ; accord → GA + annonces ; retrait → coupé.
 - Ne pas activer en plus le message « Réglementations européennes » d'AdSense sans retirer ce bandeau (deux bandeaux).
+
+## Mise à jour des contenus du 29/11/2026 (branche `maj-contenus`, commit `389d1a9`)
+Vérification de TOUS les chiffres des 36 outils et 45 articles sur sources officielles (service-public.gouv.fr, URSSAF,
+Unédic, impots.gouv/BOFiP, Légifrance, Banque de France, CAF…) ; en cas de doute rien n'a été changé.
+- **SMIC = `src/lib/smic.ts` (table datée, source unique).** Ajouter chaque revalorisation dans `SMIC_PERIODES` ; le
+  simulateur, les pages salaire [params], la FAQ Emploi, l'article SMIC et l'infographie suivent. Les pages qui citent le
+  SMIC ont `export const revalidate = 86400` (régénération quotidienne : bascule automatique au 1er décembre 2026).
+- Calculateurs corrigés (pas seulement datés) : impôt (plafonnement du QF, décote, parent isolé, seuil 61 €), notaire
+  (DMTO réels par département, TVA des émoluments, CSI), PTZ, APL (formule officielle), surtaxe plus-value, retraite
+  (âge par génération + décote qui était doublée), ARE, rupture conventionnelle (40 %), micro-entrepreneur, coût employeur
+  (RGDU, `calculerCoutSalarie()` exportée), pension alimentaire (`BAREME` exporté), TVA, frais km (bug moto).
+- Infographies SMIC / chômage / pension / coût salarié : dérivées des calculateurs (plus de chiffres recopiés).
+- Taux cadre ramené à 22,2 % (écart réel cadre/non-cadre ≈ 0,2 point depuis la fusion Agirc-Arrco, simulateur URSSAF).
+- Restent à trancher : surface Carrez (sources fausses dans `sources.ts`, FAQ contradictoire sur le « professionnel »),
+  date d'accouchement à 40 SA (usage français 41 SA), ovulation 6 vs 7 jours, forfait débours notaire (non officiel).
