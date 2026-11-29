@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ConsentManager from "@/components/ConsentManager";
 import { JsonLd } from "@/lib/jsonld";
 
 const GA_ID = "G-1SRYNGFWJE";
@@ -90,22 +90,11 @@ export default function RootLayout({
     <html lang="fr" className={inter.variable}>
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
-        <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-          strategy="lazyOnload"
-        />
-        <Script id="gtag-init" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_ID}');
-          `}
-        </Script>
         <JsonLd data={websiteJsonLd} />
+        {/* AdSense : demandes d'annonces EN PAUSE tant que le visiteur n'a pas accepté
+            (levée par ConsentManager). Doit précéder le script AdSense. */}
+        <script dangerouslySetInnerHTML={{ __html: "(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1;" }} />
         {/* AdSense — script natif dans le head pour détection par les bots */}
         <script
           async
@@ -117,6 +106,7 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <ConsentManager gaId={GA_ID} />
       </body>
     </html>
   );

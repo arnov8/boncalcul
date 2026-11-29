@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/ui/PageHero";
+import { ConsentLink } from "@/components/ConsentManager";
 
 export const metadata: Metadata = {
   title: "Politique de confidentialité",
@@ -19,7 +20,7 @@ export default function Confidentialite() {
       />
       <div className="wrap-sm pb-16"><div className="prose">
         <p>
-          <strong>Dernière mise à jour :</strong> mars 2026
+          <strong>Dernière mise à jour :</strong> novembre 2026
         </p>
 
         <section>
@@ -93,6 +94,22 @@ export default function Confidentialite() {
             </a>{" "}
             ou désactiver les cookies tiers dans les paramètres de votre
             navigateur.
+          </p>
+
+          <h3>3.3. Mesure d&apos;audience (Google Analytics)</h3>
+          <p>
+            Avec votre accord, Google Analytics dépose des cookies (<code>_ga</code>) pour compter les visites et
+            savoir quelles pages sont consultées. Ces statistiques sont agrégées et ne servent qu&apos;à améliorer le site.
+          </p>
+
+          <h3>3.4. Votre choix</h3>
+          <p>
+            À votre première visite, un bandeau vous propose d&apos;<strong>accepter</strong> ou de{" "}
+            <strong>refuser</strong> ces cookies, aussi simplement l&apos;un que l&apos;autre. Tant que vous n&apos;avez pas
+            accepté, ni Google Analytics ni les annonces AdSense ne déposent de cookie. Votre choix est conservé 13 mois
+            (accord) ou 6 mois (refus), puis vous est redemandé. Vous pouvez le modifier à tout moment :{" "}
+            <ConsentLink className="font-medium underline underline-offset-2 cursor-pointer" /> (lien également présent
+            en bas de chaque page).
           </p>
         </section>
 

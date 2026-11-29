@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
+import { ConsentLink } from "@/components/ConsentManager";
 import { silos } from "@/data/silos";
 
 const populaires = [
@@ -79,6 +80,9 @@ export default function Footer() {
                   <Link href={l.href}>{l.label}</Link>
                 </li>
               ))}
+              <li>
+                <ConsentLink className="text-left text-[15px] text-mute hover:text-ink cursor-pointer" />
+              </li>
             </ul>
           </nav>
         </div>
