@@ -80,7 +80,7 @@ export default async function PretParamsPage({
     },
     {
       question: `Faut-il inclure l'assurance dans le calcul des mensualités ?`,
-      answer: `Oui, l'assurance emprunteur est obligatoire pour obtenir un prêt immobilier en France. Son taux varie selon l'âge et l'état de santé, mais se situe généralement entre 0,20 % et 0,50 % du capital emprunté par an. Ici, nous appliquons un taux moyen de 0,34 %, soit ${fmtEurDec(result.mensualiteAssurance)} par mois pour un capital de ${fmtNum(montant)} €.`,
+      answer: `Oui : l'assurance emprunteur n'est pas imposée par la loi, mais les banques l'exigent en pratique pour accorder un prêt immobilier. Son taux varie selon l'âge et l'état de santé, mais se situe généralement entre 0,20 % et 0,50 % du capital emprunté par an. Ici, nous appliquons un taux moyen de 0,34 %, soit ${fmtEurDec(result.mensualiteAssurance)} par mois pour un capital de ${fmtNum(montant)} €.`,
     },
   ];
 

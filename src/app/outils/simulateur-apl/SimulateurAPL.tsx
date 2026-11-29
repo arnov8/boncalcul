@@ -13,30 +13,64 @@ type Situation = "celibataire" | "couple" | "couple-avec-enfants";
 type Zone = "zone-1" | "zone-2" | "zone-3";
 type TypeLogement = "location" | "colocation" | "foyer";
 
-const PLAFONDS_LOYER: Record<Zone, { seul: number; couple: number; parPersonne: number }> = {
-  "zone-1": { seul: 319.87, couple: 385.09, parPersonne: 55.58 },
-  "zone-2": { seul: 278.28, couple: 339.89, parPersonne: 50.2 },
-  "zone-3": { seul: 260.82, couple: 315.55, parPersonne: 45.75 },
+// Barème location en métropole au 1er octobre 2026 (arrêté du 27 septembre 2019 modifié par
+// l'arrêté du 28 septembre 2026 : +1,15 %) et formule des art. D823-16 et D823-17 du CCH :
+// aide = L + C − Pp − minoration forfaitaire, avec Pp = P0 + Tp × (R − R0)
+const PLAFONDS_LOYER: Record<Zone, { seul: number; couple: number; avecUnePac: number; parPacSupp: number }> = {
+  "zone-1": { seul: 336.97, couple: 406.4, avecUnePac: 459.32, parPacSupp: 66.65 },
+  "zone-2": { seul: 293.68, couple: 359.47, avecUnePac: 404.49, parPacSupp: 58.88 },
+  "zone-3": { seul: 275.25, couple: 333.67, avecUnePac: 374.13, parPacSupp: 53.62 },
 };
+const COEF_COLOCATION = 0.75; // plafonds fixés à 75 % en colocation (art. 16)
 
-const CHARGE_BASE = 54.89;
-const CHARGE_PAR_PERSONNE = 13.72;
-const SEUIL_NON_VERSEMENT = 15;
-const PLANCHER_PARTICIPATION = 37.5;
+const CHARGE_BASE = 61.29; // forfait charges isolé ou couple sans personne à charge (art. 9)
+const CHARGE_PAR_PERSONNE = 13.9; // par personne à charge
+const SEUIL_NON_VERSEMENT = 10; // allocations de logement (ALS, ALF) ; 0 € pour l'APL (art. 12)
+const PLANCHER_PARTICIPATION = 40.01; // participation minimale P0 (art. 13)
+const TAUX_P0 = 0.085; // P0 = max(8,5 % × (L + C), 40,01 €)
+const MINORATION_FORFAITAIRE = 5; // art. 11
 
-function getPlafondLoyer(zone: Zone, situation: Situation, enfants: number): number {
+// Loyer de référence LR (art. 14)
+const LOYER_REFERENCE = { seul: 293.68, couple: 359.47, avecUnePac: 404.49, parPacSupp: 58.88 };
+// Taux TF en % selon le nombre de personnes à charge (art. 14)
+const TF_PAC = [2.7, 2.38, 2.01, 1.85, 1.79, 1.73];
+// Abattement forfaitaire R0 annuel (art. 15)
+const R0_PAC = [8947, 9148, 9498, 9851, 10202, 10554];
+
+function getPlafondLoyer(zone: Zone, couple: boolean, pac: number): number {
   const p = PLAFONDS_LOYER[zone];
-  if (situation === "celibataire") {
-    return p.seul + enfants * p.parPersonne;
-  }
-  return p.couple + enfants * p.parPersonne;
+  if (pac === 0) return couple ? p.couple : p.seul;
+  return p.avecUnePac + (pac - 1) * p.parPacSupp;
 }
 
-function getChargesForfaitaires(situation: Situation, enfants: number): number {
-  if (situation === "celibataire") {
-    return CHARGE_BASE + enfants * CHARGE_PAR_PERSONNE;
-  }
-  return CHARGE_BASE + CHARGE_PAR_PERSONNE + enfants * CHARGE_PAR_PERSONNE;
+function getChargesForfaitaires(pac: number): number {
+  return CHARGE_BASE + pac * CHARGE_PAR_PERSONNE;
+}
+
+function getLoyerReference(couple: boolean, pac: number): number {
+  if (pac === 0) return couple ? LOYER_REFERENCE.couple : LOYER_REFERENCE.seul;
+  return LOYER_REFERENCE.avecUnePac + (pac - 1) * LOYER_REFERENCE.parPacSupp;
+}
+
+function getTF(couple: boolean, pac: number): number {
+  if (pac === 0) return couple ? 3.15 : 2.83;
+  if (pac <= 6) return TF_PAC[pac - 1];
+  return TF_PAC[5] - 0.06 * (pac - 6);
+}
+
+function getR0(couple: boolean, pac: number): number {
+  if (pac === 0) return couple ? 7501 : 5235;
+  if (pac <= 6) return R0_PAC[pac - 1];
+  return R0_PAC[5] + 346 * (pac - 6);
+}
+
+function getTL(loyerEligible: number, loyerReference: number): number {
+  // RL = L / LR en %, arrondi à deux décimales ; TL en %, arrondi à la troisième décimale
+  const rl = Math.round((loyerEligible / loyerReference) * 10000) / 100;
+  let tl = 0;
+  if (rl >= 75) tl = 0.45 * 0.3 + 0.68 * ((rl - 75) / 100);
+  else if (rl >= 45) tl = 0.45 * ((rl - 45) / 100);
+  return Math.round(tl * 1000) / 1000;
 }
 
 export default function SimulateurAPL() {
@@ -54,19 +88,22 @@ export default function SimulateurAPL() {
   const result = useMemo(() => {
     if (loyerNum <= 0 || revenusNum < 0) return null;
 
-    const plafond = getPlafondLoyer(zone, situation, enfantsNum);
+    const couple = situation !== "celibataire";
+    const pac = situation === "couple-avec-enfants" ? enfantsNum : 0;
+
+    const plafond =
+      getPlafondLoyer(zone, couple, pac) * (typeLogement === "colocation" ? COEF_COLOCATION : 1);
     const loyerPrisEnCompte = Math.min(loyerNum, plafond);
-    const chargesForfaitaires = getChargesForfaitaires(situation, enfantsNum);
+    const chargesForfaitaires = getChargesForfaitaires(pac);
     const loyerReference = loyerPrisEnCompte + chargesForfaitaires;
 
-    // Taux d'effort progressif simplifie
-    const tauxEffort = 0.085 + (revenusNum / 25000) * 0.32;
-    const participationPersonnelle = Math.max(
-      loyerReference * tauxEffort,
-      PLANCHER_PARTICIPATION
-    );
+    // Participation personnelle : Pp = P0 + Tp × (R − R0), R = ressources annuelles arrondies à la centaine supérieure
+    const ressources = Math.ceil((revenusNum * 12) / 100) * 100;
+    const p0 = Math.max(TAUX_P0 * loyerReference, PLANCHER_PARTICIPATION);
+    const tp = (getTF(couple, pac) + getTL(loyerPrisEnCompte, getLoyerReference(couple, pac))) / 100;
+    const participationPersonnelle = p0 + tp * Math.max(0, ressources - getR0(couple, pac));
 
-    let apl = loyerReference - participationPersonnelle;
+    let apl = loyerReference - participationPersonnelle - MINORATION_FORFAITAIRE;
     apl = Math.max(0, Math.min(apl, loyerNum));
 
     // Seuil de non-versement
@@ -85,7 +122,7 @@ export default function SimulateurAPL() {
       apl,
       economieAnnuelle,
     };
-  }, [loyerNum, revenusNum, enfantsNum, zone, situation]);
+  }, [loyerNum, revenusNum, enfantsNum, zone, situation, typeLogement]);
 
   return (
     <div className="space-y-8">
@@ -163,7 +200,7 @@ export default function SimulateurAPL() {
             </span>
           </div>
           <p className="text-xs text-gray-500 mt-1">
-            Montant du loyer hors charges, tel qu&apos;indique sur votre bail.
+            Montant du loyer hors charges, tel qu&apos;indiqué sur votre bail.
           </p>
         </div>
 
@@ -305,7 +342,7 @@ export default function SimulateurAPL() {
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
             <p className="text-sm text-amber-800">
               <span className="font-semibold">Estimation indicative :</span>{" "}
-              ce simulateur utilise une formule simplifiée basée sur les barèmes 2026.
+              ce simulateur applique la formule et le barème location en vigueur au 1er octobre 2026 (métropole), sans la dégressivité appliquée aux loyers très élevés ni les règles propres aux foyers et aux étudiants.
               Le montant réel de votre APL peut varier en fonction de votre situation
               exacte. Pour une simulation officielle, rendez-vous sur{" "}
               <a

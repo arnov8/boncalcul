@@ -59,9 +59,9 @@ const faqQuestions = [
       "La mensualité se calcule avec la formule d'annuité constante : M = C x (t/12) / (1 - (1 + t/12)^(-n x 12)), ou C est le capital emprunte, t le taux d'intérêt annuel et n la durée en années. Notre simulateur effectue ce calcul automatiquement et y ajoute l'assurance emprunteur pour vous donner la mensualité totale.",
   },
   {
-    question: "Quel taux de prêt immobilier peut-on obtenir en 2025 ?",
+    question: "Quel taux de prêt immobilier peut-on obtenir en 2026 ?",
     answer:
-      "Les taux de prêt immobilier varient selon la durée, le profil de l'emprunteur et la banque. En 2025, les taux moyens se situent entre 3% et 4% sur 20 ans. Pour obtenir le meilleur taux, il est recommandé de comparer les offres de plusieurs banques et de faire appel à un courtier. Un bon apport personnel (au moins 10% du prix du bien) et un taux d'endettement inférieur à 35% sont des atouts majeurs.",
+      "Les taux de prêt immobilier varient selon la durée, le profil de l'emprunteur et la banque. Selon la Banque de France, le taux moyen des nouveaux crédits à l'habitat (hors renégociations) est de 3,32 % en septembre 2026. Au 4e trimestre 2026, le taux d'usure (TAEG maximal, assurance et frais compris) est de 5,40 % pour un prêt à taux fixe de 20 ans et plus. Pour obtenir le meilleur taux, il est recommandé de comparer les offres de plusieurs banques et de faire appel à un courtier. Un bon apport personnel (au moins 10% du prix du bien) et un taux d'endettement inférieur à 35% sont des atouts majeurs.",
   },
   {
     question: "L'assurance emprunteur est-elle obligatoire ?",

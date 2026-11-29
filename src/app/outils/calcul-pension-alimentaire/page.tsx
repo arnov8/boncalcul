@@ -46,7 +46,7 @@ const faqQuestions = [
   {
     question: "Comment est calculée la pension alimentaire en France ?",
     answer:
-      "La pension alimentaire est calculée en fonction des revenus du parent débiteur, du nombre d'enfants et du mode de garde. Le ministère de la Justice publie une table de référence indicative : on déduit un minimum vital (636 euros en 2026, équivalent au RSA) du revenu net mensuel, puis on applique un pourcentage qui varie selon le nombre d'enfants et le type de droit de visite.",
+      "La pension alimentaire est calculée en fonction des revenus du parent débiteur, du nombre d'enfants et du mode de garde. Le ministère de la Justice publie une table de référence indicative : on déduit un minimum vital (651,69 euros depuis le 1er avril 2026, soit le montant du RSA pour une personne seule) du revenu mensuel du parent débiteur, puis on applique un pourcentage qui varie selon le nombre d'enfants et le type de droit de visite.",
   },
   {
     question: "Le barème du ministère de la Justice est-il obligatoire ?",
@@ -56,7 +56,7 @@ const faqQuestions = [
   {
     question: "Quelle est la différence entre les trois modes de garde ?",
     answer:
-      "Le droit de visite classique correspond à un week-end sur deux et la moitié des vacances (le parent débiteur hébergé l'enfant environ 25% du temps). La garde alternée signifie un partage égal du temps (50/50). La garde réduite correspond à un hébergement inférieur au droit de visite classique (moins de 25% du temps). Plus le parent débiteur hébergé l'enfant, moins la pension est élevée.",
+      "Le droit de visite classique correspond à un week-end sur deux et la moitié des vacances (le parent débiteur héberge l'enfant environ 25 % du temps). La garde alternée signifie un partage égal du temps (50/50). La garde réduite correspond à un hébergement inférieur au droit de visite classique (moins de 25% du temps). Plus le parent débiteur héberge l'enfant, moins la pension est élevée.",
   },
   {
     question: "Le montant de la pension alimentaire peut-il être révisé ?",
@@ -66,7 +66,7 @@ const faqQuestions = [
   {
     question: "La pension alimentaire est-elle déductible des impôts ?",
     answer:
-      "Oui, pour le parent qui verse la pension alimentaire, celle-ci est déductible du revenu imposable dans la limite de 6 674 euros par enfant et par an (montant 2026). Pour le parent qui la reçoit, elle doit être déclarée comme un revenu. En cas de garde alternée, la déduction n'est pas applicable car chaque parent bénéficie d'une demi-part fiscale supplémentaire.",
+      "Oui, pour le parent qui verse la pension alimentaire à un enfant mineur qui ne vit pas chez lui, celle-ci est déductible du revenu imposable pour son montant réel et justifié, sans plafond. Pour un enfant majeur, la déduction est plafonnée à 6 855 euros par enfant pour les revenus 2025. Pour le parent qui la reçoit, elle doit être déclarée comme un revenu. En cas de résidence alternée, aucun des parents ne peut déduire de pension, car chacun bénéficie déjà d'une majoration de parts fiscales.",
   },
 ];
 
@@ -124,7 +124,7 @@ export default function PagePensionAlimentaire() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Le minimum vital (RSA)</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Avant d&apos;appliquer le pourcentage, on d&eacute;duit un <strong>minimum vital</strong> du revenu du parent d&eacute;biteur, correspondant au montant du <strong>RSA pour une personne seule</strong> (environ 636&nbsp;&euro; en 2026). Cette d&eacute;duction garantit que le parent conserve un revenu minimum pour subvenir &agrave; ses propres besoins. Si le revenu est inf&eacute;rieur au minimum vital, la pension calcul&eacute;e sera nulle.
+              Avant d&apos;appliquer le pourcentage, on d&eacute;duit un <strong>minimum vital</strong> du revenu du parent d&eacute;biteur, correspondant au montant du <strong>RSA pour une personne seule</strong> (651,69&nbsp;&euro; depuis le 1er avril 2026). Cette d&eacute;duction garantit que le parent conserve un revenu minimum pour subvenir &agrave; ses propres besoins. Si le revenu est inf&eacute;rieur au minimum vital, la pension calcul&eacute;e sera nulle.
             </p>
           </div>
 

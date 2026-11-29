@@ -37,7 +37,7 @@ export default function RetraiteArticle() {
             "Comment calculer votre retraite en 2026 : âge légal, trimestres requis, taux plein, décote et surcote.",
           url: "https://www.boncalcul.fr/blog/simulateur-retraite-2026-calcul-pension",
           datePublished: "2026-05-10",
-          dateModified: "2026-05-10",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -69,12 +69,14 @@ export default function RetraiteArticle() {
         </header>
 
         <div className="prose">
-          <h2>L'âge légal de départ : 64 ans depuis 2023</h2>
+          <h2>L'âge légal de départ : jusqu'à 64 ans selon la génération</h2>
           <p>
             La réforme des retraites de 2023 a décalé l&apos;âge légal de départ de 62 à 64 ans.
             Ce décalage est progressif selon l&apos;année de naissance — si vous êtes né(e) en
-            1961, vous pouvez partir à 62 ans et 6 mois ; si vous êtes né(e) en 1968 ou après,
-            c&apos;est 64 ans.
+            1962, vous pouvez partir à 62 ans et 6 mois ; entre 1963 et mars 1965, à 62 ans et
+            9 mois ; si vous êtes né(e) en 1969 ou après, c&apos;est 64 ans (calendrier modifié par
+            la loi de financement de la Sécurité sociale pour 2026, pour les retraites prenant
+            effet depuis le 1er septembre 2026).
           </p>
           <p>
             Mais attention : l&apos;âge légal n&apos;est pas l&apos;âge idéal. Partir plus tôt que
@@ -99,27 +101,27 @@ export default function RetraiteArticle() {
               </thead>
               <tbody>
                 <tr>
-                  <td className="border border-gray-200 px-4 py-2">1961</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">62 ans 6 mois</td>
+                  <td className="border border-gray-200 px-4 py-2">1961 (à partir de septembre)</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">62 ans 3 mois</td>
                   <td className="border border-gray-200 px-4 py-2 text-center">169</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2">1962</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">63 ans</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">62 ans 6 mois</td>
                   <td className="border border-gray-200 px-4 py-2 text-center">169</td>
                 </tr>
                 <tr>
-                  <td className="border border-gray-200 px-4 py-2">1963</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">63 ans 6 mois</td>
+                  <td className="border border-gray-200 px-4 py-2">1963 à mars 1965</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">62 ans 9 mois</td>
                   <td className="border border-gray-200 px-4 py-2 text-center">170</td>
                 </tr>
                 <tr className="bg-gray-50">
-                  <td className="border border-gray-200 px-4 py-2">1964</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">63 ans 9 mois</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">171</td>
+                  <td className="border border-gray-200 px-4 py-2">Avril 1965 à 1968</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">63 ans à 63 ans 9 mois</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">171 à 172</td>
                 </tr>
                 <tr>
-                  <td className="border border-gray-200 px-4 py-2">1965 et après</td>
+                  <td className="border border-gray-200 px-4 py-2">1969 et après</td>
                   <td className="border border-gray-200 px-4 py-2 text-center font-semibold">64 ans</td>
                   <td className="border border-gray-200 px-4 py-2 text-center font-semibold">172</td>
                 </tr>
@@ -146,14 +148,14 @@ export default function RetraiteArticle() {
             </li>
             <li>
               <strong>172</strong> : nombre de trimestres requis pour une carrière complète (pour
-              les générations 1965+)
+              les générations 1966+)
             </li>
           </ul>
 
           <p>
             En clair : si vous avez cotisé exactement 172 trimestres avec un SAM de 2 400 €/mois,
             votre pension de base sera de 2 400 × 50 % = <strong>1 200 €/mois</strong>. Le plafond
-            de la Sécurité sociale en 2026 est de 3 925 €/mois — au-delà, la part excédentaire
+            de la Sécurité sociale en 2026 est de 4 005 €/mois — au-delà, la part excédentaire
             n&apos;entre pas dans le calcul du SAM.
           </p>
 
@@ -167,8 +169,8 @@ export default function RetraiteArticle() {
           <div className="not-prose bg-amber-50 border-l-4 border-amber-400 p-5 rounded-r-lg my-6">
             <p className="font-semibold text-amber-800 mb-2">Exemple concret — décote</p>
             <p className="text-amber-700 text-sm">
-              Marie, née en 1965, part à 64 ans avec seulement 160 trimestres validés (12 manquants
-              au lieu de 172). Sa pension théorique sans décote serait de 1 200 €/mois.
+              Marie, née en 1969, part à 64 ans avec seulement 160 trimestres validés (12 manquants
+              sur 172). Sa pension théorique sans décote serait de 1 200 €/mois.
               <br />
               Décote : 12 × 1,25 % = 15 %<br />
               <strong>Pension réelle : 1 200 × (1 − 0,15) = 1 020 €/mois</strong>. Soit 180 € de
@@ -195,14 +197,15 @@ export default function RetraiteArticle() {
             tout au long de votre carrière, proportionnellement à vos cotisations.
           </p>
           <p>
-            En 2026, la valeur du point AGIRC-ARRCO est de <strong>1,4159 €</strong>. Un salarié
-            cadre ayant accumulé 10 000 points touchera donc : 10 000 × 1,4159 = <strong>14 159 €/an</strong>,
-            soit environ <strong>1 180 €/mois</strong> de retraite complémentaire.
+            Depuis le 1er novembre 2026, la valeur du point AGIRC-ARRCO est de <strong>1,4587 €</strong>
+            (1,4386 € auparavant). Un salarié cadre ayant accumulé 10 000 points touchera donc : 10 000 × 1,4587 = <strong>14 587 €/an</strong>,
+            soit environ <strong>1 216 €/mois</strong> de retraite complémentaire.
           </p>
           <p>
-            Là aussi, partir tôt a un coût : si vous liquidez votre retraite complémentaire avant
-            67 ans et sans avoir le taux plein, un malus temporaire de 10 % s&apos;applique pendant
-            3 ans (sauf exceptions).
+            Là aussi, partir tôt a un coût : si vous liquidez votre retraite complémentaire sans
+            avoir le taux plein, un coefficient d&apos;anticipation réduit définitivement votre pension.
+            Le malus temporaire de 10 % pendant 3 ans a en revanche été supprimé pour les retraites
+            prenant effet depuis le 1er décembre 2023.
           </p>
 
           <h2>Les trimestres assimilés comptent aussi</h2>
@@ -229,15 +232,15 @@ export default function RetraiteArticle() {
             <ul className="text-blue-700 text-sm space-y-1 list-none pl-0">
               <li>• SAM calculé sur ses 25 meilleures années : <strong>2 800 €/mois</strong></li>
               <li>• Trimestres validés : <strong>172</strong> (taux plein atteint)</li>
-              <li>• Âge légal pour sa génération : 63 ans 6 mois → il part à 64 ans</li>
+              <li>• Âge légal pour sa génération : 62 ans 9 mois → il part à 64 ans</li>
               <li>• Trimestres au-delà du taux plein : 2 → surcote de 2,5 %</li>
               <li>
                 • Pension de base :{" "}
-                <strong>2 800 × 50 % × (172/170) × 1,025 ≈ 1 454 €/mois</strong>
+                <strong>2 800 × 50 % × (170/170) × 1,025 ≈ 1 435 €/mois</strong>
               </li>
               <li>• Retraite complémentaire (estimée) : 900 €/mois</li>
               <li>
-                • <strong>Pension totale estimée : ~2 354 €/mois brut</strong>
+                • <strong>Pension totale estimée : ~2 335 €/mois brut</strong>
               </li>
             </ul>
           </div>

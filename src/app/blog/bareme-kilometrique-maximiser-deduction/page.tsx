@@ -34,7 +34,7 @@ export default function BaremeKmMaximiserArticle() {
           description: "Frais réels vs forfait 10 % : la stratégie pour payer moins d'impôts grâce au barème kilométrique 2026.",
           url: "https://www.boncalcul.fr/blog/bareme-kilometrique-maximiser-deduction",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -67,9 +67,9 @@ export default function BaremeKmMaximiserArticle() {
 
           <h2>La déduction forfaitaire 10 % : simple, mais pas toujours optimale</h2>
           <p>
-            Par défaut, l&apos;impôt déduit automatiquement 10 % de vos salaires bruts pour couvrir vos frais
-            professionnels. Le plafond 2026 est fixé à <strong>14 426 €</strong> par foyer fiscal. Si vous
-            gagnez 35 000 € brut, la déduction automatique est de 3 500 €.
+            Par défaut, l&apos;impôt déduit automatiquement 10 % de vos salaires déclarés (nets imposables) pour couvrir vos frais
+            professionnels. Le plafond 2026 (revenus 2025) est fixé à <strong>14 555 €</strong> par membre du foyer. Si vous
+            déclarez 35 000 € de salaire net imposable, la déduction automatique est de 3 500 €.
           </p>
           <p>
             C&apos;est confortable — mais si vos frais réels dépassent cette somme, vous payez des impôts en
@@ -87,49 +87,49 @@ export default function BaremeKmMaximiserArticle() {
             <table className="w-full text-sm border-collapse">
               <thead>
                 <tr className="bg-gray-50">
-                  <th className="border border-gray-200 px-4 py-3 text-left font-semibold text-gray-700">Salaire brut annuel</th>
+                  <th className="border border-gray-200 px-4 py-3 text-left font-semibold text-gray-700">Salaire net imposable annuel</th>
                   <th className="border border-gray-200 px-4 py-3 text-center font-semibold text-gray-700">Forfait 10 %</th>
-                  <th className="border border-gray-200 px-4 py-3 text-center font-semibold text-gray-700">Seuil km pour 5 CV (aller simple)</th>
-                  <th className="border border-gray-200 px-4 py-3 text-center font-semibold text-gray-700">Seuil km pour 7 CV (aller simple)</th>
+                  <th className="border border-gray-200 px-4 py-3 text-center font-semibold text-gray-700">Seuil km pour 5 CV (par an)</th>
+                  <th className="border border-gray-200 px-4 py-3 text-center font-semibold text-gray-700">Seuil km pour 7 CV (par an)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">25 000 €</td>
                   <td className="border border-gray-200 px-4 py-2 text-center">2 500 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">≈ 8 000 km/an</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">≈ 7 200 km/an</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">≈ 3 900 km/an</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">≈ 3 600 km/an</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2">35 000 €</td>
                   <td className="border border-gray-200 px-4 py-2 text-center">3 500 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">≈ 11 000 km/an</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">≈ 10 000 km/an</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">≈ 5 900 km/an</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">≈ 5 000 km/an</td>
                 </tr>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">50 000 €</td>
                   <td className="border border-gray-200 px-4 py-2 text-center">5 000 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">≈ 15 500 km/an</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">≈ 14 300 km/an</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">≈ 10 100 km/an</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">≈ 8 800 km/an</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2">70 000 €</td>
                   <td className="border border-gray-200 px-4 py-2 text-center">7 000 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">≈ 22 000 km/an</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">≈ 20 000 km/an</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">≈ 15 700 km/an</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">≈ 13 900 km/an</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <p className="text-sm text-gray-500 italic">
-            Estimations basées sur le barème 2026, tranche 5 001-20 000 km. Distances aller-retour quotidiennes
-            × 228 jours travaillés.
+            Kilométrage annuel à partir duquel le barème 2026 (revenus 2025) dépasse le forfait de 10 %,
+            sans compter les autres frais réels.
           </p>
 
           <h2>Cas pratique : le consultant qui fait 25 000 km/an</h2>
           <p>
-            Marc est consultant indépendant salarié, 48 000 € de salaire brut annuel. Il utilise son véhicule
+            Marc est consultant salarié, 48 000 € de salaire net imposable annuel. Il utilise son véhicule
             personnel 7 CV pour ses déplacements professionnels : 25 000 km sur l&apos;année (clients, réunions,
             formations).
           </p>
@@ -179,9 +179,9 @@ export default function BaremeKmMaximiserArticle() {
 
           <h3>Négliger le covoiturage</h3>
           <p>
-            Si vous pratiquez le covoiturage en tant que conducteur, les indemnités perçues via une plateforme
-            agréée (BlaBlaCar Daily par exemple) ne sont pas imposables jusqu&apos;à un certain seuil — et vos
-            frais kilométriques restent entièrement déductibles. Double avantage.
+            Si vous pratiquez le covoiturage domicile-travail en tant que conducteur, vos frais restent
+            déductibles en frais réels, mais seulement pour la part qui reste à votre charge une fois le
+            partage avec les passagers effectué.
           </p>
 
           <h2>Frais réels : ce qu&apos;on peut ajouter en plus du kilométrique</h2>

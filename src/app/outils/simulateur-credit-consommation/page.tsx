@@ -49,7 +49,7 @@ const faqQuestions = [
   {
     question: "Qu\u2019est-ce qu\u2019un cr\u00e9dit \u00e0 la consommation ?",
     answer:
-      "Un cr\u00e9dit \u00e0 la consommation est un pr\u00eat accord\u00e9 par une banque ou un organisme financier pour financer des achats de biens ou services (voiture, travaux, voyage, \u00e9lectrom\u00e9nager). Le montant est compris entre 200 et 75 000 euros, avec une dur\u00e9e de remboursement sup\u00e9rieure \u00e0 3 mois. Il est r\u00e9gi par le Code de la consommation qui prot\u00e8ge l\u2019emprunteur.",
+      "Un cr\u00e9dit \u00e0 la consommation est un pr\u00eat accord\u00e9 par une banque ou un organisme financier pour financer des achats de biens ou services (voiture, travaux, voyage, \u00e9lectrom\u00e9nager). Depuis le 20 novembre 2026 (transposition de la directive europ\u00e9enne 2023/2225), le Code de la consommation prot\u00e8ge l\u2019emprunteur pour les cr\u00e9dits jusqu\u2019\u00e0 100 000 euros (75 000 euros pour les offres ant\u00e9rieures), y compris les mini-cr\u00e9dits de moins de 200 euros et les paiements fractionn\u00e9s ou diff\u00e9r\u00e9s.",
   },
   {
     question: "Quelle diff\u00e9rence entre taux nominal et TAEG ?",
@@ -59,12 +59,12 @@ const faqQuestions = [
   {
     question: "Peut-on rembourser un cr\u00e9dit conso par anticipation ?",
     answer:
-      "Oui, vous pouvez rembourser par anticipation \u00e0 tout moment, en totalit\u00e9 ou partiellement. Si le montant rembours\u00e9 par anticipation d\u00e9passe 10 000 euros, la banque peut demander une indemnit\u00e9 plafonn\u00e9e \u00e0 1 % du montant rembours\u00e9 (ou 0,5 % si la dur\u00e9e restante est inf\u00e9rieure \u00e0 1 an). En dessous de 10 000 euros, aucune indemnit\u00e9 ne peut \u00eatre exig\u00e9e.",
+      "Oui, vous pouvez rembourser par anticipation \u00e0 tout moment, en totalit\u00e9 ou partiellement. Si le montant rembours\u00e9 par anticipation d\u00e9passe 10 000 euros sur 12 mois, la banque peut demander une indemnit\u00e9 plafonn\u00e9e \u00e0 1 % du montant rembours\u00e9 (ou 0,5 % si la dur\u00e9e restante est inf\u00e9rieure \u00e0 1 an). En dessous de 10 000 euros, aucune indemnit\u00e9 ne peut \u00eatre exig\u00e9e.",
   },
   {
     question: "Quel est le taux moyen d\u2019un cr\u00e9dit consommation en 2026 ?",
     answer:
-      "En 2026, les taux moyens des cr\u00e9dits \u00e0 la consommation varient selon le montant et la dur\u00e9e. Pour un pr\u00eat personnel classique, comptez entre 4 et 7 % pour des dur\u00e9es de 12 \u00e0 48 mois, et entre 5 et 9 % pour des dur\u00e9es de 48 \u00e0 84 mois. Les cr\u00e9dits affect\u00e9s (auto, travaux) b\u00e9n\u00e9ficient souvent de taux promotionnels plus avantageux.",
+      "Selon la Banque de France, le taux moyen des nouveaux pr\u00eats amortissables \u00e0 la consommation est de 6,09 % en septembre 2026. Les taux varient selon le montant, la dur\u00e9e et le profil ; au 4e trimestre 2026, le taux d\u2019usure (TAEG maximal) est de 8,56 % au-del\u00e0 de 6 000 euros, 15,76 % entre 3 000 et 6 000 euros et 23,60 % jusqu\u2019\u00e0 3 000 euros. Les cr\u00e9dits affect\u00e9s (auto, travaux) b\u00e9n\u00e9ficient souvent de taux promotionnels plus avantageux.",
   },
   {
     question: "Comment r\u00e9duire le co\u00fbt de son cr\u00e9dit conso ?",
@@ -134,7 +134,7 @@ export default function PageCreditConso() {
             <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">L&apos;assurance emprunteur</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
-                L&apos;assurance emprunteur n&apos;est pas obligatoire pour un cr&eacute;dit conso, mais elle est souvent propos&eacute;e. Elle couvre g&eacute;n&eacute;ralement le <strong>d&eacute;c&egrave;s et l&apos;invalidit&eacute;</strong>. Depuis la <strong>loi Lemoine (2022)</strong>, vous pouvez r&eacute;silier et changer d&apos;assurance &agrave; tout moment, ce qui permet de r&eacute;duire significativement le co&ucirc;t total du cr&eacute;dit.
+                L&apos;assurance emprunteur n&apos;est pas obligatoire pour un cr&eacute;dit conso, mais elle est souvent propos&eacute;e. Elle couvre g&eacute;n&eacute;ralement le <strong>d&eacute;c&egrave;s et l&apos;invalidit&eacute;</strong>. La <strong>loi Lemoine (2022)</strong>, qui permet de r&eacute;silier et changer d&apos;assurance &agrave; tout moment, concerne l&apos;assurance des cr&eacute;dits immobiliers ; pour un cr&eacute;dit conso, comparez surtout les offres avant de signer.
               </p>
             </div>
 

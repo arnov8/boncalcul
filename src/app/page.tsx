@@ -47,12 +47,12 @@ const faqQuestions = [
   {
     question: "Quelle est la différence entre salaire brut et salaire net ?",
     answer:
-      "Le salaire brut est la rémunération avant déduction des cotisations sociales (retraite, maladie, chômage). Le salaire net est ce que vous recevez sur votre compte. En France, les cotisations salariales représentent environ 22 à 25 % du brut pour un non-cadre et 23 à 26 % pour un cadre.",
+      "Le salaire brut est la rémunération avant déduction des cotisations sociales salariales (retraite, CSG-CRDS, mutuelle). Le salaire net est ce que vous recevez sur votre compte, avant prélèvement à la source. En France, les cotisations salariales représentent environ 22 % du brut, mutuelle comprise, pour un non-cadre comme pour un cadre (l'écart entre les deux statuts est d'environ 0,2 point).",
   },
   {
     question: "Les frais de notaire sont-ils les mêmes partout en France ?",
     answer:
-      "Non. Les droits de mutation varient selon le département (la plupart appliquent un taux de 4,5 %, certains 3,8 %). De plus, les frais diffèrent entre l'ancien (7-8 % du prix) et le neuf (2-3 % du prix). Notre calculateur prend en compte ces différences.",
+      "Non. Les droits de mutation varient selon le département (au 1er juin 2026, 89 départements appliquent 5 %, 11 restent à 4,5 % et l'Indre à 3,8 % ; les primo-accédants paient au plus 4,5 %). De plus, les frais diffèrent entre l'ancien (7-8 % du prix) et le neuf (2-3 % du prix). Notre calculateur prend en compte ces différences.",
   },
 ];
 

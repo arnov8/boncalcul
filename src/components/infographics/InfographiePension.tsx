@@ -1,57 +1,60 @@
 "use client";
 
 import Infographic from "@/components/Infographic";
+import { BAREME, MINIMUM_VITAL } from "@/app/outils/calcul-pension-alimentaire/CalculPension";
 
-const bareme = [
-  { enfants: 1, reduit: "9,0%", classique: "13,5%", elargi: "18,0%" },
-  { enfants: 2, reduit: "7,8%", classique: "11,5%", elargi: "15,4%" },
-  { enfants: 3, reduit: "6,7%", classique: "10,0%", elargi: "13,3%" },
-  { enfants: 4, reduit: "5,9%", classique: "8,8%", elargi: "11,7%" },
-];
+// Même barème que le calculateur (justice.fr, barème indicatif), une seule source.
+const fmt = (n: number, d = 2) => n.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (n: number) => `${n.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %`;
 
 export default function InfographiePension() {
+  const exempleParEnfant = (2500 - MINIMUM_VITAL) * (BAREME.classique[2] / 100);
   return (
     <Infographic
-      title="Pension alimentaire : barème du Ministère de la Justice"
+      title="Pension alimentaire : barème indicatif du ministère de la Justice"
       sourceUrl="https://www.boncalcul.fr/outils/calcul-pension-alimentaire"
       sourceLabel="BonCalcul.fr - Calcul pension alimentaire"
     >
-      {/* Table */}
       <div className="overflow-x-auto mb-6">
         <table className="w-full text-sm">
+          <caption className="mb-2 text-xs text-gray-500">Part du revenu (après minimum vital) versée par enfant, selon le mode de résidence</caption>
           <thead>
             <tr className="bg-gray-50">
               <th className="px-3 py-2 text-left text-xs font-semibold text-gray-600 border-b">Enfants</th>
-              <th className="px-3 py-2 text-center text-xs font-semibold text-orange-600 border-b">Droit réduit</th>
-              <th className="px-3 py-2 text-center text-xs font-semibold text-blue-600 border-b">Classique</th>
-              <th className="px-3 py-2 text-center text-xs font-semibold text-green-600 border-b">Élargi</th>
+              <th className="px-3 py-2 text-center text-xs font-semibold text-gray-600 border-b">Droit de visite réduit</th>
+              <th className="px-3 py-2 text-center text-xs font-semibold text-gray-600 border-b">Droit de visite classique</th>
+              <th className="px-3 py-2 text-center text-xs font-semibold text-gray-600 border-b">Résidence alternée</th>
             </tr>
           </thead>
           <tbody>
-            {bareme.map((row) => (
-              <tr key={row.enfants} className="border-b border-gray-100">
-                <td className="px-3 py-2 font-medium text-gray-700">{row.enfants} enfant{row.enfants > 1 ? "s" : ""}</td>
-                <td className="px-3 py-2 text-center text-orange-700 font-semibold">{row.reduit}</td>
-                <td className="px-3 py-2 text-center text-blue-700 font-semibold">{row.classique}</td>
-                <td className="px-3 py-2 text-center text-green-700 font-semibold">{row.elargi}</td>
+            {[1, 2, 3, 4, 5, 6].map((n) => (
+              <tr key={n} className="border-b border-gray-100">
+                <td className="px-3 py-2 font-medium text-gray-700">
+                  {n} enfant{n > 1 ? "s" : ""}
+                </td>
+                <td className="px-3 py-2 text-center font-semibold text-gray-800">{pct(BAREME.reduite[n])}</td>
+                <td className="px-3 py-2 text-center font-semibold text-brand-2">{pct(BAREME.classique[n])}</td>
+                <td className="px-3 py-2 text-center font-semibold text-gray-800">{pct(BAREME.alternee[n])}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
 
-      {/* Formula */}
       <div className="bg-blue-50 rounded-xl p-5 border border-blue-200 mb-6 text-center">
         <p className="text-sm font-semibold text-blue-700 mb-1">Formule</p>
-        <p className="text-xs text-blue-600 font-mono">Pension = (Revenu - minimum vital) x Taux par enfant</p>
-        <p className="text-xs text-gray-500 mt-1">Minimum vital 2025 = 636 EUR (RSA pour une personne seule)</p>
+        <p className="text-xs text-blue-600 font-mono">Pension par enfant = (revenu − minimum vital) × taux</p>
+        <p className="text-xs text-gray-500 mt-1">
+          Minimum vital = RSA pour une personne seule : {fmt(MINIMUM_VITAL)} € depuis le 1er avril 2026
+        </p>
       </div>
 
-      {/* Example */}
       <div className="bg-gray-50 rounded-xl p-5 border border-gray-100 text-center">
-        <p className="text-sm font-semibold text-gray-700 mb-2">Exemple : revenu 2 500 EUR, 2 enfants, garde classique</p>
-        <p className="text-xs text-gray-600 mb-2">(2 500 - 636) x 11,5% = <strong>214 EUR par enfant</strong></p>
-        <p className="text-lg font-bold text-green-700">Total : 428 EUR / mois</p>
+        <p className="text-sm font-semibold text-gray-700 mb-2">Exemple : revenu de 2 500 €, 2 enfants, droit de visite classique</p>
+        <p className="text-xs text-gray-600 mb-2">
+          (2 500 − {fmt(MINIMUM_VITAL)}) × {pct(BAREME.classique[2])} = <strong>{fmt(exempleParEnfant)} € par enfant</strong>
+        </p>
+        <p className="text-lg font-bold text-gray-900">Total : {fmt(exempleParEnfant * 2)} € par mois</p>
       </div>
     </Infographic>
   );

@@ -69,15 +69,15 @@ export default async function NotaireParamsPage({
   const faqQuestions = [
     {
       question: `Combien coûtent les frais de notaire pour un bien ${type} à ${fmtNum(montant)} € ?`,
-      answer: `Pour un bien ${type} d'une valeur de ${fmtNum(montant)} €, les frais de notaire s'élèvent à environ ${fmtEur(result.totalFrais)}, soit ${result.pourcentage.toFixed(2).replace('.', ',')} % du prix d'achat. Cela comprend les droits de mutation (${fmtEur(result.droits)}), les émoluments du notaire (${fmtEur(result.emoluments)}) et les frais divers (${fmtEur(result.fraisDivers)}).`,
+      answer: `Pour un bien ${type} d'une valeur de ${fmtNum(montant)} €, les frais de notaire s'élèvent à environ ${fmtEur(result.totalFrais)}, soit ${result.pourcentage.toFixed(2).replace('.', ',')} % du prix d'achat. Cela comprend les droits de mutation (${fmtEur(result.droits)}), les émoluments du notaire TVA comprise (${fmtEur(result.emoluments)}), la contribution de sécurité immobilière (${fmtEur(result.csi)}) et les frais divers (${fmtEur(result.fraisDivers)}).`,
     },
     {
       question: `Quelle est la différence entre les frais de notaire pour un bien ancien et un bien neuf ?`,
-      answer: `Pour un bien ancien (plus de 5 ans), les frais de notaire représentent 7 à 8 % du prix, car ils incluent les droits de mutation à titre onéreux (environ 5,8 % avec la taxe départementale, communale et la taxe État). Pour un bien neuf (VEFA ou moins de 5 ans), les frais sont réduits à 2 à 3 %, car la taxe de publicité foncière ne représente que 0,715 % du prix.`,
+      answer: `Pour un bien ancien (plus de 5 ans), les frais de notaire représentent 7 à 8 % du prix, car ils incluent les droits de mutation à titre onéreux (6,32 % du prix avec une taxe départementale de 5 %, la taxe communale et les frais d'assiette de l'État ; 5,81 % là où le taux départemental est de 4,50 % et pour les primo-accédants). Pour un bien neuf (VEFA ou moins de 5 ans), les frais sont réduits à 2 à 3 %, car la taxe de publicité foncière ne représente que 0,715 % du prix.`,
     },
     {
       question: `Peut-on négocier les frais de notaire ?`,
-      answer: `Les droits de mutation sont fixés par l'État et ne sont pas négociables. En revanche, depuis 2021, les notaires peuvent accorder une remise jusqu'à 20 % sur leurs émoluments pour les transactions supérieures à 150 000 €. Pour un achat de ${fmtNum(montant)} €, les émoluments du notaire s'élèvent à ${fmtEur(result.emoluments)}.`,
+      answer: `Les droits de mutation sont fixés par l'État et ne sont pas négociables. En revanche, le tarif réglementé (article A444-174 du code de commerce) permet au notaire d'accorder une remise de 20 % au maximum sur la part de ses émoluments calculée sur la tranche du prix supérieure à 100 000 €. Pour un achat de ${fmtNum(montant)} €, les émoluments du notaire s'élèvent à ${fmtEur(result.emoluments)} TVA comprise.`,
     },
     {
       question: `Quel est le prix total d'acquisition pour ${fmtNum(montant)} € avec les frais de notaire ?`,
@@ -134,12 +134,16 @@ export default async function NotaireParamsPage({
           <div className="bg-gray-50 rounded-xl p-5 space-y-3 text-sm mb-6">
             <h3 className="font-semibold text-gray-700 text-base mb-3">Ventilation des frais</h3>
             <div className="flex justify-between">
-              <span className="text-gray-600">Droits de mutation {type === 'neuf' ? '(taxe publicité foncière 0,715 %)' : '(dept. + commune + État)'}</span>
+              <span className="text-gray-600">Droits de mutation {type === 'neuf' ? '(taxe publicité foncière 0,715 %)' : '(dept. 5 % + commune 1,2 % + frais d’assiette)'}</span>
               <span className="font-semibold text-gray-800">{fmtEur(result.droits)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600">Émoluments du notaire</span>
+              <span className="text-gray-600">Émoluments du notaire (TVA 20 % comprise)</span>
               <span className="font-semibold text-gray-800">{fmtEur(result.emoluments)}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-gray-600">Contribution de sécurité immobilière (0,10 %)</span>
+              <span className="font-semibold text-gray-800">{fmtEur(result.csi)}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-gray-600">Frais divers et débours (forfait)</span>
@@ -166,7 +170,7 @@ export default async function NotaireParamsPage({
           <div className="mb-8 bg-amber-50 border border-amber-100 rounded-xl p-5">
             <h2 className="text-base font-bold text-gray-800 mb-2">Ce taux varie selon le département</h2>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Ce calcul applique un taux de droits de mutation de 4,5 %, retenu par la grande majorité des départements français depuis 2014. Selon votre département, ce taux peut varier entre 3,80 % et 5 % — vérifiez le taux exact auprès du notaire ou du conseil départemental de votre lieu d&apos;achat, l&apos;écart peut représenter plusieurs centaines d&apos;euros pour un bien à {fmtNum(montant)} €.
+              Ce calcul applique une taxe départementale de 5 %, en vigueur dans 89 départements au 1er juin 2026 : la loi de finances pour 2025 permet de la relever jusqu&apos;à 5 % entre le 1er avril 2025 et le 31 mars 2028. Elle reste à 4,50 % dans 11 départements et à 3,80 % dans l&apos;Indre. Les primo-accédants qui achètent leur résidence principale ne subissent pas cette hausse (4,50 % au plus). Vérifiez le taux exact auprès du notaire : l&apos;écart peut représenter plusieurs centaines d&apos;euros pour un bien à {fmtNum(montant)} €.
             </p>
           </div>
         )}

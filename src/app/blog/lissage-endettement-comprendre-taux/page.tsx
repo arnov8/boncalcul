@@ -34,7 +34,7 @@ export default function TauxEndettementArticle() {
           description: "Calcul du taux d'endettement, règle des 35 %, flexibilité HCSF et solutions pour emprunter malgré un taux trop élevé.",
           url: "https://www.boncalcul.fr/blog/lissage-endettement-comprendre-taux",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -147,14 +147,15 @@ export default function TauxEndettementArticle() {
             </table>
           </div>
 
-          <h2>Les 15 % de flexibilité HCSF : qui en bénéficie ?</h2>
+          <h2>Les 20 % de flexibilité HCSF : qui en bénéficie ?</h2>
           <p>
             Le Haut Conseil de Stabilité Financière (HCSF) autorise les banques à dépasser le seuil des
             35 % pour <strong>20 % de leur production trimestrielle de crédits immobiliers</strong>. Dans
             ces cas, le taux peut monter jusqu&apos;à <strong>37 à 40 %</strong> selon les établissements.
           </p>
           <p>
-            Cette flexibilité est prioritairement accordée aux :
+            Au moins 70 % de cette marge doivent servir à l&apos;achat d&apos;une résidence principale,
+            et au moins 30 % à des primo-accédants. En pratique, elle est prioritairement accordée aux :
           </p>
           <ul>
             <li><strong>Primo-accédants</strong> qui achètent leur résidence principale</li>
@@ -189,7 +190,7 @@ export default function TauxEndettementArticle() {
           <p>
             Passer de 20 à 25 ans réduit mécaniquement la mensualité. Sur 200 000 € à 3,5 %, la mensualité
             passe de 1 160 € (20 ans) à 1 001 € (25 ans) — soit 159 € de moins. Mais le coût total des
-            intérêts augmente de 14 000 €. C&apos;est un levier à utiliser avec discernement.
+            intérêts augmente d&apos;environ 22 000 €. C&apos;est un levier à utiliser avec discernement.
           </p>
 
           <h3>Option 4 : Intégrer les revenus locatifs au calcul</h3>

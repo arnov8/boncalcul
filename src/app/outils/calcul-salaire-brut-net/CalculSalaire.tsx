@@ -7,21 +7,25 @@ type Direction = "brut-to-net" | "net-to-brut";
 type Statut = "non-cadre" | "cadre";
 type Periode = "mensuel" | "annuel";
 
+// Taux moyens 2026, part salariale de mutuelle comprise. Taux légaux (URSSAF, Agirc-Arrco) :
+// CSG-CRDS 9,7 % sur 98,25 % du brut ; vieillesse 6,90 % + 0,40 % ; Agirc-Arrco 3,15 % + CEG 0,86 %
+// (tranche 1, jusqu'à 4 005 €/mois). Le cadre paie en plus l'Apec (0,024 %) et, en général,
+// une part de prévoyance : écart d'environ 0,2 point (simulateur URSSAF).
 const CHARGES = {
   "non-cadre": {
     total: 0.22,
-    csgCrds: 0.097,
-    retraite: 0.11,
+    csgCrds: 0.0953,
+    retraite: 0.1131,
     chomage: 0.0,
-    complementaireSante: 0.015,
+    complementaireSante: 0.0116,
     autres: 0.0, // calculé dynamiquement
   },
   cadre: {
-    total: 0.25,
-    csgCrds: 0.097,
-    retraite: 0.113,
+    total: 0.222,
+    csgCrds: 0.0953,
+    retraite: 0.1131,
     chomage: 0.0,
-    complementaireSante: 0.015,
+    complementaireSante: 0.0116,
     autres: 0.0,
   },
 };
@@ -266,7 +270,7 @@ export default function CalculSalaire() {
             <div className="flex flex-wrap justify-between gap-1">
               <span className="text-gray-600">
                 CSG-CRDS{" "}
-                <span className="text-gray-400 text-xs">(~9,7%)</span>
+                <span className="text-gray-400 text-xs">(9,7 % sur 98,25 % du brut)</span>
               </span>
               <span className="text-gray-800">
                 {formatMontant(result.detailCharges.csgCrds)} &euro;
@@ -276,7 +280,7 @@ export default function CalculSalaire() {
               <span className="text-gray-600">
                 Retraite (base + complémentaire){" "}
                 <span className="text-gray-400 text-xs">
-                  (~{statut === "cadre" ? "11,3" : "11"}%)
+                  (~11,3 %)
                 </span>
               </span>
               <span className="text-gray-800">
@@ -295,7 +299,7 @@ export default function CalculSalaire() {
             <div className="flex flex-wrap justify-between gap-1">
               <span className="text-gray-600">
                 Complémentaire santé{" "}
-                <span className="text-gray-400 text-xs">(~1,5%)</span>
+                <span className="text-gray-400 text-xs">(estimation ~1,2 %)</span>
               </span>
               <span className="text-gray-800">
                 {formatMontant(result.detailCharges.complementaireSante)} &euro;
@@ -305,7 +309,7 @@ export default function CalculSalaire() {
               <div className="flex flex-wrap justify-between gap-1">
                 <span className="text-gray-600">
                   Autres cotisations{" "}
-                  <span className="text-gray-400 text-xs">(divers)</span>
+                  <span className="text-gray-400 text-xs">(Apec, prévoyance)</span>
                 </span>
                 <span className="text-gray-800">
                   {formatMontant(result.detailCharges.autres)} &euro;

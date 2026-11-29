@@ -54,27 +54,27 @@ const faqQuestions = [
   {
     question: "Qui peut bénéficier du PTZ en 2026 ?",
     answer:
-      "Le PTZ est reserve aux primo-accédants, c'est-a-dire aux personnes qui n'ont pas été propriétaires de leur résidence principale au cours des deux dernières années. Il est soumis à des plafonds de ressources qui varient selon la zone géographique du bien et le nombre de personnes dans le foyer. Le revenu fiscal de référence de l'année N-2 est pris en compte.",
+      "Le PTZ est réservé aux primo-accédants, c'est-à-dire aux personnes qui n'ont pas été propriétaires de leur résidence principale au cours des deux dernières années. Il est soumis à des plafonds de ressources qui varient selon la zone géographique du bien et le nombre de personnes dans le foyer. Le revenu fiscal de référence de l'année N-2 est pris en compte. Depuis le 1er avril 2025 et jusqu'au 31 décembre 2027, il finance tous les logements neufs (appartements et maisons individuelles) sur tout le territoire, ainsi que l'ancien avec travaux en zones B2 et C.",
   },
   {
     question: "Quelles sont les zones A, B1, B2 et C du PTZ ?",
     answer:
-      "Les zones correspondent à la tension du marché immobilier local. La zone A bis regroupe Paris et sa proche banlieue, la zone A les grandes agglomérations comme Lyon, Marseille, Lille ou Montpellier. La zone B1 comprend les villes de plus de 250 000 habitants, la zone B2 les villes de 50 000 à 250 000 habitants, et la zone C le reste du territoire. Les plafonds de ressources et la quotité du PTZ dépendent de cette classification.",
+      "Les zones correspondent à la tension du marché immobilier local. La zone A bis regroupe Paris et une partie de la proche banlieue, ainsi que quelques communes du Genevois français et de la Côte d'Azur. La zone A couvre les grandes agglomérations comme Lyon, Marseille, Lille, Bordeaux, Nantes, Toulouse ou Montpellier. Les zones B1 et B2 regroupent des agglomérations où le marché est moins tendu, et la zone C le reste du territoire (zonage en vigueur depuis le 26 juin 2026). Les plafonds de ressources, les tranches de revenus et le plafond du coût de l'opération dépendent de cette classification.",
   },
   {
     question: "Quels sont les plafonds de revenus pour le PTZ 2026 ?",
     answer:
-      "Les plafonds varient selon la zone et la taille du foyer. Par exemple, pour un couple (2 personnes) : 73 500 euros en zone A bis/A, 51 750 euros en zone B1, 47 250 euros en zone B2, et 42 750 euros en zone C. Le revenu fiscal de référence de l'année N-2 est comparé à ces seuils pour déterminer l'éligibilité.",
+      "Les plafonds varient selon la zone et la taille du foyer. Par exemple, pour un couple (2 personnes) : 73 500 euros en zone A bis/A, 51 750 euros en zone B1, 47 250 euros en zone B2, et 42 750 euros en zone C. Le revenu retenu est le plus élevé entre le revenu fiscal de référence de l'année N-2 et le coût total de l'opération divisé par 9.",
   },
   {
     question: "Comment est calculé le montant du PTZ ?",
     answer:
-      "Le montant du PTZ dépend de la quotité appliquée au prix de l'opération immobilière. En zone A bis/A, la quotité est de 50 % pour un bien neuf et 40 % pour un ancien avec travaux. En zone B1, elle est de 40 % dans les deux cas. En zones B2 et C, la quotité est de 20 %. Le montant est ensuite plafonne selon la zone et la taille du foyer. Le PTZ ne peut pas financer la totalité de l'opération et doit être complète par un ou plusieurs prêts.",
+      "Le montant du PTZ est égal à une quotité du coût de l'opération, retenu dans la limite d'un plafond fixé selon la zone et la taille du foyer (de 100 000 euros pour une personne en zone C à 360 000 euros pour 5 personnes ou plus en zone A). La quotité dépend de la tranche de revenus (revenus divisés par un coefficient familial) : pour un appartement neuf ou un logement ancien avec travaux, 50 % en tranche 1, 40 % en tranches 2 et 3 et 20 % en tranche 4 ; pour une maison individuelle neuve, 30 %, 20 %, 20 % puis 10 %. Le PTZ ne peut pas financer la totalité de l'opération et doit être complété par un ou plusieurs prêts.",
   },
   {
     question: "Peut-on combiner le PTZ avec un prêt immobilier classique ?",
     answer:
-      "Oui, le PTZ doit obligatoirement être combine avec un ou plusieurs prêts (prêt bancaire classique, prêt Action Logement, prêt épargne logement, etc.). Le PTZ ne peut pas représenter plus de 50 % du coût total de l'opération. L'avantage est que le PTZ ne génère aucun intérêt ni frais de dossier : les intérêts sont pris en charge par l'État. Cela permet de réduire significativement le coût total de votre financement immobilier.",
+      "Oui, le PTZ doit obligatoirement être combiné avec un ou plusieurs prêts (prêt bancaire classique, prêt Action Logement, prêt épargne logement, etc.). Le PTZ ne peut pas représenter plus de 50 % du coût total de l'opération. L'avantage est que le PTZ ne génère aucun intérêt ni frais de dossier : les intérêts sont pris en charge par l'État. Cela permet de réduire significativement le coût total de votre financement immobilier.",
   },
 ];
 
@@ -129,7 +129,7 @@ export default function SimulateurPTZ2026Page() {
               intégralement pris en charge par l&apos;État, ce qui réduit
               significativement le coût total du financement. Le PTZ ne peut pas
               financer la totalité de l&apos;acquisition : il doit obligatoirement
-              être complète par un ou plusieurs autres prêts (prêt bancaire
+              être complété par un ou plusieurs autres prêts (prêt bancaire
               classique, prêt Action Logement, prêt épargne logement, etc.).
             </p>
           </div>
@@ -142,7 +142,8 @@ export default function SimulateurPTZ2026Page() {
               résidence principale au cours des <strong>deux dernières années</strong>,
               respecter les <strong>plafonds de ressources</strong> correspondant
               à votre zone géographique et à la composition de votre foyer, et
-              acheter un <strong>bien neuf</strong> ou un <strong>logement ancien
+              acheter un <strong>bien neuf</strong> (appartement ou maison, partout
+              en France) ou, en zones B2 et C, un <strong>logement ancien
               avec travaux</strong> représentant au moins 25 % du coût total.
               Le logement doit devenir votre résidence principale dans un délai
               d&apos;un an après l&apos;achat.
@@ -153,43 +154,44 @@ export default function SimulateurPTZ2026Page() {
             <h3 className="font-bold text-gray-800 mb-3">Les zones A bis, A, B1, B2 et C</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le <strong>zonage géographique</strong> détermine les plafonds de
-              ressources, la quotité du PTZ et le plafond de l&apos;opération.
-              La <strong>zone A bis</strong> (Paris et communes limitrophes) et
-              la <strong>zone A</strong> (grandes métropoles) offrent les quotités
-              les plus élevées (jusqu&apos;à 50 % pour le neuf) car les prix
-              immobiliers y sont les plus tendus. La <strong>zone B1</strong> couvre
-              les grandes villes et certaines communes d&apos;Île-de-France.
-              Les <strong>zones B2 et C</strong> correspondent aux villes moyennes
-              et aux zones rurales, avec des quotités de 20 %.
+              ressources, les tranches de revenus et le plafond de l&apos;opération.
+              La <strong>zone A bis</strong> (Paris et une partie de la proche
+              banlieue) et la <strong>zone A</strong> (grandes métropoles) ont les
+              plafonds les plus élevés car les prix immobiliers y sont les plus
+              tendus. La <strong>zone B1</strong> couvre d&apos;autres agglomérations
+              tendues. Les <strong>zones B2 et C</strong> correspondent aux villes
+              moyennes et aux zones rurales ; ce sont les seules où le PTZ finance
+              l&apos;ancien avec travaux.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Montant et quotité du PTZ</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              La <strong>quotité</strong> est le pourcentage du prix du bien
-              pouvant être finance par le PTZ. Elle varie selon la zone et le
-              type de bien : <strong>50 %</strong> pour un logement neuf en zone
-              A bis/A, <strong>40 %</strong> en zone B1, et <strong>20 %</strong> en
-              zones B2/C. Pour l&apos;ancien avec travaux, la quotité est de
-              40 % en zones A bis/A et B1, et 20 % en zones B2/C. Le montant
-              est ensuite plafonne selon le nombre de personnes du foyer et la
-              zone. Ce mécanisme permet d&apos;adapter l&apos;aide à la réalité
-              des marches locaux.
+              La <strong>quotité</strong> est le pourcentage du coût de l&apos;opération
+              pouvant être financé par le PTZ. Elle varie selon la tranche de
+              revenus et le type de bien : pour un appartement neuf ou un
+              logement ancien avec travaux, <strong>50 %</strong> en tranche 1,
+              <strong>40 %</strong> en tranches 2 et 3 et <strong>20 %</strong> en
+              tranche 4 ; pour une maison individuelle neuve, 30 %, 20 %, 20 %
+              puis 10 %. Le coût retenu est plafonné selon le nombre de personnes
+              du foyer et la zone. Ce mécanisme permet d&apos;adapter l&apos;aide
+              aux revenus et à la réalité des marchés locaux.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Durée de remboursement du PTZ</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              La <strong>durée de remboursement</strong> du PTZ varie de 20 à
+              La <strong>durée de remboursement</strong> du PTZ varie de 10 à
               25 ans selon les revenus du foyer. Elle comprend une <strong>période
-              de diffère</strong> pendant laquelle vous ne remboursez pas le PTZ
+              de différé</strong> pendant laquelle vous ne remboursez pas le PTZ
               (seuls les autres prêts sont remboursés), suivie d&apos;une
               <strong> période de remboursement</strong>. Plus vos revenus sont
-              modestes, plus le diffère est long (jusqu&apos;à 15 ans), ce qui
-              allegue vos mensualités totales durant les premières années. Ce
-              mécanisme de diffère est un avantage majeur du PTZ par rapport à
+              modestes, plus le différé est long : 10 ans en tranche 1, 8 ans en
+              tranche 2, 2 ans en tranche 3 et aucun en tranche 4, ce qui
+              allège vos mensualités totales durant les premières années. Ce
+              mécanisme de différé est un avantage majeur du PTZ par rapport à
               un prêt classique.
             </p>
           </div>
@@ -197,13 +199,13 @@ export default function SimulateurPTZ2026Page() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Combiner PTZ et prêt classique</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le PTZ doit être combine avec au moins un <strong>prêt
+              Le PTZ doit être combiné avec au moins un <strong>prêt
               complémentaire</strong>. Le montage le plus courant associe PTZ +
               prêt bancaire classique, mais vous pouvez aussi ajouter un{" "}
               <strong>prêt Action Logement</strong>, un <strong>PEL</strong> ou
-              un <strong>prêt conventione</strong>. L&apos;avantage est double :
+              un <strong>prêt conventionné</strong>. L&apos;avantage est double :
               le PTZ réduit le montant emprunté au taux du marché, et son
-              diffère de remboursement allège vos mensualités initiales. Utilisez
+              différé de remboursement allège vos mensualités initiales. Utilisez
               notre{" "}
               <a
                 href="/outils/simulateur-pret-immobilier"

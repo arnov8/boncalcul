@@ -10,11 +10,15 @@ import {
   buildTVASlug,
   breadcrumbJsonLd,
 } from '@/lib/seo-boncalcul';
-import { calculerTVA, fmtEur, fmtNum } from '@/lib/calculateurs-server';
+import { calculerTVA, fmtEur, fmtEurDec, fmtNum } from '@/lib/calculateurs-server';
 import Faq from "@/components/ui/Faq";
 import ToolHero from "@/components/ui/ToolHero";
 
 export const revalidate = 86400;
+
+// Montants avec centimes quand il y en a (ex. TVA à 5,5 % ou 2,1 %), sans arrondi à l'euro.
+const fmtMontant = (n: number) =>
+  Math.round(n * 100) % 100 === 0 ? fmtEur(n) : fmtEurDec(n);
 
 export function generateStaticParams() {
   const params: { params: string }[] = [];
@@ -40,14 +44,14 @@ export async function generateMetadata({
   const tauxEntry = TVA_TAUX.find((t) => t.taux === taux)!;
 
   return {
-    title: `${fmtNum(montant)} € HT en TTC — TVA ${tauxEntry.label} : ${fmtEur(ttc)}`,
-    description: `Convertissez ${fmtNum(montant)} € HT en TTC avec la TVA à ${tauxEntry.label}. Résultat : ${fmtEur(ttc)} TTC, soit ${fmtEur(tva)} de TVA. Calcul gratuit sur BonCalcul.fr.`,
+    title: `${fmtNum(montant)} € HT en TTC — TVA ${tauxEntry.label} : ${fmtMontant(ttc)}`,
+    description: `Convertissez ${fmtNum(montant)} € HT en TTC avec la TVA à ${tauxEntry.label}. Résultat : ${fmtMontant(ttc)} TTC, soit ${fmtMontant(tva)} de TVA. Calcul gratuit sur BonCalcul.fr.`,
     alternates: {
       canonical: `https://www.boncalcul.fr/outils/calcul-tva/${slug}`,
     },
     openGraph: {
-      title: `TVA ${tauxEntry.label} sur ${fmtNum(montant)} € HT = ${fmtEur(ttc)} TTC`,
-      description: `Montant TVA : ${fmtEur(tva)}. Calcul instantané et gratuit.`,
+      title: `TVA ${tauxEntry.label} sur ${fmtNum(montant)} € HT = ${fmtMontant(ttc)} TTC`,
+      description: `Montant TVA : ${fmtMontant(tva)}. Calcul instantané et gratuit.`,
       url: `https://www.boncalcul.fr/outils/calcul-tva/${slug}`,
     },
   };
@@ -69,15 +73,15 @@ export default async function TVAParamsPage({
   const faqQuestions = [
     {
       question: `Quel est le montant TTC pour ${fmtNum(montant)} € HT avec une TVA à ${tauxEntry.label} ?`,
-      answer: `Pour ${fmtNum(montant)} € HT avec un taux de TVA à ${tauxEntry.label}, le montant TTC est de ${fmtEur(result.ttc)}. Le montant de TVA à reverser est de ${fmtEur(result.tva)}.`,
+      answer: `Pour ${fmtNum(montant)} € HT avec un taux de TVA à ${tauxEntry.label}, le montant TTC est de ${fmtMontant(result.ttc)}. Le montant de TVA à reverser est de ${fmtMontant(result.tva)}.`,
     },
     {
       question: `Comment calculer la TVA à ${tauxEntry.label} sur ${fmtNum(montant)} € ?`,
-      answer: `Pour calculer la TVA à ${tauxEntry.label} sur ${fmtNum(montant)} €, multipliez par ${taux / 100} : ${fmtNum(montant)} × ${taux / 100} = ${fmtEur(result.tva)} de TVA. Le TTC est donc ${fmtEur(result.ttc)}.`,
+      answer: `Pour calculer la TVA à ${tauxEntry.label} sur ${fmtNum(montant)} €, multipliez par ${fmtNum(taux / 100)} : ${fmtNum(montant)} × ${fmtNum(taux / 100)} = ${fmtMontant(result.tva)} de TVA. Le TTC est donc ${fmtMontant(result.ttc)}.`,
     },
     {
-      question: `Comment retrouver le HT à partir de ${fmtEur(result.ttc)} TTC avec TVA ${tauxEntry.label} ?`,
-      answer: `Pour passer de ${fmtEur(result.ttc)} TTC au HT avec TVA à ${tauxEntry.label}, divisez par ${1 + taux / 100} : ${fmtEur(result.ttc)} ÷ ${1 + taux / 100} = ${fmtEur(result.ht)} HT.`,
+      question: `Comment retrouver le HT à partir de ${fmtMontant(result.ttc)} TTC avec TVA ${tauxEntry.label} ?`,
+      answer: `Pour passer de ${fmtMontant(result.ttc)} TTC au HT avec TVA à ${tauxEntry.label}, divisez par ${fmtNum(1 + taux / 100)} : ${fmtMontant(result.ttc)} ÷ ${fmtNum(1 + taux / 100)} = ${fmtMontant(result.ht)} HT.`,
     },
   ];
 
@@ -101,8 +105,8 @@ export default async function TVAParamsPage({
       <ToolHero
         slug="calcul-tva"
         extraCrumbs={[{ name: <>TVA {tauxEntry.label} sur {fmtNum(montant)} €</> }]}
-        title={<>{fmtNum(montant)} € HT = <span className="accent">{fmtEur(result.ttc)} TTC</span></>}
-        lead={<>TVA à {tauxEntry.label} — Montant TVA : {fmtEur(result.tva)}</>}
+        title={<>{fmtNum(montant)} € HT = <span className="accent">{fmtMontant(result.ttc)} TTC</span></>}
+        lead={<>TVA à {tauxEntry.label} — Montant TVA : {fmtMontant(result.tva)}</>}
       />
 
       {/* Résultat principal */}
@@ -114,26 +118,26 @@ export default async function TVAParamsPage({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
             <div className="bg-gray-50 rounded-xl p-5 text-center">
               <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Montant HT</p>
-              <p className="text-2xl font-bold text-gray-800">{fmtEur(result.ht)}</p>
+              <p className="text-2xl font-bold text-gray-800">{fmtMontant(result.ht)}</p>
             </div>
             <div className="bg-orange-50 rounded-xl p-5 text-center">
               <p className="text-xs font-semibold text-orange-500 uppercase tracking-wide mb-1">TVA ({tauxEntry.label})</p>
-              <p className="text-2xl font-bold text-orange-600">{fmtEur(result.tva)}</p>
+              <p className="text-2xl font-bold text-orange-600">{fmtMontant(result.tva)}</p>
             </div>
             <div className="bg-blue-50 rounded-xl p-5 text-center border-2 border-blue-200">
               <p className="text-xs font-semibold text-blue-500 uppercase tracking-wide mb-1">Montant TTC</p>
-              <p className="text-2xl font-bold text-blue-700">{fmtEur(result.ttc)}</p>
+              <p className="text-2xl font-bold text-blue-700">{fmtMontant(result.ttc)}</p>
             </div>
           </div>
 
           <div className="bg-gray-50 rounded-xl p-5 text-sm text-gray-700 space-y-2">
             <div className="flex justify-between">
               <span>Formule HT → TTC :</span>
-              <span className="font-mono font-medium">{fmtNum(montant)} × {1 + taux / 100} = {fmtEur(result.ttc)}</span>
+              <span className="font-mono font-medium">{fmtNum(montant)} × {fmtNum(1 + taux / 100)} = {fmtMontant(result.ttc)}</span>
             </div>
             <div className="flex justify-between">
               <span>Formule TTC → HT :</span>
-              <span className="font-mono font-medium">{fmtEur(result.ttc)} ÷ {1 + taux / 100} = {fmtEur(result.ht)}</span>
+              <span className="font-mono font-medium">{fmtMontant(result.ttc)} ÷ {fmtNum(1 + taux / 100)} = {fmtMontant(result.ht)}</span>
             </div>
             <div className="flex justify-between">
               <span>Taux de TVA appliqué :</span>
@@ -175,8 +179,8 @@ export default async function TVAParamsPage({
                   className="card card-link p-4 group"
                 >
                   <p className="text-xs text-gray-500 mb-1">TVA {t.label}</p>
-                  <p className="font-bold text-gray-800 group-hover:text-blue-600">{fmtEur(r.ttc)} TTC</p>
-                  <p className="text-xs text-gray-400">{fmtEur(r.tva)} de TVA</p>
+                  <p className="font-bold text-gray-800 group-hover:text-blue-600">{fmtMontant(r.ttc)} TTC</p>
+                  <p className="text-xs text-gray-400">{fmtMontant(r.tva)} de TVA</p>
                 </Link>
               );
             })}
@@ -197,7 +201,7 @@ export default async function TVAParamsPage({
                   href={`/outils/calcul-tva/${buildTVASlug(m, taux)}`}
                   className="px-3 py-2 bg-white rounded-lg border border-gray-200 text-sm hover:border-blue-400 hover:text-blue-600 transition-all"
                 >
-                  {fmtNum(m)} € → {fmtEur(r.ttc)}
+                  {fmtNum(m)} € → {fmtMontant(r.ttc)}
                 </Link>
               );
             })}

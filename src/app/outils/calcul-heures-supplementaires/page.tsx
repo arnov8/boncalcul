@@ -66,7 +66,7 @@ const faqQuestions = [
   {
     question: "Comment sont calculées les cotisations sur les heures supplémentaires ?",
     answer:
-      "Les heures supplémentaires bénéficient d'une réduction de cotisations salariales d'environ 11,31%, ce qui porte le taux effectif de charges à environ 11% au lieu de 22%. Cote employeur, une déduction forfaitaire de cotisations patronales s'applique également pour les entreprises de moins de 250 salariés (1,50 euro par heure supplémentaire).",
+      "Les heures supplémentaires bénéficient d'une réduction de cotisations salariales d'assurance vieillesse dans la limite de 11,31 %, ce qui porte le taux effectif de charges à environ 11% au lieu de 22%. Côté employeur, une déduction forfaitaire de cotisations patronales s'applique également : 1,50 euro par heure supplémentaire dans les entreprises de moins de 20 salariés, 0,50 euro à partir de 20 salariés.",
   },
 ];
 

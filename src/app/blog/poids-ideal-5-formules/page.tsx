@@ -27,7 +27,7 @@ export default function PoidsIdeal5Formules() {
           description: "Lorentz, Broca, Devine, Hamwi, Monnerot-Dumaine : cinq formules pour calculer le poids idéal, cinq résultats différents. Comparatif et explications pour un homme de 1m75.",
           url: "https://www.boncalcul.fr/blog/poids-ideal-5-formules",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
       <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
@@ -81,12 +81,12 @@ export default function PoidsIdeal5Formules() {
                 <tr>
                   <td className="border border-gray-200 px-4 py-2 font-medium">Devine</td>
                   <td className="border border-gray-200 px-4 py-2">50 + 2,3 × (taille en pouces − 60)</td>
-                  <td className="border border-gray-200 px-4 py-2">≈ 71,5 kg</td>
+                  <td className="border border-gray-200 px-4 py-2">≈ 70,5 kg</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2 font-medium">Hamwi</td>
                   <td className="border border-gray-200 px-4 py-2">48 + 2,7 × (taille en pouces − 60)</td>
-                  <td className="border border-gray-200 px-4 py-2">≈ 73,5 kg</td>
+                  <td className="border border-gray-200 px-4 py-2">≈ 72 kg</td>
                 </tr>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2 font-medium">Monnerot-Dumaine</td>

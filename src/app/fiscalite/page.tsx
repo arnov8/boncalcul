@@ -31,7 +31,7 @@ const faqQuestions = [
   {
     question: "Comment fonctionne le barème progressif de l'impôt sur le revenu ?",
     answer:
-      "L'impôt est calculé par tranches : 0% jusqu'à ~11 294 €, 11% de ~11 294 € à ~28 797 €, 30% de ~28 797 € à ~82 341 €, 41% de ~82 341 € à ~177 106 €, et 45% au-delà. Le revenu est divisé par le nombre de parts (quotient familial) avant application du barème.",
+      "L'impôt est calculé par tranches (barème 2026, revenus 2025) : 0% jusqu'à 11 600 €, 11% de 11 600 € à 29 579 €, 30% de 29 579 € à 84 577 €, 41% de 84 577 € à 181 917 €, et 45% au-delà. Le revenu est divisé par le nombre de parts (quotient familial) avant application du barème.",
   },
   {
     question: "Quels sont les taux de TVA en France ?",
@@ -46,7 +46,7 @@ const faqQuestions = [
   {
     question: "Quelles sont les charges d'un micro-entrepreneur ?",
     answer:
-      "Les charges sociales dépendent de l'activité : ~12,3% pour la vente de marchandises, ~21,2% pour les prestations de services BIC, ~21,1% pour les professions libérales (hors CIPAV). S'ajoute la CFP (~0,1-0,3%). Le versement libératoire de l'IR est possible sous conditions de revenus.",
+      "Les charges sociales dépendent de l'activité (taux 2026) : 12,3% pour la vente de marchandises, 21,2% pour les prestations de services BIC, 25,6% pour les activités libérales non réglementées et 23,2% pour les professions libérales relevant de la Cipav. S'ajoute la CFP (~0,1-0,3%). Le versement libératoire de l'IR est possible sous conditions de revenus.",
   },
 ];
 

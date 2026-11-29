@@ -36,7 +36,7 @@ export default function ArticleApl2026() {
             "Conditions d'éligibilité aux APL en 2026, formule de calcul CAF, montants selon les zones et les revenus.",
           url: "https://www.boncalcul.fr/blog/apl-2026-conditions-calcul-montant",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
       <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
@@ -55,7 +55,7 @@ export default function ArticleApl2026() {
           <p className="lead">
             Les APL (Aide Personnalisée au Logement) sont versées par la CAF à des millions de
             locataires français — mais beaucoup ne savent pas s&apos;ils y ont droit ni comment le montant
-            est calculé. En 2026, après la revalorisation de janvier, les barèmes ont évolué.
+            est calculé. Au 1er octobre 2026, les barèmes ont été revalorisés de 1,15 %.
             Voici tout ce qu&apos;il faut savoir, avec des exemples concrets pour un étudiant et un couple actif.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
@@ -68,7 +68,9 @@ export default function ArticleApl2026() {
           <h2>Conditions d&apos;éligibilité aux APL en 2026</h2>
           <p>
             Les APL ne s&apos;adressent pas à tous les locataires. Pour en bénéficier, trois conditions
-            cumulatives doivent être réunies.
+            cumulatives doivent être réunies. Depuis le 1er juillet 2026, les étudiants ressortissants
+            d&apos;un pays hors Union européenne, Espace économique européen et Suisse n&apos;y ont plus
+            droit s&apos;ils ne sont pas boursiers sur critères sociaux (sauf exceptions).
           </p>
 
           <h3>1. Un logement conventionné</h3>
@@ -100,9 +102,9 @@ export default function ArticleApl2026() {
           <h3>3. Des ressources sous le plafond</h3>
           <p>
             Le montant de l&apos;aide diminue à mesure que les revenus augmentent, jusqu&apos;à s&apos;annuler
-            au-delà d&apos;un certain seuil. La CAF prend en compte le <strong>Revenu Fiscal de Référence
-            (RFR) de l&apos;année N-2</strong>, actualisé chaque année. Depuis 2021, ce calcul est effectué
-            en temps réel (contemporain) pour les revenus salariaux via la DSN.
+            au-delà d&apos;un certain seuil. Depuis 2021, la CAF retient les <strong>ressources des 12
+            derniers mois</strong>, actualisées automatiquement tous les 3 mois (et non plus le revenu
+            fiscal de référence de l&apos;année N-2).
           </p>
 
           <h2>Comment la CAF calcule-t-elle le montant de vos APL ?</h2>
@@ -110,7 +112,7 @@ export default function ArticleApl2026() {
             La formule officielle est la suivante :
           </p>
           <p>
-            <strong>APL = Loyer plafonné − Participation personnelle du locataire (PP)</strong>
+            <strong>APL = Loyer plafonné + forfait charges − Participation personnelle du locataire (PP) − 5 €</strong>
           </p>
           <p>
             La participation personnelle dépend de vos ressources, de votre situation familiale
@@ -135,32 +137,32 @@ export default function ArticleApl2026() {
               <tbody>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">Personne seule</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">302 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">244 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">222 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">336,97 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">293,68 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">275,25 €</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2">Couple sans enfant</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">369 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">299 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">272 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">406,40 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">359,47 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">333,67 €</td>
                 </tr>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">Couple + 1 enfant</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">414 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">335 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">305 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">459,32 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">404,49 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">374,13 €</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2">Personne seule + 1 enfant</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">374 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">302 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">275 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">459,32 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">404,49 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">374,13 €</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p className="text-sm text-gray-500 -mt-4 mb-6">Loyers plafonds APL 2026 (valeurs indicatives après revalorisation de janvier 2026).</p>
+          <p className="text-sm text-gray-500 -mt-4 mb-6">Loyers plafonds mensuels en location au 1er octobre 2026 (arrêté du 28 septembre 2026). Forfait charges : 61,29 €, plus 13,90 € par personne à charge.</p>
 
           <h2>Exemples concrets : étudiant et couple actif</h2>
 
@@ -177,16 +179,17 @@ export default function ArticleApl2026() {
           <p>
             Ils louent un T3 en HLM à 720 € par mois. Revenus combinés nets : 3 800 €/mois, soit un
             RFR annuel d&apos;environ 38 000 €. Avec deux revenus, leur participation personnelle est plus
-            élevée. Ils touchent environ <strong>80 à 110 € d&apos;APL</strong>. Le montant peut sembler
-            modeste, mais sur 12 mois c&apos;est entre 960 € et 1 320 € d&apos;aide.
+            élevée : selon le barème, environ 1 100 € par mois, soit bien plus que le loyer plafond
+            augmenté du forfait charges (421 €). Ils n&apos;ont donc <strong>pas droit à l&apos;APL</strong>,
+            sauf baisse de leurs revenus.
           </p>
 
           <h2>Revalorisation 2026 et démarches CAF</h2>
           <p>
-            Les APL sont revalorisées chaque année au <strong>1er janvier</strong> en fonction de
-            l&apos;Indice de Référence des Loyers (IRL). En janvier 2026, la revalorisation a été de
-            <strong> +1,8%</strong> par rapport à 2025. Les plafonds de loyers ont été relevés dans
-            les mêmes proportions.
+            Les APL sont revalorisées chaque année au <strong>1er octobre</strong> en fonction de
+            l&apos;Indice de Référence des Loyers (IRL) du 2e trimestre. Au 1er octobre 2026, la
+            revalorisation a été de <strong> +1,15%</strong> (après +1,04% en octobre 2025). Les
+            plafonds de loyers ont été relevés dans les mêmes proportions.
           </p>
           <p>
             Pour faire votre demande, tout se passe <strong>en ligne sur caf.fr</strong>. La démarche

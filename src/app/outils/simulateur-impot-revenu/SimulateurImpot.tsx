@@ -5,20 +5,21 @@ import ShareResult from "@/components/ShareResult";
 
 type Situation = "celibataire" | "marie" | "veuf";
 
+// Barème 2026 (revenus 2025) — loi n° 2026-103 du 19 février 2026 de finances pour 2026
 const TRANCHES = [
-  { min: 0, max: 11294, taux: 0 },
-  { min: 11295, max: 28797, taux: 0.11 },
-  { min: 28798, max: 82341, taux: 0.30 },
-  { min: 82342, max: 177106, taux: 0.41 },
-  { min: 177107, max: Infinity, taux: 0.45 },
+  { min: 0, max: 11600, taux: 0 },
+  { min: 11601, max: 29579, taux: 0.11 },
+  { min: 29580, max: 84577, taux: 0.30 },
+  { min: 84578, max: 181917, taux: 0.41 },
+  { min: 181918, max: Infinity, taux: 0.45 },
 ];
 
 const TRANCHES_LABELS = [
-  "0 - 11 294 €",
-  "11 295 - 28 797 €",
-  "28 798 - 82 341 €",
-  "82 342 - 177 106 €",
-  "Plus de 177 106 €",
+  "0 - 11 600 €",
+  "11 601 - 29 579 €",
+  "29 580 - 84 577 €",
+  "84 578 - 181 917 €",
+  "Plus de 181 917 €",
 ];
 
 function formatEuro(n: number): string {
@@ -33,14 +34,6 @@ function formatPercent(n: number): string {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
   });
-}
-
-function calculerParts(situation: Situation, enfants: number): number {
-  let parts = situation === "marie" ? 2 : 1;
-  if (enfants >= 1) parts += 0.5;
-  if (enfants >= 2) parts += 0.5;
-  if (enfants >= 3) parts += enfants - 2; // 1 part per child from 3rd
-  return parts;
 }
 
 function calculerImpotParTranche(quotient: number) {
@@ -81,34 +74,86 @@ function calculerImpotParTranche(quotient: number) {
   return { details, impotTotal, tmi };
 }
 
+// Paramètres 2026 (revenus 2025) — art. 197 du CGI, loi de finances 2026 ; service-public F1419, F34328, F2705
+const PLAFOND_DEMI_PART = 1807; // avantage maximal par demi-part au-delà des parts de base
+const PLAFOND_PARENT_ISOLE = 4262; // avantage maximal pour la part du 1er enfant d'un parent isolé (case T)
+const DECOTE = { seul: { seuil: 1982, forfait: 897 }, couple: { seuil: 3277, forfait: 1483 }, taux: 0.4525 };
+const SEUIL_RECOUVREMENT = 61; // impôt non mis en recouvrement en dessous de 61 €
+
+function calculerParts(situation: Situation, enfants: number, parentIsole: boolean): number {
+  // Veuf(ve) avec au moins un enfant à charge : même nombre de parts qu'un couple (art. 194 CGI)
+  let parts = situation === "marie" || (situation === "veuf" && enfants >= 1) ? 2 : 1;
+  if (enfants >= 1) parts += 0.5;
+  if (enfants >= 2) parts += 0.5;
+  if (enfants >= 3) parts += enfants - 2; // 1 part par enfant à partir du 3e
+  // Parent isolé (case T) : demi-part supplémentaire
+  if (situation === "celibataire" && enfants >= 1 && parentIsole) parts += 0.5;
+  return parts;
+}
+
+function impotBareme(revenu: number, parts: number): number {
+  return calculerImpotParTranche(revenu / parts).impotTotal * parts;
+}
+
+/** Impôt 2026 : barème → plafonnement du quotient familial → décote → seuil de recouvrement. */
+export function calculerImpot(revenu: number, situation: Situation, enfants: number, parentIsole: boolean) {
+  const parts = calculerParts(situation, enfants, parentIsole);
+  const quotient = parts > 0 ? revenu / parts : 0;
+  const { details, impotTotal: impotParPart, tmi } = calculerImpotParTranche(quotient);
+  const impotAvecQF = impotParPart * parts;
+
+  // Plafonnement : l'avantage dû aux demi-parts au-delà de 1 part (2 pour un couple) est limité
+  const partsBase = situation === "marie" ? 2 : 1;
+  const demiParts = Math.max(0, Math.round((parts - partsBase) * 2));
+  let plafond = demiParts * PLAFOND_DEMI_PART;
+  if (situation === "celibataire" && enfants >= 1 && parentIsole) {
+    // la part du 1er enfant (2 demi-parts) est plafonnée globalement à 4 262 €
+    plafond = PLAFOND_PARENT_ISOLE + Math.max(0, demiParts - 2) * PLAFOND_DEMI_PART;
+  }
+  const impotReference = impotBareme(revenu, partsBase);
+  const plafonnement = Math.max(0, impotReference - impotAvecQF - plafond);
+  const impotBrut = impotAvecQF + plafonnement;
+
+  // Décote (imposition commune pour un couple marié ou pacsé)
+  const d = situation === "marie" ? DECOTE.couple : DECOTE.seul;
+  const decote = impotBrut > 0 && impotBrut < d.seuil ? Math.min(impotBrut, Math.max(0, d.forfait - DECOTE.taux * impotBrut)) : 0;
+
+  const impotCalcule = Math.max(0, impotBrut - decote);
+  const nonRecouvre = impotCalcule > 0 && impotCalcule < SEUIL_RECOUVREMENT;
+  const impotNet = nonRecouvre ? 0 : Math.round(impotCalcule);
+
+  return {
+    parts,
+    quotient,
+    details,
+    tmi,
+    impotAvecQF: Math.round(impotAvecQF),
+    plafonnement: Math.round(plafonnement),
+    impotBrut: Math.round(impotBrut),
+    decote: Math.round(decote),
+    impotCalcule: Math.round(impotCalcule),
+    nonRecouvre,
+    impotNet,
+  };
+}
+
 export default function SimulateurImpot() {
   const [revenu, setRevenu] = useState<string>("35000");
   const [situation, setSituation] = useState<Situation>("celibataire");
   const [enfants, setEnfants] = useState<number>(0);
+  const [parentIsole, setParentIsole] = useState<boolean>(true);
 
   const revenuNum = parseFloat(revenu.replace(/\s/g, "").replace(",", ".")) || 0;
 
-  const parts = useMemo(() => calculerParts(situation, enfants), [situation, enfants]);
-
   const result = useMemo(() => {
-    const quotient = revenuNum / parts;
-    const { details, impotTotal: impotParPart, tmi } = calculerImpotParTranche(quotient);
-    const impotTotal = Math.round(impotParPart * parts * 100) / 100;
+    const r = calculerImpot(revenuNum, situation, enfants, parentIsole);
+    const impotTotal = r.impotNet;
     const tauxMoyen = revenuNum > 0 ? (impotTotal / revenuNum) * 100 : 0;
     const revenuNetAnnuel = revenuNum - impotTotal;
-    const revenuNetMensuel = revenuNetAnnuel / 12;
-
-    return {
-      quotient,
-      parts,
-      details,
-      impotTotal,
-      tmi,
-      tauxMoyen,
-      revenuNetAnnuel,
-      revenuNetMensuel,
-    };
-  }, [revenuNum, parts]);
+    return { ...r, impotTotal, tauxMoyen, revenuNetAnnuel, revenuNetMensuel: revenuNetAnnuel / 12 };
+  }, [revenuNum, situation, enfants, parentIsole]);
+  const parts = result.parts;
+  const showParentIsole = situation === "celibataire" && enfants >= 1;
 
   return (
     <div className="space-y-8">
@@ -154,7 +199,7 @@ export default function SimulateurImpot() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {([
               { value: "celibataire" as Situation, label: "Célibataire" },
-              { value: "marie" as Situation, label: "Marie / Pacsé" },
+              { value: "marie" as Situation, label: "Marié / Pacsé" },
               { value: "veuf" as Situation, label: "Veuf(ve)" },
             ]).map((s) => (
               <button
@@ -200,6 +245,23 @@ export default function SimulateurImpot() {
             </button>
           </div>
         </div>
+
+        {showParentIsole && (
+          <label className="mb-5 flex items-start gap-3 rounded-xl border border-[var(--line-strong)] bg-white p-4 text-sm text-gray-700 cursor-pointer">
+            <input
+              type="checkbox"
+              className="mt-0.5 h-4 w-4"
+              checked={parentIsole}
+              onChange={(e) => setParentIsole(e.target.checked)}
+            />
+            <span>
+              <span className="font-semibold text-gray-800">Je vis seul(e) avec mes enfants (case T)</span>
+              <span className="block text-gray-500">
+                Parent isolé : demi-part supplémentaire. À décocher si vous vivez en couple sans être marié(e) ou pacsé(e).
+              </span>
+            </span>
+          </label>
+        )}
 
         {/* Parts fiscales */}
         <div className="bg-blue-50 rounded-xl p-4">
@@ -265,6 +327,17 @@ export default function SimulateurImpot() {
             {formatEuro(result.impotTotal / 12)} &euro; / mois
           </p>
         </div>
+        {result.nonRecouvre && (
+          <p className="mt-4 text-sm text-gray-600">
+            L&apos;impôt calculé ({formatEuro(result.impotCalcule)} €) est inférieur à 61 € : il n&apos;est pas mis en
+            recouvrement.
+          </p>
+        )}
+        <p className="mt-4 text-xs leading-relaxed text-gray-500">
+          Barème 2026 (revenus 2025), plafonnement du quotient familial et décote inclus. Réductions et crédits d&apos;impôt
+          (dons, emploi à domicile, garde d&apos;enfants…) non pris en compte. Cas particuliers (veuf avec enfants, pensions
+          alimentaires, revenus exceptionnels) : résultat indicatif.
+        </p>
       </div>
 
       {revenuNum > 0 && (
@@ -282,8 +355,8 @@ export default function SimulateurImpot() {
           Détail du calcul par tranche
         </h3>
         <p className="text-sm text-gray-500 mb-4">
-          Calcul effectue sur le quotient familial ({formatEuro(result.quotient)} &euro;),
-          puis multiplie par {parts} part{parts > 1 ? "s" : ""}.
+          Calcul effectué sur le quotient familial ({formatEuro(result.quotient)} &euro;),
+          puis multiplié par {parts} part{parts > 1 ? "s" : ""}.
         </p>
 
         <div className="overflow-x-auto">
@@ -343,11 +416,36 @@ export default function SimulateurImpot() {
                 </td>
               </tr>
               <tr>
-                <td
-                  colSpan={3}
-                  className="py-3 px-2 font-bold text-gray-800 text-right whitespace-nowrap"
-                >
-                  x {parts} part{parts > 1 ? "s" : ""} = Impôt total :
+                <td colSpan={3} className="py-3 px-2 font-semibold text-gray-800 text-right whitespace-nowrap">
+                  × {parts} part{parts > 1 ? "s" : ""} = impôt selon le barème :
+                </td>
+                <td className="py-3 px-2 text-right font-semibold text-gray-800 whitespace-nowrap">
+                  {formatEuro(result.impotAvecQF)}&nbsp;&euro;
+                </td>
+              </tr>
+              {result.plafonnement > 0 && (
+                <tr>
+                  <td colSpan={3} className="py-3 px-2 text-gray-700 text-right">
+                    + plafonnement du quotient familial (avantage limité à {formatEuro(1807)} € par demi-part)
+                  </td>
+                  <td className="py-3 px-2 text-right text-gray-800 whitespace-nowrap">
+                    +{formatEuro(result.plafonnement)}&nbsp;&euro;
+                  </td>
+                </tr>
+              )}
+              {result.decote > 0 && (
+                <tr>
+                  <td colSpan={3} className="py-3 px-2 text-gray-700 text-right">
+                    − décote (impôt brut inférieur à {situation === "marie" ? "3 277" : "1 982"} €)
+                  </td>
+                  <td className="py-3 px-2 text-right text-gray-800 whitespace-nowrap">
+                    −{formatEuro(result.decote)}&nbsp;&euro;
+                  </td>
+                </tr>
+              )}
+              <tr className="border-t-2 border-gray-300">
+                <td colSpan={3} className="py-3 px-2 font-bold text-gray-800 text-right whitespace-nowrap">
+                  Impôt net :
                 </td>
                 <td className="py-3 px-2 text-right font-bold text-blue-700 text-lg whitespace-nowrap">
                   {formatEuro(result.impotTotal)}&nbsp;&euro;

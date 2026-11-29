@@ -35,7 +35,7 @@ export default function BaremeKmArticle() {
           description: "Le barème fiscal officiel 2026 pour les frais kilométriques.",
           url: "https://www.boncalcul.fr/blog/bareme-kilometrique-2026",
           datePublished: "2026-04-06",
-          dateModified: "2026-04-06",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -86,17 +86,17 @@ export default function BaremeKmArticle() {
           </div>
 
           <p className="text-sm text-gray-500 italic">
-            d = distance annuelle en km. Source :{" "}
-            <a href="https://bofip.impots.gouv.fr/bofip/2568-PGP.html" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+            d = distance annuelle en km. Barème applicable aux revenus 2025 (déclaration 2026), inchangé depuis 2023. Source :{" "}
+            <a href="https://bofip.impots.gouv.fr/bofip/2185-PGP.html" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
               BOFIP
             </a>
           </p>
 
           <h2>Véhicules électriques : majoration de 20 %</h2>
           <p>
-            Depuis 2021, les <strong>véhicules 100 % électriques</strong> bénéficient d&apos;une majoration
+            Depuis l&apos;imposition des revenus 2020, les <strong>véhicules 100 % électriques</strong> bénéficient d&apos;une majoration
             de 20 % du barème kilométrique. Par exemple, pour un véhicule électrique de 5 CV parcourant
-            12 000 km : frais = ((12 000 × 0,357) + 1 395) × 1,20 = <strong>6 808 €</strong> au lieu de 5 679 €.
+            12 000 km : frais = ((12 000 × 0,357) + 1 395) × 1,20 = <strong>6 815 €</strong> au lieu de 5 679 €.
           </p>
 
           <h2>Exemple complet : trajet domicile-travail</h2>
@@ -118,7 +118,7 @@ export default function BaremeKmArticle() {
           <h2>Frais réels vs abattement de 10 %</h2>
           <p>
             Par défaut, l&apos;administration applique un abattement forfaitaire de 10 % sur vos salaires
-            (minimum 495 €, maximum 14 171 € en 2026). Si vos frais kilométriques + autres frais professionnels
+            (minimum 509 €, maximum 14 555 € par personne pour les revenus 2025). Si vos frais kilométriques + autres frais professionnels
             dépassent cet abattement, vous avez intérêt à déclarer vos <strong>frais réels</strong>.
           </p>
 

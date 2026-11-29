@@ -1,10 +1,14 @@
 "use client";
 
 import Infographic from "@/components/Infographic";
+import { calculerCoutSalarie } from "@/app/outils/cout-salarie-employeur/CoutSalarie";
 
+// Mêmes calculs que le simulateur (cotisations 2026, RGDU) — exemple non-cadre à 3 000 € brut,
+// cotisations salariales au taux moyen retenu par le site (≈ 22 %).
 const brut = 3000;
-const cotSalariales = 690;
-const cotPatronales = 1290;
+const calcul = calculerCoutSalarie(brut, "non-cadre");
+const cotPatronales = Math.round(calcul?.totalCharges ?? 0);
+const cotSalariales = Math.round(brut * 0.22);
 const net = brut - cotSalariales;
 const coutTotal = brut + cotPatronales;
 
@@ -25,17 +29,17 @@ export default function InfographieCoutSalarie() {
       <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
         <div className="bg-green-50 border border-green-200 rounded-xl px-5 py-3 text-center">
           <p className="text-xs text-green-600 font-medium">Salaire net</p>
-          <p className="text-xl font-bold text-green-700">{net.toLocaleString("fr-FR")} EUR</p>
+          <p className="text-xl font-bold text-green-700">{net.toLocaleString("fr-FR")} €</p>
         </div>
         <div className="text-lg text-gray-300">&#8594;</div>
         <div className="bg-blue-50 border border-blue-200 rounded-xl px-5 py-3 text-center">
           <p className="text-xs text-blue-600 font-medium">Salaire brut</p>
-          <p className="text-xl font-bold text-blue-700">{brut.toLocaleString("fr-FR")} EUR</p>
+          <p className="text-xl font-bold text-blue-700">{brut.toLocaleString("fr-FR")} €</p>
         </div>
         <div className="text-lg text-gray-300">&#8594;</div>
         <div className="bg-red-50 border border-red-200 rounded-xl px-5 py-3 text-center">
           <p className="text-xs text-red-600 font-medium">Coût total employeur</p>
-          <p className="text-xl font-bold text-red-700">{coutTotal.toLocaleString("fr-FR")} EUR</p>
+          <p className="text-xl font-bold text-red-700">{coutTotal.toLocaleString("fr-FR")} €</p>
         </div>
       </div>
 
@@ -56,7 +60,7 @@ export default function InfographieCoutSalarie() {
         {parts.map((p, i) => (
           <div key={i} className="flex items-center gap-2">
             <div className={`w-3 h-3 rounded-sm ${p.color} shrink-0`} />
-            <span className="text-xs text-gray-600">{p.label} <span className="font-bold">{p.montant.toLocaleString("fr-FR")} EUR</span></span>
+            <span className="text-xs text-gray-600">{p.label} <span className="font-bold">{p.montant.toLocaleString("fr-FR")} €</span></span>
           </div>
         ))}
       </div>
@@ -64,8 +68,8 @@ export default function InfographieCoutSalarie() {
       {/* Key ratio */}
       <div className="bg-amber-50 rounded-xl p-5 border border-amber-200 text-center">
         <p className="text-sm text-amber-800">
-          <strong>Ratio cout/net :</strong> pour chaque 1 EUR de salaire net versé,
-          l&apos;employeur débourse environ <strong>{(coutTotal / net).toFixed(2)} EUR</strong> au total.
+          <strong>Ratio coût / net :</strong> pour chaque euro de salaire net versé,
+          l&apos;employeur débourse environ <strong>{(coutTotal / net).toFixed(2).replace(".", ",")} €</strong> au total.
         </p>
       </div>
     </Infographic>

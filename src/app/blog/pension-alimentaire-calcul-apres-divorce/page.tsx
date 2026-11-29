@@ -36,7 +36,7 @@ export default function ArticlePensionAlimentaire() {
             "Barème du Ministère de la Justice, besoin de l'enfant, garde alternée et fiscalité de la pension alimentaire en 2026.",
           url: "https://www.boncalcul.fr/blog/pension-alimentaire-calcul-apres-divorce",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
       <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
@@ -87,45 +87,46 @@ export default function ArticlePensionAlimentaire() {
               <tbody>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">1 500 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">145 – 195 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">225 – 305 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">285 – 375 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">115 – 153 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">195 – 263 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">254 – 338 €</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2">2 000 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">190 – 255 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">295 – 400 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">380 – 510 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">182 – 243 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">310 – 418 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">404 – 538 €</td>
                 </tr>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">2 500 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">235 – 320 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">365 – 490 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">465 – 625 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">250 – 333 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">425 – 573 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">554 – 737 €</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2">3 500 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">325 – 440 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">505 – 680 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">640 – 865 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">385 – 513 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">655 – 883 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">854 – 1 136 €</td>
                 </tr>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">5 000 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">455 – 615 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">705 – 955 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">900 – 1 215 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">587 – 783 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">1 000 – 1 348 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">1 304 – 1 735 €</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p className="text-sm text-gray-500 -mt-4 mb-6">
-            Source : table de référence du Ministère de la Justice (valeurs indicatives, résidence principale chez l&apos;autre parent).
+            Source : table de référence du Ministère de la Justice (valeurs indicatives, montant total par mois, résidence principale chez l&apos;autre parent, minimum vital de 651,69 € déduit).
           </p>
 
           <p>
             Ces fourchettes correspondent au cas où l&apos;enfant réside principalement chez l&apos;autre parent
-            (résidence habituelle). La fourchette basse correspond à une situation où le parent débiteur
-            a peu de charges extérieures ; la fourchette haute, à une situation plus aisée.
+            (résidence habituelle). La fourchette basse correspond à un droit de visite et d&apos;hébergement
+            classique (13,5 % du revenu après minimum vital pour un enfant) ; la fourchette haute, à un droit
+            de visite réduit (18 % pour un enfant).
           </p>
 
           <h2>Les deux critères fondamentaux : besoin et capacités</h2>
@@ -155,9 +156,10 @@ export default function ArticlePensionAlimentaire() {
           </p>
           <p>
             Exemple : Nicolas gagne 4 200 € nets, son ex-conjoint 1 600 € nets. Garde alternée à 50%.
-            Le juge peut fixer une pension de 180 à 250 € par enfant pour rééquilibrer les conditions
-            d&apos;accueil. Le barème indicatif intègre un coefficient réducteur pour la garde alternée
-            (environ 0,5 à 0,6 selon la pratique des tribunaux).
+            Le barème indicatif donne alors environ 275 à 320 € par enfant pour rééquilibrer les conditions
+            d&apos;accueil, car il prévoit des pourcentages réduits en résidence alternée : 9 % du revenu
+            après minimum vital pour un enfant (7,8 % par enfant pour deux), contre 13,5 % en droit de
+            visite classique.
           </p>
 
           <h2>Fiscalité de la pension alimentaire : déduction et déclaration</h2>
@@ -176,9 +178,10 @@ export default function ArticlePensionAlimentaire() {
 
           <h2>Revalorisation automatique et révision judiciaire</h2>
           <p>
-            La pension est automatiquement revalorisée chaque année en janvier grâce à
-            l&apos;<strong>Indice des Prix à la Consommation des Ménages Urbains (IPCV)</strong>
-            hors tabac. La revalorisation 2026 était de +1,6%. C&apos;est automatique si la clause est
+            La pension est automatiquement revalorisée chaque année, à la date fixée par le jugement
+            (souvent le 1er janvier ou la date anniversaire), selon l&apos;<strong>indice des prix à la
+            consommation hors tabac de l&apos;Insee</strong> désigné par la décision (ensemble des ménages,
+            ou ménages urbains dont le chef est ouvrier ou employé). C&apos;est automatique si la clause est
             prévue dans le jugement (ce qui est quasi-systématique), sans intervention du juge.
           </p>
           <p>
@@ -195,7 +198,9 @@ export default function ArticlePensionAlimentaire() {
               En cas de non-paiement de la pension, deux recours sont possibles : le
               <strong> paiement direct</strong> (saisie sur salaire auprès de l&apos;employeur) et
               l&apos;<strong>Agence de Recouvrement des Impayés de Pensions Alimentaires (ARIPA)</strong>,
-              gérée par la CAF, qui peut avancer les sommes dues et se charger du recouvrement.
+              gérée par la CAF et la MSA, qui peut avancer les sommes dues et se charger du recouvrement.
+              Depuis le 1er janvier 2023, l&apos;intermédiation financière par l&apos;ARIPA est systématique
+              pour toute pension fixée par un titre exécutoire, sauf refus des deux parents.
             </p>
           </div>
         </div>

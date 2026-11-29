@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 
 type Zone = "Abis" | "A" | "B1" | "B2" | "C";
-type TypeBien = "neuf" | "ancien-avec-travaux";
+type TypeBien = "neuf" | "neuf-maison" | "ancien-avec-travaux";
 
 const ZONE_LABELS: Record<Zone, string> = {
   Abis: "A bis",
@@ -13,32 +13,54 @@ const ZONE_LABELS: Record<Zone, string> = {
   C: "C",
 };
 
+// Barème des offres de prêt émises en 2026 (art. D31-10-3-1 à D31-10-11 du CCH, extension
+// du 1er avril 2025 au 31 décembre 2027). La zone A bis suit les valeurs de la zone A.
+
 // Plafonds de ressources par zone et nombre de personnes (index 0 = 1 pers, ..., index 7 = 8+ pers)
 const PLAFONDS_RESSOURCES: Record<Zone, number[]> = {
-  Abis: [49000, 73500, 88200, 105600, 122400, 139200, 156000, 172800],
-  A: [49000, 73500, 88200, 105600, 122400, 139200, 156000, 172800],
-  B1: [34500, 51750, 62100, 74400, 86250, 98100, 109950, 121800],
-  B2: [31500, 47250, 56700, 67800, 78600, 89400, 100200, 111000],
-  C: [28500, 42750, 51300, 61350, 71100, 80850, 90600, 100350],
+  Abis: [49000, 73500, 88200, 102900, 117600, 132300, 147000, 161700],
+  A: [49000, 73500, 88200, 102900, 117600, 132300, 147000, 161700],
+  B1: [34500, 51750, 62100, 72450, 82800, 93150, 103500, 113850],
+  B2: [31500, 47250, 56700, 66150, 75600, 85050, 94500, 103950],
+  C: [28500, 42750, 51300, 59850, 68400, 76950, 85500, 94050],
 };
 
-// Quotite (%) du prix finance par le PTZ selon zone et type de bien
-const QUOTITES: Record<Zone, Record<TypeBien, number>> = {
-  Abis: { neuf: 0.5, "ancien-avec-travaux": 0.4 },
-  A: { neuf: 0.5, "ancien-avec-travaux": 0.4 },
-  B1: { neuf: 0.4, "ancien-avec-travaux": 0.4 },
-  B2: { neuf: 0.2, "ancien-avec-travaux": 0.2 },
-  C: { neuf: 0.2, "ancien-avec-travaux": 0.2 },
+// Coefficient familial servant à déterminer la tranche (art. L31-10-12 : 2,4 à 5 personnes,
+// majoré de 0,3 par personne au-delà de la 5e, dans la limite de 8 personnes)
+const COEF_TRANCHE = [1, 1.5, 1.8, 2.1, 2.4, 2.7, 3, 3.3];
+
+// Limite haute des tranches 1 à 4 (revenus divisés par le coefficient familial, art. D31-10-9)
+const TRANCHES: Record<Zone, number[]> = {
+  Abis: [25000, 31000, 37000, 49000],
+  A: [25000, 31000, 37000, 49000],
+  B1: [21500, 26000, 30000, 34500],
+  B2: [18000, 22500, 27000, 31500],
+  C: [15000, 19500, 24000, 28500],
 };
 
-// Plafonds d'operation par zone et nombre de personnes
+// Quotité (%) du coût de l'opération financée par le PTZ selon la tranche (1 à 4) et le type de logement
+const QUOTITES: Record<TypeBien, number[]> = {
+  neuf: [0.5, 0.4, 0.4, 0.2], // logement neuf en immeuble collectif
+  "ancien-avec-travaux": [0.5, 0.4, 0.4, 0.2],
+  "neuf-maison": [0.3, 0.2, 0.2, 0.1], // maison individuelle neuve
+};
+
+// Plafonds du coût de l'opération par zone et nombre de personnes (index 4 = 5 personnes et plus, art. D31-10-10)
 const PLAFONDS_OPERATION: Record<Zone, number[]> = {
-  Abis: [150000, 210000, 255000, 300000, 345000, 390000, 435000, 480000],
-  A: [150000, 210000, 255000, 300000, 345000, 390000, 435000, 480000],
-  B1: [135000, 189000, 230000, 270000, 311000, 351000, 392000, 432000],
-  B2: [110000, 154000, 187000, 220000, 253000, 286000, 319000, 352000],
-  C: [100000, 140000, 170000, 200000, 230000, 260000, 290000, 320000],
+  Abis: [150000, 225000, 270000, 315000, 360000],
+  A: [150000, 225000, 270000, 315000, 360000],
+  B1: [135000, 202500, 243000, 283500, 324000],
+  B2: [110000, 165000, 198000, 231000, 264000],
+  C: [100000, 150000, 180000, 210000, 240000],
 };
+
+// Différé et durée totale de remboursement selon la tranche (art. D31-10-11)
+const DUREES: { differe: number; total: number }[] = [
+  { differe: 10, total: 25 },
+  { differe: 8, total: 20 },
+  { differe: 2, total: 15 },
+  { differe: 0, total: 10 },
+];
 
 function formatEuro(n: number) {
   return new Intl.NumberFormat("fr-FR", {
@@ -64,26 +86,44 @@ export default function SimulateurPTZ() {
 
     const indexPersonnes = Math.min(nbPersonnes, 8) - 1;
     const plafondRessources = PLAFONDS_RESSOURCES[zone][indexPersonnes];
-    const eligible = rev <= plafondRessources;
-    const quotite = QUOTITES[zone][typeBien];
-    const plafondOperation = PLAFONDS_OPERATION[zone][indexPersonnes];
+    // Ressources retenues : le plus élevé du revenu fiscal de référence (N-2) et du coût de l'opération divisé par 9
+    const revenuRetenu = Math.max(rev, prix / 9);
+    // Dans l'ancien, le PTZ n'est ouvert qu'en zones B2 et C (travaux d'au moins 25 % du coût total)
+    const zoneEligible = typeBien !== "ancien-avec-travaux" || zone === "B2" || zone === "C";
+    const eligible = zoneEligible && revenuRetenu <= plafondRessources;
 
-    // Le montant pris en compte est le minimum entre le prix reel et le plafond d'operation
+    const revenuParCoef = revenuRetenu / COEF_TRANCHE[indexPersonnes];
+    const indexTrouve = TRANCHES[zone].findIndex((max) => revenuParCoef <= max);
+    const indexTranche = indexTrouve === -1 ? 3 : indexTrouve; // au-delà du plafond : barème de la tranche 4, à titre indicatif
+    const tranche = indexTranche + 1;
+    const quotite = QUOTITES[typeBien][indexTranche];
+    const plafondOperation = PLAFONDS_OPERATION[zone][Math.min(indexPersonnes, 4)];
+    const { differe, total: dureeTotale } = DUREES[indexTranche];
+
+    // Le montant pris en compte est le minimum entre le coût réel et le plafond d'opération
     const montantRetenu = Math.min(prix, plafondOperation);
     const montantPTZ = Math.round(montantRetenu * quotite);
 
-    // Economie d'interets estimee : montant PTZ * taux moyen 3.3% * 15 ans (simplifie)
-    const tauxMoyen = 0.033;
-    const dureeEstimee = 15;
-    const economieInterets = Math.round(montantPTZ * tauxMoyen * dureeEstimee);
+    // Économie d'intérêts estimée : intérêts d'un prêt amortissable classique de même montant et de même
+    // durée au taux moyen des crédits à l'habitat (3,32 %, Banque de France, septembre 2026)
+    const tauxMoyen = 0.0332;
+    const nbMois = dureeTotale * 12;
+    const tauxMensuel = tauxMoyen / 12;
+    const mensualiteClassique = (montantPTZ * tauxMensuel) / (1 - Math.pow(1 + tauxMensuel, -nbMois));
+    const economieInterets = Math.round(mensualiteClassique * nbMois - montantPTZ);
 
-    // Mensualite equivalente economisee (economie / duree en mois)
-    const mensualiteEconomisee = Math.round(economieInterets / (dureeEstimee * 12));
+    // Mensualité équivalente économisée (économie / durée en mois)
+    const mensualiteEconomisee = Math.round(economieInterets / nbMois);
 
     return {
       eligible,
+      zoneEligible,
+      revenuRetenu,
       plafondRessources,
+      tranche,
       quotite,
+      differe,
+      dureeTotale,
       plafondOperation,
       montantRetenu,
       montantPTZ,
@@ -167,15 +207,16 @@ export default function SimulateurPTZ() {
             onChange={(e) => setTypeBien(e.target.value as TypeBien)}
             className="w-full rounded-lg border border-gray-300 px-4 py-3 text-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition"
           >
-            <option value="neuf">Neuf</option>
-            <option value="ancien-avec-travaux">Ancien avec travaux</option>
+            <option value="neuf">Neuf — appartement (immeuble collectif)</option>
+            <option value="neuf-maison">Neuf — maison individuelle</option>
+            <option value="ancien-avec-travaux">Ancien avec travaux (zones B2 et C)</option>
           </select>
         </div>
 
         {/* Prix du bien */}
         <div className="sm:col-span-2">
           <label className="block text-sm font-medium text-gray-700 mb-1">
-            Prix du bien immobilier
+            Coût total de l&apos;opération (prix + travaux)
           </label>
           <div className="relative">
             <input
@@ -203,8 +244,8 @@ export default function SimulateurPTZ() {
                 Vous êtes éligible au PTZ 2026
               </p>
               <p className="text-green-600 text-sm mt-1">
-                Votre revenu fiscal ({formatEuro(parseFloat(revenu))}) est
-                inférieur au plafond de {formatEuro(resultats.plafondRessources)}{" "}
+                Vos ressources retenues ({formatEuro(resultats.revenuRetenu)}) ne
+                dépassent pas le plafond de {formatEuro(resultats.plafondRessources)}{" "}
                 en zone {ZONE_LABELS[resultats.zone]} pour {nbPersonnes}{" "}
                 {nbPersonnes === 1 ? "personne" : "personnes"}.
               </p>
@@ -215,10 +256,19 @@ export default function SimulateurPTZ() {
                 Vous n&apos;êtes pas éligible au PTZ 2026
               </p>
               <p className="text-red-600 text-sm mt-1">
-                Votre revenu fiscal ({formatEuro(parseFloat(revenu))}) dépasse
-                le plafond de {formatEuro(resultats.plafondRessources)} en zone{" "}
-                {ZONE_LABELS[resultats.zone]} pour {nbPersonnes}{" "}
-                {nbPersonnes === 1 ? "personne" : "personnes"}.
+                {resultats.zoneEligible ? (
+                  <>
+                    Vos ressources retenues ({formatEuro(resultats.revenuRetenu)}) dépassent
+                    le plafond de {formatEuro(resultats.plafondRessources)} en zone{" "}
+                    {ZONE_LABELS[resultats.zone]} pour {nbPersonnes}{" "}
+                    {nbPersonnes === 1 ? "personne" : "personnes"}.
+                  </>
+                ) : (
+                  <>
+                    Dans l&apos;ancien, le PTZ n&apos;est accordé qu&apos;en zones B2 et C
+                    (travaux représentant au moins 25 % du coût total).
+                  </>
+                )}
               </p>
             </div>
           )}
@@ -226,7 +276,7 @@ export default function SimulateurPTZ() {
           {/* Montant PTZ */}
           <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 text-center">
             <p className="text-sm text-blue-600 font-medium mb-1">
-              Montant PTZ estime
+              Montant PTZ estimé
             </p>
             <p className="text-3xl md:text-4xl font-bold text-blue-700">
               {formatEuro(resultats.montantPTZ)}
@@ -265,6 +315,10 @@ export default function SimulateurPTZ() {
               <p className="text-xl font-bold text-gray-800 mt-1">
                 {Math.round(resultats.quotite * 100)} %
               </p>
+              <p className="text-xs text-gray-400 mt-0.5">
+                tranche {resultats.tranche} · {resultats.dureeTotale} ans
+                {resultats.differe > 0 ? ` dont ${resultats.differe} ans de différé` : ", sans différé"}
+              </p>
             </div>
 
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-4">
@@ -284,7 +338,7 @@ export default function SimulateurPTZ() {
                 {formatEuro(resultats.economieInterets)}
               </p>
               <p className="text-xs text-gray-400 mt-0.5">
-                base : taux moyen 3,3 % sur 15 ans
+                base : prêt classique à 3,32 % (taux moyen Banque de France, septembre 2026) sur {resultats.dureeTotale} ans
               </p>
             </div>
 

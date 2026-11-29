@@ -36,7 +36,7 @@ export default function FicheDePayeArticle() {
           description: "Décryptez chaque ligne de votre bulletin de salaire avec les taux 2026.",
           url: "https://www.boncalcul.fr/blog/lire-sa-fiche-de-paie-2026",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
       <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
@@ -77,12 +77,12 @@ export default function FicheDePayeArticle() {
 
           <h3>La CSG et la CRDS</h3>
           <p>
-            La Contribution Sociale Généralisée et la Contribution au Remboursement de la Dette Sociale représentent <strong>9,7 % de l&apos;assiette</strong> (98 % du brut). C&apos;est le poste le plus lourd sur votre fiche. À noter : 6,8 % de CSG sont non déductibles fiscalement — ce qui explique pourquoi votre <em>net imposable</em> est légèrement supérieur à votre net à payer.
+            La Contribution Sociale Généralisée et la Contribution au Remboursement de la Dette Sociale représentent <strong>9,7 % de l&apos;assiette</strong> (98,25 % du brut). C&apos;est le poste le plus lourd sur votre fiche. À noter : seuls 6,8 % de CSG sont déductibles ; les 2,4 % de CSG restants et les 0,5 % de CRDS ne le sont pas fiscalement — ce qui explique pourquoi votre <em>net imposable</em> est légèrement supérieur à votre net à payer.
           </p>
 
           <h3>La retraite de base et complémentaire</h3>
           <p>
-            La retraite de base (CNAV) représente <strong>6,9 % du salaire brut</strong> dans la limite du plafond de la Sécurité Sociale (3 864 €/mois en 2026). Au-delà, le taux tombe à 0,4 %. La retraite complémentaire Agirc-Arrco ajoute environ <strong>3,15 % jusqu&apos;au plafond</strong> et 8,64 % entre 1 et 8 fois le plafond — cette partie varie selon que vous êtes cadre ou non.
+            La retraite de base (CNAV) représente <strong>6,9 % du salaire brut</strong> dans la limite du plafond de la Sécurité Sociale (4 005 €/mois en 2026), plus 0,4 % sur la totalité du salaire. La retraite complémentaire Agirc-Arrco ajoute <strong>3,15 % jusqu&apos;au plafond</strong> et 8,64 % entre 1 et 8 fois le plafond, plus la contribution d&apos;équilibre général (0,86 % puis 1,08 %) — ces taux sont les mêmes pour les cadres et les non-cadres.
           </p>
 
           <h3>L&apos;assurance maladie et prévoyance</h3>
@@ -106,17 +106,17 @@ export default function FicheDePayeArticle() {
               <tr>
                 <td className="border border-gray-200 px-4 py-2">CSG déductible</td>
                 <td className="border border-gray-200 px-4 py-2 text-center">6,80 %</td>
-                <td className="border border-gray-200 px-4 py-2 text-center">98 % du brut</td>
+                <td className="border border-gray-200 px-4 py-2 text-center">98,25 % du brut</td>
               </tr>
               <tr className="bg-gray-50">
                 <td className="border border-gray-200 px-4 py-2">CSG non déductible + CRDS</td>
                 <td className="border border-gray-200 px-4 py-2 text-center">2,90 %</td>
-                <td className="border border-gray-200 px-4 py-2 text-center">98 % du brut</td>
+                <td className="border border-gray-200 px-4 py-2 text-center">98,25 % du brut</td>
               </tr>
               <tr>
                 <td className="border border-gray-200 px-4 py-2">Retraite de base (≤ plafond SS)</td>
                 <td className="border border-gray-200 px-4 py-2 text-center">6,90 %</td>
-                <td className="border border-gray-200 px-4 py-2 text-center">Brut dans la limite de 3 864 €</td>
+                <td className="border border-gray-200 px-4 py-2 text-center">Brut dans la limite de 4 005 €</td>
               </tr>
               <tr className="bg-gray-50">
                 <td className="border border-gray-200 px-4 py-2">Retraite complémentaire Agirc-Arrco (tranche 1)</td>
@@ -140,7 +140,7 @@ export default function FicheDePayeArticle() {
               </tr>
               <tr className="font-semibold bg-blue-50">
                 <td className="border border-gray-200 px-4 py-2">Total approximatif cadre</td>
-                <td className="border border-gray-200 px-4 py-2 text-center">~25 %</td>
+                <td className="border border-gray-200 px-4 py-2 text-center">~22,2 %</td>
                 <td className="border border-gray-200 px-4 py-2 text-center">–</td>
               </tr>
             </tbody>
@@ -153,16 +153,16 @@ export default function FicheDePayeArticle() {
             C&apos;est la confusion la plus fréquente. En bas de votre fiche de paie, vous trouverez deux lignes distinctes :
           </p>
           <ul>
-            <li><strong>Net à payer</strong> (ou &laquo; net à payer avant impôt sur le revenu &raquo;) : c&apos;est la somme qui arrive sur votre compte bancaire, après prélèvement à la source.</li>
-            <li><strong>Net imposable</strong> : montant légèrement supérieur, car il réintègre la CSG et la CRDS non déductibles (2,9 % × 98 % du brut). C&apos;est ce chiffre que vous déclarez aux impôts — et que l&apos;administration fiscale a déjà en face d&apos;elle grâce à la DSN.</li>
+            <li><strong>Net à payer</strong> (ou &laquo; net à payer avant impôt sur le revenu &raquo;) : c&apos;est votre salaire après cotisations, avant prélèvement à la source. La somme virée sur votre compte (&laquo; net payé &raquo;) correspond à ce montant diminué du prélèvement à la source.</li>
+            <li><strong>Net imposable</strong> : montant légèrement supérieur, car il réintègre la CSG et la CRDS non déductibles (2,9 % × 98,25 % du brut). C&apos;est ce chiffre que vous déclarez aux impôts — et que l&apos;administration fiscale a déjà en face d&apos;elle grâce à la DSN.</li>
           </ul>
           <p>
-            En clair : si votre net à payer est 2 100 €, votre net imposable sera autour de 2 155 €. C&apos;est sur ce second chiffre que se calcule votre impôt sur le revenu et donc votre taux de prélèvement à la source.
+            En clair : si votre net à payer est 2 100 €, votre net imposable sera autour de 2 175 €. C&apos;est sur ce second chiffre que se calcule votre impôt sur le revenu et donc votre taux de prélèvement à la source.
           </p>
 
           <h2>Ce qu&apos;on oublie souvent : les lignes sous le net</h2>
           <p>
-            Depuis 2019, la fiche de paie comporte une zone récapitulative obligatoire en bas à gauche qui mentionne le <strong>coût total employeur</strong>. Si vous voyez 2 800 € brut pour un net de 2 200 €, sachez que votre employeur a lui-même versé environ 1 000 € supplémentaires en charges patronales, portant le coût réel à ~3 800 €.
+            Depuis 2019, la fiche de paie comporte une zone récapitulative obligatoire en bas à gauche qui mentionne le <strong>coût total employeur</strong>. Si vous voyez 2 800 € brut pour un net de 2 200 €, sachez que votre employeur a lui-même versé près de 900 € supplémentaires en charges patronales (après réduction générale), portant le coût réel à ~3 680 €.
           </p>
           <p>
             Autre point souvent mal compris : la ligne <strong>prélèvement à la source</strong>. Ce n&apos;est pas une cotisation sociale — c&apos;est votre avance d&apos;impôt prélevée directement par l&apos;employeur pour le compte du fisc. Le taux figure sur votre espace impôt.gouv.fr et peut être individualisé si vous êtes en couple.
@@ -173,15 +173,15 @@ export default function FicheDePayeArticle() {
             Thomas, technicien non-cadre, salaire brut mensuel de <strong>2 500 €</strong> :
           </p>
           <ul>
-            <li>CSG/CRDS : 2 450 × 9,7 % = <strong>−237,65 €</strong></li>
-            <li>Retraite base + complémentaire : 2 500 × ~10 % = <strong>−250 €</strong></li>
+            <li>CSG/CRDS : 2 456,25 × 9,7 % = <strong>−238,26 €</strong></li>
+            <li>Retraite base + complémentaire : 2 500 × 11,31 % = <strong>−282,75 €</strong></li>
             <li>Mutuelle salariale : <strong>−25 €</strong></li>
-            <li><strong>Net à payer avant PAS : ~1 987 €</strong></li>
-            <li>Prélèvement à la source (taux 8 %) : <strong>−159 €</strong></li>
-            <li><strong>Net versé : ~1 828 €</strong></li>
+            <li><strong>Net à payer avant PAS : ~1 954 €</strong></li>
+            <li>Prélèvement à la source (taux 8 % du net imposable) : <strong>−162 €</strong></li>
+            <li><strong>Net versé : ~1 792 €</strong></li>
           </ul>
           <p>
-            Son net imposable : 2 500 × (1 − 0,22) + (2 450 × 0,029) ≈ <strong>2 041 €</strong>, soit ~54 € de plus que le net à payer — c&apos;est la CSG non déductible réintégrée.
+            Son net imposable : 1 954 + (2 456,25 × 0,029) ≈ <strong>2 025 €</strong>, soit ~71 € de plus que le net à payer — c&apos;est la CSG non déductible réintégrée.
           </p>
         </div>
 

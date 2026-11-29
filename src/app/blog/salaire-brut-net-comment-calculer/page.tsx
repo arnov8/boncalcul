@@ -34,7 +34,7 @@ export default function BrutNetArticle() {
           description: "Taux de cotisations, exemples cadre/non-cadre et erreurs à éviter.",
           url: "https://www.boncalcul.fr/blog/salaire-brut-net-comment-calculer",
           datePublished: "2026-04-06",
-          dateModified: "2026-04-06",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -68,7 +68,7 @@ export default function BrutNetArticle() {
           </p>
           <ul>
             <li><strong>Non-cadre</strong> : taux ≈ 22 % → net ≈ brut × 0,78</li>
-            <li><strong>Cadre</strong> : taux ≈ 25 % → net ≈ brut × 0,75</li>
+            <li><strong>Cadre</strong> : taux ≈ 22,2 % → net ≈ brut × 0,778 (l&apos;écart avec un non-cadre se limite à l&apos;Apec et à la prévoyance)</li>
           </ul>
 
           <h2>Exemples chiffrés</h2>
@@ -83,15 +83,15 @@ export default function BrutNetArticle() {
           <h3>Exemple 2 : 45 000 € brut annuel, cadre</h3>
           <ul>
             <li>Brut mensuel : 45 000 / 12 = 3 750 €</li>
-            <li>Cotisations : 3 750 × 25 % = 937,50 €</li>
-            <li><strong>Net mensuel ≈ 2 812 €</strong></li>
+            <li>Cotisations : 3 750 × 22,2 % = 832,50 €</li>
+            <li><strong>Net mensuel ≈ 2 918 €</strong></li>
           </ul>
 
           <h3>Exemple 3 : SMIC 2026</h3>
           <ul>
-            <li>Brut mensuel : 1 802,67 €</li>
-            <li>Cotisations : 1 802,67 × 22 % = 396,59 €</li>
-            <li><strong>Net mensuel ≈ 1 406 €</strong></li>
+            <li>Brut mensuel : 1 867,02 € (SMIC du 1er juin au 30 novembre 2026)</li>
+            <li>Cotisations : 1 867,02 × 22 % = 410,74 €</li>
+            <li><strong>Net mensuel ≈ 1 456 €</strong> (1 477,93 € avant mutuelle, montant indicatif de service-public.fr)</li>
           </ul>
 
           <h2>Détail des cotisations salariales</h2>
@@ -104,11 +104,11 @@ export default function BrutNetArticle() {
                 </tr>
               </thead>
               <tbody>
-                <tr><td className="border border-gray-200 px-4 py-2">CSG-CRDS</td><td className="border border-gray-200 px-4 py-2 text-center">9,7 %</td></tr>
-                <tr className="bg-gray-50"><td className="border border-gray-200 px-4 py-2">Retraite (base + complémentaire)</td><td className="border border-gray-200 px-4 py-2 text-center">11 - 11,3 %</td></tr>
+                <tr><td className="border border-gray-200 px-4 py-2">CSG-CRDS</td><td className="border border-gray-200 px-4 py-2 text-center">9,7 % (sur 98,25 % du brut)</td></tr>
+                <tr className="bg-gray-50"><td className="border border-gray-200 px-4 py-2">Retraite (base + complémentaire)</td><td className="border border-gray-200 px-4 py-2 text-center">11,31 % (jusqu&apos;à 4 005 €/mois)</td></tr>
                 <tr><td className="border border-gray-200 px-4 py-2">Assurance chômage (part salariale)</td><td className="border border-gray-200 px-4 py-2 text-center">0 %</td></tr>
-                <tr className="bg-gray-50"><td className="border border-gray-200 px-4 py-2">Complémentaire santé</td><td className="border border-gray-200 px-4 py-2 text-center">~1,5 %</td></tr>
-                <tr className="font-semibold"><td className="border border-gray-200 px-4 py-2">Total non-cadre / cadre</td><td className="border border-gray-200 px-4 py-2 text-center">~22 % / ~25 %</td></tr>
+                <tr className="bg-gray-50"><td className="border border-gray-200 px-4 py-2">Complémentaire santé</td><td className="border border-gray-200 px-4 py-2 text-center">~1,2 % (variable)</td></tr>
+                <tr className="font-semibold"><td className="border border-gray-200 px-4 py-2">Total non-cadre / cadre</td><td className="border border-gray-200 px-4 py-2 text-center">~22 % / ~22,2 %</td></tr>
               </tbody>
             </table>
           </div>
@@ -116,7 +116,7 @@ export default function BrutNetArticle() {
           <h2>5 erreurs fréquentes</h2>
           <ol>
             <li><strong>Confondre net et net imposable</strong> : le &laquo; net à payer avant impôt &raquo; de votre fiche de paie est le net. Le &laquo; net imposable &raquo; est légèrement supérieur (CSG non déductible).</li>
-            <li><strong>Ne pas tenir compte du statut</strong> : 3 points d&apos;écart entre cadre et non-cadre, soit ~100 €/mois pour un salaire de 3 000 € brut.</li>
+            <li><strong>Surestimer l&apos;écart lié au statut</strong> : entre cadre et non-cadre, il n&apos;est que d&apos;environ 0,2 point (Apec et prévoyance), soit ~6 €/mois pour un salaire de 3 000 € brut.</li>
             <li><strong>Oublier le 13e mois</strong> : si l&apos;offre mentionne &laquo; sur 13 mois &raquo;, divisez par 13 pour le mensuel réel.</li>
             <li><strong>Ignorer les avantages en nature</strong> : tickets restaurant, mutuelle prise en charge à 50 %, prime transport.</li>
             <li><strong>Comparer brut et net</strong> : comparez toujours les offres sur la même base (net mensuel ou brut annuel).</li>

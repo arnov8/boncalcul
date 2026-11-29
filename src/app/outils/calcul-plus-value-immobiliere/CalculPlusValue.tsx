@@ -30,17 +30,19 @@ function calculerAbattementPS(duree: number): number {
   return 100;
 }
 
+// Taxe sur les plus-values immobilières élevées (art. 1609 nonies G du CGI), barème avec lissage
+// à l'entrée de chaque tranche (BOI-RFPI-TPVIE-20). PV = plus-value imposable après abattement IR.
 function calculerSurtaxe(plusValue: number): number {
   if (plusValue <= 50000) return 0;
-  if (plusValue <= 60000) return plusValue * 0.02;
+  if (plusValue <= 60000) return plusValue * 0.02 - (60000 - plusValue) / 20;
   if (plusValue <= 100000) return plusValue * 0.02;
-  if (plusValue <= 110000) return plusValue * 0.03;
+  if (plusValue <= 110000) return plusValue * 0.03 - (110000 - plusValue) / 10;
   if (plusValue <= 150000) return plusValue * 0.03;
-  if (plusValue <= 160000) return plusValue * 0.04;
+  if (plusValue <= 160000) return plusValue * 0.04 - (160000 - plusValue) * 0.15;
   if (plusValue <= 200000) return plusValue * 0.04;
-  if (plusValue <= 210000) return plusValue * 0.05;
+  if (plusValue <= 210000) return plusValue * 0.05 - (210000 - plusValue) * 0.2;
   if (plusValue <= 250000) return plusValue * 0.05;
-  if (plusValue <= 260000) return plusValue * 0.06;
+  if (plusValue <= 260000) return plusValue * 0.06 - (260000 - plusValue) * 0.25;
   return plusValue * 0.06;
 }
 

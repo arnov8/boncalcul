@@ -16,7 +16,7 @@ function formatNumber(n: number): string {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Baremes kilometriques 2026 (base 2025)                            */
+/*  Barèmes kilométriques 2026 (revenus 2025, inchangés depuis 2023)  */
 /* ------------------------------------------------------------------ */
 
 type Tranche = { max: number; coef: number; flat: number };
@@ -57,7 +57,7 @@ const BAREME_MOTOS: Record<string, Tranche[]> = {
   ],
   "3-5CV": [
     { max: 3000, coef: 0.468, flat: 0 },
-    { max: 6000, coef: 0.082, flat: 1398 },
+    { max: 6000, coef: 0.082, flat: 1158 },
     { max: Infinity, coef: 0.275, flat: 0 },
   ],
   ">5CV": [
@@ -473,7 +473,8 @@ function SalaireComparison({ montantFraisKm }: { montantFraisKm: number }) {
   const [salaire, setSalaire] = useState<string>("30000");
 
   const salaireNum = Math.max(0, parseFloat(salaire.replace(",", ".")) || 0);
-  const abattement10 = Math.min(salaireNum * 0.1, 14171);
+  // Déduction forfaitaire de 10 % (revenus 2025) : minimum 509 €, maximum 14 555 €, sans dépasser le salaire
+  const abattement10 = Math.min(Math.max(salaireNum * 0.1, Math.min(509, salaireNum)), 14555);
   const fraisReelsAvantage = montantFraisKm > abattement10;
 
   return (

@@ -36,7 +36,7 @@ export default function RentabiliteLocativeArticle() {
             "Rentabilité brute, nette et nette-nette : formules, exemples et erreurs à éviter pour votre investissement locatif.",
           url: "https://www.boncalcul.fr/blog/comment-calculer-rentabilite-locative",
           datePublished: "2026-05-10",
-          dateModified: "2026-05-10",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -159,15 +159,16 @@ export default function RentabiliteLocativeArticle() {
           <h2>La rentabilité nette-nette : après le fisc</h2>
           <p>
             C&apos;est la vraie rentabilité. Les loyers perçus sont imposés — soit au barème de
-            l&apos;impôt sur le revenu (régime réel ou micro-foncier), soit via une flat tax pour
-            la location meublée (LMNP). Selon votre tranche marginale d&apos;imposition, la
+            l&apos;impôt sur le revenu dans la catégorie des revenus fonciers pour la location nue
+            (régime réel ou micro-foncier), soit au barème dans la catégorie des BIC pour la
+            location meublée (LMNP, micro-BIC ou réel). Selon votre tranche marginale d&apos;imposition, la
             différence peut être brutale.
           </p>
           <p>
             Un investisseur à 30 % de TMI, sans déductions spécifiques, verra sa rentabilité
-            nette de 4 % amputée d&apos;environ 1,4 point de prélèvements sociaux (17,2 %) et
-            d&apos;un impôt sur les revenus fonciers. En pratique, on tombe souvent autour de
-            2,5 à 3 % de rentabilité réelle.
+            nette de 4 % amputée d&apos;environ 0,7 point de prélèvements sociaux (17,2 %) et
+            d&apos;environ 1,2 point d&apos;impôt sur les revenus fonciers. En pratique, on tombe
+            souvent autour de 2 à 3 % de rentabilité réelle.
           </p>
 
           <div className="not-prose bg-amber-50 border-l-4 border-amber-400 p-5 rounded-r-lg my-6">
@@ -175,7 +176,11 @@ export default function RentabiliteLocativeArticle() {
             <p className="text-amber-700 text-sm">
               Le régime LMNP (Location Meublée Non Professionnelle) permet d&apos;amortir le bien
               et le mobilier, ce qui peut réduire significativement l&apos;imposition sur les loyers
-              — parfois jusqu&apos;à zéro pendant plusieurs années. Un bon point de départ si vous
+              — parfois jusqu&apos;à zéro pendant plusieurs années. En contrepartie, depuis le
+              15 février 2025, les amortissements déduits sont réintégrés dans le calcul de la
+              plus-value à la revente (hors résidences étudiantes, seniors et établissements
+              médicalisés), et les prélèvements sociaux sur les revenus de location meublée sont
+              passés à 18,6 % à partir des revenus de 2025. Un bon point de départ si vous
               hésitez entre nu et meublé.
             </p>
           </div>

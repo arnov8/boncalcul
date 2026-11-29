@@ -130,7 +130,7 @@ export default function PageCalculIMC() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les catégories de l&apos;OMS</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              L&apos;OMS définit des seuils précis pour les adultes (hommes et femmes) : <strong>Dénutrition</strong> (IMC &lt; 16,5) avec risque majeur de carences. <strong>Maigreur</strong> (16,5 - 18,5) nécessitant un suivi médical. <strong>Poids normal</strong> (18,5 - 25) correspondant a un risque minimal. <strong>Surpoids</strong> (25 - 30) avec risque accru de maladies cardiovasculaires et diabète. <strong>Obésité modérée</strong> (30 - 35), <strong>sévère</strong> (35 - 40) et <strong>morbide</strong> (&gt; 40) nécessitant une prise en charge médicale adaptée.
+              L&apos;OMS définit des seuils précis pour les adultes (hommes et femmes) : <strong>Maigreur sévère</strong> (IMC &lt; 16) avec risque majeur pour la santé. <strong>Maigreur</strong> (16 - 18,5, insuffisance pondérale) nécessitant un suivi médical. <strong>Poids normal</strong> (18,5 - 25) correspondant a un risque minimal. <strong>Surpoids</strong> (25 - 30) avec risque accru de maladies cardiovasculaires et diabète. <strong>Obésité modérée</strong> (30 - 35), <strong>sévère</strong> (35 - 40) et <strong>morbide</strong> (&gt; 40) nécessitant une prise en charge médicale adaptée.
             </p>
           </div>
 

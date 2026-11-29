@@ -5,12 +5,15 @@ import ShareResult from "@/components/ShareResult";
 
 type Statut = "non-cadre" | "cadre";
 
-const SMIC_HORAIRE_BRUT = 11.88;
-const HEURES_MENSUELLES_BASE = 151.67; // pour 35h/semaine
+// Le SMIC horaire brut en vigueur vient de lib/smic.ts (passé par la page serveur).
+const HEURES_MENSUELLES_BASE = (35 * 52) / 12; // 151,67 h pour 35h/semaine
 
+// Taux moyens de cotisations salariales, part salariale de mutuelle comprise
+// (au niveau du SMIC, le simulateur URSSAF donne environ 22,0 % pour un non-cadre
+// et 22,2 % pour un cadre : la différence se limite à l'Apec et à la prévoyance cadre).
 const TAUX_COTISATIONS: Record<Statut, number> = {
   "non-cadre": 0.22,
-  cadre: 0.25,
+  cadre: 0.222,
 };
 
 function formatMontant(n: number): string {
@@ -20,7 +23,7 @@ function formatMontant(n: number): string {
   });
 }
 
-export default function SimulateurSmic() {
+export default function SimulateurSmic({ horaire: SMIC_HORAIRE_BRUT, depuis, apres }: { horaire: number; depuis: string; apres: string }) {
   const [heures, setHeures] = useState<number>(35);
   const [statut, setStatut] = useState<Statut>("non-cadre");
 
@@ -50,7 +53,7 @@ export default function SimulateurSmic() {
       heuresMensuelles,
       taux,
     };
-  }, [heures, statut]);
+  }, [heures, statut, SMIC_HORAIRE_BRUT]);
 
   return (
     <div className="space-y-8">
@@ -235,8 +238,8 @@ export default function SimulateurSmic() {
         />
 
         <p className="text-xs text-gray-400 mt-4 text-center">
-          Estimation indicative basée sur le SMIC horaire brut 2026 (11,88&nbsp;&euro;) et les taux
-          moyens de cotisations salariales. Le montant réel peut varier selon votre convention
+          Estimation indicative basée sur le SMIC horaire brut en vigueur {depuis} ({formatMontant(SMIC_HORAIRE_BRUT)}&nbsp;&euro;) et
+          les taux moyens de cotisations salariales.{apres ? ` ${apres}` : ""} Le montant réel peut varier selon votre convention
           collective et votre situation personnelle.
         </p>
       </div>

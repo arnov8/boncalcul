@@ -37,7 +37,7 @@ export default function IndemnicesLicenciementArticle() {
             "Formule légale, salaire de référence et différences avec la rupture conventionnelle pour les indemnités de départ en 2026.",
           url: "https://www.boncalcul.fr/blog/indemnites-licenciement-calcul-2026",
           datePublished: "2026-05-10",
-          dateModified: "2026-05-10",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -212,15 +212,19 @@ export default function IndemnicesLicenciementArticle() {
 
           <h2>L&apos;indemnité est-elle imposable ?</h2>
           <p>
-            L&apos;indemnité légale (ou conventionnelle si inférieure à certains plafonds) est
-            exonérée d&apos;impôt sur le revenu et de cotisations sociales, dans la limite du plus
-            élevé entre :
+            L&apos;indemnité légale (ou conventionnelle) est totalement exonérée d&apos;impôt sur
+            le revenu. Si vous percevez davantage, l&apos;exonération est limitée au plus élevé
+            des deux montants suivants :
           </p>
           <ul>
             <li>2 fois la rémunération annuelle brute de l&apos;année précédant le licenciement</li>
             <li>50 % de l&apos;indemnité totale perçue</li>
-            <li>6 fois le plafond annuel de la Sécurité sociale (soit environ 270 000 € en 2026)</li>
           </ul>
+          <p>
+            Dans ce cas, l&apos;exonération ne peut pas dépasser 6 fois le plafond annuel de la
+            Sécurité sociale, soit 288 360 € pour les indemnités versées en 2026. Côté cotisations
+            sociales, l&apos;exonération est plafonnée à 2 fois ce plafond (96 120 € en 2026).
+          </p>
           <p>
             En pratique, pour la grande majorité des salariés, l&apos;indemnité est entièrement
             exonérée.

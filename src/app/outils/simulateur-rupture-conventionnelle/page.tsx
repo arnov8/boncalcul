@@ -38,7 +38,7 @@ const faqQuestions = [
   {
     question: "Qu'est-ce qu'une rupture conventionnelle ?",
     answer:
-      "La rupture conventionnelle est un mode de rupture amiable du CDI, negocie entre le salarié et l'employeur. Créée par la loi du 25 juin 2008, elle permet de mettre fin au contrat d'un commun accord, avec le versement d'une indemnité spécifique au moins égale à l'indemnité légale de licenciement. Contrairement à la démission, elle ouvre droit aux allocations chômage (ARE). La procédure est encadrée : un ou plusieurs entretiens, un délai de rétractation de 15 jours calendaires, puis une demande d'homologation auprès de la DREETS.",
+      "La rupture conventionnelle est un mode de rupture amiable du CDI, négocié entre le salarié et l'employeur. Créée par la loi du 25 juin 2008, elle permet de mettre fin au contrat d'un commun accord, avec le versement d'une indemnité spécifique au moins égale à l'indemnité légale de licenciement. Contrairement à la démission, elle ouvre droit aux allocations chômage (ARE). La procédure est encadrée : un ou plusieurs entretiens, un délai de rétractation de 15 jours calendaires, puis une demande d'homologation auprès de la DDETS.",
   },
   {
     question:
@@ -50,19 +50,19 @@ const faqQuestions = [
     question:
       "Quel est le délai de rétractation et la procédure d'homologation ?",
     answer:
-      "Après la signature de la convention de rupture, chaque partie dispose d'un délai de rétractation de 15 jours calendaires. Passe ce délai, la partie la plus diligente adresse une demande d'homologation à la DREETS (ex-Direccte). L'administration dispose alors de 15 jours ouvrables pour vérifier la liberté du consentement et le respect de l'indemnité minimale. L'absence de réponse dans ce délai vaut homologation. Au total, la procédure dure au minimum 30 à 45 jours entre le premier entretien et la fin effective du contrat.",
+      "Après la signature de la convention de rupture, chaque partie dispose d'un délai de rétractation de 15 jours calendaires. Passé ce délai, la partie la plus diligente adresse une demande d'homologation à la DDETS (ex-Direccte), en ligne via TéléRC. L'administration dispose alors de 15 jours ouvrables pour vérifier la liberté du consentement et le respect de l'indemnité minimale. L'absence de réponse dans ce délai vaut homologation. Au total, la procédure dure au minimum 30 à 45 jours entre le premier entretien et la fin effective du contrat.",
   },
   {
     question:
       "A-t-on droit au chômage après une rupture conventionnelle ?",
     answer:
-      "Oui, c'est l'un des principaux avantages de la rupture conventionnelle. Le salarié bénéficie des allocations chômage (ARE) dans les mêmes conditions qu'un licenciement. Il faut toutefois remplir les conditions générales : avoir travaille au moins 6 mois au cours des 24 derniers mois, s'inscrire a France Travail (ex-Pôle Emploi) et rechercher activement un emploi. Un délai de carence s'applique : 7 jours + indemnité compensatrice de congés payés + diffère spécifique lie à l'indemnité supra-légale.",
+      "Oui, c'est l'un des principaux avantages de la rupture conventionnelle. Le salarié bénéficie des allocations chômage (ARE) dans les mêmes conditions qu'un licenciement. Il faut toutefois remplir les conditions générales : avoir travaillé au moins 6 mois au cours des 24 derniers mois, s'inscrire à France Travail (ex-Pôle Emploi) et rechercher activement un emploi. Un délai de carence s'applique : 7 jours d'attente + différé lié à l'indemnité compensatrice de congés payés + différé spécifique lié à l'indemnité supra-légale (montant supra-légal ÷ 111,8 en 2026, 150 jours maximum). Depuis le 1er septembre 2026, la durée d'indemnisation après une rupture conventionnelle est plafonnée à 15 mois avant 55 ans et à 20,5 mois à partir de 55 ans.",
   },
   {
     question:
       "Quelle est la fiscalité de l'indemnité de rupture conventionnelle ?",
     answer:
-      "L'indemnité de rupture conventionnelle bénéficie d'un régime fiscal avantageux. La fraction correspondant à l'indemnité légale ou conventionnelle est exonérée d'impôt sur le revenu. Au-delà, l'exonération est plafonnée au plus avantageux entre 2 fois la rémunération annuelle brute de l'année précédente ou 50 % du montant total, dans la limite de 6 PASS (environ 278 208 euros en 2026). Un forfait social de 20 % est du par l'employeur sur la part exonérée de cotisations sociales. Depuis le 1er septembre 2023, ce forfait social est passé à 30 % pour les salariés en droit de faire valoir une pension de retraite.",
+      "L'indemnité de rupture conventionnelle bénéficie d'un régime fiscal avantageux. La fraction correspondant à l'indemnité légale ou conventionnelle est exonérée d'impôt sur le revenu. Au-delà, l'exonération est plafonnée au plus avantageux entre 2 fois la rémunération annuelle brute de l'année précédente ou 50 % du montant total, dans la limite de 6 PASS (288 360 euros en 2026). Elle n'est pas exonérée si le salarié est en droit de bénéficier d'une pension de retraite. Côté employeur, la part exonérée de cotisations sociales (dans la limite de 2 PASS, soit 96 120 euros en 2026) supporte une contribution patronale spécifique de 40 % pour les ruptures dont le terme est postérieur au 1er janvier 2026 (30 % depuis le 1er septembre 2023), qui a remplacé le forfait social de 20 %.",
   },
 ];
 
@@ -120,9 +120,10 @@ export default function PageSimulateurRuptureConventionnelle() {
               conservant ses <strong>droits au chômage</strong>. Depuis sa
               création en 2008, les règles sont restées stables : entretien(s),
               signature, <strong>délai de rétractation de 15 jours</strong>, puis
-              homologation par la DREETS. Le principal changement récent concerne
-              le <strong>forfait social</strong>, passe à 30 % pour les salariés
-              en âge de faire valoir leurs droits à la retraite.
+              homologation par la DDETS. Les principaux changements récents concernent
+              la <strong>contribution patronale spécifique</strong>, portée de 30 % à
+              40 % au 1er janvier 2026, et la durée d&apos;indemnisation chômage,
+              plafonnée à 15 mois avant 55 ans depuis le 1er septembre 2026.
             </p>
           </div>
 
@@ -158,7 +159,7 @@ export default function PageSimulateurRuptureConventionnelle() {
               <strong>3. Rétractation :</strong> chaque partie dispose de 15
               jours calendaires pour se rétracter par courrier.{" "}
               <strong>4. Homologation :</strong> la demande est envoyée à la
-              DREETS qui dispose de 15 jours ouvrables pour répondre. Le silence
+              DDETS qui dispose de 15 jours ouvrables pour répondre. Le silence
               vaut acceptation. Comptez au minimum <strong>30 à 45 jours</strong>{" "}
               entre le premier entretien et la fin effective du contrat.
             </p>
@@ -174,12 +175,14 @@ export default function PageSimulateurRuptureConventionnelle() {
               les mêmes conditions qu&apos;un licenciement. Le montant
               journalier est calculé à partir du{" "}
               <strong>salaire journalier de référence (SJR)</strong> : le plus
-              élevé entre 40,4 % du SJR + 12,95 &euro; et 57 % du SJR. La durée
-              d&apos;indemnisation correspond à la durée d&apos;emploi, plafonnée
-              a <strong>24 mois</strong> (moins de 53 ans),{" "}
-              <strong>27 mois</strong> (53-54 ans) ou{" "}
-              <strong>30 mois</strong> (55 ans et plus). Un délai de carence
-              s&apos;applique avant le premier versement.
+              élevé entre 40,4 % du SJR + 13,18 &euro; et 57 % du SJR, avec un
+              minimum de 32,13 &euro; par jour. La durée d&apos;indemnisation
+              correspond à la durée d&apos;emploi multipliée par 0,75 ; pour une
+              fin de contrat depuis le 1er septembre 2026, elle est plafonnée
+              à <strong>15 mois</strong> (456 jours) avant 55 ans et à{" "}
+              <strong>20,5 mois</strong> (624 jours) à partir de 55 ans, avec une
+              prolongation possible sur demande à partir de 55 ans. Un délai de
+              carence s&apos;applique avant le premier versement.
             </p>
           </div>
 
@@ -194,11 +197,12 @@ export default function PageSimulateurRuptureConventionnelle() {
               <strong>totalement exonérée d&apos;impôt</strong> sur le revenu.
               Au-delà, l&apos;exonération est plafonnée au plus avantageux entre
               2 fois la rémunération annuelle brute ou 50 % du montant total,
-              dans la limite de <strong>6 PASS</strong> (environ 278 208 &euro;
-              en 2026). Cote employeur, un{" "}
-              <strong>forfait social de 20 %</strong> s&apos;applique sur la part
-              exonérée de cotisations (30 % si le salarié peut liquider sa
-              retraite).
+              dans la limite de <strong>6 PASS</strong> (288 360 &euro; en
+              2026), sauf si le salarié peut liquider sa retraite. Côté
+              employeur, une{" "}
+              <strong>contribution patronale spécifique de 40 %</strong>{" "}
+              s&apos;applique depuis le 1er janvier 2026 sur la part exonérée de
+              cotisations sociales (limitée à 2 PASS, soit 96 120 &euro;).
             </p>
           </div>
 

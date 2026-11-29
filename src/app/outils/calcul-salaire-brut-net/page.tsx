@@ -39,18 +39,18 @@ const faqQuestions = [
     question:
       "Quelle est la différence entre le salaire brut et le salaire net ?",
     answer:
-      "Le salaire brut est le montant total de votre rémunération avant déduction des cotisations sociales obligatoires (CSG-CRDS, retraite, complémentaire santé, etc.). Le salaire net est ce que vous recevez effectivement sur votre compte bancaire chaque mois. En France, les cotisations salariales représentent environ 22% du brut pour un non-cadre et 25% pour un cadre.",
+      "Le salaire brut est le montant total de votre rémunération avant déduction des cotisations sociales obligatoires (CSG-CRDS, retraite, complémentaire santé, etc.). Le salaire net est ce que vous recevez effectivement sur votre compte bancaire chaque mois. En France, les cotisations salariales représentent environ 22 % du brut, mutuelle comprise, pour un non-cadre comme pour un cadre (l'écart entre les deux statuts est d'environ 0,2 point).",
   },
   {
     question: "Pourquoi un cadre a-t-il des cotisations plus élevées ?",
     answer:
-      "Les cadres cotisent davantage principalement en raison de cotisations de retraite complémentaire plus élevées (AGIRC-ARRCO tranche 2) et d'une contribution à l'APEC (Association pour l'emploi des cadres). En contrepartie, ils bénéficient de droits à la retraite complémentaire plus importants et d'un accompagnement spécifique en cas de perte d'emploi.",
+      "Leurs cotisations ne sont que très légèrement plus élevées. Depuis la fusion AGIRC-ARRCO de 2019, les taux de retraite complémentaire sont identiques pour tous les salariés : 3,15 % + CEG 0,86 % jusqu'au plafond de la Sécurité sociale (4 005 € par mois en 2026), puis 8,64 % + CEG 1,08 % + CET 0,14 % au-delà, cadre ou non. Le cadre paie en plus la contribution APEC (0,024 %) et, en général, une part de prévoyance. Au total, l'écart est d'environ 0,2 point de cotisations (simulateur URSSAF).",
   },
   {
     question:
       "Le taux de cotisation chômage est-il vraiment de 0% pour les salariés ?",
     answer:
-      "Oui. Depuis le 1er octobre 2018, la part salariale de la cotisation chômage a été supprimée en France. Seul l'employeur cotise désormais à l'assurance chômage (à hauteur d'environ 4,05% du brut). C'est pourquoi le taux affiche pour le salarié est de 0%.",
+      "Oui. Depuis le 1er octobre 2018, la part salariale de la cotisation chômage a été supprimée en France. Seul l'employeur cotise désormais à l'assurance chômage (4,00 % du brut depuis le 1er mai 2025, plus 0,25 % pour l'AGS). C'est pourquoi le taux affiche pour le salarié est de 0%.",
   },
   {
     question: "Ce calculateur prend-il en compte le prélèvement à la source ?",
@@ -135,21 +135,21 @@ export default function PageSalaireBrutNet() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Détail des cotisations salariales</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Les cotisations représentent environ <strong>22 % du brut pour un non-cadre</strong> et <strong>25 % pour un cadre</strong>. Elles se décomposent en : <strong>CSG-CRDS (~9,7 %)</strong>, le poste le plus important, finançant la Sécurité sociale ; <strong>retraite de base et complémentaire (~11 %)</strong> via le régime général et AGIRC-ARRCO ; <strong>assurance chômage (0 % part salariale)</strong> depuis octobre 2018, seul l&apos;employeur cotise ; <strong>complémentaire santé (~1,5 %)</strong>, mutuelle obligatoire partagée 50/50 avec l&apos;employeur depuis 2016.
+              Les cotisations représentent environ <strong>22 % du brut</strong>, mutuelle comprise, <strong>pour un non-cadre comme pour un cadre</strong>. Elles se décomposent en : <strong>CSG-CRDS (9,7 % sur 98,25 % du brut)</strong>, le poste le plus important, finançant la Sécurité sociale ; <strong>retraite de base et complémentaire (11,31 % jusqu&apos;au plafond de 4 005 €/mois)</strong> via le régime général et AGIRC-ARRCO ; <strong>assurance chômage (0 % part salariale)</strong> depuis octobre 2018, seul l&apos;employeur cotise ; <strong>complémentaire santé</strong>, mutuelle obligatoire financée au moins pour moitié par l&apos;employeur depuis 2016.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Cadre vs non-cadre : les différences</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Depuis la fusion AGIRC-ARRCO en 2019, l&apos;écart s&apos;est réduit mais reste notable. Les cadres cotisent à l&apos;<strong>APEC</strong> (~0,024 % du brut) et ont une tranche 2 de retraite complémentaire plus élevée, augmentant leurs cotisations mais aussi leurs droits futurs. En moyenne, un cadre paie <strong>3 points de cotisations de plus</strong> qu&apos;un non-cadre (25 % contre 22 % du brut).
+              Depuis la fusion AGIRC-ARRCO en 2019, les taux de retraite complémentaire sont les mêmes pour tous : la tranche 2 (au-delà de 4 005 €/mois en 2026) s&apos;applique aussi bien aux cadres qu&apos;aux non-cadres. Les cadres cotisent en plus à l&apos;<strong>APEC</strong> (0,024 % du brut) et, le plus souvent, à une prévoyance spécifique. Au total, un cadre ne paie qu&apos;environ <strong>0,2 point de cotisations de plus</strong> qu&apos;un non-cadre au même salaire (simulateur URSSAF).
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les pièges à éviter</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              <strong>Confondre brut et net</strong> : 40 000 euros brut annuel donne environ 2 600 euros net/mois (non-cadre) ou 2 500 euros (cadre). <strong>Oublier les avantages en nature</strong> : tickets restaurant, voiture de fonction, intéressement peuvent représenter plusieurs centaines d&apos;euros mensuels. <strong>Ne pas comparer sur la même base</strong> : certaines offres sont sur 12, 13 ou 14 mois. Ramenez toujours au net mensuel pour comparer les propositions.
+              <strong>Confondre brut et net</strong> : 40 000 euros brut annuel donne environ 2 600 euros net/mois, cadre ou non-cadre. <strong>Oublier les avantages en nature</strong> : tickets restaurant, voiture de fonction, intéressement peuvent représenter plusieurs centaines d&apos;euros mensuels. <strong>Ne pas comparer sur la même base</strong> : certaines offres sont sur 12, 13 ou 14 mois. Ramenez toujours au net mensuel pour comparer les propositions.
             </p>
           </div>
 

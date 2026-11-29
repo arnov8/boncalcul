@@ -40,24 +40,24 @@ const faqQuestions = [
     question:
       "Quels sont les taux de cotisations sociales en micro-entreprise en 2026 ?",
     answer:
-      "En 2026, les taux de cotisations sociales pour les micro-entrepreneurs sont de 12,3 % pour la vente de marchandises (BIC), 21,2 % pour les prestations de services BIC, 21,1 % pour les prestations de services BNC et 21,2 % pour les activités libérales BNC. Ces taux couvrent l'ensemble des cotisations sociales obligatoires : maladie, retraite, invalidité-décès, allocations familiales et CSG-CRDS.",
+      "En 2026, les taux de cotisations sociales pour les micro-entrepreneurs sont de 12,3 % pour la vente de marchandises (BIC), 21,2 % pour les prestations de services BIC, 25,6 % pour les prestations de services et activités libérales non réglementées (BNC, Sécurité sociale des indépendants) et 23,2 % pour les professions libérales réglementées relevant de la Cipav. Ces taux couvrent l'ensemble des cotisations sociales obligatoires : maladie, retraite, invalidité-décès, allocations familiales et CSG-CRDS.",
   },
   {
     question:
       "Quel est le plafond de chiffre d'affaires en micro-entreprise en 2026 ?",
     answer:
-      "Le plafond de chiffre d'affaires annuel en micro-entreprise est de 188 700 euros pour les activités de vente de marchandises (BIC) et de 77 700 euros pour les prestations de services (BIC et BNC) et les activités libérales. Si vous dépassez ces seuils pendant deux années consécutives, vous basculez automatiquement vers le régime réel d'imposition.",
+      "Le plafond de chiffre d'affaires annuel en micro-entreprise est de 203 100 euros pour les activités de vente de marchandises (BIC) et de 83 600 euros pour les prestations de services (BIC et BNC) et les activités libérales, pour 2026, 2027 et 2028. Si vous dépassez ces seuils pendant deux années consécutives, vous basculez automatiquement vers le régime réel d'imposition.",
   },
   {
     question: "L'ACRE, c'est quoi et comment en bénéficier ?",
     answer:
-      "L'ACRE (Aide à la Création ou à la Reprise d'une Entreprise) est un dispositif qui permet aux créateurs de micro-entreprise de bénéficier d'une réduction de 50 % sur leurs cotisations sociales pendant la première année d'activité. Pour en bénéficier, vous devez être demandeur d'emploi, bénéficiaire du RSA, avoir moins de 26 ans, ou remplir d'autres conditions spécifiques. La demande se fait auprès de l'URSSAF lors de la création de l'entreprise.",
+      "L'ACRE (Aide à la Création ou à la Reprise d'une Entreprise) permet aux créateurs de micro-entreprise de bénéficier d'une réduction de leurs cotisations sociales jusqu'à la fin du 3e trimestre civil qui suit le début d'activité (12 mois au plus). Pour les activités créées ou reprises depuis le 1er juillet 2026, la réduction est de 25 % (contre 50 % auparavant). Depuis le 1er janvier 2026, elle est réservée à certains publics : demandeurs d'emploi, bénéficiaires du RSA ou de l'ASS, jeunes de 18 à 25 ans, créateurs en quartier prioritaire ou en zone France ruralités revitalisation, etc. La demande se fait auprès de l'Urssaf au plus tard 60 jours après la création, à condition de ne pas en avoir bénéficié au cours des 3 années précédentes.",
   },
   {
     question:
       "Un micro-entrepreneur doit-il payer la CFE et l'impôt sur le revenu ?",
     answer:
-      "Oui. La CFE (Cotisation Foncière des Entreprises) est due chaque année par les micro-entrepreneurs, sauf la première année d'activité. Son montant dépend de la commune et de la valeur locative du local utilise. Concernant l'impôt sur le revenu, le micro-entrepreneur peut opter pour le versement libératoire (1 à 2,2 % du CA selon l'activité) ou intégrer ses revenus dans sa déclaration annuelle avec un abattement forfaitaire (71 % vente, 50 % services BIC, 34 % BNC).",
+      "Oui. La CFE (Cotisation Foncière des Entreprises) est due chaque année par les micro-entrepreneurs, sauf la première année d'activité. Elle n'est pas due non plus si le chiffre d'affaires ne dépasse pas 5 000 euros. Son montant dépend de la commune et de la valeur locative du local utilisé. Concernant l'impôt sur le revenu, le micro-entrepreneur peut opter pour le versement libératoire (1 à 2,2 % du CA selon l'activité) ou intégrer ses revenus dans sa déclaration annuelle avec un abattement forfaitaire (71 % vente, 50 % services BIC, 34 % BNC).",
   },
   {
     question:
@@ -138,8 +138,8 @@ export default function PageChargesMicroEntrepreneur() {
               CSG-CRDS. Le taux varie selon l&apos;activité :{" "}
               <strong>12,3 %</strong> pour la vente de marchandises,{" "}
               <strong>21,2 %</strong> pour les services BIC,{" "}
-              <strong>21,1 %</strong> pour les services BNC et{" "}
-              <strong>21,2 %</strong> pour les professions libérales. Ces
+              <strong>25,6 %</strong> pour les services BNC et{" "}
+              <strong>23,2 %</strong> pour les professions libérales réglementées (Cipav). Ces
               cotisations sont déclarées et payées mensuellement ou
               trimestriellement via le site autoentrepreneur.urssaf.fr.
             </p>
@@ -157,7 +157,8 @@ export default function PageChargesMicroEntrepreneur() {
               <strong>1,7 %</strong> pour les services BIC et{" "}
               <strong>2,2 %</strong> pour les BNC. Cette option est accessible
               si le revenu fiscal de référence du foyer ne dépasse pas un
-              certain seuil (environ 27 478 euros par part en 2026). Elle
+              certain seuil (pour l&apos;option en 2026, 29 315 euros par part de
+              revenu fiscal de référence 2024). Elle
               simplifie la gestion fiscale mais n&apos;est pas toujours
               avantageuse, notamment pour les foyers peu ou pas imposés.
             </p>
@@ -169,14 +170,15 @@ export default function PageChargesMicroEntrepreneur() {
             </h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               En 2026, le plafond de CA est de{" "}
-              <strong>188 700 euros</strong> pour les activités de vente de
-              marchandises et de <strong>77 700 euros</strong> pour les
+              <strong>203 100 euros</strong> pour les activités de vente de
+              marchandises et de <strong>83 600 euros</strong> pour les
               prestations de services et activités libérales. En cas de
               dépassement deux années consécutives, le micro-entrepreneur bascule
               au régime réel. Attention également aux seuils de TVA : au-delà de
-              91 900 euros (vente) ou 36 800 euros (services), la TVA doit être
-              facturée aux clients. Ces plafonds sont proratises en cas de
-              création en cours d&apos;année.
+              85 000 euros (vente) ou 37 500 euros (services), la TVA doit être
+              facturée aux clients (dès 93 500 ou 41 250 euros en cours d&apos;année).
+              Ces plafonds sont proratisés en cas de création en cours
+              d&apos;année.
             </p>
           </div>
 
@@ -186,14 +188,16 @@ export default function PageChargesMicroEntrepreneur() {
             </h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               L&apos;<strong>ACRE</strong> (Aide à la Création ou à la Reprise
-              d&apos;une Entreprise) offre une{" "}
-              <strong>réduction de 50 % des cotisations sociales</strong> pendant
-              les 12 premiers mois d&apos;activité. Ainsi, un prestataire de
-              services BNC paiera 10,55 % au lieu de 21,1 %. L&apos;ACRE est
-              accessible sous conditions (demandeur d&apos;emploi, bénéficiaire
-              RSA, jeune de moins de 26 ans, etc.) et doit être demandée à
-              l&apos;URSSAF dans les 45 jours suivant la création de
-              l&apos;entreprise. C&apos;est un levier puissant pour démarrer
+              d&apos;une Entreprise) offre, pour les activités créées depuis le
+              1er juillet 2026, une{" "}
+              <strong>réduction de 25 % des cotisations sociales</strong> (50 %
+              auparavant) jusqu&apos;à la fin du 3e trimestre civil suivant le
+              début d&apos;activité, soit 12 mois au plus. Ainsi, un prestataire de
+              services BNC paiera 19,2 % au lieu de 25,6 %. Depuis le 1er janvier
+              2026, l&apos;ACRE est réservée à certains publics (demandeur
+              d&apos;emploi, bénéficiaire du RSA ou de l&apos;ASS, jeune de 18 à
+              25 ans, etc.) et doit être demandée à l&apos;URSSAF au plus tard 60
+              jours après la création de l&apos;entreprise. C&apos;est un levier puissant pour démarrer
               avec des charges réduites.
             </p>
           </div>
@@ -205,12 +209,14 @@ export default function PageChargesMicroEntrepreneur() {
             <p className="text-sm text-gray-600 leading-relaxed">
               Au-delà des cotisations sociales, le micro-entrepreneur paie
               la <strong>Contribution Formation Professionnelle</strong> (CFP :
-              0,1 à 0,2 % du CA), la{" "}
-              <strong>Taxe pour Frais de Chambre Consulaire</strong> (TFC : 0 à
-              0,044 % selon l&apos;activité) et la{" "}
+              0,1 à 0,3 % du CA), la{" "}
+              <strong>Taxe pour Frais de Chambre Consulaire</strong> (TFC : 0,015 %
+              à 0,48 % selon l&apos;activité, rien pour les professions
+              libérales) et la{" "}
               <strong>CFE</strong> (Cotisation Foncière des Entreprises), dont le
               montant dépend de la commune (entre 200 et 2 000 euros environ).
-              La CFE est exonérée la première année d&apos;activité. La CFP
+              La CFE est exonérée l&apos;année de création et lorsque le
+              chiffre d&apos;affaires ne dépasse pas 5 000 euros. La CFP
               ouvre droit à des formations financées par les fonds de formation
               (AGEFICE, FIFPL, FAFCEA).
             </p>

@@ -134,7 +134,7 @@ export default function PageCalculDureeEntreDates() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Jours ouvrés vs jours calendaires</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Les <strong>jours calendaires</strong> comptent chaque jour sans exception. Les <strong>jours ouvrés</strong> excluent samedis et dimanches (lundi à vendredi, 5 jours). En droit du travail français, de nombreux délais sont en jours ouvrés : préavis, rétractation, congés payés. Un mois calendaire (30 jours) correspond à environ 22 jours ouvrés. Attention à ne pas confondre avec les <strong>jours ouvrables</strong> (lundi à samedi, 6 jours), utilisés dans d&apos;autres contextes juridiques.
+              Les <strong>jours calendaires</strong> comptent chaque jour sans exception. Les <strong>jours ouvrés</strong> excluent samedis et dimanches (lundi à vendredi, 5 jours). En droit du travail et de la consommation, les délais se comptent selon des règles variables : les congés payés légaux en jours ouvrables (2,5 par mois, l&apos;employeur pouvant les décompter en jours ouvrés), la rétractation d&apos;un achat à distance (14 jours) ou d&apos;une rupture conventionnelle (15 jours) en jours calendaires. Un mois calendaire (30 jours) correspond à environ 22 jours ouvrés. Attention à ne pas confondre avec les <strong>jours ouvrables</strong> (lundi à samedi, 6 jours), utilisés dans d&apos;autres contextes juridiques.
             </p>
           </div>
 

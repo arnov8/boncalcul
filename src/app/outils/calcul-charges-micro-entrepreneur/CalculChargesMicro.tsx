@@ -4,11 +4,22 @@ import { useState, useMemo } from "react";
 
 type Activite = "vente" | "service-bic" | "service-bnc" | "liberal";
 
+// Taux 2026 (art. D613-4 du code de la sécurité sociale, en vigueur depuis le 1er janvier 2026)
 const TAUX_COTISATIONS: Record<Activite, number> = {
   vente: 0.123,
   "service-bic": 0.212,
-  "service-bnc": 0.211,
-  liberal: 0.212,
+  "service-bnc": 0.256, // BNC relevant de la Sécurité sociale des indépendants
+  liberal: 0.232, // professions libérales réglementées relevant de la Cipav
+};
+
+// ACRE : pour les activités créées ou reprises depuis le 1er juillet 2026, les cotisations
+// sont réduites de 25 % (taux réduits publiés par l'Urssaf), contre 50 % auparavant
+// (décret n° 2026-69 du 6 février 2026)
+const TAUX_COTISATIONS_ACRE: Record<Activite, number> = {
+  vente: 0.093,
+  "service-bic": 0.159,
+  "service-bnc": 0.192,
+  liberal: 0.174,
 };
 
 const TAUX_VERSEMENT_LIBERATOIRE: Record<Activite, number> = {
@@ -32,18 +43,19 @@ const TAUX_TFC: Record<Activite, number> = {
   liberal: 0,
 };
 
+// Seuils de chiffre d'affaires du régime micro pour 2026, 2027 et 2028
 const PLAFONDS: Record<Activite, number> = {
-  vente: 188700,
-  "service-bic": 77700,
-  "service-bnc": 77700,
-  liberal: 77700,
+  vente: 203100,
+  "service-bic": 83600,
+  "service-bnc": 83600,
+  liberal: 83600,
 };
 
 const LABELS_ACTIVITE: Record<Activite, string> = {
   vente: "Vente de marchandises (BIC)",
   "service-bic": "Prestation de services (BIC)",
-  "service-bnc": "Prestation de services (BNC)",
-  liberal: "Activité libérale (BNC)",
+  "service-bnc": "Prestation de services / libéral non réglementé (BNC, SSI)",
+  liberal: "Profession libérale réglementée (BNC, Cipav)",
 };
 
 function formatEuro(n: number): string {
@@ -72,7 +84,7 @@ export default function CalculChargesMicro() {
 
     let tauxCotisations = TAUX_COTISATIONS[activite];
     if (acre) {
-      tauxCotisations = tauxCotisations / 2;
+      tauxCotisations = TAUX_COTISATIONS_ACRE[activite];
     }
 
     const tauxCfp = TAUX_CFP[activite];

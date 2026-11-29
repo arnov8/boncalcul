@@ -60,7 +60,7 @@ const faqQuestions = [
   {
     question: "A quel âge est-on majeur en France ?",
     answer:
-      "En France, la majorité civile est fixée à 18 ans. À cet âge, une personne acquiert la pleine capacité juridique : droit de vote, droit de passer le permis de conduire, droit de signer des contrats, etc. Pour certains actes, des âges différents s'appliquent : 16 ans pour l'émancipation, 15 ans pour le consentement sexuel, et 64 ans pour l'âge légal de départ à la retraite (réforme 2023).",
+      "En France, la majorité civile est fixée à 18 ans. À cet âge, une personne acquiert la pleine capacité juridique : droit de vote, droit de signer des contrats, etc. Pour certains actes, des âges différents s'appliquent : 16 ans pour l'émancipation, 15 ans pour le consentement sexuel, 17 ans pour le permis B (depuis 2024), et 64 ans pour l'âge légal de départ à la retraite des personnes nées à partir de 1969.",
   },
   {
     question: "Comment détermine-t-on le signe astrologique à partir de la date de naissance ?",
@@ -123,7 +123,7 @@ export default function PageCalculAge() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Âges légaux en France</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Plusieurs <strong>âges légaux</strong> jalonnent la vie d&apos;un citoyen : <strong>6 ans</strong> (instruction obligatoire), <strong>13 ans</strong> (responsabilité pénale), <strong>15 ans</strong> (consentement sexuel, loi 2021), <strong>16 ans</strong> (émancipation, conduite accompagnée), <strong>18 ans</strong> (majorité civile, droit de vote, permis), <strong>25 ans</strong> (RSA jeune actif), <strong>64 ans</strong> (retraite, réforme 2023) et <strong>67 ans</strong> (retraite à taux plein automatique).
+              Plusieurs <strong>âges légaux</strong> jalonnent la vie d&apos;un citoyen : <strong>3 ans</strong> (instruction obligatoire), <strong>13 ans</strong> (responsabilité pénale), <strong>15 ans</strong> (consentement sexuel, loi 2021 ; conduite accompagnée), <strong>16 ans</strong> (émancipation), <strong>17 ans</strong> (permis B), <strong>18 ans</strong> (majorité civile, droit de vote), <strong>25 ans</strong> (RSA, sauf exceptions), <strong>64 ans</strong> (âge légal de départ à la retraite pour les personnes nées à partir de 1969) et <strong>67 ans</strong> (retraite à taux plein automatique).
             </p>
           </div>
 

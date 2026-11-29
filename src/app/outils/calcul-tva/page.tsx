@@ -65,7 +65,7 @@ const faqQuestions = [
   {
     question: "Un auto-entrepreneur doit-il facturer la TVA ?",
     answer:
-      "Un auto-entrepreneur bénéficie de la franchise en base de TVA tant que son chiffre d'affaires ne dépasse pas certains seuils (36 800 € pour les prestations de services, 91 900 € pour les activités de vente en 2024). Au-delà, il doit facturer et reverser la TVA. La mention 'TVA non applicable, article 293 B du CGI' doit figurer sur ses factures tant qu'il est en franchise.",
+      "Un auto-entrepreneur bénéficie de la franchise en base de TVA tant que son chiffre d'affaires ne dépasse pas certains seuils (37 500 € pour les prestations de services, 85 000 € pour les activités de vente en 2026). Au-delà, il doit facturer et reverser la TVA : dès le jour du dépassement du seuil majoré (41 250 € ou 93 500 €), ou au 1er janvier suivant si seul le seuil de base est dépassé. La mention 'TVA non applicable, article 293 B du CGI' doit figurer sur ses factures tant qu'il est en franchise.",
   },
   {
     question: "Les calculs de TVA sont-ils fiables sur BonCalcul.fr ?",
@@ -127,7 +127,7 @@ export default function PageCalculTVA() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les 4 taux de TVA en France</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              <strong>Taux normal (20 %)</strong> : s&apos;applique par défaut à la majorité des biens et services (électronique, vêtements, mobilier, prestations informatiques, etc.). <strong>Taux intermédiaire (10 %)</strong> : restauration sur place, travaux de rénovation, transports, hébergement, spectacles vivants. <strong>Taux réduit (5,5 %)</strong> : alimentation, livres, abonnements gaz et électricité, travaux d&apos;amélioration énergétique, cinema, cantines scolaires. <strong>Taux super réduit (2,1 %)</strong> : médicaments remboursés, presse, redevance audiovisuelle, et certains cas en Corse et DOM.
+              <strong>Taux normal (20 %)</strong> : s&apos;applique par défaut à la majorité des biens et services (électronique, vêtements, mobilier, prestations informatiques, etc.). <strong>Taux intermédiaire (10 %)</strong> : restauration sur place et plats à emporter, travaux de rénovation, transports, hébergement. <strong>Taux réduit (5,5 %)</strong> : alimentation, livres, spectacles vivants, travaux d&apos;amélioration énergétique, cinéma, cantines scolaires (les abonnements d&apos;électricité et de gaz sont passés à 20 % le 1er août 2025). <strong>Taux super réduit (2,1 %)</strong> : médicaments remboursés, presse, 140 premières représentations de certains spectacles, et certains cas en Corse et DOM.
             </p>
           </div>
 
@@ -141,7 +141,7 @@ export default function PageCalculTVA() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Auto-entrepreneur et TVA</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Les <strong>auto-entrepreneurs</strong> bénéficient de la <strong>franchise en base de TVA</strong> : ils ne facturent pas la TVA et ne la reversent pas, mais ne peuvent pas la déduire sur leurs achats. Ce régime s&apos;applique sous les seuils annuels (2024) : <strong>91 900 €</strong> pour les activités de vente et hébergement, <strong>36 800 €</strong> pour les prestations de services (BIC/BNC). Au-delà, la TVA doit être facturée des le premier jour du mois de dépassement. L&apos;option volontaire pour la TVA peut être avantageuse si les achats professionnels sont importants.
+              Les <strong>auto-entrepreneurs</strong> bénéficient de la <strong>franchise en base de TVA</strong> : ils ne facturent pas la TVA et ne la reversent pas, mais ne peuvent pas la déduire sur leurs achats. Ce régime s&apos;applique sous les seuils annuels (2026) : <strong>85 000 €</strong> pour les activités de vente et hébergement, <strong>37 500 €</strong> pour les prestations de services (BIC/BNC). La TVA doit être facturée dès le jour où le seuil majoré (93 500 € ou 41 250 €) est dépassé, ou à partir du 1er janvier suivant si seul le seuil de base l&apos;est. L&apos;option volontaire pour la TVA peut être avantageuse si les achats professionnels sont importants.
             </p>
           </div>
 

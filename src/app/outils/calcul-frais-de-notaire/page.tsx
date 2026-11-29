@@ -47,12 +47,12 @@ const faqQuestions = [
     question:
       "Quelle est la différence de frais de notaire entre un bien ancien et un bien neuf ?",
     answer:
-      "Pour un bien ancien (plus de 5 ans), les frais de notaire s'élèvent à environ 7 à 8 % du prix d'achat, principalement à cause des droits de mutation élevés (environ 5,80 %). Pour un bien neuf (moins de 5 ans ou VEFA), les frais sont nettement plus faibles, autour de 2 à 3 % du prix, car les droits de mutation sont remplacés par une taxe de publicité foncière de seulement 0,715 %.",
+      "Pour un bien ancien (plus de 5 ans), les frais de notaire s'élèvent à environ 7 à 8 % du prix d'achat, principalement à cause des droits de mutation élevés (6,32 % du prix dans les 89 départements à 5 %, 5,81 % là où le taux est resté à 4,50 % et pour les primo-accédants). Pour un bien neuf (moins de 5 ans ou VEFA), les frais sont nettement plus faibles, autour de 2 à 3 % du prix, car les droits de mutation sont remplacés par une taxe de publicité foncière de seulement 0,715 %.",
   },
   {
     question: "Peut-on négocier les frais de notaire ?",
     answer:
-      "Les droits de mutation (la plus grande partie) sont des taxes non négociables. En revanche, depuis 2021, le notaire peut accorder une remise allant jusqu'à 20 % sur ses émoluments pour les transactions dont le prix dépasse 100 000 €. Cette remise doit être appliquée de manière uniforme à tous les clients du notaire. Les frais divers (débours) ne sont pas négociables non plus car ils correspondent à des dépenses réelles.",
+      "Les droits de mutation (la plus grande partie) sont des taxes non négociables. En revanche, le notaire peut accorder une remise de 20 % au maximum sur la part de ses émoluments calculée sur la tranche du prix supérieure à 100 000 € (article A444-174 du code de commerce). Cette remise doit être appliquée de manière uniforme à tous les clients du notaire. Les frais divers (débours) ne sont pas négociables non plus car ils correspondent à des dépenses réelles.",
   },
   {
     question: "Comment réduire ses frais de notaire ?",
@@ -136,28 +136,28 @@ export default function PageFraisNotaire() {
             <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Ancien vs neuf&nbsp;: quelles diff&eacute;rences&nbsp;?</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
-                Pour un <strong>bien ancien</strong> (+5 ans), les frais repr&eacute;sentent <strong>7 &agrave; 8&nbsp;%</strong> du prix, en raison des droits de mutation (taxe d&eacute;partementale 4,5&nbsp;%, communale 1,2&nbsp;%, &Eacute;tat 0,1&nbsp;%). Pour un <strong>bien neuf</strong> (VEFA ou -5 ans), ils ne sont que de <strong>2 &agrave; 3&nbsp;%</strong> gr&acirc;ce &agrave; une taxe de publicit&eacute; fonci&egrave;re r&eacute;duite &agrave; 0,715&nbsp;% au lieu des droits de mutation classiques. C&apos;est un avantage financier majeur de l&apos;achat dans le neuf.
+                Pour un <strong>bien ancien</strong> (+5 ans), les frais repr&eacute;sentent <strong>7 &agrave; 8&nbsp;%</strong> du prix, en raison des droits de mutation (taxe d&eacute;partementale de 5&nbsp;% dans la plupart des d&eacute;partements, 4,5&nbsp;% pour les primo-acc&eacute;dants, taxe communale 1,2&nbsp;%, frais d&apos;assiette de l&apos;&Eacute;tat &eacute;gaux &agrave; 2,37&nbsp;% de la part d&eacute;partementale). Pour un <strong>bien neuf</strong> (VEFA ou -5 ans), ils ne sont que de <strong>2 &agrave; 3&nbsp;%</strong> gr&acirc;ce &agrave; une taxe de publicit&eacute; fonci&egrave;re r&eacute;duite &agrave; 0,715&nbsp;% au lieu des droits de mutation classiques. C&apos;est un avantage financier majeur de l&apos;achat dans le neuf.
               </p>
             </div>
 
             <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Bar&egrave;me des &eacute;moluments du notaire</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
-                Les &eacute;moluments suivent un <strong>bar&egrave;me officiel d&eacute;gressif</strong> identique dans toute la France&nbsp;: 3,870&nbsp;% jusqu&apos;&agrave; 6&nbsp;500&nbsp;&euro;, 1,596&nbsp;% de 6&nbsp;500 &agrave; 17&nbsp;000&nbsp;&euro;, 1,064&nbsp;% de 17&nbsp;000 &agrave; 60&nbsp;000&nbsp;&euro;, et 0,799&nbsp;% au-del&agrave;. Pour un bien &agrave; 250&nbsp;000&nbsp;&euro;, les &eacute;moluments repr&eacute;sentent environ 2&nbsp;000&nbsp;&euro;, soit moins de 1&nbsp;% du prix de vente.
+                Les &eacute;moluments suivent un <strong>bar&egrave;me officiel d&eacute;gressif</strong> identique dans toute la France&nbsp;: 3,870&nbsp;% jusqu&apos;&agrave; 6&nbsp;500&nbsp;&euro;, 1,596&nbsp;% de 6&nbsp;500 &agrave; 17&nbsp;000&nbsp;&euro;, 1,064&nbsp;% de 17&nbsp;000 &agrave; 60&nbsp;000&nbsp;&euro;, et 0,799&nbsp;% au-del&agrave; (taux hors taxes, TVA de 20&nbsp;% en sus). Pour un bien &agrave; 250&nbsp;000&nbsp;&euro;, les &eacute;moluments repr&eacute;sentent environ 2&nbsp;395&nbsp;&euro; HT, soit 2&nbsp;874&nbsp;&euro; TTC (environ 1,15&nbsp;% du prix de vente).
               </p>
             </div>
 
             <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">N&eacute;gocier les frais de notaire</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
-                Les droits de mutation (taxes l&eacute;gales) ne sont pas n&eacute;gociables. En revanche, depuis la <strong>loi Macron (2015)</strong>, le notaire peut accorder une <strong>remise jusqu&apos;&agrave; 20&nbsp;%</strong> sur ses &eacute;moluments pour les biens de plus de 100&nbsp;000&nbsp;&euro;. Cette remise doit &ecirc;tre appliqu&eacute;e uniform&eacute;ment &agrave; tous les clients de l&apos;&eacute;tude. N&apos;h&eacute;sitez pas &agrave; la demander.
+                Les droits de mutation (taxes l&eacute;gales) ne sont pas n&eacute;gociables. En revanche, le notaire peut accorder une <strong>remise jusqu&apos;&agrave; 20&nbsp;%</strong> sur la part de ses &eacute;moluments calcul&eacute;e sur la tranche du prix sup&eacute;rieure &agrave; 100&nbsp;000&nbsp;&euro; (article A444-174 du code de commerce). Cette remise doit &ecirc;tre appliqu&eacute;e uniform&eacute;ment &agrave; tous les clients de l&apos;&eacute;tude. N&apos;h&eacute;sitez pas &agrave; la demander.
               </p>
             </div>
 
             <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Astuces pour r&eacute;duire la facture</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
-                <strong>D&eacute;duire le mobilier</strong>&nbsp;: cuisine &eacute;quip&eacute;e, meubles fix&eacute;s et &eacute;lectrom&eacute;nager peuvent &ecirc;tre valoris&eacute;s s&eacute;par&eacute;ment, les frais ne portant que sur la valeur immobili&egrave;re. <strong>S&eacute;parer les frais d&apos;agence</strong>&nbsp;: si les honoraires sont &agrave; charge de l&apos;acqu&eacute;reur, le prix net vendeur (base de calcul) est plus faible. <strong>Comparer les d&eacute;partements</strong>&nbsp;: quelques-uns appliquent encore 3,8&nbsp;% au lieu de 4,5&nbsp;% de taxe d&eacute;partementale.
+                <strong>D&eacute;duire le mobilier</strong>&nbsp;: cuisine &eacute;quip&eacute;e, meubles fix&eacute;s et &eacute;lectrom&eacute;nager peuvent &ecirc;tre valoris&eacute;s s&eacute;par&eacute;ment, les frais ne portant que sur la valeur immobili&egrave;re. <strong>S&eacute;parer les frais d&apos;agence</strong>&nbsp;: si les honoraires sont &agrave; charge de l&apos;acqu&eacute;reur, le prix net vendeur (base de calcul) est plus faible. <strong>Comparer les d&eacute;partements</strong>&nbsp;: au 1er juin 2026, 11 d&eacute;partements appliquent encore 4,5&nbsp;% et l&apos;Indre 3,8&nbsp;% au lieu de 5&nbsp;% de taxe d&eacute;partementale.
               </p>
             </div>
 

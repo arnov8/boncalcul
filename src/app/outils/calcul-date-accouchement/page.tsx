@@ -61,12 +61,12 @@ const faqQuestions = [
   {
     question: "Qu'est-ce que la règle de Naegele ?",
     answer:
-      "La règle de Naegele est la formule médicale de référence pour calculer la date prévue d'accouchement. Elle consiste à ajouter 280 jours (soit 40 semaines ou 9 mois et 7 jours) à la date du premier jour des dernières règles. Cette méthode suppose un cycle menstruel régulier de 28 jours. Elle a été établie au XIXe siècle par le gynécologue allemand Franz Karl Naegele.",
+      "La règle de Naegele est la formule médicale de référence pour calculer la date prévue d'accouchement. Elle consiste à ajouter 280 jours (soit 40 semaines ou 9 mois et 7 jours) à la date du premier jour des dernières règles. Cette méthode suppose un cycle menstruel régulier de 28 jours. Elle a été établie au XIXe siècle par le gynécologue allemand Franz Karl Naegele. En France, le terme retenu par convention est 41 semaines d'aménorrhée, soit 7 jours après la date de Naegele.",
   },
   {
     question: "À partir de quand le bébé est-il considéré à terme ?",
     answer:
-      "Un bébé est considéré à terme à partir de 37 semaines d'aménorrhée (SA). Entre 37 et 41 SA, on parle de grossesse à terme. Au-delà de 41 SA, on parle de dépassement de terme et une surveillance renforcée est mise en place. Au-delà de 42 SA, un déclenchement de l'accouchement est généralement propose.",
+      "Un bébé est considéré à terme à partir de 37 semaines d'aménorrhée (SA). Entre 37 et 41 SA, on parle de grossesse à terme. À partir de 41 SA, une surveillance fœtale toutes les 48 heures est recommandée par la HAS. En l'absence d'accouchement à 41 SA et 6 jours, un déclenchement est recommandé ; il peut être proposé dès 41 SA si le col est favorable.",
   },
 ];
 

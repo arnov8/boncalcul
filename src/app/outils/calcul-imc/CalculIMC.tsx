@@ -14,16 +14,16 @@ interface Categorie {
 
 const categories: Categorie[] = [
   {
-    label: "Dénutrition",
+    label: "Maigreur sévère",
     min: 0,
-    max: 16.5,
+    max: 16,
     color: "#dc2626",
     bgColor: "bg-red-100",
     textColor: "text-red-700",
   },
   {
     label: "Maigreur",
-    min: 16.5,
+    min: 16,
     max: 18.5,
     color: "#f97316",
     bgColor: "bg-orange-100",
@@ -207,7 +207,7 @@ export default function CalculIMC() {
             </div>
             <div className="flex justify-between text-[10px] sm:text-xs text-gray-400">
               <span>10</span>
-              <span>16.5</span>
+              <span>16</span>
               <span>18.5</span>
               <span>25</span>
               <span>30</span>

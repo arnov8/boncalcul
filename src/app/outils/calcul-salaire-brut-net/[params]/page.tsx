@@ -5,7 +5,6 @@ import { JsonLd, faqJsonLd } from '@/lib/jsonld';
 import {
   SALAIRE_MONTANTS,
   SALAIRE_STATUTS,
-  SMIC_BRUT_MENSUEL,
   parseSalaireParams,
   buildSalaireSlug,
   breadcrumbJsonLd,
@@ -13,6 +12,7 @@ import {
 import { calculerSalaire, fmtEurDec, fmtNum } from '@/lib/calculateurs-server';
 import Faq from "@/components/ui/Faq";
 import ToolHero from "@/components/ui/ToolHero";
+import { smicTextes } from "@/lib/smic";
 
 export const revalidate = 86400;
 
@@ -58,6 +58,8 @@ export default async function SalaireParamsPage({
 }: {
   params: Promise<{ params: string }>;
 }) {
+  const smic = smicTextes();
+  const SMIC_BRUT_MENSUEL = smic.s.mensuel;
   const { params: slug } = await params;
   const parsed = parseSalaireParams(slug);
   if (!parsed) notFound();
@@ -79,7 +81,7 @@ export default async function SalaireParamsPage({
     },
     {
       question: `Comment convertir ${fmtNum(montant)} € brut en net pour un cadre vs non-cadre ?`,
-      answer: `Pour ${fmtNum(montant)} € brut mensuel : non-cadre → ${fmtEurDec(calculerSalaire(montant, 'non-cadre').netMensuel)} net (cotisations ~22%), cadre → ${fmtEurDec(calculerSalaire(montant, 'cadre').netMensuel)} net (cotisations ~25%). La différence s'explique par des cotisations retraite complémentaire plus élevées pour les cadres.`,
+      answer: `Pour ${fmtNum(montant)} € brut mensuel : non-cadre → ${fmtEurDec(calculerSalaire(montant, 'non-cadre').netMensuel)} net (cotisations ~22 %), cadre → ${fmtEurDec(calculerSalaire(montant, 'cadre').netMensuel)} net (cotisations ~22,2 %). L'écart est faible : depuis la fusion Agirc-Arrco en 2019, les taux de retraite complémentaire sont les mêmes pour tous les salariés ; le cadre paie en plus la cotisation Apec et, en général, une part de prévoyance.`,
     },
     {
       question: `Quel brut faut-il pour obtenir ${fmtEurDec(result.netMensuel)} net ?`,
@@ -166,7 +168,7 @@ export default async function SalaireParamsPage({
             {fmtNum(montant)} € brut, ça représente combien de SMIC ?
           </h2>
           <p className="text-sm text-gray-600 leading-relaxed">
-            Le SMIC brut mensuel 2026 est de {fmtEurDec(SMIC_BRUT_MENSUEL)} (base 35h/semaine). Un salaire brut de {fmtNum(montant)} € représente donc{' '}
+            {smic.depuis.replace(/^d/, "D")}, le SMIC brut mensuel est de {fmtEurDec(SMIC_BRUT_MENSUEL)} (base 35 h par semaine). Un salaire brut de {fmtNum(montant)} € représente donc{' '}
             <span className="font-semibold text-blue-700">{(montant / SMIC_BRUT_MENSUEL).toFixed(2).replace('.', ',')} fois le SMIC</span>
             {montant < SMIC_BRUT_MENSUEL
               ? ", soit un montant inférieur au SMIC (temps partiel ou erreur de saisie probable)."

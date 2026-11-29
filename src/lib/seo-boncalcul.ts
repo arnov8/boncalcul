@@ -21,17 +21,17 @@ export const TVA_USAGE: Record<number, { nom: string; description: string }> = {
   10: {
     nom: 'Taux intermédiaire',
     description:
-      'Concerne la restauration et vente à consommer sur place, les transports de voyageurs, les travaux de rénovation dans les logements de plus de 2 ans, et certains produits agricoles non transformés.',
+      'Concerne la restauration (sur place ou plats à emporter), les transports de voyageurs, les travaux de rénovation dans les logements de plus de 2 ans, et certains produits agricoles non transformés.',
   },
   5.5: {
     nom: 'Taux réduit',
     description:
-      "S'applique aux produits alimentaires, aux abonnements gaz et électricité, aux livres, aux équipements pour personnes handicapées, et aux travaux d'amélioration énergétique du logement.",
+      "S'applique aux produits alimentaires, aux livres, aux spectacles vivants, aux équipements pour personnes handicapées, et aux travaux d'amélioration énergétique du logement. Les abonnements d'électricité et de gaz sont taxés à 20 % depuis le 1er août 2025.",
   },
   2.1: {
     nom: 'Taux particulier',
     description:
-      'Réservé aux médicaments remboursables par la Sécurité sociale et à la presse. C\'est le taux de TVA le plus bas en France.',
+      'Concerne surtout les médicaments remboursables par la Sécurité sociale, la presse et les 140 premières représentations de certains spectacles. C\'est le taux de TVA le plus bas en France métropolitaine.',
   },
 };
 
@@ -60,7 +60,7 @@ export const SALAIRE_MONTANTS = [
 
 export const SALAIRE_STATUTS: { statut: 'non-cadre' | 'cadre'; slug: string; label: string; charges: number }[] = [
   { statut: 'non-cadre', slug: 'non-cadre', label: 'non-cadre', charges: 0.22 },
-  { statut: 'cadre', slug: 'cadre', label: 'cadre', charges: 0.25 },
+  { statut: 'cadre', slug: 'cadre', label: 'cadre', charges: 0.222 },
 ];
 
 export function parseSalaireParams(params: string): { montant: number; statut: 'non-cadre' | 'cadre' } | null {
@@ -83,7 +83,6 @@ export const PRET_DUREES = [10, 15, 20, 25, 30];
 export const PRET_TAUX_DEFAULT = 3.5;
 export const PRET_TAUX_COMPARAISON = [3, 3.5, 4, 4.5];
 
-export const SMIC_BRUT_MENSUEL = 1801.84; // 11,88 €/h x 151,67h (2026)
 
 export function parsePretParams(params: string): { montant: number; duree: number } | null {
   // Format: "{montant}-euros-{duree}-ans"

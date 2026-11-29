@@ -40,7 +40,7 @@ export default function ArticleRachatCredit() {
             "La règle des 3, IRA, frais de dossier, calcul du point mort et exemples chiffrés pour évaluer la pertinence d'un rachat de prêt.",
           url: "https://www.boncalcul.fr/blog/rachat-credit-immobilier-quand-rentable",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -202,9 +202,9 @@ export default function ArticleRachatCredit() {
           <h3>Cas 1 : emprunteur à 1,8% (emprunté en 2019) — la bonne surprise</h3>
           <p>
             Clément a emprunté 220 000 € en 2019 sur 20 ans à 1,80%. Il lui
-            reste 13 ans et <strong>158 000 € de capital</strong>. Les taux
+            reste 13 ans et <strong>environ 152 000 € de capital</strong>. Les taux
             actuels sont à 3,35%. Sa mensualité actuelle (sans assurance) est
-            de 1 098 €.
+            de 1 092 €.
           </p>
           <p>
             Dans ce cas, le rachat ne fait aucun sens : le nouveau taux est
@@ -218,7 +218,7 @@ export default function ArticleRachatCredit() {
           <p>
             Léa a emprunté 200 000 € en 2023 sur 25 ans à 3,85%. Il lui reste
             22 ans et <strong>185 000 €</strong>. Sa mensualité actuelle est
-            de 1 043 €. Une banque concurrente lui propose 3,20% sur 22 ans.
+            de 1 039 €. Une banque concurrente lui propose 3,20% sur 22 ans.
           </p>
 
           <div className="not-prose overflow-x-auto my-6">
@@ -236,15 +236,15 @@ export default function ArticleRachatCredit() {
               <tbody>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">Nouvelle mensualité (3,20%/22 ans)</td>
-                  <td className="border border-gray-200 px-4 py-2">974 €</td>
+                  <td className="border border-gray-200 px-4 py-2">977 €</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2">Économie mensuelle</td>
-                  <td className="border border-gray-200 px-4 py-2 text-green-600 font-semibold">69 €/mois</td>
+                  <td className="border border-gray-200 px-4 py-2 text-green-600 font-semibold">62 €/mois</td>
                 </tr>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">IRA (6 mois d'intérêts à 3,85%)</td>
-                  <td className="border border-gray-200 px-4 py-2">3 557 €</td>
+                  <td className="border border-gray-200 px-4 py-2">3 561 €</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2">Frais de dossier + garantie</td>
@@ -252,18 +252,18 @@ export default function ArticleRachatCredit() {
                 </tr>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2 font-semibold">Total frais</td>
-                  <td className="border border-gray-200 px-4 py-2 font-bold">6 357 €</td>
+                  <td className="border border-gray-200 px-4 py-2 font-bold">6 361 €</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2 font-semibold">Point mort</td>
-                  <td className="border border-gray-200 px-4 py-2 font-bold text-blue-600">6 357 ÷ 69 = 92 mois (~7,7 ans)</td>
+                  <td className="border border-gray-200 px-4 py-2 font-bold text-blue-600">6 361 ÷ 62 ≈ 103 mois (~8,6 ans)</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <p>
-            Si Léa compte rester dans son logement plus de 8 ans, le rachat est
+            Si Léa compte rester dans son logement plus de 9 ans, le rachat est
             rentable sur le long terme. Sur 22 ans, l'économie totale
             représente environ <strong>10 000 €</strong> net de frais.
             Mais si elle envisage de revendre dans 5 ans, l'opération est

@@ -5,13 +5,14 @@ import ShareResult from "@/components/ShareResult";
 
 type ModeGarde = "classique" | "alternee" | "reduite";
 
-const BAREME: Record<ModeGarde, Record<number, number>> = {
+export const BAREME: Record<ModeGarde, Record<number, number>> = {
   classique: { 1: 13.5, 2: 11.5, 3: 10, 4: 8.8, 5: 8, 6: 7.2 },
   alternee: { 1: 9, 2: 7.8, 3: 6.7, 4: 5.9, 5: 5.3, 6: 4.8 },
-  reduite: { 1: 18, 2: 15.5, 3: 13.3, 4: 11.7, 5: 10.6, 6: 9.6 },
+  reduite: { 1: 18, 2: 15.5, 3: 13.3, 4: 11.7, 5: 10.6, 6: 9.5 },
 };
 
-const MINIMUM_VITAL = 636;
+// Minimum vital = montant forfaitaire du RSA pour une personne seule (651,69 € depuis le 1er avril 2026)
+export const MINIMUM_VITAL = 651.69;
 
 function formatMontant(n: number): string {
   return n.toLocaleString("fr-FR", {

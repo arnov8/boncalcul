@@ -34,7 +34,7 @@ export default function EssenceDieselElectriqueArticle() {
           description: "Le comparatif chiffré complet des 3 motorisations sur 150 000 km de vie d'un véhicule en 2026.",
           url: "https://www.boncalcul.fr/blog/voiture-essence-diesel-electrique-2026",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -114,10 +114,14 @@ export default function EssenceDieselElectriqueArticle() {
 
           <h2>Bonus écologique et aides à l&apos;achat en 2026</h2>
           <p>
-            En 2026, le bonus écologique pour un véhicule électrique neuf atteint <strong>4 000 €</strong>
-            pour un ménage standard, et jusqu&apos;à <strong>7 000 €</strong> sous conditions de revenus
-            modestes (+ super-bonus). Le leasing social à 100 €/mois pour les ménages éligibles peut
-            également fortement changer l&apos;équation. Ces aides réduisent directement le coût
+            Depuis le 1er juillet 2025, le bonus écologique est remplacé par la prime
+            <strong>« coup de pouce véhicules particuliers électriques »</strong>, financée par les certificats
+            d&apos;économies d&apos;énergie : son montant dépend de l&apos;offre du fournisseur signataire et des
+            revenus du ménage, avec une bonification si le véhicule et sa batterie sont produits en Europe
+            (voiture neuve de 47 000 € TTC maximum, moins de 2 400 kg, score environnemental d&apos;au moins 60).
+            Le leasing social, renouvelé depuis le 16 juillet 2026 (loyer de 200 €/mois maximum, revenu fiscal
+            de référence par part jusqu&apos;à 16 880 €), peut également fortement changer l&apos;équation ; il
+            n&apos;est pas cumulable avec la prime. Ces aides réduisent directement le coût
             d&apos;acquisition — et donc la dépréciation effective supportée par l&apos;acheteur.
           </p>
 
@@ -132,8 +136,8 @@ export default function EssenceDieselElectriqueArticle() {
           <h2>Comparatif complet sur 150 000 km de vie du véhicule</h2>
           <p>
             Hypothèses : véhicule de segment C (compacte familiale), 15 000 km/an, 10 ans de vie.
-            Prix d&apos;achat neufs : essence 28 000 €, diesel 30 000 €, électrique 36 000 € (après bonus 4 000 €
-            = 32 000 € net). Valeur résiduelle à 10 ans estimée : 4 500 € / 5 000 € / 8 000 €.
+            Prix d&apos;achat neufs : essence 28 000 €, diesel 30 000 €, électrique 36 000 € (après une prime
+            « coup de pouce » supposée de 4 000 € = 32 000 € net). Valeur résiduelle à 10 ans estimée : 4 500 € / 5 000 € / 8 000 €.
           </p>
 
           <div className="not-prose overflow-x-auto my-6">

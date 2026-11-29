@@ -38,12 +38,12 @@ const faqQuestions = [
   {
     question: "Quelle est la règle des 35% du HCSF ?",
     answer:
-      "Le Haut Conseil de Stabilité Financière (HCSF) impose depuis 2022 un taux d'endettement maximum de 35% des revenus nets pour l'octroi de crédits immobiliers, assurance emprunteur incluse. La durée maximale est de 25 ans (27 ans avec un différé pour le neuf ou la VEFA).",
+      "Le Haut Conseil de Stabilité Financière (HCSF) impose depuis 2022 un taux d'endettement maximum de 35% des revenus nets pour l'octroi de crédits immobiliers, assurance emprunteur incluse. La durée maximale est de 25 ans (27 ans avec un différé d'amortissement pour le neuf ou pour l'ancien avec des travaux représentant au moins 10 % du coût total).",
   },
   {
     question: "Suis-je éligible au Prêt à Taux Zéro (PTZ) ?",
     answer:
-      "Le PTZ est réservé aux primo-accédants sous conditions de ressources. Les plafonds dépendent de la zone géographique (A, B1, B2, C) et de la composition du foyer. Depuis 2024, le PTZ a été élargi. Utilisez notre simulateur PTZ pour vérifier votre éligibilité et estimer le montant.",
+      "Le PTZ est réservé aux primo-accédants sous conditions de ressources. Les plafonds dépendent de la zone géographique (A, B1, B2, C) et de la composition du foyer. Depuis le 1er avril 2025 et jusqu'au 31 décembre 2027, il finance tous les logements neufs (appartements et maisons) sur tout le territoire, ainsi que l'ancien avec travaux en zones B2 et C. Utilisez notre simulateur PTZ pour vérifier votre éligibilité et estimer le montant.",
   },
   {
     question: "Comment calculer la rentabilité d'un investissement locatif ?",

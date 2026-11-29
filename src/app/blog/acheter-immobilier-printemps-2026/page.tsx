@@ -43,6 +43,7 @@ export default function ArticleAcheterImmobilier2026() {
             "Guide complet pour acheter un bien immobilier au printemps 2026. Taux actuels, frais de notaire, capacité d'emprunt, aides disponibles et simulateurs gratuits.",
           url: "https://www.boncalcul.fr/blog/acheter-immobilier-printemps-2026",
           datePublished: "2026-03-31",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -343,9 +344,10 @@ export default function ArticleAcheterImmobilier2026() {
           </p>
           <ul>
             <li>
-              <strong>Droits de mutation (DMTO)</strong> : environ 5,80% du prix
-              de vente. C'est la part la plus importante, reversée au
-              département et à la commune. Ce sont des taxes, pas une
+              <strong>Droits de mutation (DMTO)</strong> : environ 6,32 % du prix
+              de vente dans les départements à 5 % (5,81 % là où le taux est
+              resté à 4,50 % et pour les primo-accédants). C'est la part la plus
+              importante, reversée au département, à la commune et à l'État. Ce sont des taxes, pas une
               rémunération du notaire.
             </li>
             <li>
@@ -383,18 +385,18 @@ export default function ArticleAcheterImmobilier2026() {
             <tbody>
               <tr>
                 <td><strong>200 000 euros</strong></td>
-                <td>15 400 euros</td>
-                <td>215 400 euros</td>
+                <td>16 400 euros</td>
+                <td>216 400 euros</td>
               </tr>
               <tr>
                 <td><strong>300 000 euros</strong></td>
-                <td>23 100 euros</td>
-                <td>323 100 euros</td>
+                <td>23 800 euros</td>
+                <td>323 800 euros</td>
               </tr>
               <tr>
                 <td><strong>400 000 euros</strong></td>
-                <td>30 800 euros</td>
-                <td>430 800 euros</td>
+                <td>31 200 euros</td>
+                <td>431 200 euros</td>
               </tr>
             </tbody>
           </table>
@@ -464,14 +466,17 @@ export default function ArticleAcheterImmobilier2026() {
 
           <h3>Le Prêt à Taux Zéro (PTZ) élargi</h3>
           <p>
-            Le PTZ a été considérablement élargi en 2025-2026. Il est désormais
+            Le PTZ a été considérablement élargi depuis le 1er avril 2025, et ce
+            jusqu'au 31 décembre 2027. Il est désormais
             accessible sur{" "}
             <strong>l'ensemble du territoire pour le neuf</strong> (plus
             uniquement les zones tendues) et a été ouvert aux maisons
             individuelles neuves. Pour l'ancien avec travaux, il reste
-            disponible en zones B2 et C. Le montant maximum du PTZ peut
-            atteindre <strong>jusqu'à 100 000 euros</strong> selon la zone
-            géographique, les revenus du ménage et la composition familiale.
+            disponible en zones B2 et C. Le PTZ peut financer jusqu'à 50 % du
+            coût de l'opération, soit <strong>jusqu'à 180 000 euros</strong> (en
+            zone A, pour un foyer de 5 personnes ou plus aux revenus les plus
+            modestes), selon la zone géographique, les revenus du ménage et la
+            composition familiale.
             C'est un levier majeur pour les primo-accédants car il permet de
             financer une partie de l'achat sans payer d'intérêts.
           </p>
@@ -504,10 +509,12 @@ export default function ArticleAcheterImmobilier2026() {
               Bon à savoir : cumul des aides
             </p>
             <p className="text-blue-700 text-sm">
-              Un primo-accédant peut cumuler le PTZ (jusqu'à 100 000 euros à
-              0%), le prêt Action Logement (jusqu'à 30 000 euros à 1%) et un
-              prêt bancaire classique. Pour un achat de 250 000 euros, il est
-              ainsi possible de n'emprunter que 120 000 euros au taux du marché,
+              Un primo-accédant peut cumuler le PTZ (jusqu'à 50 % du coût de
+              l'opération à 0%), le prêt Action Logement (jusqu'à 30 000 euros à
+              1%) et un prêt bancaire classique. Pour un appartement neuf de
+              250 000 euros en zone A, un foyer de 3 personnes en tranche 1
+              (revenus jusqu'à 45 000 euros) peut obtenir 125 000 euros de PTZ :
+              il ne lui reste alors que 95 000 euros à emprunter au taux du marché,
               réduisant considérablement le coût total du crédit et les
               mensualités.
             </p>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd, articleJsonLd } from "@/lib/jsonld";
+import { smicTextes } from "@/lib/smic";
 
 export const metadata: Metadata = {
   title: "SMIC 2026 : montant horaire, mensuel et annuel (brut et net)",
@@ -26,7 +27,12 @@ export const metadata: Metadata = {
   },
 };
 
+// Montants du SMIC tirés de lib/smic.ts (en vigueur à la date de rendu)
+export const revalidate = 86400;
+
 export default function SmicArticle() {
+  const t = smicTextes();
+  const h = (n: number) => n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return (
     <>
       <JsonLd
@@ -35,7 +41,7 @@ export default function SmicArticle() {
           description: "Le SMIC 2026 en détail avec tous les montants brut et net.",
           url: "https://www.boncalcul.fr/blog/smic-2026-montant-horaire-mensuel",
           datePublished: "2026-04-06",
-          dateModified: "2026-04-06",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -53,8 +59,9 @@ export default function SmicArticle() {
             SMIC 2026 : montant horaire, mensuel et annuel
           </h1>
           <p className="lead">
-            Le SMIC (Salaire Minimum Interprofessionnel de Croissance) est revalorisé chaque année au 1er janvier.
-            Voici les montants en vigueur en 2026, en brut et en net.
+            Le SMIC (Salaire Minimum Interprofessionnel de Croissance) est revalorisé chaque année au 1er janvier,
+            et en cours d&apos;année quand l&apos;inflation atteint 2 % : en 2026, il a été relevé au 1er juin puis au
+            1er décembre. Voici les montants en vigueur en 2026, en brut et en net.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-04-06">6 avril 2026</time>
@@ -75,17 +82,18 @@ export default function SmicArticle() {
                 </tr>
               </thead>
               <tbody>
-                <tr><td className="border border-gray-200 px-4 py-2 font-medium">Horaire</td><td className="border border-gray-200 px-4 py-2 text-center">11,88 €</td><td className="border border-gray-200 px-4 py-2 text-center">9,27 €</td></tr>
-                <tr className="bg-gray-50"><td className="border border-gray-200 px-4 py-2 font-medium">Mensuel (35h)</td><td className="border border-gray-200 px-4 py-2 text-center">1 802,67 €</td><td className="border border-gray-200 px-4 py-2 text-center">1 406,08 €</td></tr>
-                <tr><td className="border border-gray-200 px-4 py-2 font-medium">Annuel</td><td className="border border-gray-200 px-4 py-2 text-center">21 632,04 €</td><td className="border border-gray-200 px-4 py-2 text-center">16 872,96 €</td></tr>
+                <tr><td className="border border-gray-200 px-4 py-2 font-medium">Horaire</td><td className="border border-gray-200 px-4 py-2 text-center">{t.horaire}</td><td className="border border-gray-200 px-4 py-2 text-center">{t.horaireNet}</td></tr>
+                <tr className="bg-gray-50"><td className="border border-gray-200 px-4 py-2 font-medium">Mensuel (35h)</td><td className="border border-gray-200 px-4 py-2 text-center">{t.mensuel}</td><td className="border border-gray-200 px-4 py-2 text-center">{t.mensuelNet}</td></tr>
+                <tr><td className="border border-gray-200 px-4 py-2 font-medium">Annuel</td><td className="border border-gray-200 px-4 py-2 text-center">{t.annuel}</td><td className="border border-gray-200 px-4 py-2 text-center">{t.annuelNet}</td></tr>
               </tbody>
             </table>
           </div>
 
           <p className="text-sm text-gray-500 italic">
-            Base : 151,67 heures/mois (35h × 52 semaines / 12 mois). Net approximatif après cotisations salariales (~22 %).
+            Montants en vigueur {t.depuis}. {t.avant}{t.apres ? ` ${t.apres}` : ""} Revalorisation du 1er décembre 2026 : décret n° 2026-1082 du 25 novembre 2026. Base : 151,67 heures/mois (35h × 52 semaines / 12 mois). Net indicatif
+            publié par service-public.fr, avant mutuelle et prélèvement à la source.
             Source :{" "}
-            <a href="https://www.service-public.fr/particuliers/vosdroits/F2300" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+            <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2300" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
               Service-public.fr
             </a>
           </p>
@@ -104,9 +112,9 @@ export default function SmicArticle() {
 
           <h2>SMIC à temps partiel : exemples</h2>
           <ul>
-            <li><strong>24h/semaine</strong> : 11,88 × (24 × 52 / 12) = 11,88 × 104 = <strong>1 235,52 € brut</strong></li>
-            <li><strong>28h/semaine</strong> : 11,88 × (28 × 52 / 12) = 11,88 × 121,33 = <strong>1 441,44 € brut</strong></li>
-            <li><strong>20h/semaine</strong> : 11,88 × (20 × 52 / 12) = 11,88 × 86,67 = <strong>1 029,64 € brut</strong></li>
+            <li><strong>24h/semaine</strong> : {h(t.s.horaire)} × (24 × 52 / 12) = {h(t.s.horaire)} × 104 = <strong>{h(t.s.horaire * 24 * 52 / 12)} € brut</strong></li>
+            <li><strong>28h/semaine</strong> : {h(t.s.horaire)} × (28 × 52 / 12) = {h(t.s.horaire)} × 121,33 = <strong>{h(t.s.horaire * 28 * 52 / 12)} € brut</strong></li>
+            <li><strong>20h/semaine</strong> : {h(t.s.horaire)} × (20 × 52 / 12) = {h(t.s.horaire)} × 86,67 = <strong>{h(t.s.horaire * 20 * 52 / 12)} € brut</strong></li>
           </ul>
 
           <h2>Cas particuliers</h2>
@@ -118,13 +126,13 @@ export default function SmicArticle() {
               <strong>Mineurs</strong> : abattement de 20 % (avant 17 ans) ou 10 % (17-18 ans) sur le SMIC.
             </li>
             <li>
-              <strong>Outre-mer</strong> : le SMIC est identique à celui de la métropole.
+              <strong>Outre-mer</strong> : le SMIC est identique à celui de la métropole, sauf à Mayotte ({t.mayotte} de l&apos;heure {t.depuis}).
             </li>
           </ul>
 
           <h2>Erreurs fréquentes</h2>
           <ul>
-            <li><strong>Confondre brut et net</strong> : le SMIC affiché dans les médias est toujours en brut. Le net est environ 22 % inférieur.</li>
+            <li><strong>Confondre brut et net</strong> : le SMIC affiché dans les médias est toujours en brut. Le net est environ 21 % inférieur (avant mutuelle).</li>
             <li><strong>Oublier que le SMIC est un minimum</strong> : votre convention collective peut prévoir un salaire minimum conventionnel supérieur au SMIC.</li>
           </ul>
 

@@ -34,7 +34,7 @@ export default function DateAccouchementArticle() {
           description: "Comment calculer sa date d'accouchement, pourquoi 95 % des bébés ne naissent pas à la date prévue, et les jalons clés de la grossesse.",
           url: "https://www.boncalcul.fr/blog/date-accouchement-calcul-suivi-grossesse",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -79,7 +79,8 @@ export default function DateAccouchementArticle() {
           </p>
           <p>
             Cette règle suppose un cycle de 28 jours avec ovulation au 14e jour. Si votre cycle est plus
-            long ou plus court, la date est à ajuster en conséquence.
+            long ou plus court, la date est à ajuster en conséquence. En France, les professionnels retiennent
+            par convention un terme à 41 SA, soit 7 jours plus tard (le 15 octobre 2026 dans cet exemple).
           </p>
 
           <h2>Calcul à partir de la date de conception</h2>
@@ -137,7 +138,7 @@ export default function DateAccouchementArticle() {
                 <tr>
                   <td className="border border-gray-200 px-4 py-2 font-medium">SA 6 – 8</td>
                   <td className="border border-gray-200 px-4 py-2">1re consultation médicale</td>
-                  <td className="border border-gray-200 px-4 py-2">Déclarer la grossesse à la Sécu et la CAF (avant 14 SA)</td>
+                  <td className="border border-gray-200 px-4 py-2">Déclarer la grossesse à la Sécu et la CAF (avant la fin du 3e mois de grossesse)</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2 font-medium">SA 11 – 13+6</td>
@@ -188,7 +189,7 @@ export default function DateAccouchementArticle() {
             Pour une grossesse simple (premier ou deuxième enfant), le congé maternité se décompose en :
           </p>
           <ul>
-            <li><strong>6 semaines avant la DPA</strong> (congé prénatal) — début à 34 SA</li>
+            <li><strong>6 semaines avant la DPA</strong> (congé prénatal) — début vers 35 SA, la DPA étant fixée à 41 SA en France</li>
             <li><strong>10 semaines après l&apos;accouchement</strong> (congé postnatal)</li>
           </ul>
           <p>

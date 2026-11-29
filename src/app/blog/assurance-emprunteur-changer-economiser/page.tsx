@@ -34,7 +34,7 @@ export default function AssuranceEmprunteurArticle() {
           description: "Loi Lemoine 2022 : résiliez à tout moment votre assurance emprunteur et économisez potentiellement des milliers d'euros sur votre crédit immobilier.",
           url: "https://www.boncalcul.fr/blog/assurance-emprunteur-changer-economiser",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -75,8 +75,8 @@ export default function AssuranceEmprunteurArticle() {
             <li><strong>Résiliation à tout moment</strong>, sans frais, sans pénalité</li>
             <li><strong>Aucune condition de délai</strong> : même le lendemain de la souscription</li>
             <li>
-              <strong>Suppression du questionnaire médical</strong> pour les prêts inférieurs à 200 000 €
-              remboursés avant les 60 ans de l&apos;emprunteur
+              <strong>Suppression du questionnaire médical</strong> lorsque la part assurée ne dépasse pas
+              200 000 € par emprunteur et que le prêt est remboursé avant ses 60 ans
             </li>
           </ul>
           <p>

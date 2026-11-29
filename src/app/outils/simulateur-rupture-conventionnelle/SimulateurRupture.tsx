@@ -2,6 +2,13 @@
 
 import { useState, useMemo } from "react";
 
+// Paramètres en vigueur (Unédic, Urssaf)
+const PARTIE_FIXE_ARE = 13.18; // €/jour depuis le 1er juillet 2025
+const ALLOCATION_MINIMALE_ARE = 32.13; // €/jour
+const DIVISEUR_DIFFERE_SPECIFIQUE = 111.8; // valeur 2026
+const PASS_ANNUEL = 48060; // plafond annuel de la Sécurité sociale 2026
+const TAUX_CONTRIBUTION_PATRONALE = 0.4; // 40 % pour les ruptures prenant effet en 2026
+
 function formatEuro(n: number): string {
   return n.toLocaleString("fr-FR", {
     minimumFractionDigits: 2,
@@ -49,29 +56,38 @@ export default function SimulateurRupture() {
     // SJR = salaire brut mensuel x 12 / 365
     const sjr = (salaire * 12) / 365;
 
-    // ARE journaliere = max(40.4% x SJR + 12.95, 57% x SJR)
-    const areFormule1 = 0.404 * sjr + 12.95;
+    // ARE journalière = le plus favorable entre 40,4 % x SJR + partie fixe,
+    // 57 % x SJR et l'allocation minimale, dans la limite de 75 % du SJR
+    const areFormule1 = 0.404 * sjr + PARTIE_FIXE_ARE;
     const areFormule2 = 0.57 * sjr;
-    const areJournaliere = Math.max(areFormule1, areFormule2);
+    const areJournaliere = Math.max(areFormule1, areFormule2, ALLOCATION_MINIMALE_ARE);
 
-    // Plafonnement a 75% du SJR
+    // Plafonnement à 75 % du SJR
     const areJournalierePlafonnee = Math.min(areJournaliere, 0.75 * sjr);
 
     // ARE mensuelle
     const areMensuelle = areJournalierePlafonnee * 30;
 
-    // Duree ARE : min(anciennete en mois, 24 mois) pour <53 ans
+    // Durée ARE (moins de 55 ans) : jours de la période de référence (24 mois max) x 0,75,
+    // au minimum 182 jours et, après une rupture conventionnelle dont le contrat
+    // prend fin depuis le 1er septembre 2026, au maximum 456 jours (15 mois)
     const ancienneteMois = anneesVal * 12 + moisVal;
-    const dureeAREMois = Math.min(ancienneteMois, 24);
+    const dureeAREJours = Math.min(
+      Math.max(Math.min(ancienneteMois, 24) * 30.42 * 0.75, 182),
+      456
+    );
+    const dureeAREMois = Math.round((dureeAREJours / 30.42) * 10) / 10;
 
-    // Forfait social employeur : 20%
-    const forfaitSocial = indemniteRetenue * 0.2;
+    // Contribution patronale spécifique de 40 % sur la part de l'indemnité exonérée
+    // de cotisations sociales (exonération dans la limite de 2 PASS)
+    const forfaitSocial =
+      Math.min(indemniteRetenue, 2 * PASS_ANNUEL) * TAUX_CONTRIBUTION_PATRONALE;
 
-    // Delai de carence
-    // 7 jours incompressibles + differe specifique
+    // Délai de carence
+    // 7 jours d'attente + différé spécifique (indemnités supra-légales ÷ 111,8, 150 jours max)
     const differeSpecifique = Math.min(
       Math.max(
-        Math.floor((indemniteRetenue - indemniteLegale) / sjr),
+        Math.floor((indemniteRetenue - indemniteLegale) / DIVISEUR_DIFFERE_SPECIFIQUE),
         0
       ),
       150
@@ -240,7 +256,7 @@ export default function SimulateurRupture() {
                 {formatEuro(result.areMensuelle)}&nbsp;&euro;
               </p>
               <p className="text-sm text-green-500 mt-1">
-                Pendant {result.dureeAREMois} mois maximum (moins de 53 ans)
+                Pendant {result.dureeAREMois.toLocaleString("fr-FR")} mois maximum (moins de 55 ans)
               </p>
             </div>
 
@@ -364,17 +380,17 @@ export default function SimulateurRupture() {
                     Durée estimée des droits ARE
                   </span>
                   <span className="font-medium text-gray-800">
-                    {result.dureeAREMois} mois (moins de 53 ans)
+                    {result.dureeAREMois.toLocaleString("fr-FR")} mois (moins de 55 ans)
                   </span>
                 </div>
                 <div className="flex justify-between flex-wrap gap-1">
                   <span className="text-gray-600">
-                    Délai de carence estime
+                    Délai de carence estimé
                   </span>
                   <span className="font-medium text-gray-800">
-                    {result.delaiCarenceJours} jours (7 j. incompressibles
+                    {result.delaiCarenceJours} jours (7 j. d&apos;attente
                     {result.differeSpecifique > 0
-                      ? ` + ${result.differeSpecifique} j. diffère spécifique`
+                      ? ` + ${result.differeSpecifique} j. de différé spécifique`
                       : ""}
                     )
                   </span>
@@ -390,7 +406,7 @@ export default function SimulateurRupture() {
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between flex-wrap gap-1">
                   <span className="text-gray-600">
-                    Forfait social employeur (20 %)
+                    Contribution patronale spécifique (40 %)
                   </span>
                   <span className="font-medium text-gray-800">
                     {formatEuro(result.forfaitSocial)} &euro;
@@ -423,7 +439,7 @@ export default function SimulateurRupture() {
         )}
 
         <p className="text-xs text-gray-400 mt-4 text-center">
-          Calcul realise dans votre navigateur. Aucune donnée transmise. Estimation
+          Calcul réalisé dans votre navigateur. Aucune donnée transmise. Estimation
           basée sur la réglementation en vigueur en 2026.
         </p>
       </div>

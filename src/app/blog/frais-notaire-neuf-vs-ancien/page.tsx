@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.boncalcul.fr/blog/frais-notaire-neuf-vs-ancien" },
   openGraph: {
     title: "Frais de notaire : neuf vs ancien — ce qui change vraiment",
-    description: "Pourquoi les frais de notaire sont 3 fois moins élevés dans le neuf ? Décomposition poste par poste et astuce des meubles pour réduire la facture dans l&apos;ancien.",
+    description: "Pourquoi les frais de notaire sont 3 fois moins élevés dans le neuf ? Décomposition poste par poste et astuce des meubles pour réduire la facture dans l'ancien.",
     url: "https://www.boncalcul.fr/blog/frais-notaire-neuf-vs-ancien",
     type: "article",
     locale: "fr_FR",
@@ -36,7 +36,7 @@ export default function ArticleFraisNotaireNeufAncien() {
             "2-3% dans le neuf contre 7-8% dans l'ancien : décomposition des frais de notaire et astuce des meubles déductibles.",
           url: "https://www.boncalcul.fr/blog/frais-notaire-neuf-vs-ancien",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
       <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
@@ -85,9 +85,9 @@ export default function ArticleFraisNotaireNeufAncien() {
               <tbody>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2 font-medium">Droits de mutation (DMTO)</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center font-bold text-red-700">~5,80%</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center font-bold text-red-700">~6,32%</td>
                   <td className="border border-gray-200 px-4 py-2 text-center font-bold text-green-700">0,715%</td>
-                  <td className="border border-gray-200 px-4 py-2">Taxe reversée au département et à la commune</td>
+                  <td className="border border-gray-200 px-4 py-2">Taxe reversée au département et à la commune (5,81 % pour un primo-accédant)</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2 font-medium">Émoluments du notaire</td>
@@ -114,7 +114,7 @@ export default function ArticleFraisNotaireNeufAncien() {
           <p>
             La conclusion est limpide : <strong>la quasi-totalité de l&apos;écart entre neuf et ancien
             vient des droits de mutation</strong>. Dans le neuf, la TVA (20%) a déjà été payée sur
-            le prix de vente, donc l&apos;État ne perçoit pas une seconde fois les DMTO à 5,80%.
+            le prix de vente, donc l&apos;État ne perçoit pas une seconde fois les DMTO à 6,32%.
             Le notaire, lui, est payé de la même façon dans les deux cas.
           </p>
 
@@ -157,12 +157,12 @@ export default function ArticleFraisNotaireNeufAncien() {
             Concrètement : vous achetez un appartement 280 000 € avec une cuisine équipée estimée à
             15 000 €. Si vous mentionnez dans l&apos;acte que 15 000 € correspondent aux meubles, les droits
             de mutation s&apos;appliquent sur <strong>265 000 €</strong> au lieu de 280 000 €.
-            À 5,80% de DMTO, c&apos;est <strong>870 € d&apos;économie</strong>.
+            À 6,32% de DMTO (taux départemental de 5 %), c&apos;est <strong>948 € d&apos;économie</strong>.
           </p>
           <p>
             Pour les biens plus importants avec cuisine, appareils électroménagers, mobilier fixe et
             parquet flottant, il n&apos;est pas rare de déduire 20 000 à 30 000 €, soit
-            <strong> 1 160 € à 1 740 € de droits de mutation économisés</strong>.
+            <strong> 1 264 € à 1 896 € de droits de mutation économisés</strong>.
           </p>
 
           <div className="not-prose my-8 p-6 bg-amber-50 border border-amber-200 rounded-2xl">

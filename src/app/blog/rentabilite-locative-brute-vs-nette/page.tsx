@@ -40,7 +40,7 @@ export default function ArticleRentabiliteLocative() {
             "Formule brute vs nette vs nette-nette, charges, vacance locative et régimes fiscaux. Exemple T2 à 150 000 €.",
           url: "https://www.boncalcul.fr/blog/rentabilite-locative-brute-vs-nette",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -202,7 +202,7 @@ export default function ArticleRentabiliteLocative() {
               <tbody>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">Conditions</td>
-                  <td className="border border-gray-200 px-4 py-2">Revenus fonciers bruts &lt; 15 000 €/an</td>
+                  <td className="border border-gray-200 px-4 py-2">Revenus fonciers bruts ≤ 15 000 €/an</td>
                   <td className="border border-gray-200 px-4 py-2">Au choix, ou obligatoire si &gt; 15 000 €</td>
                 </tr>
                 <tr className="bg-gray-50">
@@ -243,7 +243,11 @@ export default function ArticleRentabiliteLocative() {
               Pour la location meublée, le régime LMNP (micro-BIC ou réel) est
               distinct et souvent plus favorable. Le régime réel LMNP permet
               d'amortir le bien et les travaux, ce qui peut rendre le revenu
-              locatif quasiment non imposable pendant 10-15 ans.
+              locatif quasiment non imposable pendant 10-15 ans. Mais depuis le
+              15 février 2025, les amortissements déduits sont réintégrés dans la
+              plus-value imposable à la revente (sauf résidences étudiantes,
+              seniors et établissements médicalisés), et les prélèvements
+              sociaux sur ces loyers sont de 18,6 % depuis les revenus de 2025.
             </p>
           </div>
 

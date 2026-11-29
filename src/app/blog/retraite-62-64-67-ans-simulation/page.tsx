@@ -36,7 +36,7 @@ export default function ArticleRetraiteSimulation() {
             "Réforme 2023, âge légal 64 ans, décote et surcote : simulez l'impact en euros de chaque scénario de départ à la retraite.",
           url: "https://www.boncalcul.fr/blog/retraite-62-64-67-ans-simulation",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
       <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
@@ -54,7 +54,8 @@ export default function ArticleRetraiteSimulation() {
           </h1>
           <p className="lead">
             Depuis la réforme de 2023, l&apos;âge légal de départ à la retraite est progressivement
-            décalé à 64 ans. Mais partir à 64 ans ne garantit pas une retraite à taux plein —
+            décalé à 64 ans (pour les personnes nées à partir de 1969 depuis la loi de financement
+            de la Sécurité sociale pour 2026). Mais partir à 64 ans ne garantit pas une retraite à taux plein —
             et attendre 67 ans change radicalement le montant de la pension. Voici comment
             simuler les trois scénarios avec des chiffres réels.
           </p>
@@ -73,13 +74,14 @@ export default function ArticleRetraiteSimulation() {
           <ul>
             <li>
               <strong>L&apos;âge légal de départ</strong> passe de 62 à 64 ans, à raison de 3 mois
-              supplémentaires par génération. Les personnes nées à partir de <strong>1968</strong>
-              doivent attendre 64 ans pour partir.
+              supplémentaires par génération. Les personnes nées à partir de <strong>1969</strong>
+              doivent attendre 64 ans pour partir : la LFSS 2026 a décalé le calendrier d&apos;un
+              trimestre pour les retraites prenant effet depuis le 1er septembre 2026.
             </li>
             <li>
               <strong>La durée de cotisation requise</strong> pour le taux plein passe à
-              <strong> 172 trimestres</strong> (43 ans) pour les générations nées à partir de 1965.
-              Les générations précédentes restent à 168 ou 170 trimestres selon l&apos;année de naissance.
+              <strong> 172 trimestres</strong> (43 ans) pour les générations nées à partir de 1966.
+              Les générations précédentes ont besoin de 167 à 171 trimestres selon leur date de naissance.
             </li>
           </ul>
 
@@ -95,31 +97,31 @@ export default function ArticleRetraiteSimulation() {
               </thead>
               <tbody>
                 <tr>
-                  <td className="border border-gray-200 px-4 py-2">1961</td>
+                  <td className="border border-gray-200 px-4 py-2">1961 (à partir de septembre)</td>
                   <td className="border border-gray-200 px-4 py-2 text-center">62 ans et 3 mois</td>
                   <td className="border border-gray-200 px-4 py-2 text-center">169 trimestres</td>
                   <td className="border border-gray-200 px-4 py-2 text-center">67 ans</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2">1963</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">63 ans</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">62 ans et 9 mois</td>
                   <td className="border border-gray-200 px-4 py-2 text-center">170 trimestres</td>
                   <td className="border border-gray-200 px-4 py-2 text-center">67 ans</td>
                 </tr>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">1964</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">63 ans et 3 mois</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">171 trimestres</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">62 ans et 9 mois</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">170 trimestres</td>
                   <td className="border border-gray-200 px-4 py-2 text-center">67 ans</td>
                 </tr>
                 <tr className="bg-gray-50">
-                  <td className="border border-gray-200 px-4 py-2">1965 – 1967</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">63 ans et 6 mois à 63 ans et 9 mois</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">172 trimestres</td>
+                  <td className="border border-gray-200 px-4 py-2">1965 – 1968</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">62 ans et 9 mois (janvier-mars 1965) à 63 ans et 9 mois (1968)</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">170 à 172 trimestres</td>
                   <td className="border border-gray-200 px-4 py-2 text-center">67 ans</td>
                 </tr>
                 <tr>
-                  <td className="border border-gray-200 px-4 py-2">1968 et après</td>
+                  <td className="border border-gray-200 px-4 py-2">1969 et après</td>
                   <td className="border border-gray-200 px-4 py-2 text-center font-bold">64 ans</td>
                   <td className="border border-gray-200 px-4 py-2 text-center font-bold">172 trimestres</td>
                   <td className="border border-gray-200 px-4 py-2 text-center">67 ans</td>
@@ -163,22 +165,22 @@ export default function ArticleRetraiteSimulation() {
 
           <h3>Cas 1 : Bernard, né en mars 1964</h3>
           <p>
-            Bernard doit attendre 63 ans et 3 mois (soit décembre 2027) pour partir légalement.
-            Il lui faut 171 trimestres pour le taux plein. Il a cotisé 168 trimestres à cet âge.
-            S&apos;il part en décembre 2027 : 3 trimestres manquants → décote de 3,75%.
-            Sa pension théorique à taux plein serait de 1 800 €, il touche <strong>1 732 €/mois</strong>.
-            Attendre jusqu&apos;à 67 ans lui rapporterait le taux plein automatique, soit 68 € de plus
-            par mois — mais au prix de 3 années et 9 mois de travail supplémentaires.
+            Bernard doit attendre 62 ans et 9 mois (soit décembre 2026) pour partir légalement.
+            Il lui faut 170 trimestres pour le taux plein. Il a cotisé 168 trimestres à cet âge.
+            S&apos;il part en décembre 2026 : 2 trimestres manquants → décote de 2,5%.
+            Sa pension théorique à taux plein serait de 1 800 €, il touche <strong>1 755 €/mois</strong>.
+            Travailler 6 mois de plus lui permettrait de valider les 2 trimestres manquants et
+            d&apos;obtenir le taux plein, soit 45 € de plus par mois.
           </p>
 
           <h3>Cas 2 : Sophie, née en 1968</h3>
           <p>
-            Sophie doit attendre ses 64 ans pile (génération 1968). Elle a commencé à travailler
-            à 22 ans après ses études, soit environ 168 trimestres à 64 ans. Il lui manque
-            4 trimestres pour le taux plein (172). Deux options : partir à 64 ans avec une décote
-            de 5% (soit 1 520 € si la pension théorique est 1 600 €) ou attendre 65 ans pour
-            valider 4 trimestres de plus et partir à taux plein. Différence : 80 €/mois,
-            soit 960 € par an.
+            Sophie doit attendre 63 ans et 9 mois (génération 1968). Elle a commencé à travailler
+            à 22 ans après ses études, soit environ 167 trimestres à cet âge. Il lui manque
+            5 trimestres pour le taux plein (172). Deux options : partir à 63 ans et 9 mois avec une
+            décote de 6,25% (soit 1 500 € si la pension théorique est 1 600 €) ou attendre 65 ans pour
+            valider 5 trimestres de plus et partir à taux plein. Différence : 100 €/mois,
+            soit 1 200 € par an.
           </p>
 
           <div className="not-prose overflow-x-auto my-6">
@@ -193,13 +195,13 @@ export default function ArticleRetraiteSimulation() {
               </thead>
               <tbody>
                 <tr>
-                  <td className="border border-gray-200 px-4 py-2">À l&apos;âge légal (4 trimestres manquants)</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">4</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center text-red-600">−5%</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center font-bold">1 520 €</td>
+                  <td className="border border-gray-200 px-4 py-2">À l&apos;âge légal (5 trimestres manquants)</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">5</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center text-red-600">−6,25%</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center font-bold">1 500 €</td>
                 </tr>
                 <tr className="bg-gray-50">
-                  <td className="border border-gray-200 px-4 py-2">1 an après (taux plein)</td>
+                  <td className="border border-gray-200 px-4 py-2">15 mois après, à 65 ans (taux plein)</td>
                   <td className="border border-gray-200 px-4 py-2 text-center">0</td>
                   <td className="border border-gray-200 px-4 py-2 text-center text-green-600">0%</td>
                   <td className="border border-gray-200 px-4 py-2 text-center font-bold">1 600 €</td>

@@ -5,7 +5,15 @@ import ShareResult from "@/components/ShareResult";
 
 type Statut = "non-cadre" | "cadre";
 
-const SMIC_MENSUEL_BRUT = 1801.80; // SMIC 2026
+// Paramètres 2026 (URSSAF, Agirc-Arrco)
+// SMIC mensuel brut au 1er janvier 2026 (12,02 €/h) : c'est la valeur retenue toute l'année 2026
+// pour la réduction générale dégressive unique (RGDU), dans la limite de 3 SMIC.
+const SMIC_MENSUEL_1ER_JANVIER_2026 = 1823.03;
+const PASS_MENSUEL = 4005; // plafond mensuel de la Sécurité sociale 2026
+// RGDU, entreprise de 50 salariés et plus : T min 0,0200, T delta 0,3821, P 1,75
+const RGDU_TMIN = 0.02;
+const RGDU_TDELTA = 0.3821;
+const RGDU_P = 1.75;
 
 function formatEuro(n: number): string {
   return n.toLocaleString("fr-FR", {
@@ -21,10 +29,96 @@ function formatPct(n: number): string {
   });
 }
 
+function formatTaux(n: number): string {
+  return n.toLocaleString("fr-FR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 3,
+  });
+}
+
 interface ChargeDetail {
   label: string;
   taux: number;
   montant: number;
+}
+
+/** Coût employeur 2026 (fonction pure, réutilisée par l'infographie). */
+export function calculerCoutSalarie(brut: number, statut: Statut) {
+    if (brut <= 0) return null;
+
+    const trancheA = Math.min(brut, PASS_MENSUEL); // tranche 1 (jusqu'au plafond)
+    const trancheB = Math.max(Math.min(brut, 8 * PASS_MENSUEL) - PASS_MENSUEL, 0); // tranche 2
+
+    const charges: ChargeDetail[] = [];
+    const add = (label: string, taux: number, base: number) =>
+      charges.push({ label, taux, montant: base * (taux / 100) });
+
+    // Taux de droit commun 2026 (les taux réduits maladie 7 % et allocations
+    // familiales 3,45 % ne concernent plus que certains employeurs depuis 2026)
+    add("Sécurité sociale maladie", 13, brut);
+    add("Vieillesse plafonnée", 8.55, trancheA);
+    add("Vieillesse déplafonnée", 2.11, brut);
+    add("Allocations familiales", 5.25, brut);
+    // Taux AT/MP : variable selon l'entreprise (notifié par la Carsat), hypothèse
+    add("Accidents du travail", 1.5, brut);
+    add("FNAL (50 salariés et plus)", 0.5, brut);
+    add("Chômage", 4.0, brut);
+    add("AGS (garantie des salaires)", 0.25, brut);
+    add("Retraite complémentaire Agirc-Arrco (T1)", 4.72, trancheA);
+    add("CEG (T1)", 1.29, trancheA);
+    if (trancheB > 0) {
+      add("Retraite complémentaire Agirc-Arrco (T2)", 12.95, trancheB);
+      add("CEG (T2)", 1.62, trancheB);
+      add("CET", 0.21, trancheA + trancheB);
+    }
+
+    // Cadre : prévoyance obligatoire (1,50 % sur la tranche 1) et Apec
+    const prevoyanceCadre = statut === "cadre" ? trancheA * 0.015 : 0;
+    if (statut === "cadre") {
+      add("Prévoyance cadre", 1.5, trancheA);
+      add("Apec", 0.036, Math.min(brut, 4 * PASS_MENSUEL));
+    }
+
+    // Mutuelle (forfait) et forfait social de 8 % sur les contributions patronales
+    // de mutuelle et de prévoyance (entreprises de 11 salariés et plus)
+    const MUTUELLE_EMPLOYEUR = 50;
+    charges.push({
+      label: "Mutuelle (part employeur)",
+      taux: 0,
+      montant: MUTUELLE_EMPLOYEUR,
+    });
+    charges.push({
+      label: "Forfait social sur mutuelle et prévoyance (8 %)",
+      taux: 0,
+      montant: (MUTUELLE_EMPLOYEUR + prevoyanceCadre) * 0.08,
+    });
+
+    add("Contribution solidarité autonomie (CSA)", 0.3, brut);
+    add("Contribution au dialogue social", 0.016, brut);
+    add("Formation professionnelle (11 salariés et plus)", 1.0, brut);
+    add("Taxe d\u2019apprentissage", 0.68, brut);
+    add("Effort de construction (PEEC, 50 salariés et plus)", 0.45, brut);
+
+    // Réduction générale dégressive unique (RGDU), salaires inférieurs à 3 SMIC
+    if (brut < 3 * SMIC_MENSUEL_1ER_JANVIER_2026) {
+      const coefficient = Math.min(
+        RGDU_TMIN +
+          RGDU_TDELTA *
+            Math.pow(0.5 * ((3 * SMIC_MENSUEL_1ER_JANVIER_2026) / brut - 1), RGDU_P),
+        RGDU_TMIN + RGDU_TDELTA,
+      );
+      charges.push({
+        label: "Réduction générale dégressive (RGDU)",
+        taux: -coefficient * 100,
+        montant: -coefficient * brut,
+      });
+    }
+
+    const totalCharges = charges.reduce((sum, c) => sum + c.montant, 0);
+    const coutTotal = brut + totalCharges;
+    const ratio = brut > 0 ? coutTotal / brut : 0;
+
+    return { brut, charges, totalCharges, coutTotal, ratio };
 }
 
 export default function CoutSalarie() {
@@ -34,127 +128,7 @@ export default function CoutSalarie() {
   const parseInput = (val: string) =>
     parseFloat(val.replace(/\s/g, "").replace(",", ".")) || 0;
 
-  const resultats = useMemo(() => {
-    const brut = parseInput(salaireBrut);
-    if (brut <= 0) return null;
-
-    const seuil25Smic = 2.5 * SMIC_MENSUEL_BRUT;
-    const seuil35Smic = 3.5 * SMIC_MENSUEL_BRUT;
-
-    const charges: ChargeDetail[] = [];
-
-    // Securite sociale maladie
-    const tauxMaladie = 7.0;
-    const montantMaladie = brut * (tauxMaladie / 100);
-    // Deduction forfaitaire si brut < 2.5 SMIC
-    const deductionMaladie = brut < seuil25Smic ? brut * (6.0 / 100) : 0;
-    charges.push({
-      label: "Sécurité sociale maladie",
-      taux: tauxMaladie,
-      montant: montantMaladie - deductionMaladie,
-    });
-
-    // Vieillesse plafonnee
-    charges.push({
-      label: "Vieillesse plafonnée",
-      taux: 8.55,
-      montant: brut * (8.55 / 100),
-    });
-
-    // Vieillesse deplafonnee
-    charges.push({
-      label: "Vieillesse déplafonnée",
-      taux: 2.02,
-      montant: brut * (2.02 / 100),
-    });
-
-    // Allocations familiales
-    const tauxAF = brut < seuil35Smic ? 3.45 : 5.25;
-    charges.push({
-      label: "Allocations familiales",
-      taux: tauxAF,
-      montant: brut * (tauxAF / 100),
-    });
-
-    // Accidents du travail
-    charges.push({
-      label: "Accidents du travail",
-      taux: 1.5,
-      montant: brut * (1.5 / 100),
-    });
-
-    // FNAL
-    charges.push({
-      label: "FNAL",
-      taux: 0.5,
-      montant: brut * (0.5 / 100),
-    });
-
-    // Chomage
-    charges.push({
-      label: "Chômage",
-      taux: 4.05,
-      montant: brut * (4.05 / 100),
-    });
-
-    // Retraite complementaire
-    const tauxRetraite = statut === "cadre" ? 12.95 : 7.87;
-    charges.push({
-      label: "Retraite complémentaire (T1)",
-      taux: tauxRetraite,
-      montant: brut * (tauxRetraite / 100),
-    });
-
-    // Prevoyance cadre
-    if (statut === "cadre") {
-      charges.push({
-        label: "Prévoyance cadre",
-        taux: 1.5,
-        montant: brut * (1.5 / 100),
-      });
-    }
-
-    // CEG
-    charges.push({
-      label: "CEG",
-      taux: 2.15,
-      montant: brut * (2.15 / 100),
-    });
-
-    // Mutuelle (forfait)
-    charges.push({
-      label: "Mutuelle (part employeur)",
-      taux: 0,
-      montant: 50,
-    });
-
-    // CSA
-    charges.push({
-      label: "Contribution solidarité autonomie (CSA)",
-      taux: 0.3,
-      montant: brut * (0.3 / 100),
-    });
-
-    // Formation
-    charges.push({
-      label: "Formation professionnelle",
-      taux: 1.0,
-      montant: brut * (1.0 / 100),
-    });
-
-    // Taxe apprentissage
-    charges.push({
-      label: "Taxe d\u2019apprentissage",
-      taux: 0.68,
-      montant: brut * (0.68 / 100),
-    });
-
-    const totalCharges = charges.reduce((sum, c) => sum + c.montant, 0);
-    const coutTotal = brut + totalCharges;
-    const ratio = brut > 0 ? coutTotal / brut : 0;
-
-    return { brut, charges, totalCharges, coutTotal, ratio };
-  }, [salaireBrut, statut]);
+  const resultats = useMemo(() => calculerCoutSalarie(parseInput(salaireBrut), statut), [salaireBrut, statut]);
 
   return (
     <div className="space-y-8">
@@ -309,7 +283,7 @@ export default function CoutSalarie() {
                         {c.label}
                       </td>
                       <td className="py-3 px-2 text-right text-gray-700">
-                        {c.taux > 0 ? `${formatPct(c.taux)} %` : "Forfait"}
+                        {c.taux !== 0 ? `${formatTaux(c.taux)} %` : "Forfait"}
                       </td>
                       <td className="py-3 px-2 text-right text-blue-600 font-semibold">
                         {formatEuro(c.montant)}&nbsp;&euro;

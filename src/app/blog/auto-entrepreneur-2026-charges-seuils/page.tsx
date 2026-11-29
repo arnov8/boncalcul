@@ -36,7 +36,7 @@ export default function AutoEntrepreneurArticle() {
           description: "Taux par activité, seuils CA, versement libératoire et ACRE expliqués.",
           url: "https://www.boncalcul.fr/blog/auto-entrepreneur-2026-charges-seuils",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
       <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
@@ -81,22 +81,22 @@ export default function AutoEntrepreneurArticle() {
               <tr>
                 <td className="border border-gray-200 px-4 py-2 font-medium">Vente de marchandises (BIC)</td>
                 <td className="border border-gray-200 px-4 py-2 text-center font-semibold text-green-700">12,3 %</td>
-                <td className="border border-gray-200 px-4 py-2 text-center">188 700 €</td>
+                <td className="border border-gray-200 px-4 py-2 text-center">203 100 €</td>
               </tr>
               <tr className="bg-gray-50">
                 <td className="border border-gray-200 px-4 py-2 font-medium">Prestations de services BIC (artisans, commerce)</td>
                 <td className="border border-gray-200 px-4 py-2 text-center font-semibold text-blue-700">21,2 %</td>
-                <td className="border border-gray-200 px-4 py-2 text-center">77 700 €</td>
+                <td className="border border-gray-200 px-4 py-2 text-center">83 600 €</td>
               </tr>
               <tr>
                 <td className="border border-gray-200 px-4 py-2 font-medium">Prestations de services BNC (professions libérales, freelances)</td>
-                <td className="border border-gray-200 px-4 py-2 text-center font-semibold text-orange-700">23,1 %</td>
-                <td className="border border-gray-200 px-4 py-2 text-center">77 700 €</td>
+                <td className="border border-gray-200 px-4 py-2 text-center font-semibold text-orange-700">25,6 %</td>
+                <td className="border border-gray-200 px-4 py-2 text-center">83 600 €</td>
               </tr>
               <tr className="bg-gray-50">
                 <td className="border border-gray-200 px-4 py-2 font-medium">Activités libérales réglementées (CIPAV)</td>
                 <td className="border border-gray-200 px-4 py-2 text-center font-semibold text-purple-700">23,2 %</td>
-                <td className="border border-gray-200 px-4 py-2 text-center">77 700 €</td>
+                <td className="border border-gray-200 px-4 py-2 text-center">83 600 €</td>
               </tr>
             </tbody>
           </table>
@@ -104,7 +104,7 @@ export default function AutoEntrepreneurArticle() {
 
         <div className="prose">
           <p className="text-sm text-gray-500 italic">
-            Taux 2026 en vigueur depuis le 1er janvier 2026. Sources : URSSAF, article L613-7 du Code de la Sécurité Sociale. Les plafonds sont révisés chaque année en fonction de l&apos;indice des prix.
+            Taux 2026 en vigueur depuis le 1er janvier 2026. Sources : URSSAF, articles L613-7 et D613-4 du Code de la Sécurité Sociale. Les seuils de chiffre d&apos;affaires sont révisés tous les 3 ans : 203 100 € et 83 600 € pour 2026, 2027 et 2028.
           </p>
 
           <h2>Seuils de chiffre d&apos;affaires : les dépasser coûte cher</h2>
@@ -112,7 +112,7 @@ export default function AutoEntrepreneurArticle() {
             Les seuils indiqués ci-dessus sont des seuils de <strong>tolérance sur deux ans</strong> (non des plafonds annuels stricts). Concrètement : si vous dépassez le seuil deux années consécutives, vous basculez au régime réel d&apos;imposition l&apos;année suivante. Un dépassement ponctuel sur une seule année ne fait pas perdre le régime — mais attention, les impôts suivent de près.
           </p>
           <p>
-            Ce qu&apos;on oublie souvent : il existe aussi des <strong>seuils de franchise en base de TVA</strong> (36 800 € pour les services, 91 900 € pour les ventes en 2026). En dessous, vous ne facturez pas la TVA. Au-dessus, vous devenez redevable et devez la reverser à l&apos;État — ce qui change radicalement votre modèle de prix.
+            Ce qu&apos;on oublie souvent : il existe aussi des <strong>seuils de franchise en base de TVA</strong> (37 500 € pour les services, 85 000 € pour les ventes en 2026). En dessous, vous ne facturez pas la TVA. Au-dessus, vous devenez redevable et devez la reverser à l&apos;État — ce qui change radicalement votre modèle de prix.
           </p>
 
           <h2>Le versement libératoire de l&apos;impôt</h2>
@@ -125,15 +125,15 @@ export default function AutoEntrepreneurArticle() {
             <li>Prestations de services BNC : <strong>2,2 %</strong> du CA</li>
           </ul>
           <p>
-            C&apos;est avantageux si votre taux marginal d&apos;imposition est élevé (tranche à 30 % ou plus). Pour quelqu&apos;un dans la tranche à 11 %, l&apos;IR classique est souvent moins cher — surtout si vous avez des charges déductibles dans votre foyer fiscal (enfants, déficits fonciers, etc.).
+            L&apos;option est réservée aux foyers dont le revenu fiscal de référence 2024 ne dépasse pas 29 315 € par part de quotient familial (option en 2026). Elle est surtout intéressante si le foyer serait imposé à 11 % sur ces revenus ; un foyer peu ou pas imposé a souvent intérêt à rester au barème classique — surtout s&apos;il a des charges déductibles (enfants, déficits fonciers, etc.).
           </p>
 
           <h2>L&apos;ACRE : une aide précieuse la première année</h2>
           <p>
-            L&apos;Aide à la Création et à la Reprise d&apos;Entreprise (ACRE) permet de bénéficier d&apos;une <strong>exonération partielle de cotisations sociales pendant 12 mois</strong> pour les créateurs de micro-entreprise remplissant certaines conditions (demandeur d&apos;emploi, bénéficiaire du RSA, jeune de moins de 26 ans, etc.).
+            L&apos;Aide à la Création et à la Reprise d&apos;Entreprise (ACRE) permet de bénéficier d&apos;une <strong>exonération partielle de cotisations sociales jusqu&apos;à la fin du 3e trimestre civil suivant le début d&apos;activité (12 mois au plus)</strong>. Depuis le 1er janvier 2026, elle est réservée à certains créateurs (demandeur d&apos;emploi, bénéficiaire du RSA ou de l&apos;ASS, jeune de 18 à 25 ans, etc.).
           </p>
           <p>
-            Avec l&apos;ACRE, les taux de cotisations sont réduits de <strong>50 %</strong> la première année. Pour un freelance BNC à 23,1 %, cela tombe à 11,55 % — un avantage significatif en phase de lancement. La demande s&apos;effectue via le formulaire ACRE auprès de l&apos;URSSAF dans les 45 jours suivant l&apos;immatriculation.
+            Avec l&apos;ACRE, les taux de cotisations sont réduits de <strong>25 %</strong> pour les activités créées depuis le 1er juillet 2026 (50 % auparavant). Pour un freelance BNC à 25,6 %, cela tombe à 19,2 % — un avantage encore appréciable en phase de lancement. La demande s&apos;effectue auprès de l&apos;URSSAF au plus tard 60 jours après la création.
           </p>
 
           <h2>Exemple de rentabilité : consultant freelance à 60 000 € de CA annuel</h2>
@@ -141,13 +141,13 @@ export default function AutoEntrepreneurArticle() {
             Pierre, consultant BNC, réalise 60 000 € de CA. Il est au versement libératoire, ACRE expirée :
           </p>
           <ul>
-            <li>Cotisations sociales : 60 000 × 23,1 % = <strong>13 860 €</strong></li>
+            <li>Cotisations sociales : 60 000 × 25,6 % = <strong>15 360 €</strong></li>
             <li>Versement libératoire IR : 60 000 × 2,2 % = <strong>1 320 €</strong></li>
             <li>Contribution à la formation professionnelle : 60 000 × 0,2 % = <strong>120 €</strong></li>
-            <li><strong>Revenu net disponible : 60 000 − 15 300 = 44 700 €</strong> soit <strong>3 725 €/mois</strong></li>
+            <li><strong>Revenu net disponible : 60 000 − 16 800 = 43 200 €</strong> soit <strong>3 600 €/mois</strong></li>
           </ul>
           <p>
-            Concrètement, il conserve environ <strong>74,5 % de son chiffre d&apos;affaires</strong>. C&apos;est nettement plus qu&apos;un salarié au même niveau de coût employeur — mais à condition de ne pas avoir de charges professionnelles (matériel, loyer, déplacements) car rien n&apos;est déductible en micro-entreprise.
+            Concrètement, il conserve environ <strong>72 % de son chiffre d&apos;affaires</strong>. C&apos;est nettement plus qu&apos;un salarié au même niveau de coût employeur — mais à condition de ne pas avoir de charges professionnelles (matériel, loyer, déplacements) car rien n&apos;est déductible en micro-entreprise.
           </p>
 
           <h2>Micro-entreprise vs portage salarial : quand changer ?</h2>

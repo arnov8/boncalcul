@@ -27,7 +27,7 @@ export default function BesoinsCaloriques() {
           description: "Combien de calories avez-vous vraiment besoin par jour ? Formules Harris-Benedict et Mifflin-St Jeor, facteurs d'activité, exemples concrets et les erreurs que presque tout le monde commet.",
           url: "https://www.boncalcul.fr/blog/besoins-caloriques-journaliers",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
       <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
@@ -121,13 +121,13 @@ export default function BesoinsCaloriques() {
 
           <h2>Deux exemples concrets</h2>
           <p>
-            <strong>Sophie, 30 ans, 1,65 m, 60 kg</strong>, graphiste (sédentaire). Son MB selon Mifflin : (10 × 60) + (6,25 × 165) − (5 × 30) − 161 = <strong>1 401 kcal/jour</strong>. Sa dépense totale : 1 401 × 1,2 = <strong>environ 1 680 kcal/jour</strong>.
+            <strong>Sophie, 30 ans, 1,65 m, 60 kg</strong>, graphiste (sédentaire). Son MB selon Mifflin : (10 × 60) + (6,25 × 165) − (5 × 30) − 161 = <strong>1 320 kcal/jour</strong>. Sa dépense totale : 1 320 × 1,2 = <strong>environ 1 584 kcal/jour</strong>.
           </p>
           <p>
-            <strong>Marc, 40 ans, 1,80 m, 80 kg</strong>, commercial qui fait du vélo 4 fois par semaine (modérément actif). Son MB : (10 × 80) + (6,25 × 180) − (5 × 40) + 5 = <strong>1 830 kcal/jour</strong>. Sa dépense totale : 1 830 × 1,55 = <strong>environ 2 836 kcal/jour</strong>.
+            <strong>Marc, 40 ans, 1,80 m, 80 kg</strong>, commercial qui fait du vélo 4 fois par semaine (modérément actif). Son MB : (10 × 80) + (6,25 × 180) − (5 × 40) + 5 = <strong>1 730 kcal/jour</strong>. Sa dépense totale : 1 730 × 1,55 = <strong>environ 2 682 kcal/jour</strong>.
           </p>
           <p>
-            Imposer 1 500 kcal à Marc serait un déficit de plus de 1 300 kcal par jour — brutal, non soutenable, et probablement contre-productif à terme.
+            Imposer 1 500 kcal à Marc serait un déficit de près de 1 200 kcal par jour — brutal, non soutenable, et probablement contre-productif à terme.
           </p>
 
           <h2>Les erreurs classiques qui faussent tout</h2>
@@ -138,7 +138,7 @@ export default function BesoinsCaloriques() {
             La deuxième est de <strong>surestimer les calories brûlées au sport</strong>. Une heure de marche rapide brûle environ 250 à 350 kcal — l'équivalent d'une barre de céréales. Le sport est essentiel pour la santé, mais compenser une mauvaise alimentation avec l'exercice est très difficile.
           </p>
           <p>
-            La troisième : <strong>croire que le même chiffre convient à tout le monde</strong>. Sophie a besoin de 1 680 kcal pour maintenir son poids. Proposer ce même chiffre à Marc serait lui demander de se mettre en déficit de plus de 1 000 kcal. Ce n'est pas du tout la même situation.
+            La troisième : <strong>croire que le même chiffre convient à tout le monde</strong>. Sophie a besoin d&apos;environ 1 584 kcal pour maintenir son poids. Proposer ce même chiffre à Marc serait lui demander de se mettre en déficit de plus de 1 000 kcal. Ce n'est pas du tout la même situation.
           </p>
 
           <h2>Ce que le calcul ne remplace pas</h2>

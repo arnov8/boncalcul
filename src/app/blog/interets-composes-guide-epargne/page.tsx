@@ -39,6 +39,7 @@ export default function ArticleInteretsComposes() {
             "Découvrez comment les intérêts composés peuvent transformer votre épargne. Guide complet avec formules, exemples concrets sur les placements français et simulateur gratuit.",
           url: "https://www.boncalcul.fr/blog/interets-composes-guide-epargne",
           datePublished: "2026-03-27",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -185,16 +186,17 @@ export default function ArticleInteretsComposes() {
             les principaux placements disponibles en France :
           </p>
 
-          <h3>Livret A (taux : 3%)</h3>
+          <h3>Livret A (taux : 1,7%)</h3>
           <p>
-            Le Livret A, placement prefere des Français, offre un taux de 3%
-            net d'impôts en 2026 (plafonné à 22 950 euros). Avec 200 euros
-            par mois :
+            Le Livret A, placement préféré des Français, offre un taux de 1,7%
+            net d'impôts depuis le 1er août 2026 (1,5% du 1er février au 31
+            juillet 2026), avec un plafond de 22 950 euros. Avec 200 euros
+            par mois, à taux constant :
           </p>
           <ul>
-            <li>Après <strong>10 ans</strong> : 27 908 euros (24 000 euros versés, 3 908 euros d'intérêts)</li>
-            <li>Après <strong>20 ans</strong> : 65 824 euros (48 000 euros versés, 17 824 euros d'intérêts)</li>
-            <li>Après <strong>30 ans</strong> : 116 547 euros (72 000 euros versés, 44 547 euros d'intérêts)</li>
+            <li>Après <strong>10 ans</strong> : 26 141 euros (24 000 euros versés, 2 141 euros d'intérêts)</li>
+            <li>Après <strong>20 ans</strong> : 57 121 euros (48 000 euros versés, 9 121 euros d'intérêts)</li>
+            <li>Après <strong>30 ans</strong> : 93 839 euros (72 000 euros versés, 21 839 euros d'intérêts)</li>
           </ul>
 
           <h3>Assurance-vie fonds euros (rendement : 2,5%)</h3>
@@ -321,13 +323,14 @@ export default function ArticleInteretsComposes() {
           <h3>4. Optimiser la fiscalité</h3>
           <p>
             La fiscalité impacte directement votre rendement net. En France,
-            le prélèvement forfaitaire unique (PFU) est de 30% sur les
-            gains. Mais certaines enveloppes sont plus avantageuses :
+            le prélèvement forfaitaire unique (PFU) est de 31,4% sur les
+            intérêts et dividendes depuis le 1er janvier 2026 (12,8% d'impôt
+            et 18,6% de prélèvements sociaux). Mais certaines enveloppes sont plus avantageuses :
           </p>
           <ul>
             <li>
               <strong>PEA</strong> : après 5 ans de détention, les gains ne
-              sont soumis qu'aux prélèvements sociaux (17,2% au lieu de 30%)
+              sont soumis qu'aux prélèvements sociaux (18,6% au lieu de 31,4%)
             </li>
             <li>
               <strong>Assurance-vie</strong> : après 8 ans, abattement annuel

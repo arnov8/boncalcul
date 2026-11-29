@@ -10,23 +10,37 @@ function formatEuro(n: number): string {
   });
 }
 
-function calculerDureeIndemnisation(
+// Paramètres de l'assurance chômage en vigueur (Unédic, règlement du 15 novembre 2024)
+const JOURS_PAR_MOIS = 30.42;
+const PARTIE_FIXE = 13.18; // €/jour depuis le 1er juillet 2025 (pas de revalorisation au 1er juillet 2026)
+const ALLOCATION_MINIMALE = 32.13; // €/jour
+const SEUIL_DEGRESSIVITE = 92.57; // €/jour, plancher après dégressivité
+
+function periodeReferenceMois(age: number): number {
+  return age >= 55 ? 36 : 24;
+}
+
+// Durée d'indemnisation en jours : jours de la période de référence x 0,75,
+// au minimum 182 jours, au maximum 548 j (moins de 55 ans), 685 j (55-56 ans) ou 822 j (57 ans et plus)
+function calculerDureeIndemnisationJours(
   dureeTravailMois: number,
   age: number
 ): number {
   const dureeMinMois = 6;
   if (dureeTravailMois < dureeMinMois) return 0;
 
-  let maxMois: number;
-  if (age >= 55) {
-    maxMois = 36;
-  } else if (age >= 53) {
-    maxMois = 30;
+  let maxJours: number;
+  if (age >= 57) {
+    maxJours = 822;
+  } else if (age >= 55) {
+    maxJours = 685;
   } else {
-    maxMois = 24;
+    maxJours = 548;
   }
 
-  return Math.min(dureeTravailMois, maxMois);
+  const jours =
+    Math.min(dureeTravailMois, periodeReferenceMois(age)) * JOURS_PAR_MOIS * 0.75;
+  return Math.round(Math.min(Math.max(jours, 182), maxJours));
 }
 
 export default function SimulateurChomage() {
@@ -44,44 +58,55 @@ export default function SimulateurChomage() {
       return null;
     }
 
-    // Nombre de jours calendaires (30.42 jours par mois, plafonné à 730 jours = 24 mois)
-    const moisRetenus = Math.min(dureeEmploiNum, 24);
-    const joursCalendaires = moisRetenus * 30.42;
+    // Nombre de jours calendaires de la période de référence (24 mois, ou 36 mois à partir de 55 ans)
+    const moisRetenus = Math.min(dureeEmploiNum, periodeReferenceMois(ageNum));
+    const joursCalendaires = moisRetenus * JOURS_PAR_MOIS;
 
     // SJR = salaire brut total / nombre de jours calendaires
     const salaireBrutTotal = salaireBrutNum * moisRetenus;
     const sjr = salaireBrutTotal / joursCalendaires;
 
-    // ARE journaliere = max(40.4% x SJR + 12.95, 57% x SJR), plafonnee a 75% du SJR
-    const formule1 = sjr * 0.404 + 12.95;
+    // ARE journalière = montant le plus favorable entre 40,4 % x SJR + partie fixe,
+    // 57 % x SJR et l'allocation minimale, dans la limite de 75 % du SJR
+    const formule1 = sjr * 0.404 + PARTIE_FIXE;
     const formule2 = sjr * 0.57;
-    let areJournaliere = Math.max(formule1, formule2);
+    let areJournaliere = Math.max(formule1, formule2, ALLOCATION_MINIMALE);
 
-    // Plafonnement a 75% du SJR
+    // Plafonnement à 75 % du SJR (il l'emporte sur l'allocation minimale)
     const plafond75 = sjr * 0.75;
     areJournaliere = Math.min(areJournaliere, plafond75);
-
-    // Minimum ARE : 31.59 euros/jour
-    const minimumARE = 31.59;
-    areJournaliere = Math.max(areJournaliere, minimumARE);
 
     // ARE mensuelle (x30)
     const areMensuelle = areJournaliere * 30;
 
-    // Duree d'indemnisation
-    const dureeIndemnisation = calculerDureeIndemnisation(
+    // Durée d'indemnisation
+    const dureeIndemnisationJours = calculerDureeIndemnisationJours(
       dureeEmploiNum,
       ageNum
     );
+    const dureeIndemnisation =
+      Math.round((dureeIndemnisationJours / JOURS_PAR_MOIS) * 10) / 10;
+
+    // Dégressivité de 30 % à partir du 183e jour pour les moins de 55 ans
+    // dont l'allocation dépasse 92,57 €/jour (plancher 92,57 €/jour)
+    const degressif = ageNum < 55 && areJournaliere > SEUIL_DEGRESSIVITE;
+    const areJournaliereDegressive = degressif
+      ? Math.max(areJournaliere * 0.7, SEUIL_DEGRESSIVITE)
+      : areJournaliere;
+    const areMensuelleDegressive = areJournaliereDegressive * 30;
 
     // Total estimé
-    const totalEstime = areJournaliere * dureeIndemnisation * 30.42;
+    const totalEstime =
+      areJournaliere * Math.min(dureeIndemnisationJours, 182) +
+      areJournaliereDegressive * Math.max(dureeIndemnisationJours - 182, 0);
 
     return {
       sjr,
       areJournaliere,
       areMensuelle,
       dureeIndemnisation,
+      degressif,
+      areMensuelleDegressive,
       totalEstime,
       salaireBrutTotal,
       joursCalendaires,
@@ -149,7 +174,8 @@ export default function SimulateurChomage() {
           </div>
           <p className="text-xs text-gray-500 mt-1">
             Nombre de mois travaillés au cours des 24 derniers mois (ou 36 mois
-            si vous avez 53 ans ou plus). Minimum 6 mois requis.
+            si vous avez 55 ans ou plus). Minimum 6 mois requis (5 mois pour une
+            première ouverture de droits ou un emploi saisonnier).
           </p>
         </div>
 
@@ -231,7 +257,7 @@ export default function SimulateurChomage() {
                 Durée d&apos;indemnisation
               </p>
               <p className="text-2xl font-bold text-gray-900">
-                {result.dureeIndemnisation} mois
+                {result.dureeIndemnisation.toLocaleString("fr-FR")} mois
               </p>
             </div>
             <div className="bg-gray-50 rounded-xl p-4 text-center">
@@ -252,8 +278,14 @@ export default function SimulateurChomage() {
             </p>
             <p className="text-2xl font-bold">
               ARE : {formatEuro(result.areMensuelle)} &euro; / mois pendant{" "}
-              {result.dureeIndemnisation} mois
+              {result.dureeIndemnisation.toLocaleString("fr-FR")} mois
             </p>
+            {result.degressif && (
+              <p className="text-sm opacity-90 mt-2">
+                Dégressivité de 30 % à partir du 7e mois :{" "}
+                {formatEuro(result.areMensuelleDegressive)} &euro; / mois
+              </p>
+            )}
           </div>
         </div>
       )}
@@ -262,7 +294,7 @@ export default function SimulateurChomage() {
         <ShareResult
           toolName="Simulateur chômage ARE"
           result={`ARE : ${formatEuro(result.areMensuelle)} € / mois`}
-          details={`Durée : ${result.dureeIndemnisation} mois | ARE journalière : ${formatEuro(result.areJournaliere)} € | Total estimé : ${formatEuro(result.totalEstime)} €`}
+          details={`Durée : ${result.dureeIndemnisation.toLocaleString("fr-FR")} mois | ARE journalière : ${formatEuro(result.areJournaliere)} € | Total estimé : ${formatEuro(result.totalEstime)} €`}
           toolSlug="simulateur-chomage-are"
         />
       )}
@@ -273,7 +305,8 @@ export default function SimulateurChomage() {
           <div className="bg-red-50 rounded-xl p-5 text-center">
             <p className="text-red-700 font-semibold">
               La durée d&apos;emploi minimale requise est de 6 mois pour ouvrir
-              des droits à l&apos;ARE.
+              des droits à l&apos;ARE (5 mois pour une première ouverture de
+              droits ou un emploi saisonnier).
             </p>
           </div>
         </div>

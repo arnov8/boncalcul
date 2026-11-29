@@ -27,7 +27,7 @@ export default function ImcVsImg() {
           description: "IMC et IMG ne mesurent pas la même chose. Découvrez pourquoi l'IMC peut être trompeur chez les sportifs et les seniors, et quand l'indice de masse grasse donne une image plus juste.",
           url: "https://www.boncalcul.fr/blog/imc-vs-img-mesure-fiable",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
       <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
@@ -148,7 +148,7 @@ export default function ImcVsImg() {
             Karim et Thomas ont tous les deux 35 ans, mesurent 1,78 m et pèsent 85 kg. Leur IMC est identique : <strong>26,8</strong> — ce qui les classe tous les deux en "surpoids" selon l'OMS.
           </p>
           <p>
-            Mais Karim fait de la musculation 4 fois par semaine depuis 5 ans. Son IMG est de <strong>14 %</strong>, bien dans la norme masculine. Thomas, lui, est sédentaire depuis plusieurs années. Son IMG atteint <strong>29 %</strong>, ce qui correspond à de l'obésité par la masse grasse.
+            Mais Karim fait de la musculation 4 fois par semaine depuis 5 ans. Son taux de masse grasse mesuré (par impédancemétrie, par exemple) est de <strong>14 %</strong>, bien dans la norme masculine. Thomas, lui, est sédentaire depuis plusieurs années. Le sien atteint <strong>29 %</strong>, ce qui correspond à de l'obésité par la masse grasse. La formule de Deurenberg, qui part de l'IMC, donnerait pourtant la même estimation aux deux (environ 24 %) : seule une mesure les distingue.
           </p>
           <p>
             Même IMC, situations radicalement différentes. L'IMC a mis Karim en "surpoids" à tort. C'est le cas typique du sportif musclé pénalisé par une formule qui ne distingue pas les tissus.
@@ -156,7 +156,7 @@ export default function ImcVsImg() {
 
           <h2>Le cas des seniors : l'IMC sous-estime le problème</h2>
           <p>
-            Chez les personnes de plus de 60 ans, c'est souvent l'inverse : l'IMC peut paraître normal alors que la masse musculaire a fondu (c'est ce qu'on appelle la sarcopénie) et a été remplacée par de la graisse. Un IMC à 23 peut cacher un IMG de 33 % chez une femme de 68 ans — ce que seul l'IMG révèle.
+            Chez les personnes de plus de 60 ans, c'est souvent l'inverse : l'IMC peut paraître normal alors que la masse musculaire a fondu (c'est ce qu'on appelle la sarcopénie) et a été remplacée par de la graisse. Un IMC à 23 peut cacher un taux de masse grasse de 33 % chez une femme de 68 ans — ce que l'IMC seul ne montre pas.
           </p>
 
           <h2>Alors, lequel utiliser ?</h2>

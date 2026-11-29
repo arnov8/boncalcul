@@ -40,7 +40,7 @@ export default function ArticleCapaciteEmprunt() {
             "Taux d'endettement 35%, reste à vivre, CDI vs CDD, apport minimum et taux d'usure : tout ce que les banques analysent avant de vous accorder un prêt.",
           url: "https://www.boncalcul.fr/blog/capacite-emprunt-5-facteurs-banques",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -195,13 +195,14 @@ export default function ArticleCapaciteEmprunt() {
             à 20%.
           </p>
 
-          <h2>Facteur n°5 : le taux d'usure HCSF et le TAEG</h2>
+          <h2>Facteur n°5 : le taux d'usure et le TAEG</h2>
           <p>
             Le <strong>taux d'usure</strong> est le taux maximum légal
             au-dessus duquel aucune banque ne peut vous prêter. Il est fixé par
             la Banque de France chaque trimestre et inclut tous les frais (taux
-            nominal + assurance + frais de dossier). En mai 2026, le taux
-            d'usure sur 20 ans et plus se situe autour de <strong>6,18%</strong>.
+            nominal + assurance + frais de dossier). Au 4e trimestre 2026, le
+            taux d'usure des prêts à taux fixe de 20 ans et plus est de{" "}
+            <strong>5,40%</strong> (4,68 % de 10 à 20 ans, 4,09 % sous 10 ans).
           </p>
           <p>
             En pratique, ce plafond est rarement atteint pour les profils

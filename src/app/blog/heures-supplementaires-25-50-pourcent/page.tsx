@@ -36,7 +36,7 @@ export default function HeuresSupplementairesArticle() {
           description: "Contingent annuel, taux légaux et accords d'entreprise expliqués clairement.",
           url: "https://www.boncalcul.fr/blog/heures-supplementaires-25-50-pourcent",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
       <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
@@ -130,7 +130,7 @@ export default function HeuresSupplementairesArticle() {
 
           <h3>Remplacement par du repos compensateur</h3>
           <p>
-            Votre employeur peut proposer de remplacer tout ou partie de la majoration en argent par du <strong>repos compensateur de remplacement</strong> (RCR). Une heure supplémentaire à +25 % peut ainsi être remplacée par 1h15 de repos. Ce remplacement nécessite un accord collectif ou, à défaut, l&apos;accord du salarié. Il ne peut pas être imposé unilatéralement.
+            Votre employeur peut proposer de remplacer tout ou partie de la majoration en argent par du <strong>repos compensateur de remplacement</strong> (RCR). Une heure supplémentaire à +25 % peut ainsi être remplacée par 1h15 de repos. Ce remplacement est prévu par un accord collectif ; dans une entreprise sans délégué syndical, l&apos;employeur peut aussi le mettre en place si le comité social et économique (CSE), s&apos;il existe, ne s&apos;y oppose pas (article L3121-37).
           </p>
 
           <h2>Exemple chiffré : salarié au taux horaire de 14 €</h2>
@@ -144,12 +144,12 @@ export default function HeuresSupplementairesArticle() {
             <li><strong>Total brut semaine : 693,00 €</strong> au lieu de 644 € sans majoration</li>
           </ul>
           <p>
-            Soit un gain de <strong>49 €</strong> pour cette seule semaine, exonérés d&apos;impôt sur le revenu dans la limite de 7 500 € par an (loi TEPA, reconduite en 2026).
+            Soit un gain de <strong>49 €</strong> pour cette seule semaine, exonérés d&apos;impôt sur le revenu dans la limite de 7 500 € par an (dispositif en vigueur depuis 2019, toujours applicable en 2026).
           </p>
 
           <h2>L&apos;exonération fiscale et sociale des heures sup&apos; en 2026</h2>
           <p>
-            C&apos;est un avantage majeur souvent mal compris : les heures supplémentaires sont <strong>exonérées d&apos;impôt sur le revenu</strong> jusqu&apos;à 7 500 € annuels, et bénéficient d&apos;une réduction des cotisations salariales de 11,31 % (dans la limite de la rémunération au SMIC). Autrement dit, une heure supplémentaire vous rapporte nettement plus qu&apos;une heure normale à revenu brut équivalent.
+            C&apos;est un avantage majeur souvent mal compris : les heures supplémentaires sont <strong>exonérées d&apos;impôt sur le revenu</strong> jusqu&apos;à 7 500 € annuels, et bénéficient d&apos;une réduction des cotisations salariales d&apos;assurance vieillesse dans la limite de 11,31 % de leur rémunération. Autrement dit, une heure supplémentaire vous rapporte nettement plus qu&apos;une heure normale à revenu brut équivalent.
           </p>
         </div>
 

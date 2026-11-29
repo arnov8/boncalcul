@@ -36,7 +36,7 @@ export default function MicroEntrepreneurArticle() {
             "Taux de cotisations, plafonds de CA et franchise TVA pour le micro-entrepreneur en 2026.",
           url: "https://www.boncalcul.fr/blog/charges-micro-entrepreneur-2026",
           datePublished: "2026-05-10",
-          dateModified: "2026-05-10",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -75,7 +75,7 @@ export default function MicroEntrepreneurArticle() {
             cotisez même si votre activité n&apos;est pas rentable.
           </p>
           <p>
-            Ce mode de calcul s&apos;appelle le <strong>prélèvement forfaitaire libératoire</strong>{" "}
+            Ce mode de calcul s&apos;appelle le <strong>régime micro-social</strong>{" "}
             pour les cotisations sociales — et il existe une version équivalente pour l&apos;impôt
             sur le revenu (le versement libératoire d&apos;impôt, optionnel).
           </p>
@@ -105,7 +105,7 @@ export default function MicroEntrepreneurArticle() {
                   <td className="border border-gray-200 px-4 py-2 text-center font-semibold text-blue-700">
                     12,3 %
                   </td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">188 700 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">203 100 €</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2">
@@ -114,25 +114,25 @@ export default function MicroEntrepreneurArticle() {
                   <td className="border border-gray-200 px-4 py-2 text-center font-semibold text-blue-700">
                     21,2 %
                   </td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">77 700 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">83 600 €</td>
                 </tr>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">
                     Activités libérales (BNC — CIPAV)
                   </td>
                   <td className="border border-gray-200 px-4 py-2 text-center font-semibold text-blue-700">
-                    21,1 %
+                    23,2 %
                   </td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">77 700 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">83 600 €</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2">
                     Activités libérales (BNC — Sécurité sociale des indépendants)
                   </td>
                   <td className="border border-gray-200 px-4 py-2 text-center font-semibold text-blue-700">
-                    23,1 %
+                    25,6 %
                   </td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">77 700 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">83 600 €</td>
                 </tr>
               </tbody>
             </table>
@@ -146,7 +146,7 @@ export default function MicroEntrepreneurArticle() {
 
           <h2>Exemples chiffrés</h2>
 
-          <h3>Exemple 1 — Consultant en informatique (BIC services), 4 000 €/mois de CA</h3>
+          <h3>Exemple 1 — Artisan (prestations de services BIC), 4 000 €/mois de CA</h3>
           <ul>
             <li>CA annuel : 48 000 €</li>
             <li>Cotisations : 48 000 × 21,2 % = <strong>10 176 €/an</strong> (848 €/mois)</li>
@@ -174,7 +174,7 @@ export default function MicroEntrepreneurArticle() {
             <p className="font-semibold text-amber-800 mb-1">Quand le régime micro devient défavorable</p>
             <p className="text-amber-700 text-sm">
               Si vos charges professionnelles réelles dépassent l&apos;abattement forfaitaire fiscal
-              (71 % pour la vente, 50 % pour les services), le régime réel devient plus avantageux.
+              (71 % pour la vente, 50 % pour les services BIC, 34 % en BNC), le régime réel devient plus avantageux.
               À partir d&apos;un certain niveau de CA, quitter la micro-entreprise pour une EURL ou
               SASU peut faire sens — à étudier avec un comptable.
             </p>
@@ -233,9 +233,10 @@ export default function MicroEntrepreneurArticle() {
           </div>
 
           <p>
-            Cette option n&apos;est intéressante que si votre revenu fiscal de référence est
-            modéré (conditions de revenus à respecter). Si vous êtes en tranche à 30 % ou plus,
-            elle est souvent défavorable par rapport au barème progressif standard.
+            Cette option est réservée aux foyers dont le revenu fiscal de référence 2024 ne
+            dépasse pas 29 315 € par part de quotient familial (option en 2026). Elle est surtout
+            intéressante si votre foyer serait imposé à 11 % ; un foyer peu ou pas imposé a souvent
+            intérêt à rester au barème progressif.
           </p>
 
           <h2>Déclaration et paiement des charges</h2>

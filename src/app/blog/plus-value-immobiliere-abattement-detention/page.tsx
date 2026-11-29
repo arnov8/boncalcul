@@ -40,7 +40,7 @@ export default function ArticlePlusValueImmobiliere() {
             "Calcul de la plus-value immobilière, taux IR 19% + prélèvements sociaux 17,2%, abattements progressifs et exemples chiffrés.",
           url: "https://www.boncalcul.fr/blog/plus-value-immobiliere-abattement-detention",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -92,6 +92,12 @@ export default function ArticlePlusValueImmobiliere() {
               Le prix de cession peut être <strong>minoré</strong> des frais
               de vente (diagnostics, commission d'agence à la charge du vendeur)
             </li>
+            <li>
+              Pour un logement loué en meublé (LMNP), les amortissements déduits
+              <strong> minorent</strong> le prix d'acquisition pour les cessions
+              réalisées depuis le 15 février 2025 (loi de finances pour 2025),
+              sauf résidences étudiantes, seniors et établissements médicalisés
+            </li>
           </ul>
           <p>
             En pratique : Marc a acheté un studio à Lyon en 2016 pour
@@ -119,7 +125,7 @@ export default function ArticlePlusValueImmobiliere() {
           <p>
             Le taux global théorique sans aucun abattement est donc de{" "}
             <strong>36,2%</strong>. Sur 58 000 €, cela représenterait 20 996 €
-            d'impôt. Mais c'est là qu'entrent en jeu les abattements.
+            d'impôt, hors surtaxe. Mais c'est là qu'entrent en jeu les abattements.
           </p>
 
           <h3>La surtaxe pour les plus-values élevées</h3>
@@ -191,17 +197,21 @@ export default function ArticlePlusValueImmobiliere() {
           <h3>Scénario 1 : vente après 5 ans de détention</h3>
           <p>
             Aucun abattement ne s'applique. Plus-value nette = 58 000 €.
-            Impôt total = 58 000 € × 36,2% = <strong>20 996 €</strong>.
-            Marc encaisse 187 000 € nets au lieu de 208 000 € imaginés.
+            IR + prélèvements sociaux = 58 000 € × 36,2% = 20 996 €, auxquels
+            s'ajoutent 1 060 € de surtaxe (plus-value imposable supérieure à
+            50 000 € : 2% × 58 000 − (60 000 − 58 000) × 1/20). Impôt total ={" "}
+            <strong>22 056 €</strong>. Marc encaisse 164 944 € après impôt sur
+            les 187 000 € perçus.
           </p>
 
           <h3>Scénario 2 : vente après 10 ans de détention</h3>
           <p>
             Abattement IR : 6% × 4 ans (années 6 à 9) + 6% (année 10) = 30%.
             Plus-value IR = 58 000 × 70% = 40 600 € → impôt IR = 7 714 €.
-            Abattement PS : 1,65% × 4 ans = 6,6%.
-            Plus-value PS = 58 000 × 93,4% = 54 172 € → impôt PS = 9 318 €.
-            Total impôt = <strong>17 032 €</strong> (économie de 3 964 € vs
+            Abattement PS : 1,65% × 5 ans (années 6 à 10) = 8,25%.
+            Plus-value PS = 58 000 × 91,75% = 53 215 € → impôt PS = 9 153 €.
+            Pas de surtaxe (plus-value imposable inférieure à 50 000 €).
+            Total impôt = <strong>16 867 €</strong> (économie de 5 189 € vs
             vente à 5 ans).
           </p>
 
@@ -210,8 +220,8 @@ export default function ArticlePlusValueImmobiliere() {
             Abattement IR : 6% × 16 ans + 4% = 100% → <strong>exonéré d'IR</strong>.
             Abattement PS : 1,65% × 16 ans + 1,60% = 28% → Plus-value PS
             = 58 000 × 72% = 41 760 € → impôt PS = 7 183 €.
-            Total impôt = <strong>7 183 €</strong> au lieu de 20 996 €.
-            Soit une économie de <strong>13 813 €</strong> en attendant 7 ans
+            Total impôt = <strong>7 183 €</strong> au lieu de 22 056 €.
+            Soit une économie de <strong>14 873 €</strong> en attendant 17 ans
             de plus.
           </p>
 

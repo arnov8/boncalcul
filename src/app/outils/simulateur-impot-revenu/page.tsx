@@ -46,9 +46,9 @@ const faqQuestions = [
       "L'impôt sur le revenu est calculé selon un barème progressif compose de 5 tranches. Le revenu net imposable est d'abord divise par le nombre de parts fiscales du foyer (quotient familial). Ce quotient est ensuite soumis au barème, et l'impôt obtenu est multiplié par le nombre de parts. Ce mécanisme permet de tenir compte de la situation familiale du contribuable.",
   },
   {
-    question: "Quelles sont les tranches d'imposition en 2025 ?",
+    question: "Quelles sont les tranches d'imposition en 2026 ?",
     answer:
-      "Le barème progressif de l'impôt sur le revenu 2025 (applique aux revenus 2024) comporte 5 tranches : 0 % jusqu'à 11 294 euros, 11 % de 11 295 à 28 797 euros, 30 % de 28 798 à 82 341 euros, 41 % de 82 342 à 177 106 euros, et 45 % au-delà de 177 106 euros. Ces seuils sont revalorises chaque année en fonction de l'inflation.",
+      "Le barème progressif de l'impôt sur le revenu 2026 (appliqué aux revenus 2025, fixé par la loi de finances pour 2026) comporte 5 tranches : 0 % jusqu'à 11 600 euros, 11 % de 11 601 à 29 579 euros, 30 % de 29 580 à 84 577 euros, 41 % de 84 578 à 181 917 euros, et 45 % au-delà de 181 917 euros. Les seuils ont été revalorisés de 0,9 % par rapport à l'année précédente.",
   },
   {
     question: "Qu'est-ce que le quotient familial et comment fonctionne-t-il ?",
@@ -63,7 +63,7 @@ const faqQuestions = [
   {
     question: "Les résultats de ce simulateur sont-ils fiables ?",
     answer:
-      "Ce simulateur utilise le barème officiel de l'impôt sur le revenu 2025 et la méthode de calcul par quotient familial conforme à la législation fiscale française. Les calculs sont effectués intégralement dans votre navigateur, aucune donnée n'est transmise à nos serveurs. Les résultats sont indicatifs et ne tiennent pas compte de certains dispositifs spécifiques (décote, plafonnement du quotient familial, crédits et réductions d'impôt). Pour une déclaration officielle, consultez le site impôts.gouv.fr.",
+      "Ce simulateur utilise le barème officiel de l'impôt sur le revenu 2026 (revenus 2025) et la méthode de calcul par quotient familial conforme à la législation fiscale française. Les calculs sont effectués intégralement dans votre navigateur, aucune donnée n'est transmise à nos serveurs. Il applique la décote, le plafonnement des effets du quotient familial et la demi-part de parent isolé. Les résultats restent indicatifs : les réductions et crédits d'impôt ne sont pas pris en compte. Pour une déclaration officielle, consultez le site impôts.gouv.fr.",
   },
 ];
 
@@ -84,7 +84,7 @@ export default function PageSimulateurImpot() {
         slug="simulateur-impot-revenu"
         title={<>Simulateur d&apos;impôt sur le revenu 2026</>}
         lead={<>Calculez instantanément votre impôt sur le revenu avec le barème
-            progressif 2025, le quotient familial et le détail par tranche.
+            progressif 2026 (revenus 2025), le quotient familial et le détail par tranche.
             Gratuit, sans inscription.</>}
       />
 
@@ -135,30 +135,30 @@ export default function PageSimulateurImpot() {
           </div>
 
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Le barème progressif 2025</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Le barème progressif 2026</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le barème comporte <strong>5 tranches</strong> avec des taux croissants, chaque tranche ne s&apos;appliquant qu&apos;a la portion de revenu concernée. <strong>Jusqu&apos;a 11 294 euros :</strong> 0%. <strong>De 11 295 à 28 797 euros :</strong> 11%. <strong>De 28 798 à 82 341 euros :</strong> 30%. <strong>De 82 342 à 177 106 euros :</strong> 41%. <strong>Au-delà de 177 106 euros :</strong> 45%. Ces seuils sont revalorises chaque année en fonction de l&apos;inflation.
+              Le barème comporte <strong>5 tranches</strong> avec des taux croissants, chaque tranche ne s&apos;appliquant qu&apos;a la portion de revenu concernée. <strong>Jusqu&apos;à 11 600 euros :</strong> 0%. <strong>De 11 601 à 29 579 euros :</strong> 11%. <strong>De 29 580 à 84 577 euros :</strong> 30%. <strong>De 84 578 à 181 917 euros :</strong> 41%. <strong>Au-delà de 181 917 euros :</strong> 45%. Ce barème s&apos;applique aux revenus 2025 ; ses seuils ont été revalorisés de 0,9 % par la loi de finances pour 2026.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Le quotient familial</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le <strong>quotient familial</strong> adapte l&apos;impôt à la taille du foyer en divisant le revenu imposable par un nombre de <strong>parts fiscales</strong>. Célibataire : 1 part. Couple marié/pacsé : 2 parts. Les 2 premiers enfants ajoutent 0,5 part chacun, puis 1 part par enfant supplémentaire. Le quotient est soumis au barème, puis l&apos;impôt est multiplié par le nombre de parts. L&apos;avantage est <strong>plafonné</strong> à 1 759 euros par demi-part supplémentaire en 2025.
+              Le <strong>quotient familial</strong> adapte l&apos;impôt à la taille du foyer en divisant le revenu imposable par un nombre de <strong>parts fiscales</strong>. Célibataire : 1 part. Couple marié/pacsé : 2 parts. Les 2 premiers enfants ajoutent 0,5 part chacun, puis 1 part par enfant supplémentaire. Le quotient est soumis au barème, puis l&apos;impôt est multiplié par le nombre de parts. L&apos;avantage est <strong>plafonné</strong> à 1 807 euros par demi-part supplémentaire (revenus 2025).
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Déductions, réductions et crédits d&apos;impôt</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              <strong>Les déductions</strong> diminuent le revenu soumis au barème (pensions alimentaires, cotisations PER, abattement de 10% pour frais professionnels). <strong>Les réductions d&apos;impôt</strong> diminuent directement l&apos;impôt sans remboursement possible (dons aux associations, investissement Pinel, capital PME). <strong>Les crédits d&apos;impôt</strong> fonctionnent comme les réductions mais peuvent donner lieu à un remboursement (garde d&apos;enfants, emploi à domicile, rénovation énergétique).
+              <strong>Les déductions</strong> diminuent le revenu soumis au barème (pensions alimentaires, cotisations PER, abattement de 10% pour frais professionnels). <strong>Les réductions d&apos;impôt</strong> diminuent directement l&apos;impôt sans remboursement possible (dons aux associations, investissement Pinel, capital PME). <strong>Les crédits d&apos;impôt</strong> fonctionnent comme les réductions mais peuvent donner lieu à un remboursement (garde d&apos;enfants, emploi à domicile).
             </p>
           </div>
 
           <div className="card p-6 md:col-span-2">
             <h3 className="font-bold text-gray-800 mb-3">Comment optimiser son impôt sur le revenu ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              <strong>Épargne retraite (PER) :</strong> versements déductibles du revenu imposable (plafond de 10% des revenus), particulièrement efficace dans les tranches à 30% ou plus. <strong>Dons aux associations :</strong> réduction de 66% du montant versé (75% pour l&apos;aide aux personnes en difficulté), dans la limite de 20% du revenu imposable. <strong>Emploi à domicile :</strong> crédit d&apos;impôt de 50% des sommes versées, plafonne à 12 000 euros/an. <strong>Investissement locatif :</strong> dispositifs Pinel ou Denormandie pour des réductions étalées sur plusieurs années. Pour une estimation complète, consultez <strong>impôts.gouv.fr</strong>.
+              <strong>Épargne retraite (PER) :</strong> versements déductibles du revenu imposable (plafond de 10% des revenus), particulièrement efficace dans les tranches à 30% ou plus. <strong>Dons aux associations :</strong> réduction de 66% du montant versé (75% pour l&apos;aide aux personnes en difficulté), dans la limite de 20% du revenu imposable. <strong>Emploi à domicile :</strong> crédit d&apos;impôt de 50% des sommes versées, plafonne à 12 000 euros/an. <strong>Investissement locatif :</strong> dispositif Denormandie (ancien avec travaux, jusqu&apos;au 31 décembre 2027) pour des réductions étalées sur plusieurs années ; le Pinel est fermé aux nouveaux investissements depuis le 1er janvier 2025. Pour une estimation complète, consultez <strong>impôts.gouv.fr</strong>.
             </p>
           </div>
         </div>

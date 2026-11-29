@@ -49,7 +49,7 @@ const faqQuestions = [
   {
     question: "Quelle est la diff\u00e9rence entre rentabilit\u00e9 brute et nette ?",
     answer:
-      "La rentabilit\u00e9 brute se calcule simplement en divisant le loyer annuel par le prix d\u2019achat du bien. Elle ne tient pas compte des charges ni des frais. La rentabilit\u00e9 nette int\u00e8gré les charges non r\u00e9cup\u00e9rables (taxe fonci\u00e8re, copropri\u00e9t\u00e9, assurance PNO, gestion locative), la vacance locative, les frais de notaire et les travaux. C\u2019est un indicateur bien plus fiable pour \u00e9valuer la performance r\u00e9elle d\u2019un investissement.",
+      "La rentabilit\u00e9 brute se calcule simplement en divisant le loyer annuel par le prix d\u2019achat du bien. Elle ne tient pas compte des charges ni des frais. La rentabilit\u00e9 nette int\u00e8gre les charges non r\u00e9cup\u00e9rables (taxe fonci\u00e8re, copropri\u00e9t\u00e9, assurance PNO, gestion locative), la vacance locative, les frais de notaire et les travaux. C\u2019est un indicateur bien plus fiable pour \u00e9valuer la performance r\u00e9elle d\u2019un investissement.",
   },
   {
     question: "Qu\u2019est-ce que la vacance locative et comment l\u2019estimer ?",

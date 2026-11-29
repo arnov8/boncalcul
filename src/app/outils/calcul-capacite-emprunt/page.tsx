@@ -69,7 +69,7 @@ const faqQuestions = [
   {
     question: "La règle des 35 % est-elle obligatoire ?",
     answer:
-      "Depuis janvier 2022, la recommandation du HCSF est devenue juridiquement contraignante pour les banques. Le taux d'endettement maximal est fixé à 35 % (assurance emprunteur incluse) et la durée maximale à 25 ans (27 ans pour un achat en VEFA ou avec travaux importants). Cependant, les banques peuvent déroger à ces critères pour 20 % de leur production trimestrielle, dont au moins 70 % reserves aux acquireurs de résidence principale (et 30 % aux primo-accédants).",
+      "Depuis janvier 2022, la recommandation du HCSF est devenue juridiquement contraignante pour les banques. Le taux d'endettement maximal est fixé à 35 % (assurance emprunteur incluse) et la durée maximale à 25 ans (27 ans avec un différé d'amortissement pour un logement neuf ou un achat dans l'ancien avec des travaux représentant au moins 10 % du coût total). Cependant, les banques peuvent déroger à ces critères pour 20 % de leur production trimestrielle, dont au moins 70 % réservés aux acquéreurs de leur résidence principale et au moins 30 % aux primo-accédants.",
   },
   {
     question: "Comment augmenter sa capacité d'emprunt ?",
@@ -79,7 +79,7 @@ const faqQuestions = [
   {
     question: "Quelle différence entre capacité d'emprunt et capacité d'achat ?",
     answer:
-      "La capacité d'emprunt correspond au montant maximal que la banque peut vous prêter. La capacité d'achat est plus large : elle inclut la capacité d'emprunt plus votre apport personnel. En revanche, il faut retrancher les frais annexes (frais de notaire, frais de garantie, frais de dossier) pour obtenir le budget réel que vous pouvez consacrer au prix du bien. Par exemple, avec une capacité d'emprunt de 200 000 euros et un apport de 30 000 euros, votre capacité d'achat brute est de 230 000 euros, mais votre budget réel sera d'environ 213 000 euros après déduction des frais de notaire dans l'ancien.",
+      "La capacité d'emprunt correspond au montant maximal que la banque peut vous prêter. La capacité d'achat est plus large : elle inclut la capacité d'emprunt plus votre apport personnel. En revanche, il faut retrancher les frais annexes (frais de notaire, frais de garantie, frais de dossier) pour obtenir le budget réel que vous pouvez consacrer au prix du bien. Par exemple, avec une capacité d'emprunt de 200 000 euros et un apport de 30 000 euros, votre capacité d'achat brute est de 230 000 euros, mais votre budget réel sera d'environ 212 600 euros après déduction des frais de notaire dans l'ancien.",
   },
 ];
 
@@ -173,7 +173,7 @@ export default function PageCalculCapaciteEmprunt() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Taux, durée et assurance</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Un <strong>taux d&apos;intérêt</strong> plus bas augmente le capital empruntable : 0,3 % d&apos;écart sur 250 000 euros/20 ans représente ~10 000 euros. <strong>Allonger la durée</strong> de 20 à 25 ans augmente la capacité de 15-20 % (max HCSF : 25 ans, 27 ans en VEFA). L&apos;<strong>assurance emprunteur</strong> est incluse dans le taux d&apos;endettement à 35 % : la <strong>délégation d&apos;assurance</strong> (loi Lemoine) peut diviser son coût par 2 ou 3, libérant de la capacité d&apos;emprunt supplémentaire.
+              Un <strong>taux d&apos;intérêt</strong> plus bas augmente le capital empruntable : 0,3 % d&apos;écart sur 250 000 euros/20 ans représente ~10 000 euros. <strong>Allonger la durée</strong> de 20 à 25 ans augmente la capacité de 15-20 % (max HCSF : 25 ans, 27 ans avec différé dans le neuf ou l&apos;ancien avec au moins 10 % de travaux). L&apos;<strong>assurance emprunteur</strong> est incluse dans le taux d&apos;endettement à 35 % : la <strong>délégation d&apos;assurance</strong> (loi Lemoine) peut diviser son coût par 2 ou 3, libérant de la capacité d&apos;emprunt supplémentaire.
             </p>
           </div>
 

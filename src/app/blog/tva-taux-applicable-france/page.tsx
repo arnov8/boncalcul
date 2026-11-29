@@ -36,7 +36,7 @@ export default function ArticleTvaTaux() {
             "Guide complet des taux de TVA en France 2026 avec tableau des catégories et erreurs fréquentes.",
           url: "https://www.boncalcul.fr/blog/tva-taux-applicable-france",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
       <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
@@ -54,7 +54,7 @@ export default function ArticleTvaTaux() {
           </h1>
           <p className="lead">
             En France, il n&apos;y a pas un seul taux de TVA mais quatre. Et les subtilités sont nombreuses :
-            un même repas peut être taxé à 5,5% ou à 10% selon qu&apos;il est consommé sur place ou emporté.
+            un même produit alimentaire peut être taxé à 5,5% ou à 10% selon qu&apos;il est emballé pour être conservé ou préparé pour une consommation immédiate.
             Une facture de travaux à 20% au lieu de 10% peut coûter des milliers d&apos;euros de TVA en trop.
             Voici le guide complet, avec les erreurs que font le plus souvent les entrepreneurs.
           </p>
@@ -95,12 +95,12 @@ export default function ArticleTvaTaux() {
                 </tr>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2 font-bold text-green-700">5,5%</td>
-                  <td className="border border-gray-200 px-4 py-2">Alimentation (produits alimentaires de base), énergie domestique, livres, équipements pour personnes handicapées, travaux de rénovation énergétique</td>
-                  <td className="border border-gray-200 px-4 py-2">Pain, viande, légumes, fruits, eau, gaz, électricité, livres papier et numérique</td>
+                  <td className="border border-gray-200 px-4 py-2">Alimentation (produits alimentaires de base), livres, spectacles vivants, équipements pour personnes handicapées, travaux de rénovation énergétique</td>
+                  <td className="border border-gray-200 px-4 py-2">Pain, viande, légumes, fruits, eau, chocolat noir, livres papier et numérique, abonnement à un réseau de chaleur (l&apos;abonnement d&apos;électricité ou de gaz est à 20 % depuis le 1er août 2025)</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2 font-bold text-purple-700">2,1%</td>
-                  <td className="border border-gray-200 px-4 py-2">Presse, médicaments remboursables, animaux vivants de boucherie, spectacles vivants (100 premières représentations)</td>
+                  <td className="border border-gray-200 px-4 py-2">Presse, médicaments remboursables, animaux vivants de boucherie, 140 premières représentations de certains spectacles</td>
                   <td className="border border-gray-200 px-4 py-2">Journal, magazine, médicaments sur ordonnance remboursés par la Sécu</td>
                 </tr>
               </tbody>
@@ -113,14 +113,14 @@ export default function ArticleTvaTaux() {
           <p>
             La règle de base : les produits alimentaires <strong>destinés à être consommés à
             domicile</strong> sont à 5,5%. Mais dès qu&apos;il y a une notion de service ou de
-            consommation immédiate sur place, le taux passe à 10%. Exemples :
+            consommation immédiate, sur place ou à emporter, le taux passe à 10%. Exemples :
           </p>
           <ul>
-            <li>Un sandwich emporté au supermarché → <strong>5,5%</strong></li>
+            <li>Un sandwich vendu au supermarché dans un emballage permettant sa conservation → <strong>5,5%</strong></li>
             <li>Un sandwich consommé dans une boulangerie avec service → <strong>10%</strong></li>
-            <li>Un plateau de fruits de mer livré à domicile (non cuisiné) → <strong>5,5%</strong></li>
+            <li>Des fruits de mer achetés chez le poissonnier, non ouverts → <strong>5,5%</strong></li>
             <li>Un plateau de fruits de mer servi dans un restaurant → <strong>10%</strong></li>
-            <li>Le chocolat, les confiseries, la margarine, le caviar → <strong>20%</strong> (produits de luxe ou plaisir)</li>
+            <li>Le chocolat au lait ou blanc, les confiseries, la margarine, le caviar → <strong>20%</strong> (le chocolat noir reste à 5,5%)</li>
           </ul>
           <p>
             Attention : <strong>les boissons alcoolisées sont toujours à 20%</strong>, même dans un
@@ -132,8 +132,9 @@ export default function ArticleTvaTaux() {
             C&apos;est l&apos;erreur la plus fréquente parmi les artisans et leurs clients. Les
             <strong> travaux de rénovation dans un logement de plus de 2 ans</strong> sont taxés
             à <strong>10%</strong>, et non à 20%. Pour les travaux d&apos;amélioration de la performance
-            énergétique (isolation, pompe à chaleur, chaudière à basse consommation), le taux tombe
-            même à <strong>5,5%</strong>.
+            énergétique (isolation, pompe à chaleur, panneaux solaires jusqu&apos;à 9 kW), le taux tombe
+            même à <strong>5,5%</strong>. Depuis le 1er mars 2025, les chaudières à énergie fossile sont
+            taxées à 20%.
           </p>
           <p>
             Un artisan du bâtiment qui facture ses travaux de rénovation à 20% commet une erreur
@@ -146,7 +147,7 @@ export default function ArticleTvaTaux() {
           <ul>
             <li>Le logement doit être achevé depuis plus de 2 ans</li>
             <li>Il doit être destiné à l&apos;habitation (résidence principale ou secondaire)</li>
-            <li>Le client fournit une <strong>attestation sur l&apos;honneur</strong> au prestataire</li>
+            <li>Le client certifie <strong>sur le devis ou la facture</strong> que ces conditions sont remplies</li>
             <li>Les travaux ne doivent pas conduire à une construction neuve ou une extension de plus de 10%</li>
           </ul>
 
@@ -170,8 +171,9 @@ export default function ArticleTvaTaux() {
             <p className="text-orange-900 text-sm">
               En franchise en base de TVA (en dessous des seuils), vous ne facturez pas de TVA et ne
               la récupérez pas non plus. La mention &quot;TVA non applicable — article 293 B du CGI&quot; est
-              obligatoire sur vos factures. Si vous dépassez le seuil en cours d&apos;année, la TVA
-              est due dès le 1er jour du mois de dépassement.
+              obligatoire sur vos factures. Si vous dépassez le seuil majoré (41 250 € pour les services,
+              93 500 € pour les ventes) en cours d&apos;année, la TVA est due dès le jour du dépassement ;
+              si seul le seuil de base est dépassé, elle s&apos;applique au 1er janvier suivant.
             </p>
           </div>
         </div>

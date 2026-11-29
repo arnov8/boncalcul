@@ -39,6 +39,7 @@ export default function ArticleFraisNotaire() {
             "Tout savoir sur les frais de notaire en 2026 : calcul détaillé, différence ancien/neuf, barèmes en vigueur et astuces pour les réduire.",
           url: "https://www.boncalcul.fr/blog/guide-frais-de-notaire-2026",
           datePublished: "2026-03-27",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -138,8 +139,9 @@ export default function ArticleFraisNotaire() {
             <p className="font-semibold text-blue-800 mb-1">Exemple concret</p>
             <p className="text-blue-700 text-sm">
               Pour un appartement ancien à <strong>250 000 €</strong> : les
-              frais de notaire seront d'environ <strong>19 000 à 20 000 €</strong>,
-              soit un budget total de <strong>269 000 à 270 000 €</strong>.
+              frais de notaire seront d'environ <strong>19 000 à 20 000 €</strong>{" "}
+              (environ 20 100 € avec une taxe départementale de 5 %, 18 800 € pour
+              un primo-accédant), soit un budget total de <strong>269 000 à 270 000 €</strong>.
             </p>
             <p className="text-blue-700 text-sm mt-1">
               Le même bien en VEFA (neuf) : environ <strong>5 500 à 7 000 €</strong>
@@ -163,8 +165,8 @@ export default function ArticleFraisNotaire() {
               <tr>
                 <td>Taxe départementale</td>
                 <td>
-                  4,50% (majorité des départements) ou 3,80% (quelques
-                  départements)
+                  5,00% (89 départements au 1er juin 2026), 4,50% (11
+                  départements et primo-accédants) ou 3,80% (Indre)
                 </td>
               </tr>
               <tr>
@@ -172,9 +174,9 @@ export default function ArticleFraisNotaire() {
                 <td>1,20%</td>
               </tr>
               <tr>
-                <td>Taxe État</td>
+                <td>Frais d'assiette (État)</td>
                 <td>
-                  2,37% de la taxe départementale (soit ~0,107%)
+                  2,37% de la taxe départementale (soit ~0,119% à 5 %)
                 </td>
               </tr>
               <tr>
@@ -182,7 +184,7 @@ export default function ArticleFraisNotaire() {
                   <strong>Total</strong>
                 </td>
                 <td>
-                  <strong>~5,81%</strong> du prix de vente
+                  <strong>~6,32%</strong> du prix de vente (~5,81% à 4,50%)
                 </td>
               </tr>
             </tbody>
@@ -196,7 +198,9 @@ export default function ArticleFraisNotaire() {
           <h2>Le barème des émoluments du notaire</h2>
           <p>
             Les émoluments sont calculés selon un barème dégressif fixé par
-            décret. Voici les tranches en vigueur en 2026 :
+            arrêté (article A444-91 du code de commerce, tarif reconduit
+            jusqu'au 29 février 2028). Voici les tranches en vigueur en 2026,
+            hors taxes (TVA de 20 % en sus) :
           </p>
 
           <table>
@@ -266,9 +270,9 @@ export default function ArticleFraisNotaire() {
 
           <h3>4. Demander la remise sur les émoluments</h3>
           <p>
-            Depuis 2021, les notaires peuvent accorder une remise allant
-            jusqu'à 20% sur leurs émoluments pour les transactions
-            supérieures à 100 000 €. Cette remise n'est pas automatique : il
+            Les notaires peuvent accorder une remise allant jusqu'à 20% sur
+            la part de leurs émoluments calculée sur la tranche du prix
+            supérieure à 100 000 € (article A444-174 du code de commerce). Cette remise n'est pas automatique : il
             faut la demander au notaire, qui peut l'accepter ou la refuser.
           </p>
 

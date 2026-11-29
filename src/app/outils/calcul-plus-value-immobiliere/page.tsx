@@ -59,12 +59,12 @@ const faqQuestions = [
   {
     question: "Qu\u2019est-ce que la surtaxe sur les plus-values \u00e9lev\u00e9es ?",
     answer:
-      "Lorsque la plus-value nette (apr\u00e8s abattement IR) d\u00e9passe 50 000 \u20ac, une surtaxe progressive s\u2019applique en plus de l\u2019IR et des pr\u00e9l\u00e8vements sociaux. Le taux varie de 2 % (entre 50 001 et 100 000 \u20ac) \u00e0 6 % (au-del\u00e0 de 260 000 \u20ac). Cette surtaxe peut repr\u00e9senter un montant significatif pour les transactions \u00e0 forte plus-value.",
+      "Lorsque la plus-value nette (apr\u00e8s abattement IR) d\u00e9passe 50 000 \u20ac, une surtaxe progressive s\u2019applique en plus de l\u2019IR et des pr\u00e9l\u00e8vements sociaux. Le taux varie de 2 % (entre 50 001 et 100 000 \u20ac) \u00e0 6 % (au-del\u00e0 de 260 000 \u20ac), avec un lissage \u00e0 l\u2019entr\u00e9e de chaque tranche. Cette surtaxe peut repr\u00e9senter un montant significatif pour les transactions \u00e0 forte plus-value.",
   },
   {
     question: "Quand est-on exon\u00e9r\u00e9 de la taxe sur la plus-value ?",
     answer:
-      "Plusieurs cas d\u2019exon\u00e9ration existent : la vente de la r\u00e9sidence principale (exon\u00e9ration totale), une d\u00e9tention de plus de 22 ans (exon\u00e9ration IR, mais pas des pr\u00e9l\u00e8vements sociaux), une d\u00e9tention de plus de 30 ans (exon\u00e9ration totale IR + PS), un prix de vente inf\u00e9rieur \u00e0 15 000 \u20ac, ou encore la premi\u00e8re vente d\u2019un bien autre que la r\u00e9sidence principale sous certaines conditions.",
+      "Plusieurs cas d\u2019exon\u00e9ration existent : la vente de la r\u00e9sidence principale (exon\u00e9ration totale), une d\u00e9tention de plus de 22 ans (exon\u00e9ration IR, mais pas des pr\u00e9l\u00e8vements sociaux), une d\u00e9tention de plus de 30 ans (exon\u00e9ration totale IR + PS), un prix de vente inf\u00e9rieur ou \u00e9gal \u00e0 15 000 \u20ac, ou encore la premi\u00e8re vente d\u2019un bien autre que la r\u00e9sidence principale sous certaines conditions.",
   },
   {
     question: "Peut-on d\u00e9duire les travaux du calcul de la plus-value ?",
@@ -141,7 +141,7 @@ export default function PagePlusValueImmobiliere() {
             <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Les cas d&apos;exon&eacute;ration</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
-                Plusieurs situations permettent d&apos;&eacute;chapper &agrave; l&apos;imp&ocirc;t&nbsp;: la <strong>r&eacute;sidence principale</strong> (exon&eacute;ration totale), la d&eacute;tention de plus de <strong>30 ans</strong>, un prix de cession inf&eacute;rieur &agrave; <strong>15&nbsp;000&nbsp;&euro;</strong>, la premi&egrave;re vente d&apos;un bien (hors r&eacute;sidence principale) sous conditions, ou encore une <strong>expropriation</strong> si le prix est r&eacute;investi dans l&apos;immobilier dans les 12 mois.
+                Plusieurs situations permettent d&apos;&eacute;chapper &agrave; l&apos;imp&ocirc;t&nbsp;: la <strong>r&eacute;sidence principale</strong> (exon&eacute;ration totale), la d&eacute;tention de plus de <strong>30 ans</strong>, un prix de cession inf&eacute;rieur ou &eacute;gal &agrave; <strong>15&nbsp;000&nbsp;&euro;</strong>, la premi&egrave;re vente d&apos;un bien (hors r&eacute;sidence principale) sous conditions, ou encore une <strong>expropriation</strong> si le prix est r&eacute;investi dans l&apos;immobilier dans les 12 mois.
               </p>
             </div>
           </div>

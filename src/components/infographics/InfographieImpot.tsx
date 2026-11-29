@@ -5,7 +5,7 @@ import Infographic from "@/components/Infographic";
 const tranches = [
   {
     min: 0,
-    max: 11294,
+    max: 11600,
     taux: 0,
     color: "bg-green-100",
     borderColor: "border-green-300",
@@ -13,8 +13,8 @@ const tranches = [
     barColor: "bg-green-400",
   },
   {
-    min: 11295,
-    max: 28797,
+    min: 11601,
+    max: 29579,
     taux: 11,
     color: "bg-yellow-50",
     borderColor: "border-yellow-300",
@@ -22,8 +22,8 @@ const tranches = [
     barColor: "bg-yellow-400",
   },
   {
-    min: 28798,
-    max: 82341,
+    min: 29580,
+    max: 84577,
     taux: 30,
     color: "bg-orange-50",
     borderColor: "border-orange-300",
@@ -31,8 +31,8 @@ const tranches = [
     barColor: "bg-orange-400",
   },
   {
-    min: 82342,
-    max: 177106,
+    min: 84578,
+    max: 181917,
     taux: 41,
     color: "bg-red-50",
     borderColor: "border-red-300",
@@ -40,7 +40,7 @@ const tranches = [
     barColor: "bg-red-400",
   },
   {
-    min: 177107,
+    min: 181918,
     max: null,
     taux: 45,
     color: "bg-red-100",
@@ -53,14 +53,14 @@ const tranches = [
 // Example at 40 000 EUR
 const exRevenu = 40000;
 const exImpot = Math.round(
-  0 + (28797 - 11294) * 0.11 + (exRevenu - 28797) * 0.3
+  0 + (29579 - 11600) * 0.11 + (exRevenu - 29579) * 0.3
 );
 const exTauxMoyen = ((exImpot / exRevenu) * 100).toFixed(1);
 
 export default function InfographieImpot() {
   return (
     <Infographic
-      title="Barème progressif de l'impôt sur le revenu 2025"
+      title="Barème progressif de l'impôt sur le revenu 2026 (revenus 2025)"
       sourceUrl="https://www.boncalcul.fr/outils/simulateur-impot-revenu"
       sourceLabel="BonCalcul.fr - Simulateur impôt sur le revenu"
     >
@@ -90,7 +90,7 @@ export default function InfographieImpot() {
           {tranches.map((t, i) => {
             // Width proportional to range size (capped for display)
             const range = t.max ? t.max - t.min : 50000;
-            const maxRange = 177106;
+            const maxRange = 181917;
             const widthPct = Math.min(
               100,
               Math.max(20, (range / maxRange) * 100)
@@ -136,7 +136,7 @@ export default function InfographieImpot() {
             <div className="flex items-center gap-2">
               <div className="w-2.5 h-2.5 rounded-sm bg-green-400 shrink-0" />
               <span className="text-xs text-gray-600">
-                0 - 11 294 EUR
+                0 - 11 600 EUR
               </span>
             </div>
             <div className="flex items-center gap-3">
@@ -149,13 +149,13 @@ export default function InfographieImpot() {
             <div className="flex items-center gap-2">
               <div className="w-2.5 h-2.5 rounded-sm bg-yellow-400 shrink-0" />
               <span className="text-xs text-gray-600">
-                11 295 - 28 797 EUR
+                11 601 - 29 579 EUR
               </span>
             </div>
             <div className="flex items-center gap-3">
               <span className="text-xs text-gray-400">x 11%</span>
               <span className="text-sm font-bold text-gray-800">
-                = {Math.round((28797 - 11294) * 0.11).toLocaleString("fr-FR")} EUR
+                = {Math.round((29579 - 11600) * 0.11).toLocaleString("fr-FR")} EUR
               </span>
             </div>
           </div>
@@ -164,13 +164,13 @@ export default function InfographieImpot() {
             <div className="flex items-center gap-2">
               <div className="w-2.5 h-2.5 rounded-sm bg-orange-400 shrink-0" />
               <span className="text-xs text-gray-600">
-                28 798 - 40 000 EUR
+                29 580 - 40 000 EUR
               </span>
             </div>
             <div className="flex items-center gap-3">
               <span className="text-xs text-gray-400">x 30%</span>
               <span className="text-sm font-bold text-gray-800">
-                = {Math.round((exRevenu - 28797) * 0.3).toLocaleString("fr-FR")} EUR
+                = {Math.round((exRevenu - 29579) * 0.3).toLocaleString("fr-FR")} EUR
               </span>
             </div>
           </div>

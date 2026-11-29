@@ -58,13 +58,13 @@ const faqQuestions = [
     question:
       "À partir de quelle ancienneté a-t-on droit à une indemnité de licenciement ?",
     answer:
-      "Depuis les ordonnances Macron de septembre 2017, le droit à l'indemnité légale de licenciement est ouvert des 8 mois d'ancienneté ininterrompue chez le même employeur (contre 1 an auparavant). Cette condition s'apprecie à la date d'envoi de la lettre de licenciement. En cas de rupture conventionnelle, la même condition de 8 mois d'ancienneté s'applique.",
+      "Depuis les ordonnances Macron de septembre 2017, le droit à l'indemnité légale de licenciement est ouvert dès 8 mois d'ancienneté ininterrompue chez le même employeur (contre 1 an auparavant). Cette condition s'apprécie à la date d'envoi de la lettre de licenciement. En cas de rupture conventionnelle, la même condition de 8 mois d'ancienneté s'applique.",
   },
   {
     question:
       "L'indemnité de licenciement est-elle imposable ?",
     answer:
-      "L'indemnité légale ou conventionnelle de licenciement est totalement exonérée d'impôt sur le revenu dans la limite du montant prévu par la loi ou la convention collective. Au-delà, la fraction excédentaire est exonérée dans la limite la plus avantageuse entre : 2 fois la rémunération annuelle brute de l'année précédente, ou 50% du montant total de l'indemnité, le tout plafonné à 6 fois le plafond annuel de la Sécurité sociale (soit environ 278 208 euros en 2026).",
+      "L'indemnité légale ou conventionnelle de licenciement est totalement exonérée d'impôt sur le revenu dans la limite du montant prévu par la loi ou la convention collective. Au-delà, la fraction excédentaire est exonérée dans la limite la plus avantageuse entre : 2 fois la rémunération annuelle brute de l'année précédente, ou 50% du montant total de l'indemnité, le tout plafonné à 6 fois le plafond annuel de la Sécurité sociale (soit 288 360 euros pour les indemnités versées en 2026).",
   },
   {
     question:
@@ -143,7 +143,7 @@ export default function PageIndemnitesLicenciement() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Régime fiscal et social</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              L&apos;indemnité bénéficie d&apos;un régime avantageux. <strong>Exonération d&apos;impôt sur le revenu</strong> : la fraction légale ou conventionnelle est totalement exonérée. Au-delà, l&apos;exonération est plafonnée au plus avantageux entre 2 fois la rémunération annuelle brute ou 50% de l&apos;indemnité, dans la limite de 6 PASS (environ 278 208 euros en 2026). <strong>Exonération de cotisations sociales</strong> dans les mêmes limites ; la CSG-CRDS ne s&apos;applique que sur la fraction excédentaire.
+              L&apos;indemnité bénéficie d&apos;un régime avantageux. <strong>Exonération d&apos;impôt sur le revenu</strong> : la fraction légale ou conventionnelle est totalement exonérée. Au-delà, l&apos;exonération est plafonnée au plus avantageux entre 2 fois la rémunération annuelle brute ou 50% de l&apos;indemnité, dans la limite de 6 PASS (288 360 euros en 2026). <strong>Exonération de cotisations sociales</strong> dans les mêmes limites, mais plafonnée à 2 PASS (96 120 euros en 2026) ; la CSG-CRDS s&apos;applique sur la part qui dépasse l&apos;indemnité légale ou conventionnelle.
             </p>
           </div>
 

@@ -239,7 +239,7 @@ export default function CalculCapaciteEmprunt() {
                 {formatNumber(resultats.tauxEndettement)} %
               </p>
               <p className="text-xs text-blue-400 mt-1">
-                Maximum recommande : 35 %
+                Maximum HCSF : 35 %
               </p>
             </div>
 

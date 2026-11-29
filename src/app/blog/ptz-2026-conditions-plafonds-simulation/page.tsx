@@ -39,7 +39,7 @@ export default function ArticlePTZ2026() {
             "Conditions d'éligibilité, zones, plafonds de revenus, montant maximum et différé de remboursement du PTZ 2026.",
           url: "https://www.boncalcul.fr/blog/ptz-2026-conditions-plafonds-simulation",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -96,9 +96,10 @@ export default function ArticlePTZ2026() {
               selon la composition du foyer et la zone géographique
             </li>
             <li>
-              <strong>Acheter dans des conditions spécifiques</strong> — le PTZ
-              2026 est recentré sur le neuf en zones tendues (A, A bis, B1) et
-              l'ancien avec travaux en zones détendues (B2, C)
+              <strong>Acheter dans des conditions spécifiques</strong> — depuis
+              le 1er avril 2025 (et jusqu'au 31 décembre 2027), le PTZ finance
+              tous les logements neufs, appartements comme maisons, sur tout le
+              territoire, et l'ancien avec travaux en zones B2 et C
             </li>
           </ol>
 
@@ -132,41 +133,44 @@ export default function ArticlePTZ2026() {
                   <td className="border border-gray-200 px-4 py-2">1 personne</td>
                   <td className="border border-gray-200 px-4 py-2">49 000 €</td>
                   <td className="border border-gray-200 px-4 py-2">34 500 €</td>
-                  <td className="border border-gray-200 px-4 py-2">28 500 €</td>
+                  <td className="border border-gray-200 px-4 py-2">31 500 € / 28 500 €</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2">2 personnes</td>
                   <td className="border border-gray-200 px-4 py-2">73 500 €</td>
                   <td className="border border-gray-200 px-4 py-2">51 750 €</td>
-                  <td className="border border-gray-200 px-4 py-2">42 750 €</td>
+                  <td className="border border-gray-200 px-4 py-2">47 250 € / 42 750 €</td>
                 </tr>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">3 personnes</td>
                   <td className="border border-gray-200 px-4 py-2">88 200 €</td>
                   <td className="border border-gray-200 px-4 py-2">62 100 €</td>
-                  <td className="border border-gray-200 px-4 py-2">51 300 €</td>
+                  <td className="border border-gray-200 px-4 py-2">56 700 € / 51 300 €</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2">4 personnes</td>
                   <td className="border border-gray-200 px-4 py-2">102 900 €</td>
                   <td className="border border-gray-200 px-4 py-2">72 450 €</td>
-                  <td className="border border-gray-200 px-4 py-2">59 850 €</td>
+                  <td className="border border-gray-200 px-4 py-2">66 150 € / 59 850 €</td>
                 </tr>
                 <tr>
-                  <td className="border border-gray-200 px-4 py-2">5 personnes et +</td>
+                  <td className="border border-gray-200 px-4 py-2">5 personnes</td>
                   <td className="border border-gray-200 px-4 py-2">117 600 €</td>
                   <td className="border border-gray-200 px-4 py-2">82 800 €</td>
-                  <td className="border border-gray-200 px-4 py-2">68 400 €</td>
+                  <td className="border border-gray-200 px-4 py-2">75 600 € / 68 400 €</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <p>
-            La zone A bis comprend Paris et 76 communes de la petite couronne.
-            La zone A couvre l'Île-de-France hors Paris, la Côte d'Azur,
-            Genève/Annecy. La zone B1 inclut des grandes métropoles comme Lyon,
-            Marseille, Bordeaux, Nantes, Toulouse, Lille. Les zones B2 et C
+            Dans le zonage en vigueur depuis le 26 juin 2026, la zone A bis
+            compte 134 communes : Paris, toutes les communes des Hauts-de-Seine,
+            une partie des Yvelines, du Val-de-Marne et de la Seine-Saint-Denis,
+            mais aussi des communes du Genevois français (Ain, Haute-Savoie) et
+            de la Côte d'Azur. Les grandes métropoles
+            (Lyon, Marseille, Bordeaux, Nantes, Toulouse, Lille, Montpellier,
+            Rennes, Strasbourg, Nice…) sont en zone A. Les zones B1, B2 et C
             couvrent le reste du territoire.
           </p>
 
@@ -175,42 +179,46 @@ export default function ArticlePTZ2026() {
           <h2>Quel montant peut-on obtenir avec le PTZ ?</h2>
           <p>
             Le PTZ peut financer jusqu'à <strong>50% du coût de
-            l'opération</strong> en zones A et B1 (achat dans le neuf), et{" "}
-            <strong>40%</strong> en zones B2 et C (ancien avec travaux). Le
-            montant est plafonné selon le prix d'achat et la zone.
+            l'opération</strong> pour un appartement neuf ou un logement ancien
+            avec travaux (tranche de revenus 1), puis 40% (tranches 2 et 3) et
+            20% (tranche 4) ; pour une maison individuelle neuve, la quotité
+            va de <strong>30%</strong> à 10%. Le coût retenu est plafonné selon
+            la zone et la taille du foyer (de 100 000 € à 360 000 €).
           </p>
           <p>
             Le différé de remboursement est l'un des grands avantages du PTZ :
             selon vos revenus, vous pouvez ne rembourser aucune mensualité sur
-            le PTZ pendant <strong>5, 10 ou 15 ans</strong>. Pendant cette
+            le PTZ pendant <strong>2, 8 ou 10 ans</strong> (aucun différé en
+            tranche 4). Pendant cette
             période, vous ne remboursez que votre prêt principal — ce qui
             allège considérablement votre budget les premières années.
           </p>
 
-          <h3>Exemple concret : famille de 3 personnes en zone B1</h3>
+          <h3>Exemple concret : famille de 3 personnes en zone A</h3>
           <p>
             Camille et Romain, avec leur fils de 4 ans, souhaitent acheter un
-            appartement neuf T3 à Nantes (zone B1) à <strong>260 000 €</strong>.
+            appartement neuf T3 à Nantes (zone A) à <strong>260 000 €</strong>.
             Leur revenu fiscal de référence N-2 est de <strong>58 000 €</strong>
-            (en dessous du plafond B1 à 3 personnes de 62 100 €).
+            (en dessous du plafond de la zone A à 3 personnes de 88 200 €).
           </p>
 
           <div className="not-prose bg-blue-50 border-l-4 border-blue-500 p-5 rounded-r-lg my-6">
             <p className="font-semibold text-blue-800 mb-2">Simulation PTZ pour Camille et Romain</p>
             <ul className="text-blue-700 text-sm space-y-1">
               <li>Prix d'achat : 260 000 €</li>
-              <li>PTZ maximum en zone B1 (neuf) : 50% × 260 000 € = <strong>130 000 €</strong></li>
-              <li>Différé de remboursement (tranche 2 avec leurs revenus) : <strong>10 ans</strong></li>
-              <li>Durée totale du PTZ : 22 ans</li>
+              <li>Tranche de revenus : 58 000 € ÷ 1,8 = 32 222 € → tranche 3 (zone A)</li>
+              <li>PTZ en zone A (neuf collectif, tranche 3) : 40% × 260 000 € = <strong>104 000 €</strong></li>
+              <li>Différé de remboursement (tranche 3) : <strong>2 ans</strong></li>
+              <li>Durée totale du PTZ : 15 ans</li>
               <li>Économie d'intérêts vs un prêt classique : environ <strong>25 000 à 30 000 €</strong></li>
             </ul>
           </div>
 
           <p>
             En pratique, le PTZ ne remplace pas leur prêt principal : ils
-            empruntent 130 000 € à taux zéro + 100 000 € de prêt classique
-            (+ apport). Pendant les 10 premières années, ils ne remboursent
-            que le prêt classique, ce qui réduit leur effort mensuel.
+            empruntent 104 000 € à taux zéro + 126 000 € de prêt classique
+            (+ 30 000 € d'apport). Pendant les 2 premières années, ils ne
+            remboursent que le prêt classique, ce qui réduit leur effort mensuel.
           </p>
 
           <h2>PTZ dans l'ancien : les conditions spécifiques</h2>

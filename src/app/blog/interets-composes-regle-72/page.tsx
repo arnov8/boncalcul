@@ -27,7 +27,7 @@ export default function InteretsComposesRegle72() {
           description: "La règle des 72 permet de savoir en combien d'années votre capital double. Une démonstration concrète de pourquoi commencer à épargner à 20 ans plutôt que 40 ans fait une différence énorme.",
           url: "https://www.boncalcul.fr/blog/interets-composes-regle-72",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
       <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
@@ -58,7 +58,7 @@ export default function InteretsComposesRegle72() {
             La règle des 72 est une approximation mathématique remarquablement précise : divisez 72 par le taux d'intérêt annuel, et vous obtenez le nombre d'années nécessaires pour que votre capital double — sans ajouter un seul euro.
           </p>
           <ul>
-            <li>À <strong>3 % (Livret A)</strong> : 72 / 3 = <strong>24 ans</strong> pour doubler</li>
+            <li>À <strong>3 %</strong> : 72 / 3 = <strong>24 ans</strong> pour doubler (et environ 42 ans au taux actuel du Livret A, 1,7 %)</li>
             <li>À <strong>4 %</strong> : 72 / 4 = <strong>18 ans</strong> pour doubler</li>
             <li>À <strong>6 % (PEA, performance historique)</strong> : 72 / 6 = <strong>12 ans</strong> pour doubler</li>
             <li>À <strong>8 %</strong> : 72 / 8 = <strong>9 ans</strong> pour doubler</li>
@@ -112,10 +112,10 @@ export default function InteretsComposesRegle72() {
 
           <h2>Livret A vs PEA : l'écart qui s'accumule</h2>
           <p>
-            En 2026, le Livret A est à 3 %. Un PEA investi en ETF sur indices mondiaux a historiquement rapporté entre 6 et 8 % par an sur longue période (avant impôts, avec fluctuations). Prenons la fourchette basse : 6 %.
+            Depuis le 1er août 2026, le Livret A est à 1,7 %. Un PEA investi en ETF sur indices mondiaux a historiquement rapporté entre 6 et 8 % par an sur longue période (avant impôts, avec fluctuations). Prenons la fourchette basse : 6 %.
           </p>
           <p>
-            Sur 25 ans, 10 000 € placés à 3 % donnent environ <strong>20 938 €</strong>. Les mêmes 10 000 € à 6 % : <strong>42 919 €</strong>. Soit plus du double, pour le même effort d'épargne initial. La différence de rendement, pourtant modeste en apparence, crée un fossé massif sur la durée.
+            Sur 25 ans, 10 000 € placés à 1,7 % donnent environ <strong>15 241 €</strong>. Les mêmes 10 000 € à 6 % : <strong>42 919 €</strong>. Soit près de trois fois plus, pour le même effort d'épargne initial. La différence de rendement, pourtant modeste en apparence, crée un fossé massif sur la durée.
           </p>
 
           <h2>L'exemple qui claque : Emma à 20 ans vs Lucas à 40 ans</h2>

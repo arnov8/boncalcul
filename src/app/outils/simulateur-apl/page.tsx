@@ -42,7 +42,7 @@ const faqQuestions = [
   {
     question: "Qui peut bénéficier des APL ?",
     answer:
-      "Les APL sont accessibles aux locataires, colocataires et résidents en foyer dont le logement est conventionnée. Il faut être de nationalité française ou disposer d'un titre de séjour valide, et occuper le logement à titre de résidence principale. Les revenus du foyer doivent être inférieurs à certains plafonds fixes par la CAF, variables selon la composition familiale et la zone géographique.",
+      "Les APL sont accessibles aux locataires, colocataires et résidents en foyer dont le logement est conventionné. Il faut être de nationalité française ou disposer d'un titre de séjour valide, et occuper le logement à titre de résidence principale. Depuis le 1er juillet 2026, les étudiants ressortissants d'un pays hors Union européenne, Espace économique européen et Suisse n'y ont plus droit s'ils ne sont pas boursiers sur critères sociaux (sauf exceptions, notamment en cas d'activité professionnelle ou d'apprentissage). Les revenus du foyer doivent être inférieurs à certains plafonds fixes par la CAF, variables selon la composition familiale et la zone géographique.",
   },
   {
     question: "Comment sont calculées les APL ?",
@@ -57,7 +57,7 @@ const faqQuestions = [
   {
     question: "APL et colocation : comment ca marche ?",
     answer:
-      "En colocation, chaque colocataire peut faire une demande d'APL individuelle. Le loyer pris en compte est la part de loyer de chaque colocataire (loyer total divise par le nombre de colocataires). Les plafonds de loyer applicables sont ceux d'une personne seule pour chaque colocataire. Les revenus pris en compte sont uniquement ceux du colocataire demandeur (et de son éventuel conjoint).",
+      "En colocation, chaque colocataire peut faire une demande d'APL individuelle. Le loyer pris en compte est la part de loyer de chaque colocataire (loyer total divisé par le nombre de colocataires). Les plafonds de loyer applicables aux colocataires sont fixés à 75 % des plafonds habituels. Les revenus pris en compte sont uniquement ceux du colocataire demandeur (et de son éventuel conjoint).",
   },
   {
     question: "Qu'est-ce que la réforme APL en temps réel ?",
@@ -125,7 +125,7 @@ export default function PageSimulateurAPL() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Le calcul des APL en 2026</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le calcul des APL repose sur une formule prenant en compte le <strong>loyer plafonne</strong> selon la zone géographique, les <strong>charges forfaitaires</strong>, les <strong>revenus du foyer</strong> et la <strong>composition familiale</strong>. La participation personnelle du locataire est calculée avec un taux d&apos;effort progressif. L&apos;APL correspond à la différence entre le loyer de référence et cette participation. Un seuil minimum de <strong>15 &euro;</strong> s&apos;applique : en dessous, l&apos;aide n&apos;est pas versée.
+              Le calcul des APL repose sur une formule prenant en compte le <strong>loyer plafonné</strong> selon la zone géographique, les <strong>charges forfaitaires</strong>, les <strong>revenus du foyer</strong> et la <strong>composition familiale</strong>. La participation personnelle du locataire est calculée avec un taux d&apos;effort progressif. L&apos;APL correspond à la différence entre le loyer de référence et cette participation. Le résultat est minoré de 5 &euro;, et les allocations de logement (ALS, ALF) ne sont pas versées en dessous de <strong>10 &euro;</strong> par mois.
             </p>
           </div>
 
@@ -139,7 +139,7 @@ export default function PageSimulateurAPL() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les plafonds de loyer</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Les plafonds de loyer varient selon la <strong>zone géographique</strong> (zone 1 : Paris et communes limitrophes, zone 2 : agglomérations de plus de 100 000 habitants, zone 3 : reste de la France) et la <strong>composition du foyer</strong>. En zone 1, le plafond pour une personne seule est de <strong>319,87 &euro;</strong>, contre <strong>260,82 &euro;</strong> en zone 3. Ces plafonds sont revalorises chaque année et déterminent le montant maximum de loyer pris en compte dans le calcul.
+              Les plafonds de loyer varient selon la <strong>zone géographique</strong> (zone 1 : Paris et communes limitrophes, zone 2 : agglomérations de plus de 100 000 habitants, zone 3 : reste de la France) et la <strong>composition du foyer</strong>. Au 1er octobre 2026, le plafond pour une personne seule est de <strong>336,97 &euro;</strong> en zone 1, contre <strong>275,25 &euro;</strong> en zone 3. Ces plafonds sont revalorisés chaque 1er octobre (+1,15 % en 2026) et déterminent le montant maximum de loyer pris en compte dans le calcul.
             </p>
           </div>
 

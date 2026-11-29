@@ -36,7 +36,7 @@ export default function LicenciementVsRuptureArticle() {
           description: "Indemnités, ARE, délai de carence — comparatif complet 2026.",
           url: "https://www.boncalcul.fr/blog/licenciement-vs-rupture-conventionnelle",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
       <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
@@ -107,8 +107,8 @@ export default function LicenciementVsRuptureArticle() {
               </tr>
               <tr className="bg-gray-50">
                 <td className="border border-gray-200 px-4 py-2">Délai de carence ARE</td>
-                <td className="border border-gray-200 px-4 py-2 text-center">7 jours + CP non pris</td>
-                <td className="border border-gray-200 px-4 py-2 text-center">7 jours + CP non pris + franchise supra-légale (max 150j)</td>
+                <td className="border border-gray-200 px-4 py-2 text-center">7 jours + CP non pris + différé spécifique (max 75 j)</td>
+                <td className="border border-gray-200 px-4 py-2 text-center">7 jours + CP non pris + différé spécifique (max 150 j)</td>
               </tr>
               <tr>
                 <td className="border border-gray-200 px-4 py-2">Préavis</td>
@@ -117,12 +117,12 @@ export default function LicenciementVsRuptureArticle() {
               </tr>
               <tr className="bg-gray-50">
                 <td className="border border-gray-200 px-4 py-2">Exonération IR de l&apos;indemnité</td>
-                <td className="border border-gray-200 px-4 py-2 text-center">Oui (dans les limites légales)</td>
-                <td className="border border-gray-200 px-4 py-2 text-center">Oui (jusqu&apos;à 2 PASS = 92 736 €)</td>
+                <td className="border border-gray-200 px-4 py-2 text-center">Oui (totale en cas de PSE, sinon jusqu&apos;à 6 PASS = 288 360 €)</td>
+                <td className="border border-gray-200 px-4 py-2 text-center">Oui (jusqu&apos;à 6 PASS = 288 360 €)</td>
               </tr>
               <tr>
                 <td className="border border-gray-200 px-4 py-2">Congé de reclassement</td>
-                <td className="border border-gray-200 px-4 py-2 text-center">Oui (entreprises &gt;1 000 salariés)</td>
+                <td className="border border-gray-200 px-4 py-2 text-center">Oui (entreprises de 1 000 salariés ou plus)</td>
                 <td className="border border-gray-200 px-4 py-2 text-center">Non</td>
               </tr>
               <tr className="bg-gray-50">
@@ -141,19 +141,19 @@ export default function LicenciementVsRuptureArticle() {
           </p>
           <ul>
             <li>7 jours incompressibles</li>
-            <li>Le différé congés payés (CP non pris × 1/30e du salaire mensuel moyen)</li>
+            <li>Le différé congés payés (indemnité compensatrice de congés payés ÷ salaire journalier de référence, 30 jours maximum)</li>
           </ul>
           <p>
-            En rupture conventionnelle, s&apos;y ajoute un <strong>différé spécifique lié aux indemnités supra-légales</strong> : chaque euro reçu au-delà du plancher légal est divisé par le salaire journalier de référence pour calculer des jours de carence supplémentaires (plafonné à 150 jours soit environ 5 mois).
+            S&apos;y ajoute, dans les deux cas, un <strong>différé spécifique lié aux indemnités supra-légales</strong> : le montant reçu au-delà du minimum légal est divisé par 111,8 (valeur 2026) pour calculer des jours de carence supplémentaires, dans la limite de 150 jours (environ 5 mois) en rupture conventionnelle, mais de 75 jours seulement en cas de licenciement économique. Autre différence depuis le 1er septembre 2026 : après une rupture conventionnelle, l&apos;indemnisation chômage est plafonnée à 15 mois avant 55 ans (20,5 mois à partir de 55 ans), contre 18 mois avant 55 ans (22,5 ou 27 mois au-delà) après un licenciement.
           </p>
           <p>
-            Concrètement : David a un SJR de 120 €. Son employeur lui propose 8 000 € de supra-légal en rupture conventionnelle. Ça lui ajoute 66 jours de carence, soit plus de 2 mois sans chômage. Si l&apos;indemnité reste au plancher légal en licenciement, il commence à toucher l&apos;ARE bien plus tôt.
+            Concrètement : son employeur propose à David 8 000 € de supra-légal en rupture conventionnelle. Ça lui ajoute 71 jours de carence (8 000 ÷ 111,8), soit plus de 2 mois sans chômage. Si l&apos;indemnité reste au plancher légal en licenciement, il commence à toucher l&apos;ARE bien plus tôt.
           </p>
 
           <h2>Situations où le licenciement économique est clairement meilleur</h2>
           <ul>
             <li><strong>PSE en place</strong> : les indemnités sont souvent 2 à 4 fois supérieures au légal, avec formation, cellule de reclassement, parfois maintien du salaire pendant plusieurs mois.</li>
-            <li><strong>Entreprise de plus de 1 000 salariés</strong> : obligation du congé de reclassement rémunéré, qui peut durer 4 à 9 mois au-delà du préavis.</li>
+            <li><strong>Entreprise de plus de 1 000 salariés</strong> : obligation du congé de reclassement rémunéré (au moins 65 % du salaire brut au-delà du préavis), qui dure en principe de 4 à 12 mois (jusqu&apos;à 24 mois en cas de reconversion).</li>
             <li><strong>Salarié proche de la retraite</strong> : certaines conventions collectives prévoient des indemnités de licenciement économique majorées pour les seniors.</li>
           </ul>
 
@@ -170,8 +170,8 @@ export default function LicenciementVsRuptureArticle() {
           </p>
           <ul>
             <li>Plancher légal (commun aux deux) : (3 500 × 1/4 × 10) + (3 500 × 1/3 × 2) = 8 750 + 2 333 = <strong>11 083 €</strong></li>
-            <li>Avec PSE généreux (3 mois de salaire supplémentaires) : 11 083 + 10 500 = <strong>21 583 €</strong>, mais pas de franchise ARE sur le supra-légal en licenciement éco.</li>
-            <li>En rupture conventionnelle avec 5 000 € de supra-légal : 16 083 €, mais ~41 jours de carence ARE supplémentaires.</li>
+            <li>Avec PSE généreux (3 mois de salaire supplémentaires) : 11 083 + 10 500 = <strong>21 583 €</strong>, avec un différé ARE limité à 75 jours en licenciement éco (10 500 ÷ 111,8 = 93 jours, ramenés à 75).</li>
+            <li>En rupture conventionnelle avec 5 000 € de supra-légal : 16 083 €, mais ~44 jours de carence ARE supplémentaires.</li>
           </ul>
           <p>
             La différence n&apos;est pas seulement dans les chiffres bruts : il faut intégrer la durée avant le premier versement ARE dans le calcul de ce qui est réellement perçu dans les 6 premiers mois.

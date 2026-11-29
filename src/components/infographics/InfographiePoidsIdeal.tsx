@@ -5,8 +5,8 @@ import Infographic from "@/components/Infographic";
 const formules = [
   { nom: "Lorentz", homme: "Taille - 100 - (Taille - 150)/4", femme: "Taille - 100 - (Taille - 150)/2.5", ex: "73 kg", color: "bg-blue-500" },
   { nom: "Devine", homme: "50 + 2,3 x (Taille/2,54 - 60)", femme: "45,5 + 2,3 x (Taille/2,54 - 60)", ex: "75 kg", color: "bg-green-500" },
-  { nom: "Creff", homme: "(Taille - 100 + Age/10) x 0,9", femme: "(Taille - 100 + Age/10) x 0,9", ex: "70 kg", color: "bg-orange-500" },
-  { nom: "IMC 22", homme: "22 x Taille(m)^2", femme: "22 x Taille(m)^2", ex: "72 kg", color: "bg-purple-500" },
+  { nom: "Creff", homme: "(Taille - 100 + Age/10) x 0,9", femme: "(Taille - 100 + Age/10) x 0,9", ex: "75 kg", color: "bg-orange-500" },
+  { nom: "IMC 22", homme: "22 x Taille(m)^2", femme: "22 x Taille(m)^2", ex: "71 kg", color: "bg-purple-500" },
 ];
 
 export default function InfographiePoidsIdeal() {

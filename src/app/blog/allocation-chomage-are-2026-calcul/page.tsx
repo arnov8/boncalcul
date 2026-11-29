@@ -35,7 +35,7 @@ export default function ChomageAREArticle() {
           description: "Formule de calcul de l'ARE, exemples chiffrés et durée d'indemnisation.",
           url: "https://www.boncalcul.fr/blog/allocation-chomage-are-2026-calcul",
           datePublished: "2026-04-06",
-          dateModified: "2026-04-06",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -72,13 +72,13 @@ export default function ChomageAREArticle() {
             <li>
               <strong>Allocation journalière</strong> = le plus élevé entre :
               <ul>
-                <li>40,4 % du SJR + partie fixe (~12,95 €/jour)</li>
+                <li>40,4 % du SJR + partie fixe (13,18 €/jour)</li>
                 <li>57 % du SJR</li>
               </ul>
             </li>
             <li>
-              <strong>Plancher</strong> : minimum ~31,59 €/jour (allocation minimale).
-              <strong>Plafond</strong> : maximum 75 % du SJR.
+              <strong>Plancher</strong> : minimum 32,13 €/jour (allocation minimale, montants en vigueur depuis le 1er juillet 2025, sans revalorisation au 1er juillet 2026).
+              <strong>Plafond</strong> : maximum 75 % du SJR (il l&apos;emporte sur le plancher).
             </li>
           </ol>
 
@@ -88,7 +88,7 @@ export default function ChomageAREArticle() {
           <ul>
             <li>Total brut sur 24 mois : 2 500 × 24 = 60 000 €</li>
             <li>SJR : 60 000 / 730 = <strong>82,19 €/jour</strong></li>
-            <li>Calcul 1 : (82,19 × 40,4 %) + 12,95 = 46,15 €</li>
+            <li>Calcul 1 : (82,19 × 40,4 %) + 13,18 = 46,38 €</li>
             <li>Calcul 2 : 82,19 × 57 % = 46,85 €</li>
             <li><strong>ARE journalière : 46,85 €</strong> (le plus élevé)</li>
             <li><strong>ARE mensuelle ≈ 1 405 € (30 jours)</strong></li>
@@ -97,7 +97,7 @@ export default function ChomageAREArticle() {
           <h3>Exemple 2 : cadre à 4 000 €/mois brut</h3>
           <ul>
             <li>SJR : (4 000 × 24) / 730 = <strong>131,51 €/jour</strong></li>
-            <li>Calcul 1 : (131,51 × 40,4 %) + 12,95 = 66,08 €</li>
+            <li>Calcul 1 : (131,51 × 40,4 %) + 13,18 = 66,31 €</li>
             <li>Calcul 2 : 131,51 × 57 % = 74,96 €</li>
             <li><strong>ARE journalière : 74,96 €</strong></li>
             <li><strong>ARE mensuelle ≈ 2 249 € (30 jours)</strong></li>
@@ -114,23 +114,23 @@ export default function ChomageAREArticle() {
               </thead>
               <tbody>
                 <tr><td className="border border-gray-200 px-4 py-2">6 mois minimum</td><td className="border border-gray-200 px-4 py-2 text-center">6 mois</td></tr>
-                <tr className="bg-gray-50"><td className="border border-gray-200 px-4 py-2">24 mois (moins de 53 ans)</td><td className="border border-gray-200 px-4 py-2 text-center">18 mois max</td></tr>
-                <tr><td className="border border-gray-200 px-4 py-2">36 mois (53-54 ans)</td><td className="border border-gray-200 px-4 py-2 text-center">22,5 mois max</td></tr>
-                <tr className="bg-gray-50"><td className="border border-gray-200 px-4 py-2">36 mois (55 ans et plus)</td><td className="border border-gray-200 px-4 py-2 text-center">27 mois max</td></tr>
+                <tr className="bg-gray-50"><td className="border border-gray-200 px-4 py-2">24 mois (moins de 55 ans)</td><td className="border border-gray-200 px-4 py-2 text-center">18 mois max</td></tr>
+                <tr><td className="border border-gray-200 px-4 py-2">36 mois (55-56 ans)</td><td className="border border-gray-200 px-4 py-2 text-center">22,5 mois max</td></tr>
+                <tr className="bg-gray-50"><td className="border border-gray-200 px-4 py-2">36 mois (57 ans et plus)</td><td className="border border-gray-200 px-4 py-2 text-center">27 mois max</td></tr>
               </tbody>
             </table>
           </div>
           <p className="text-sm text-gray-500 italic">
             Source :{" "}
-            <a href="https://www.unedic.org/la-reglementation/fiches-thematiques/allocation-daide-au-retour-a-lemploi-are" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+            <a href="https://www.unedic.org/la-reglementation/fiches-thematiques/allocation-d-aide-au-retour-a-l-emploi-are" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
               Unédic
-            </a>. Règles applicables depuis 2024.
+            </a>. Règles applicables aux fins de contrat depuis le 1er avril 2025. Après une rupture conventionnelle dont le contrat prend fin depuis le 1er septembre 2026, la durée est plafonnée à 15 mois avant 55 ans et à 20,5 mois à partir de 55 ans.
           </p>
 
           <h2>Conditions d&apos;éligibilité</h2>
           <ul>
             <li><strong>Perte involontaire d&apos;emploi</strong> : licenciement, rupture conventionnelle, fin de CDD, fin de mission intérim</li>
-            <li><strong>Durée minimale d&apos;affiliation</strong> : avoir travaillé au moins 6 mois (130 jours ou 910 heures) dans les 24 derniers mois</li>
+            <li><strong>Durée minimale d&apos;affiliation</strong> : avoir travaillé au moins 6 mois (130 jours ou 910 heures) dans les 24 derniers mois (36 mois à partir de 55 ans) ; 5 mois (108 jours ou 758 heures) suffisent pour une première ouverture de droits depuis le 1er avril 2026</li>
             <li><strong>Inscription à France Travail</strong> dans les 12 mois suivant la fin du contrat</li>
             <li><strong>Recherche active d&apos;emploi</strong></li>
           </ul>

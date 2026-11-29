@@ -62,7 +62,7 @@ const faqQuestions = [
   {
     question: "Frais réels ou abattement de 10 % : comment choisir ?",
     answer:
-      "Par défaut, l'administration applique un abattement forfaitaire de 10 % sur vos salaires pour couvrir vos frais professionnels (plafonne à 14 171 euros pour 2026). Si vos frais réels (kilométriques + repas + autres) dépassent ce montant, optez pour la déduction des frais réels. Attention, ce choix s'applique à l'ensemble de vos revenus salariés. Utilisez notre simulateur pour comparer les deux options et déterminer la plus avantageuse.",
+      "Par défaut, l'administration applique un abattement forfaitaire de 10 % sur vos salaires pour couvrir vos frais professionnels (minimum 509 euros et maximum 14 555 euros par personne pour les revenus 2025, déclarés en 2026). Si vos frais réels (kilométriques + repas + autres) dépassent ce montant, optez pour la déduction des frais réels. Attention, ce choix s'applique à l'ensemble de vos salaires, mais chaque membre du foyer choisit séparément. Utilisez notre simulateur pour comparer les deux options et déterminer la plus avantageuse.",
   },
 ];
 
@@ -130,7 +130,7 @@ export default function PageCalculFraisKilometriques() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Majoration de 20 % pour véhicules électriques</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Depuis 2021, les propriétaires de <strong>véhicules électriques</strong> (voitures, motos et cyclomoteurs) bénéficient d&apos;une <strong>majoration de 20 %</strong> du montant des frais kilométriques calculés avec le barème. Cette mesure vise à encourager la transition vers la mobilité électrique. La majoration s&apos;applique sur le montant total obtenu après application du barème standard. Exemple : pour un montant de base de 4 000 &euro;, la majoration porte le total à 4 800 &euro;.
+              Depuis l&apos;imposition des revenus 2020, les propriétaires de <strong>véhicules électriques</strong> (voitures, motos et cyclomoteurs) bénéficient d&apos;une <strong>majoration de 20 %</strong> du montant des frais kilométriques calculés avec le barème. Cette mesure vise à encourager la transition vers la mobilité électrique. La majoration s&apos;applique sur le montant total obtenu après application du barème standard. Exemple : pour un montant de base de 4 000 &euro;, la majoration porte le total à 4 800 &euro;.
             </p>
           </div>
 
@@ -144,7 +144,7 @@ export default function PageCalculFraisKilometriques() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Optimiser sa déclaration avec les frais réels</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Pour maximiser votre déduction, pensez à inclure <strong>tous vos frais professionnels</strong> : frais kilométriques (domicile-travail et déplacements pro), frais de repas (si cantine indisponible : 5,35 &euro; déductible par repas en 2026), frais de formation, cotisations syndicales, frais de télétravail. Additionnez le tout et comparez avec l&apos;abattement de 10 %. Attention : l&apos;option frais réels s&apos;applique à <strong>l&apos;ensemble de vos salaires</strong> du foyer, pas uniquement au déclarant principal.
+              Pour maximiser votre déduction, pensez à inclure <strong>tous vos frais professionnels</strong> : frais kilométriques (domicile-travail et déplacements pro), frais de repas (sans justificatif détaillé : 5,45 &euro; déductible par repas pour les revenus 2025), frais de formation, cotisations syndicales, frais de télétravail. Additionnez le tout et comparez avec l&apos;abattement de 10 %. Attention : l&apos;option frais réels s&apos;applique à <strong>l&apos;ensemble de vos salaires</strong>, mais elle est individuelle : dans un couple, chacun choisit la déduction qui lui convient.
             </p>
           </div>
         </div>

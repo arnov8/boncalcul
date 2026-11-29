@@ -82,7 +82,7 @@ export default function SimulateurCreditConso() {
               placeholder="10 000"
               className="w-full rounded-lg border border-gray-300 px-4 py-3 text-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
             />
-            <p className="text-xs text-gray-500 mt-1">De 1&nbsp;000 &agrave; 75&nbsp;000&nbsp;&euro;</p>
+            <p className="text-xs text-gray-500 mt-1">De 1&nbsp;000 &agrave; 100&nbsp;000&nbsp;&euro;</p>
           </div>
 
           <div>

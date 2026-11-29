@@ -2,56 +2,72 @@
 
 import Infographic from "@/components/Infographic";
 
-const smicData = [
-  { annee: "2022", horaire: "10,57", mensuel: "1 603" },
-  { annee: "2023", horaire: "11,27", mensuel: "1 709" },
-  { annee: "2024", horaire: "11,65", mensuel: "1 767" },
-  { annee: "2025", horaire: "11,88", mensuel: "1 802" },
-  { annee: "2026", horaire: "12,10", mensuel: "1 835" },
+// SMIC horaire brut au 1er janvier de chaque année (métropole), puis montant en vigueur passé par la page
+// (lib/smic.ts). 151,67 h/mois.
+const historique = [
+  { annee: "2022", horaire: 10.57 },
+  { annee: "2023", horaire: 11.27 },
+  { annee: "2024", horaire: 11.65 },
+  { annee: "2025", horaire: 11.88 },
+  { annee: "2026", horaire: 12.02 },
 ];
 
-export default function InfographieSmic() {
+const fmt = (n: number, d = 0) => n.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+export default function InfographieSmic({
+  horaire,
+  mensuel,
+  mensuelNet,
+  depuis,
+}: {
+  horaire: number;
+  mensuel: number;
+  mensuelNet: number;
+  depuis: string;
+}) {
+  const barres = [...historique.map((h) => ({ label: h.annee, mensuel: h.horaire * 151.67 })), { label: "Actuel", mensuel }];
+  const max = Math.max(...barres.map((b) => b.mensuel));
+  const min = 1500;
+
   return (
     <Infographic
-      title="SMIC 2026 : montants et évolution"
+      title="SMIC : montants en vigueur et évolution"
       sourceUrl="https://www.boncalcul.fr/outils/simulateur-smic"
       sourceLabel="BonCalcul.fr - Simulateur SMIC"
     >
-      {/* Cards montants actuels */}
+      <p className="mb-4 text-center text-sm text-gray-600">Montants bruts en vigueur {depuis} (35 h par semaine)</p>
       <div className="grid grid-cols-3 gap-3 mb-6">
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 text-center">
           <p className="text-xs text-blue-600 font-medium">Horaire brut</p>
-          <p className="text-xl font-bold text-blue-700">12,10 EUR</p>
+          <p className="text-xl font-bold text-blue-700">{fmt(horaire, 2)} €</p>
         </div>
-        <div className="bg-green-50 border border-green-200 rounded-xl p-4 text-center">
-          <p className="text-xs text-green-600 font-medium">Mensuel brut</p>
-          <p className="text-xl font-bold text-green-700">1 835 EUR</p>
+        <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 text-center">
+          <p className="text-xs text-blue-600 font-medium">Mensuel brut</p>
+          <p className="text-xl font-bold text-blue-700">{fmt(mensuel, 2)} €</p>
         </div>
-        <div className="bg-purple-50 border border-purple-200 rounded-xl p-4 text-center">
-          <p className="text-xs text-purple-600 font-medium">Annuel brut</p>
-          <p className="text-xl font-bold text-purple-700">22 020 EUR</p>
+        <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 text-center">
+          <p className="text-xs text-blue-600 font-medium">Annuel brut</p>
+          <p className="text-xl font-bold text-blue-700">{fmt(mensuel * 12)} €</p>
         </div>
       </div>
 
-      {/* Net */}
-      <div className="bg-green-50 rounded-xl p-4 border border-green-200 mb-6 text-center">
-        <p className="text-sm text-green-700">
-          SMIC net mensuel 2026 : <strong>environ 1 452 EUR</strong> (après cotisations ~21%)
+      <div className="bg-gray-50 rounded-xl p-4 border border-gray-200 mb-6 text-center">
+        <p className="text-sm text-gray-700">
+          SMIC net mensuel indicatif : <strong>{fmt(mensuelNet, 2)} €</strong> (service-public.fr, avant mutuelle et
+          prélèvement à la source)
         </p>
       </div>
 
-      {/* Evolution historique */}
       <div className="mb-4">
-        <p className="text-sm font-semibold text-gray-700 mb-3 text-center">Évolution du SMIC mensuel brut</p>
+        <p className="text-sm font-semibold text-gray-700 mb-3 text-center">SMIC mensuel brut au 1er janvier, puis aujourd&apos;hui</p>
         <div className="flex items-end justify-center gap-2 h-40">
-          {smicData.map((s) => {
-            const val = parseFloat(s.mensuel.replace(/\s/g, ""));
-            const pct = ((val - 1500) / 400) * 100;
+          {barres.map((b) => {
+            const pct = ((b.mensuel - min) / (max - min)) * 100;
             return (
-              <div key={s.annee} className="flex flex-col items-center" style={{ width: "17%" }}>
-                <span className="text-[10px] font-bold text-gray-700 mb-1">{s.mensuel}</span>
-                <div className="w-full bg-blue-500 rounded-t-lg" style={{ height: `${Math.max(pct, 10)}%` }} />
-                <span className="text-[10px] text-gray-500 mt-1">{s.annee}</span>
+              <div key={b.label} className="flex flex-col items-center" style={{ width: "15%" }}>
+                <span className="text-[10px] font-bold text-gray-700 mb-1">{fmt(b.mensuel)}</span>
+                <div className={`w-full rounded-t-lg ${b.label === "Actuel" ? "bg-brand" : "bg-blue-300"}`} style={{ height: `${Math.max(pct, 8)}%` }} />
+                <span className="text-[10px] text-gray-500 mt-1">{b.label}</span>
               </div>
             );
           })}

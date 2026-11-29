@@ -175,7 +175,7 @@ export default function CalculInteretsComposesPage() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Exemples avec des placements français</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              <strong>Livret A (3%) :</strong> 10 000 euros + 200 euros/mois pendant 20 ans = environ 75 641 euros, nets d&apos;impôts. <strong>Assurance-vie fonds euros (2,5%) :</strong> même schéma = environ 71 780 euros, avec fiscalité avantageuse après 8 ans. <strong>Bourse (7% historique) :</strong> même schéma = environ 114 562 euros, dont 56 562 euros de gains. Le PEA bénéficie d&apos;une fiscalité réduite après 5 ans.
+              <strong>Livret A (1,7 % depuis le 1er août 2026) :</strong> 10 000 euros + 200 euros/mois pendant 20 ans = environ 71 167 euros, nets d&apos;impôts. <strong>Assurance-vie fonds euros (2,5%) :</strong> même schéma = environ 78 674 euros, avec fiscalité avantageuse après 8 ans. <strong>Bourse (7% historique) :</strong> même schéma = environ 144 573 euros, dont 86 573 euros de gains. Le PEA bénéficie d&apos;une fiscalité réduite après 5 ans.
             </p>
           </div>
 
@@ -189,7 +189,7 @@ export default function CalculInteretsComposesPage() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Intérêts composés et fiscalité</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le <strong>prélèvement forfaitaire unique (PFU)</strong> de 30% s&apos;applique par défaut aux revenus de l&apos;épargne (12,8% IR + 17,2% prélèvements sociaux). Cependant, certaines enveloppes réduisent cette charge : le <strong>Livret A</strong> et le <strong>LDDS</strong> sont totalement exonérés, l&apos;<strong>assurance-vie</strong> bénéficie d&apos;un abattement après 8 ans, le <strong>PEA</strong> est exonéré d&apos;IR après 5 ans, et le <strong>PER</strong> permet de déduire les versements du revenu imposable.
+              Le <strong>prélèvement forfaitaire unique (PFU)</strong> de 31,4 % s&apos;applique par défaut depuis le 1er janvier 2026 aux intérêts et dividendes (12,8 % d&apos;impôt + 18,6 % de prélèvements sociaux) ; il reste de 30 % pour les PEL et CEL, et les prélèvements sociaux restent à 17,2 % sur l&apos;assurance-vie. Cependant, certaines enveloppes réduisent cette charge : le <strong>Livret A</strong> et le <strong>LDDS</strong> sont totalement exonérés, l&apos;<strong>assurance-vie</strong> bénéficie d&apos;un abattement après 8 ans, le <strong>PEA</strong> est exonéré d&apos;IR après 5 ans, et le <strong>PER</strong> permet de déduire les versements du revenu imposable.
             </p>
           </div>
         </div>

@@ -60,7 +60,7 @@ const faqQuestions = [
   {
     question: "Quelle est la différence entre l'IMG et l'IMC ?",
     answer:
-      "L'IMC (Indice de Masse Corporelle) est un ratio simple poids/taille qui ne distingue pas la graisse du muscle. L'IMG estime spécifiquement le pourcentage de graisse corporelle en tenant compte du sexe et de l'âge. Un sportif muscle peut avoir un IMC élevé mais un IMG normal, car ses kilos supplémentaires sont du muscle, pas de la graisse.",
+      "L'IMC (Indice de Masse Corporelle) est un ratio simple poids/taille qui ne distingue pas la graisse du muscle. L'IMG estime spécifiquement le pourcentage de graisse corporelle en tenant compte du sexe et de l'âge. Un sportif musclé peut avoir un IMC élevé mais un taux de graisse mesuré normal, car ses kilos supplémentaires sont du muscle : la formule de Deurenberg, calculée à partir de l'IMC, ne le détecte pas et surestime alors son IMG.",
   },
   {
     question:
@@ -124,7 +124,7 @@ export default function PageCalculIMG() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Différence entre IMG et IMC</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              L&apos;<strong>IMC</strong> ne distingue pas muscle et graisse : un sportif muscle peut avoir un IMC &gt; 25 avec un taux de graisse bas, tandis qu&apos;une personne sédentaire peut avoir un IMC normal mais un excès de graisse (<em>skinny fat</em>). L&apos;<strong>IMG</strong> corrige ce biais en intégrant sexe et âge. Les femmes ont naturellement 5 à 10 points de graisse de plus que les hommes, et le taux augmente avec l&apos;âge même à poids constant.
+              L&apos;<strong>IMC</strong> ne distingue pas muscle et graisse : un sportif muscle peut avoir un IMC &gt; 25 avec un taux de graisse bas, tandis qu&apos;une personne sédentaire peut avoir un IMC normal mais un excès de graisse (<em>skinny fat</em>). Un <strong>taux de graisse mesuré</strong> (impédancemétrie, DEXA) corrige ce biais ; l&apos;estimation de Deurenberg, calculée à partir de l&apos;IMC, ne le corrige qu&apos;en partie en intégrant sexe et âge. Les femmes ont naturellement 5 à 10 points de graisse de plus que les hommes, et le taux augmente avec l&apos;âge même à poids constant.
             </p>
           </div>
 

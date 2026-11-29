@@ -35,9 +35,9 @@ export default function InfographieAge() {
         <p className="text-sm font-semibold text-blue-700 mb-3 text-center">Âges clés en France</p>
         <div className="flex flex-wrap justify-center gap-3">
           {[
-            { age: "16 ans", label: "Permis AM" },
+            { age: "14 ans", label: "Permis AM" },
             { age: "18 ans", label: "Majorité" },
-            { age: "25 ans", label: "Location sans garant" },
+            { age: "25 ans", label: "RSA (sauf exceptions)" },
             { age: "62 ans", label: "Retraite anticipée" },
             { age: "64 ans", label: "Retraite légale" },
           ].map((m) => (

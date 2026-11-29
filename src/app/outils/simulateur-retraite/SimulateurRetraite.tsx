@@ -11,6 +11,33 @@ function formatEuro(n: number): string {
 
 type Statut = "salarie-prive" | "fonctionnaire" | "independant";
 
+// Âge légal de départ et durée d'assurance requise pour le taux plein selon l'année
+// de naissance (articles L161-17-2 et L161-17-3 du code de la sécurité sociale, modifiés
+// par la LFSS 2026, pour les pensions prenant effet à compter du 1er septembre 2026)
+function parametresGeneration(anneeNaissance: number): {
+  ageLegal: number;
+  trimestresRequis: number;
+} {
+  if (anneeNaissance <= 1960) return { ageLegal: 62, trimestresRequis: 167 };
+  // Nés du 1er septembre au 31 décembre 1961 (62 ans et 168 trimestres avant)
+  if (anneeNaissance === 1961) return { ageLegal: 62.25, trimestresRequis: 169 };
+  if (anneeNaissance === 1962) return { ageLegal: 62.5, trimestresRequis: 169 };
+  // Nés du 1er janvier 1963 au 31 mars 1965 : 62 ans et 9 mois, 170 trimestres
+  if (anneeNaissance <= 1964) return { ageLegal: 62.75, trimestresRequis: 170 };
+  // Nés du 1er avril au 31 décembre 1965
+  if (anneeNaissance === 1965) return { ageLegal: 63, trimestresRequis: 171 };
+  if (anneeNaissance === 1966) return { ageLegal: 63.25, trimestresRequis: 172 };
+  if (anneeNaissance === 1967) return { ageLegal: 63.5, trimestresRequis: 172 };
+  if (anneeNaissance === 1968) return { ageLegal: 63.75, trimestresRequis: 172 };
+  return { ageLegal: 64, trimestresRequis: 172 };
+}
+
+function formatAge(age: number): string {
+  const ans = Math.floor(age);
+  const mois = Math.round((age - ans) * 12);
+  return mois > 0 ? `${ans} ans et ${mois} mois` : `${ans} ans`;
+}
+
 export default function SimulateurRetraite() {
   const [ageActuel, setAgeActuel] = useState<string>("35");
   const [salaireBrut, setSalaireBrut] = useState<string>("3000");
@@ -28,17 +55,14 @@ export default function SimulateurRetraite() {
       return null;
     }
 
-    // Age legal de depart : 64 ans (reforme 2023)
-    const ageLegal = 64;
+    // Âge légal et trimestres requis selon la génération (année de naissance estimée)
+    const { ageLegal, trimestresRequis } = parametresGeneration(2026 - ageNum);
 
-    // Trimestres requis pour taux plein : 172 (43 ans, pour nes apres 1965)
-    const trimestresRequis = 172;
-
-    // Annees restantes jusqu'à l'age legal
+    // Années restantes jusqu'à l'âge légal
     const anneesRestantes = Math.max(0, ageLegal - ageNum);
 
-    // Trimestres projetes a l'age legal (4 trimestres par an)
-    const trimestresProjection = trimestresNum + anneesRestantes * 4;
+    // Trimestres projetés à l'âge légal (4 trimestres par an)
+    const trimestresProjection = trimestresNum + Math.floor(anneesRestantes * 4);
 
     // Trimestres retenus (plafonne aux trimestres requis pour le calcul du ratio)
     const trimestresRetenus = Math.min(trimestresProjection, trimestresRequis);
@@ -49,13 +73,18 @@ export default function SimulateurRetraite() {
       trimestresRequis - trimestresProjection
     );
 
-    // Taux de liquidation : 50% si taux plein, sinon decote de 1.25% par trimestre manquant (max 20)
-    const trimestresDecote = Math.min(trimestresManquants, 20);
-    const tauxLiquidation = 0.5 - trimestresDecote * 0.0125;
+    // Taux de liquidation : 50 % si taux plein, sinon décote de 0,625 point (1,25 % du taux plein)
+    // par trimestre manquant, dans la limite des trimestres restant jusqu'à 67 ans et de 20 trimestres
+    const trimestresDecote = Math.min(
+      trimestresManquants,
+      Math.round((67 - ageLegal) * 4),
+      20
+    );
+    const tauxLiquidation = 0.5 - trimestresDecote * 0.00625;
 
     // Salaire annuel moyen (SAM) : on utilise le salaire actuel comme proxy
-    // Plafond Securite sociale mensuel 2026 : environ 3 864 euros
-    const plafondSSMensuel = 3864;
+    // Plafond mensuel de la Sécurité sociale 2026 : 4 005 euros
+    const plafondSSMensuel = 4005;
     let salairePrisEnCompte = salaireBrutNum;
 
     if (statut === "salarie-prive" || statut === "independant") {
@@ -229,7 +258,7 @@ export default function SimulateurRetraite() {
               {formatEuro(result.pensionNette)}&nbsp;&euro;
             </p>
             <p className="text-sm text-blue-500 mt-1">
-              par mois, à partir de {result.ageDepartEstime} ans
+              par mois, à partir de {formatAge(result.ageDepartEstime)}
             </p>
           </div>
 
@@ -239,7 +268,7 @@ export default function SimulateurRetraite() {
               <div className="flex items-center justify-between">
                 <dt className="text-sm text-gray-600">Âge de départ estimé</dt>
                 <dd className="text-sm font-semibold text-gray-900">
-                  {result.ageDepartEstime} ans
+                  {formatAge(result.ageDepartEstime)}
                 </dd>
               </div>
               <div className="flex items-center justify-between">

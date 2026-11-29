@@ -4,15 +4,15 @@ import Infographic from "@/components/Infographic";
 
 const categories = [
   {
-    label: "Dénutrition",
-    range: "< 16,5",
+    label: "Maigreur sévère",
+    range: "< 16",
     color: "bg-blue-700",
     textColor: "text-white",
     width: "8%",
   },
   {
     label: "Maigreur",
-    range: "16,5 - 18,5",
+    range: "16 - 18,5",
     color: "bg-blue-400",
     textColor: "text-white",
     width: "10%",

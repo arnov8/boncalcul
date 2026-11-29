@@ -42,27 +42,27 @@ const faqQuestions = [
   {
     question: "Quel est l'âge légal de départ à la retraite en France ?",
     answer:
-      "Depuis la réforme des retraites de 2023, l'âge légal de départ à la retraite est progressivement relevé à 64 ans pour les personnes nées à partir de septembre 1961. Pour les personnes nées à partir de 1968, l'âge légal est fixé à 64 ans. Avant la réforme, l'âge légal était de 62 ans. Il est possible de partir plus tôt dans certains cas (carrière longue, handicap, pénibilité).",
+      "Depuis la réforme des retraites de 2023, modifiée par la loi de financement de la Sécurité sociale pour 2026, l'âge légal de départ est progressivement relevé pour les personnes nées à partir de septembre 1961 : 62 ans et 9 mois pour les personnes nées entre 1963 et mars 1965, 63 ans pour celles nées d'avril à décembre 1965, puis 3 mois de plus par génération jusqu'à 64 ans pour les personnes nées à partir de 1969 (règles applicables aux retraites prenant effet depuis le 1er septembre 2026). Avant la réforme, l'âge légal était de 62 ans. Il est possible de partir plus tôt dans certains cas (carrière longue, handicap, pénibilité).",
   },
   {
     question: "Combien de trimestres faut-il pour une retraite à taux plein ?",
     answer:
-      "Le nombre de trimestres requis pour le taux plein dépend de votre année de naissance. Pour les personnes nées à partir de 1965, il faut 172 trimestres, soit 43 années de cotisation. Ce nombre est progressivement relevé par la réforme 2023 : 169 trimestres pour les nés en 1961, 170 pour 1962, 171 pour 1963-1964, et 172 pour 1965 et après.",
+      "Le nombre de trimestres requis pour le taux plein dépend de votre année de naissance. Pour les personnes nées à partir de 1966, il faut 172 trimestres, soit 43 années de cotisation. Après la LFSS 2026, il faut 169 trimestres pour les personnes nées de septembre 1961 à fin 1962, 170 pour celles nées de 1963 à mars 1965, 171 pour celles nées d'avril à décembre 1965 et 172 à partir de 1966.",
   },
   {
     question: "Comment est calculée la pension de retraite de base ?",
     answer:
-      "La pension de base du régime général est calculée selon la formule : Salaire Annuel Moyen (SAM) x Taux de liquidation x (Trimestres cotisés / Trimestres requis). Le SAM correspond à la moyenne des 25 meilleures années de salaire revalorisées. Le taux plein est de 50 %. Si vous n'avez pas tous vos trimestres, une décote de 1,25 % par trimestre manquant s'applique (dans la limite de 20 trimestres).",
+      "La pension de base du régime général est calculée selon la formule : Salaire Annuel Moyen (SAM) x Taux de liquidation x (Trimestres cotisés / Trimestres requis). Le SAM correspond à la moyenne des 25 meilleures années de salaire revalorisées. Le taux plein est de 50 %. Si vous n'avez pas tous vos trimestres, une décote de 1,25 % du taux plein (soit 0,625 point) par trimestre manquant s'applique, dans la limite de 20 trimestres et du nombre de trimestres restant jusqu'à 67 ans.",
   },
   {
     question: "Quel est le montant minimum de la pension de retraite ?",
     answer:
-      "Le minimum contributif (retraite de base) est d'environ 747 euros par mois en 2026 pour une carrière complète au SMIC. Le minimum vieillesse (ASPA), verse sous conditions de ressources aux personnes de 65 ans et plus, est d'environ 1 012 euros par mois pour une personne seule. Ces montants sont revalorises chaque année.",
+      "Le minimum contributif, qui complète la retraite de base des assurés partis à taux plein avec de faibles salaires, est de 756,29 euros par mois en 2026 (903,93 euros dans sa version majorée). Le minimum vieillesse (ASPA), versé sous conditions de ressources aux personnes de 65 ans et plus, est de 1 043,59 euros par mois pour une personne seule en 2026. Ces montants sont revalorisés chaque année.",
   },
   {
     question: "Peut-on cumuler emploi et retraite ?",
     answer:
-      "Oui, le cumul emploi-retraite est possible. Depuis la réforme 2023, le cumul emploi-retraite intégral permet d'acquérir de nouveaux droits à la retraite. Pour en bénéficier, il faut avoir liquide toutes ses pensions et remplir les conditions du taux plein. Le cumul partiel est également possible mais avec un plafonnement des revenus. Les revenus cumules sont soumis à l'impôt sur le revenu.",
+      "Oui, le cumul emploi-retraite est possible. Depuis la réforme 2023, le cumul emploi-retraite intégral permet d'acquérir de nouveaux droits à la retraite (une seconde pension plafonnée à 5 % du plafond annuel de la Sécurité sociale). Pour en bénéficier, il faut avoir liquidé toutes ses pensions et remplir les conditions du taux plein. Le cumul partiel est également possible mais avec un plafonnement des revenus. Pour les premières retraites prenant effet à partir du 1er janvier 2027, les règles changent (LFSS 2026) : entre l'âge légal et 67 ans, les revenus d'activité dépassant 7 000 euros brut par an réduisent la pension de la moitié du dépassement, et le cumul devient libre à partir de 67 ans. Les revenus cumulés sont soumis à l'impôt sur le revenu.",
   },
 ];
 
@@ -118,28 +118,28 @@ export default function PageSimulateurRetraite() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Comment sont calculés les trimestres ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Un <strong>trimestre</strong> est validé lorsque vous avez cotise sur un revenu équivalent a <strong>150 fois le SMIC horaire</strong> au cours d&apos;une année civile. Vous pouvez valider au maximum <strong>4 trimestres par an</strong>. Les périodes de chômage indemnise, de maladie, de maternité ou de service militaire peuvent également donner droit à des trimestres assimilés. Le rachat de trimestres est possible pour les périodes d&apos;études supérieures ou les années incomplètes.
+              Un <strong>trimestre</strong> est validé lorsque vous avez cotisé sur un revenu équivalent à <strong>150 fois le SMIC horaire</strong> (1 803 &euro; en 2026) au cours d&apos;une année civile. Vous pouvez valider au maximum <strong>4 trimestres par an</strong>. Les périodes de chômage indemnisé, de maladie, de maternité ou de service militaire peuvent également donner droit à des trimestres assimilés. Le rachat de trimestres est possible pour les périodes d&apos;études supérieures ou les années incomplètes.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Le taux plein et la décote</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le <strong>taux plein de 50 %</strong> est accordé si vous réunissez le nombre de trimestres requis ou si vous atteignez 67 ans. En cas de trimestres manquants, une <strong>décote de 1,25 %</strong> par trimestre manquant s&apos;applique, dans la limite de <strong>20 trimestres</strong> (soit une décote maximale de 25 %). Le taux minimum est donc de 37,5 %. Inversement, si vous avez plus de trimestres que nécessaire, une <strong>surcote de 1,25 %</strong> par trimestre supplémentaire majore votre pension.
+              Le <strong>taux plein de 50 %</strong> est accordé si vous réunissez le nombre de trimestres requis ou si vous atteignez 67 ans. En cas de trimestres manquants, une <strong>décote de 1,25 %</strong> par trimestre manquant s&apos;applique, dans la limite de <strong>20 trimestres</strong> (soit une décote maximale de 25 %). Le taux minimum est donc de 37,5 % (42,5 % pour les personnes nées à partir de 1969, la décote ne portant que sur les trimestres restant jusqu&apos;à 67 ans). Inversement, si vous avez plus de trimestres que nécessaire, une <strong>surcote de 1,25 %</strong> par trimestre supplémentaire majore votre pension.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">La retraite complémentaire AGIRC-ARRCO</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              En plus de la retraite de base, les salariés du privé cotisent obligatoirement à l&apos;<strong>AGIRC-ARRCO</strong>. Cette retraite complémentaire fonctionne par <strong>points</strong> : chaque année, vos cotisations sont converties en points selon une valeur d&apos;achat. À la retraite, le nombre total de points est multiplié par la <strong>valeur de service du point</strong> (1,4159 euros en 2026). La complémentaire représente en moyenne <strong>25 à 30 %</strong> de la pension totale pour un cadre.
+              En plus de la retraite de base, les salariés du privé cotisent obligatoirement à l&apos;<strong>AGIRC-ARRCO</strong>. Cette retraite complémentaire fonctionne par <strong>points</strong> : chaque année, vos cotisations sont converties en points selon une valeur d&apos;achat. À la retraite, le nombre total de points est multiplié par la <strong>valeur de service du point</strong> (1,4587 euro depuis le 1er novembre 2026, contre 1,4386 euro auparavant). La complémentaire représente en moyenne <strong>25 à 30 %</strong> de la pension totale pour un cadre.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">L&apos;âge légal après la réforme 2023</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              La <strong>réforme des retraites de 2023</strong> relève progressivement l&apos;âge légal de départ de 62 a <strong>64 ans</strong> et allonge la durée de cotisation a <strong>43 ans</strong> (172 trimestres). Le relèvement est progressif : 3 mois supplémentaires par génération à partir des nés en septembre 1961. Les dispositifs de départ anticipe sont maintenus pour les <strong>carrières longues</strong> (début avant 16, 18 ou 20 ans), les travailleurs handicapés et les métiers pénibles (compte professionnel de prévention C2P).
+              La <strong>réforme des retraites de 2023</strong> relève progressivement l&apos;âge légal de départ de 62 à <strong>64 ans</strong> et allonge la durée de cotisation à <strong>43 ans</strong> (172 trimestres). Le relèvement est progressif : 3 mois supplémentaires par génération à partir des nés en septembre 1961. La LFSS 2026 a décalé ce calendrier pour les retraites prenant effet depuis le 1er septembre 2026 : 62 ans et 9 mois et 170 trimestres pour les personnes nées de 1963 à mars 1965, et 64 ans seulement à partir de la génération 1969. Les dispositifs de départ anticipe sont maintenus pour les <strong>carrières longues</strong> (début avant 16, 18 ou 20 ans), les travailleurs handicapés et les métiers pénibles (compte professionnel de prévention C2P).
             </p>
           </div>
 

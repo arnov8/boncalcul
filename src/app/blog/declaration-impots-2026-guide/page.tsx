@@ -42,6 +42,7 @@ export default function ArticleDeclarationImpots2026() {
             "Guide complet déclaration impôts 2026 : calendrier, dates limites, nouveautés du barème, déductions, crédits d'impôt et erreurs à éviter. Estimez votre impôt avec notre simulateur gratuit.",
           url: "https://www.boncalcul.fr/blog/declaration-impots-2026-guide",
           datePublished: "2026-03-31",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -78,11 +79,12 @@ export default function ArticleDeclarationImpots2026() {
 
         <div className="prose">
           <p className="text-lg text-gray-600 leading-relaxed">
-            La campagne de déclaration des revenus 2025 approche à grands pas.
-            Le service en ligne ouvrira le{" "}
-            <strong>11 avril 2026</strong> sur impôts.gouv.fr, et les dates
-            limites s'échelonnent de fin mai a début juin selon votre
-            département. Que vous soyez salarié, indépendant, propriétaire
+            La campagne de déclaration des revenus 2025 s'est tenue au
+            printemps 2026 : le service en ligne a ouvert le{" "}
+            <strong>9 avril 2026</strong> sur impôts.gouv.fr, et les dates
+            limites se sont échelonnées du 21 mai au 4 juin selon votre
+            département. La déclaration 2027 des revenus 2026 débutera en
+            avril 2027. Que vous soyez salarié, indépendant, propriétaire
             bailleur ou investisseur, ce guide complet vous accompagne pas à
             pas pour remplir votre déclaration sans stress et sans erreur.
             N'attendez pas le dernier moment : chaque année, des milliers de
@@ -101,27 +103,27 @@ export default function ArticleDeclarationImpots2026() {
               Dates limites de déclaration en ligne 2026
             </p>
             <p className="text-blue-700 text-sm">
-              <strong>11 avril 2026 :</strong> ouverture du service de
+              <strong>9 avril 2026 :</strong> ouverture du service de
               déclaration en ligne sur impôts.gouv.fr.
             </p>
             <p className="text-blue-700 text-sm mt-1">
               <strong>21 mai 2026 :</strong> date limite pour les départements
-              01 à 19 (zone 1).
+              01 à 19 et les non-résidents (zone 1).
             </p>
             <p className="text-blue-700 text-sm mt-1">
               <strong>28 mai 2026 :</strong> date limite pour les départements
-              20 à 49 (zone 2).
+              20 à 54 (zone 2).
             </p>
             <p className="text-blue-700 text-sm mt-1">
               <strong>4 juin 2026 :</strong> date limite pour les départements
-              50 à 976, y compris les DOM-TOM (zone 3).
+              55 à 976, y compris les départements d'outre-mer (zone 3).
             </p>
           </div>
 
           <p>
             La déclaration papier, réservée aux contribuables qui n'ont pas
-            accès a internet, doit être déposée au plus tard le{" "}
-            <strong>21 mai 2026</strong> quel que soit le département. Cependant,
+            accès à internet, devait être déposée au plus tard le{" "}
+            <strong>19 mai 2026</strong> quel que soit le département. Cependant,
             la déclaration en ligne est désormais obligatoire pour la grande
             majorité des foyers fiscaux.
           </p>
@@ -160,10 +162,11 @@ export default function ArticleDeclarationImpots2026() {
             s'appliquent aux revenus 2025 déclarés en 2026.
           </p>
 
-          <h3>Revalorisation du barème de 3,2%</h3>
+          <h3>Revalorisation du barème de 0,9%</h3>
           <p>
             Les tranches du barème progressif de l'impôt sur le revenu ont été
-            revalorisées de <strong>3,2%</strong> pour compenser l'inflation.
+            revalorisées de <strong>0,9%</strong> par la loi de finances pour
+            2026 (promulguée le 19 février 2026) pour compenser l'inflation.
             Concrètement, cela signifie que certains contribuables pourraient
             payer moins d'impôt à revenus constants, car les seuils des
             tranches ont été relevés.
@@ -178,23 +181,23 @@ export default function ArticleDeclarationImpots2026() {
             </thead>
             <tbody>
               <tr>
-                <td>Jusqu'a 11 497 euros</td>
+                <td>Jusqu'à 11 600 euros</td>
                 <td><strong>0%</strong></td>
               </tr>
               <tr>
-                <td>De 11 498 à 29 315 euros</td>
+                <td>De 11 601 à 29 579 euros</td>
                 <td><strong>11%</strong></td>
               </tr>
               <tr>
-                <td>De 29 316 à 83 823 euros</td>
+                <td>De 29 580 à 84 577 euros</td>
                 <td><strong>30%</strong></td>
               </tr>
               <tr>
-                <td>De 83 824 à 180 294 euros</td>
+                <td>De 84 578 à 181 917 euros</td>
                 <td><strong>41%</strong></td>
               </tr>
               <tr>
-                <td>Au-delà de 180 294 euros</td>
+                <td>Au-delà de 181 917 euros</td>
                 <td><strong>45%</strong></td>
               </tr>
             </tbody>
@@ -271,8 +274,9 @@ export default function ArticleDeclarationImpots2026() {
           <p>
             Les gains réalisés lors de la vente d'actions, d'obligations ou de
             parts de fonds sont soumis au <strong>prélèvement forfaitaire
-            unique (PFU) de 30%</strong> (12,8% d'impôt + 17,2% de
-            prélèvements sociaux). Vous pouvez toutefois opter pour le barème
+            unique (PFU) de 31,4%</strong> (12,8% d'impôt + 18,6% de
+            prélèvements sociaux, taux relevé par la loi de financement de la
+            sécurité sociale pour 2026). Vous pouvez toutefois opter pour le barème
             progressif si cela est plus avantageux (notamment si vous avez de
             faibles revenus). Les plus-values immobilières sont en général
             déclarées par le notaire, sauf cas particuliers.
@@ -281,9 +285,10 @@ export default function ArticleDeclarationImpots2026() {
           <h3>Revenus de capitaux mobiliers</h3>
           <p>
             Dividendes, intérêts de comptes à terme, coupons d'obligations :
-            tous ces revenus doivent être déclarés. La encore, le PFU de 30%
-            s'applique par défaut, avec possibilité d'opter pour le barème
-            progressif. Les intérêts du Livret A, du LDDS et du Livret Jeune
+            tous ces revenus doivent être déclarés. Là encore, le PFU (12,8%
+            d'impôt plus les prélèvements sociaux, dont le taux sur les revenus
+            de placement passe à 18,6% au 1er janvier 2026) s'applique par
+            défaut, avec possibilité d'opter pour le barème progressif. Les intérêts du Livret A, du LDDS et du Livret Jeune
             restent exonérés d'impôt et de prélèvements sociaux.
           </p>
 
@@ -332,8 +337,9 @@ export default function ArticleDeclarationImpots2026() {
             limite de 20% de votre revenu imposable. Pour les dons aux
             organismes d'aide aux personnes en difficulté (Restos du Coeur,
             Secours Populaire, etc.), la réduction est de{" "}
-            <strong>75%</strong> dans la limite de 1 000 euros, puis 66%
-            au-delà.
+            <strong>75%</strong> dans la limite de 1 000 euros pour les dons
+            versés jusqu'au 13 octobre 2025 et de 2 000 euros à partir du
+            14 octobre 2025, puis 66% au-delà.
           </p>
 
           <h3>Emploi d'un salarié à domicile</h3>
@@ -362,13 +368,13 @@ export default function ArticleDeclarationImpots2026() {
 
           <h3>Investissement locatif (Pinel et Denormandie)</h3>
           <p>
-            Si vous avez realise un investissement locatif dans le cadre du
-            dispositif Pinel avant sa fin programmée, vous bénéficiez d'une
+            Si vous avez réalisé un investissement locatif dans le cadre du
+            dispositif Pinel avant sa fermeture au 1er janvier 2025, vous bénéficiez d'une
             réduction d'impôt pouvant atteindre{" "}
             <strong>21% du prix du bien</strong> sur 12 ans (dans la limite de
             300 000 euros). Le dispositif Denormandie, similaire mais
-            destine à l'ancien avec travaux, reste également en vigueur pour
-            certaines zones. Vérifiez vos engagements de location et déclarez
+            destiné à l'ancien avec travaux, reste en vigueur jusqu'au
+            31 décembre 2027 pour certaines zones. Vérifiez vos engagements de location et déclarez
             correctement les montants dans les formulaires dédiés.
           </p>
 
@@ -389,9 +395,12 @@ export default function ArticleDeclarationImpots2026() {
               Bon à savoir : cumul des plafonds PER
             </p>
             <p className="text-blue-700 text-sm">
-              Si vous n'avez pas utilise la totalité de votre plafond de
+              Si vous n'avez pas utilisé la totalité de votre plafond de
               déduction PER les années précédentes, vous pouvez reporter
-              l'excédent sur les 3 années suivantes. Cela permet de faire un
+              l'excédent sur les années suivantes : 3 ans pour les plafonds
+              2024 et 2025, 5 ans à partir des plafonds 2026. Depuis le
+              1er janvier 2026, les versements effectués après 70 ans ne sont
+              plus déductibles. Cela permet de faire un
               versement exceptionnel une année et de déduire un montant plus
               important. Vérifiez votre plafond disponible sur votre dernier
               avis d'imposition.
@@ -416,8 +425,8 @@ export default function ArticleDeclarationImpots2026() {
             </Link>{" "}
             vous permet de calculer instantanément votre impôt en fonction de
             votre situation familiale, de vos revenus et de vos déductions.
-            Gratuit et sans inscription, il integre le barème actualise 2026
-            et vous donne une estimation fiable en quelques clics.
+            Gratuit et sans inscription, il intègre le barème 2026 (revenus
+            2025) et vous donne une estimation en quelques clics.
           </p>
           <p>
             Pensez également à vérifier l'impact de votre déclaration sur votre{" "}
@@ -480,7 +489,8 @@ export default function ArticleDeclarationImpots2026() {
           <h3>5. Ne pas optimiser le choix entre PFU et barème progressif</h3>
           <p>
             Par défaut, vos revenus de capitaux mobiliers (dividendes, intérêts,
-            plus-values) sont soumis au PFU de 30%. Mais si votre taux marginal
+            plus-values) sont soumis au PFU (12,8% d'impôt sur le revenu, plus
+            les prélèvements sociaux). Mais si votre taux marginal
             d'imposition est de 0% ou 11%, l'option pour le barème progressif
             peut être plus avantageuse. Attention : cette option est{" "}
             <strong>globale</strong>, elle s'applique à l'ensemble de vos
@@ -538,11 +548,11 @@ export default function ArticleDeclarationImpots2026() {
             >
               simulateur d'impôt sur le revenu
             </Link>{" "}
-            integre le nouveau barème 2026, le calcul du quotient familial,
-            la décote et les principaux crédits d'impôt. Vous pouvez également
-            comparer l'option PFU et barème progressif pour vos revenus de
-            capitaux mobiliers. C'est l'outil idéal pour préparer votre
-            déclaration en toute confiance.
+            intègre le barème 2026 (revenus 2025), le calcul du quotient
+            familial et le détail par tranche. Il ne tient pas compte de la
+            décote, du plafonnement du quotient familial ni des réductions et
+            crédits d'impôt : pour un calcul complet, utilisez le simulateur
+            officiel d'impots.gouv.fr.
           </p>
         </div>
 

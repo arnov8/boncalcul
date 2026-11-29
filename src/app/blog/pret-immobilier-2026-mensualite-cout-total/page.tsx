@@ -40,7 +40,7 @@ export default function ArticlePretImmobilier2026() {
             "Formule de calcul de la mensualité, taux actuels 2026, impact de l'assurance et comparatif 20 ans vs 25 ans sur 200 000 €.",
           url: "https://www.boncalcul.fr/blog/pret-immobilier-2026-mensualite-cout-total",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -95,7 +95,7 @@ export default function ArticlePretImmobilier2026() {
             En pratique, sur un emprunt de <strong>200 000 €</strong> à{" "}
             <strong>3,40% sur 20 ans</strong> (240 mensualités), le taux mensuel
             est de 3,40% ÷ 12 = 0,2833%. La mensualité hors assurance ressort à
-            environ <strong>1 151 €</strong>. Pas besoin de sortir votre
+            environ <strong>1 150 €</strong>. Pas besoin de sortir votre
             calculatrice scientifique : notre simulateur fait le calcul en une
             seconde.
           </p>
@@ -177,37 +177,37 @@ export default function ArticlePretImmobilier2026() {
               <tbody>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">Mensualité (hors assurance)</td>
-                  <td className="border border-gray-200 px-4 py-2 font-semibold">1 141 €</td>
+                  <td className="border border-gray-200 px-4 py-2 font-semibold">1 145 €</td>
                   <td className="border border-gray-200 px-4 py-2 font-semibold">1 001 €</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2">Total remboursé</td>
-                  <td className="border border-gray-200 px-4 py-2">273 840 €</td>
-                  <td className="border border-gray-200 px-4 py-2">300 300 €</td>
+                  <td className="border border-gray-200 px-4 py-2">274 694 €</td>
+                  <td className="border border-gray-200 px-4 py-2">300 374 €</td>
                 </tr>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">Coût des intérêts</td>
-                  <td className="border border-gray-200 px-4 py-2 text-red-600">73 840 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-red-600">100 300 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-red-600">74 694 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-red-600">100 374 €</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2">Assurance (0,30%/an)</td>
-                  <td className="border border-gray-200 px-4 py-2">~11 700 €</td>
-                  <td className="border border-gray-200 px-4 py-2">~14 700 €</td>
+                  <td className="border border-gray-200 px-4 py-2">~12 000 €</td>
+                  <td className="border border-gray-200 px-4 py-2">~15 000 €</td>
                 </tr>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2 font-semibold">Coût total réel</td>
-                  <td className="border border-gray-200 px-4 py-2 font-bold text-gray-900">~85 500 €</td>
-                  <td className="border border-gray-200 px-4 py-2 font-bold text-gray-900">~115 000 €</td>
+                  <td className="border border-gray-200 px-4 py-2 font-bold text-gray-900">~86 700 €</td>
+                  <td className="border border-gray-200 px-4 py-2 font-bold text-gray-900">~115 400 €</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <p>
-            Conclusion : allonger de 5 ans coûte environ <strong>29 500 €</strong>{" "}
+            Conclusion : allonger de 5 ans coûte environ <strong>28 700 €</strong>{" "}
             supplémentaires à Thomas, en échange d'une mensualité allégée de
-            140 €. La question est donc : est-ce que cet allègement lui permet
+            144 €. La question est donc : est-ce que cet allègement lui permet
             d'emprunter autrement, ou est-ce simplement de la confort ?
           </p>
 

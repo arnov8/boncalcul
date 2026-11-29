@@ -36,7 +36,7 @@ export default function ArticleDecoteImpot2026() {
             "Décote, abattement 10%, quotient familial : pourquoi beaucoup de foyers paient 0€ d'impôt en 2026 malgré un revenu non nul.",
           url: "https://www.boncalcul.fr/blog/impot-revenu-2026-decote-payer-moins",
           datePublished: "2026-05-12",
-          dateModified: "2026-05-12",
+          dateModified: "2026-11-29",
         })}
       />
       <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
@@ -82,23 +82,23 @@ export default function ArticleDecoteImpot2026() {
               </thead>
               <tbody>
                 <tr>
-                  <td className="border border-gray-200 px-4 py-2">Jusqu&apos;à 11 497 €</td>
+                  <td className="border border-gray-200 px-4 py-2">Jusqu&apos;à 11 600 €</td>
                   <td className="border border-gray-200 px-4 py-2 text-center font-medium text-green-700">0%</td>
                 </tr>
                 <tr className="bg-gray-50">
-                  <td className="border border-gray-200 px-4 py-2">De 11 497 € à 29 315 €</td>
+                  <td className="border border-gray-200 px-4 py-2">De 11 600 € à 29 579 €</td>
                   <td className="border border-gray-200 px-4 py-2 text-center font-medium">11%</td>
                 </tr>
                 <tr>
-                  <td className="border border-gray-200 px-4 py-2">De 29 315 € à 83 823 €</td>
+                  <td className="border border-gray-200 px-4 py-2">De 29 579 € à 84 577 €</td>
                   <td className="border border-gray-200 px-4 py-2 text-center font-medium">30%</td>
                 </tr>
                 <tr className="bg-gray-50">
-                  <td className="border border-gray-200 px-4 py-2">De 83 823 € à 180 294 €</td>
+                  <td className="border border-gray-200 px-4 py-2">De 84 577 € à 181 917 €</td>
                   <td className="border border-gray-200 px-4 py-2 text-center font-medium">41%</td>
                 </tr>
                 <tr>
-                  <td className="border border-gray-200 px-4 py-2">Au-delà de 180 294 €</td>
+                  <td className="border border-gray-200 px-4 py-2">Au-delà de 181 917 €</td>
                   <td className="border border-gray-200 px-4 py-2 text-center font-medium text-red-700">45%</td>
                 </tr>
               </tbody>
@@ -107,20 +107,20 @@ export default function ArticleDecoteImpot2026() {
 
           <p>
             Concrètement, si vous avez un revenu net imposable de 30 000 € par part, vous êtes taxé
-            à 0% jusqu&apos;à 11 497 €, à 11% de 11 497 € à 29 315 €, puis à 30% sur les 685 € restants.
+            à 0% jusqu&apos;à 11 600 €, à 11% de 11 600 € à 29 579 €, puis à 30% sur les 421 € restants.
             Votre <strong>taux marginal</strong> est de 30% mais votre <strong>taux moyen</strong>
-            réel n&apos;est que d&apos;environ 9%. Nuance capitale que beaucoup ignorent.
+            réel n&apos;est que d&apos;environ 7%. Nuance capitale que beaucoup ignorent.
           </p>
 
           <h2>L&apos;abattement de 10% : la réduction automatique que tout salarié oublie</h2>
           <p>
             Avant même d&apos;appliquer le barème, le fisc réduit automatiquement vos salaires de
-            <strong> 10% au titre des frais professionnels</strong>, dans une fourchette de 495 € minimum
-            à 14 426 € maximum. Vous n&apos;avez rien à demander : c&apos;est automatique pour tous les salariés.
+            <strong> 10% au titre des frais professionnels</strong>, dans une fourchette de 509 € minimum
+            à 14 555 € maximum par membre du foyer (revenus 2025). Vous n&apos;avez rien à demander : c&apos;est automatique pour tous les salariés.
           </p>
           <p>
-            Thomas gagne 35 000 € bruts. Son net imposable après abattement de 10% est de
-            <strong> 31 500 €</strong> (35 000 × 0,90). Ce n&apos;est pas son salaire brut qui entre dans
+            Thomas déclare 35 000 € de salaire net imposable. Après abattement de 10%, son revenu imposable est de
+            <strong> 31 500 €</strong> (35 000 × 0,90). Ce n&apos;est pas le salaire déclaré qui entre dans
             le barème, c&apos;est 31 500 €. Sur 20 ans de carrière, cette seule règle représente des
             dizaines de milliers d&apos;euros d&apos;impôt non payés.
           </p>
@@ -137,21 +137,22 @@ export default function ArticleDecoteImpot2026() {
             l&apos;impôt brut reste faible. En 2026, les seuils sont :
           </p>
           <ul>
-            <li><strong>Personne seule</strong> : décote si l&apos;impôt brut est inférieur à 1 929 €</li>
-            <li><strong>Couple (déclaration commune)</strong> : décote si l&apos;impôt brut est inférieur à 3 191 €</li>
+            <li><strong>Personne seule</strong> : décote si l&apos;impôt brut ne dépasse pas 1 982 €</li>
+            <li><strong>Couple (déclaration commune)</strong> : décote si l&apos;impôt brut ne dépasse pas 3 277 €</li>
           </ul>
           <p>
-            La formule est : <em>décote = 833 − (0,4525 × impôt brut)</em> pour un célibataire.
-            En pratique, cela signifie que si votre impôt brut calculé par le barème est de 600 €,
-            vous bénéficiez d&apos;une décote de 561 €, et vous ne payez que 39 €. Et si votre impôt
-            brut est inférieur à 833 €, la décote peut l&apos;effacer entièrement.
+            La formule est : <em>décote = 897 − (0,4525 × impôt brut)</em> pour un célibataire
+            (1 483 − 0,4525 × impôt brut pour un couple).
+            En pratique, cela signifie que si votre impôt brut calculé par le barème est de 800 €,
+            vous bénéficiez d&apos;une décote de 535 €, et vous ne payez que 265 €. Et si votre impôt
+            brut ne dépasse pas 617 €, la décote l&apos;efface entièrement.
           </p>
 
           <div className="not-prose overflow-x-auto my-6">
             <table className="w-full text-sm border-collapse">
               <thead>
                 <tr className="bg-gray-50">
-                  <th className="border border-gray-200 px-4 py-3 text-left font-semibold text-gray-700">Revenu net annuel (célibataire)</th>
+                  <th className="border border-gray-200 px-4 py-3 text-left font-semibold text-gray-700">Revenu net imposable annuel (célibataire)</th>
                   <th className="border border-gray-200 px-4 py-3 text-center font-semibold text-gray-700">Impôt brut barème</th>
                   <th className="border border-gray-200 px-4 py-3 text-center font-semibold text-gray-700">Décote</th>
                   <th className="border border-gray-200 px-4 py-3 text-center font-semibold text-gray-700">Impôt final</th>
@@ -160,47 +161,47 @@ export default function ArticleDecoteImpot2026() {
               <tbody>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">15 000 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">385 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">659 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">374 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">374 €</td>
                   <td className="border border-gray-200 px-4 py-2 text-center font-bold text-green-700">0 €</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2">20 000 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">950 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">403 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center font-bold">547 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">924 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">479 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center font-bold">445 €</td>
                 </tr>
                 <tr>
                   <td className="border border-gray-200 px-4 py-2">25 000 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">1 500 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">153 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center font-bold">1 347 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">1 474 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">230 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center font-bold">1 244 €</td>
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="border border-gray-200 px-4 py-2">30 000 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center">2 150 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center">2 104 €</td>
                   <td className="border border-gray-200 px-4 py-2 text-center">0 €</td>
-                  <td className="border border-gray-200 px-4 py-2 text-center font-bold">2 150 €</td>
+                  <td className="border border-gray-200 px-4 py-2 text-center font-bold">2 104 €</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h2>Le quotient familial : un couple avec 2 enfants peut ne rien payer à 50 000 € bruts</h2>
+          <h2>Le quotient familial : un couple avec 2 enfants paie moins de 150 € avec 50 000 € de salaires</h2>
           <p>
             Le <strong>quotient familial</strong> est le mécanisme le plus puissant. L&apos;impôt est calculé
             non pas sur le revenu total mais sur le revenu divisé par le nombre de parts. Chaque enfant
             à charge ajoute une demi-part (1 part à partir du 3ème).
           </p>
           <p>
-            Prenons un exemple surprenant : Isabelle et Marc, en couple, deux enfants. Revenus bruts
+            Prenons un exemple surprenant : Isabelle et Marc, mariés, deux enfants. Salaires déclarés
             combinés : 50 000 €. Après abattement 10%, leur revenu net imposable est de 45 000 €.
             Ils ont <strong>3 parts</strong> (1 + 1 + 0,5 + 0,5). Le calcul se fait sur 45 000 / 3 =
-            <strong> 15 000 € par part</strong>. À ce niveau, l&apos;impôt barème est quasi nul et la décote
-            efface le reste. Résultat : <strong>0 € d&apos;impôt</strong> sur 50 000 € de revenus bruts.
+            <strong> 15 000 € par part</strong>. L&apos;impôt barème n&apos;est que de 1 122 € (374 € par part)
+            et la décote en efface 975 €. Résultat : <strong>147 € d&apos;impôt</strong> sur 50 000 € de salaires.
           </p>
           <p>
-            La valeur de chaque demi-part est plafonnée à <strong>1 759 € de réduction d&apos;impôt</strong>
+            La valeur de chaque demi-part est plafonnée à <strong>1 807 € de réduction d&apos;impôt</strong>
             en 2026 — ce plafond évite que les très hauts revenus bénéficient d&apos;un avantage trop
             important par enfant.
           </p>
@@ -218,7 +219,7 @@ export default function ArticleDecoteImpot2026() {
             </li>
             <li>
               <strong>Crédit d&apos;impôt</strong> : lui, il est remboursé si votre impôt est nul ou trop
-              faible. Exemples : frais de garde d&apos;enfants (50% dans la limite de 1 150 € par enfant),
+              faible. Exemples : frais de garde d&apos;enfants de moins de 6 ans (50% des dépenses dans la limite de 3 500 € par enfant, soit 1 750 € de crédit au maximum),
               emploi à domicile (50% des dépenses dans la limite de 12 000 €), formation du dirigeant.
             </li>
           </ul>
@@ -245,7 +246,7 @@ export default function ArticleDecoteImpot2026() {
             className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">Simulateur d&apos;impôt sur le revenu</p>
-            <p className="text-blue-100 text-sm mt-1">Calculez votre impôt 2026 en tenant compte de la décote et du QF</p>
+            <p className="text-blue-100 text-sm mt-1">Calculez votre impôt brut 2026 avec le quotient familial</p>
           </Link>
           <Link
             href="/outils/calcul-salaire-brut-net"

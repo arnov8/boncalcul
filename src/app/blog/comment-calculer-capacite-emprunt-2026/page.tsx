@@ -39,6 +39,7 @@ export default function ArticleCapaciteEmprunt() {
             "Découvrez comment calculer votre capacité d'emprunt en 2026 : règle des 35%, méthode de calcul détaillée, exemple concret et astuces pour emprunter plus.",
           url: "https://www.boncalcul.fr/blog/comment-calculer-capacite-emprunt-2026",
           datePublished: "2026-03-27",
+          dateModified: "2026-11-29",
         })}
       />
 
@@ -116,8 +117,8 @@ export default function ArticleCapaciteEmprunt() {
             Autrement dit, votre capacité d'achat représente le prix maximum du
             bien que vous pouvez viser. Si vous pouvez emprunter 250 000 € et
             que vous disposez de 40 000 € d'apport, votre capacité d'achat sera
-            d'environ 270 000 € une fois les frais de notaire déduits (environ
-            20 000 € dans l'ancien).
+            d'environ 268 000 € une fois les frais de notaire déduits (environ
+            21 500 € dans l'ancien).
           </p>
 
           {/* 3. La regle des 35% du HCSF */}
@@ -145,8 +146,8 @@ export default function ArticleCapaciteEmprunt() {
           <p>
             Les banques disposent toutefois d'une <strong>marge de
             flexibilité</strong> : elles peuvent déroger à cette règle pour 20%
-            de leurs dossiers chaque trimestre, à condition que ces dérogations
-            concernent principalement l'achat de la résidence principale et les
+            de leur production de crédits chaque trimestre, dont au moins 70 %
+            pour l'achat de la résidence principale et au moins 30 % pour les
             primo-accédants.
           </p>
 
@@ -208,9 +209,9 @@ export default function ArticleCapaciteEmprunt() {
               est d'environ <strong>199 000 €</strong>.
             </p>
             <p className="text-blue-700 text-sm mt-2">
-              Avec un apport de 30 000 € et environ 16 000 € de frais de
-              notaire, ce couple peut viser un bien a{" "}
-              <strong>213 000 €</strong> environ.
+              Avec un apport de 30 000 € et environ 17 300 € de frais de
+              notaire, ce couple peut viser un bien à{" "}
+              <strong>212 000 €</strong> environ.
             </p>
           </div>
 
@@ -246,7 +247,9 @@ export default function ArticleCapaciteEmprunt() {
             Plus la durée est longue, plus la mensualité est faible pour un
             même montant emprunté — donc plus vous pouvez emprunter. Le HCSF
             limite cependant la durée à <strong>25 ans maximum</strong> (27 ans
-            en cas d'achat en VEFA ou avec travaux importants). Allonger de 20
+            avec un différé d'amortissement pour un logement neuf ou un achat
+            dans l'ancien avec des travaux représentant au moins 10 % du coût
+            total). Allonger de 20
             à 25 ans peut augmenter votre capacité d'emprunt de 15 à 20%.
           </p>
 

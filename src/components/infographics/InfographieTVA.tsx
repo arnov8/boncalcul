@@ -5,8 +5,8 @@ import Infographic from "@/components/Infographic";
 const taux = [
   { label: "Taux normal", pct: "20%", exemples: "Électroménager, vêtements, services, essence", color: "bg-blue-500", width: 100 },
   { label: "Taux intermédiaire", pct: "10%", exemples: "Restauration, transports, travaux rénovation", color: "bg-green-500", width: 50 },
-  { label: "Taux réduit", pct: "5,5%", exemples: "Alimentation, livres, énergie, abonnements gaz/elec", color: "bg-orange-400", width: 28 },
-  { label: "Taux super-réduit", pct: "2,1%", exemples: "Médicaments remboursés, presse, spectacles vivants", color: "bg-purple-500", width: 11 },
+  { label: "Taux réduit", pct: "5,5%", exemples: "Alimentation, livres, spectacles vivants, rénovation énergétique", color: "bg-orange-400", width: 28 },
+  { label: "Taux super-réduit", pct: "2,1%", exemples: "Médicaments remboursés, presse, premières représentations", color: "bg-purple-500", width: 11 },
 ];
 
 export default function InfographieTVA() {
