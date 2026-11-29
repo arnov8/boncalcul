@@ -4,6 +4,8 @@ import { JsonLd, webApplicationJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
 import InfographieCalories from "@/components/infographics/InfographieCalories";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Calcul calories par jour — Besoins caloriques gratuit",
@@ -81,20 +83,14 @@ export default function PageCalculCalories() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Calcul de vos besoins caloriques{" "}
-            <span className="text-blue-600">gratuit</span>
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Estimez vos besoins caloriques journaliers avec la formule
+      <ToolHero
+        slug="calcul-calories"
+        title={<>Calcul de vos besoins caloriques{" "}
+            <span className="text-blue-600">gratuit</span></>}
+        lead={<>Estimez vos besoins caloriques journaliers avec la formule
             Mifflin-St Jeor et decouvrez combien de calories consommer selon
-            vos objectifs.
-          </p>
-        </div>
-      </section>
+            vos objectifs.</>}
+      />
 
       {/* Calculator */}
       <section className="max-w-3xl mx-auto px-4 -mt-4 relative z-10">
@@ -106,30 +102,7 @@ export default function PageCalculCalories() {
         <InfographieCalories />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur les besoins caloriques
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur les besoins caloriques</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -137,47 +110,47 @@ export default function PageCalculCalories() {
 
       {/* SEO Content */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Tout comprendre sur les calories et le metabolisme
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que le metabolisme de base (BMR) ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le <strong>metabolisme de base</strong> (<strong>BMR</strong>, <em>Basal Metabolic Rate</em>) represente l&apos;energie depensee au repos pour les fonctions vitales : respiration, circulation, regulation thermique et renouvellement cellulaire. Il constitue 60 a 75 % de votre depense energetique totale et depend de votre poids, taille, age et sexe. Plus vous avez de <strong>masse musculaire</strong>, plus votre BMR est eleve.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Harris-Benedict vs Mifflin-St Jeor</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               La formule de <strong>Harris-Benedict</strong> (1919) a longtemps ete la reference, mais elle surestime le BMR de 5 a 15 %. La formule de <strong>Mifflin-St Jeor</strong> (1990), recommandee par l&apos;<em>Academy of Nutrition and Dietetics</em> depuis 2005, est plus precise. <strong>Hommes</strong> : BMR = 10 x poids (kg) + 6,25 x taille (cm) - 5 x age + 5. <strong>Femmes</strong> : BMR = 10 x poids (kg) + 6,25 x taille (cm) - 5 x age - 161.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les niveaux d&apos;activite physique</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le BMR est multiplie par un coefficient d&apos;activite pour obtenir le <strong>TDEE</strong>. <strong>Sedentaire (x 1,2)</strong> : travail de bureau sans sport. <strong>Legerement actif (x 1,375)</strong> : 1 a 3 seances par semaine. <strong>Moderement actif (x 1,55)</strong> : 3 a 5 seances, niveau recommande par l&apos;OMS. <strong>Tres actif (x 1,725)</strong> : 6 a 7 seances intenses. <strong>Extremement actif (x 1,9)</strong> : athletes professionnels ou travail tres physique.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que le TDEE ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le <strong>TDEE</strong> (<em>Total Daily Energy Expenditure</em>) est votre depense energetique totale quotidienne. Il inclut le BMR, l&apos;effet thermique des aliments (environ 10 % des calories consommees) et les calories brulees par l&apos;activite physique. Consommer exactement votre TDEE maintient votre poids stable ; ajustez votre apport calorique par rapport a cette valeur pour perdre ou prendre du poids.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Deficit et surplus calorique</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Pour <strong>perdre du poids</strong>, creez un <strong>deficit calorique</strong> : -500 kcal/jour pour perdre ~0,5 kg/semaine, -1 000 kcal/jour pour ~1 kg/semaine. Pour la <strong>prise de masse</strong>, un <strong>surplus calorique</strong> de 300 a 500 kcal/jour est recommande avec un entrainement de musculation. Ne descendez jamais en dessous de 1 200 kcal (femmes) ou 1 500 kcal (hommes) sans avis medical, sous peine de carences et de troubles hormonaux.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">L&apos;importance des macronutriments</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               La repartition des <strong>macronutriments</strong> est cle : 30 % de <strong>proteines</strong> (4 kcal/g, construction musculaire et satiete), 40 % de <strong>glucides</strong> (4 kcal/g, source d&apos;energie principale, privilegiez les glucides complexes) et 30 % de <strong>lipides</strong> (9 kcal/g, production hormonale et absorption des vitamines, privilegiez les acides gras insatures). Notre calculateur propose une repartition basee sur votre TDEE.

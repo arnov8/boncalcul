@@ -110,7 +110,7 @@ export default function CalculPoidsIdeal() {
   }, [taille, age, sexe, morphologieEffective]);
 
   return (
-    <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+    <div className="panel p-6 md:p-8">
       <h2 className="text-xl font-bold text-gray-800 mb-6">
         Calculez votre poids ideal
       </h2>
@@ -266,7 +266,7 @@ export default function CalculPoidsIdeal() {
             {results.formules.map((f) => (
               <div
                 key={f.nom}
-                className="bg-white rounded-xl border border-gray-200 shadow-sm p-4"
+                className="card p-4"
               >
                 <div className="flex items-center justify-between flex-wrap gap-1 mb-2">
                   <h3 className="font-semibold text-gray-800">{f.nom}</h3>
@@ -281,7 +281,7 @@ export default function CalculPoidsIdeal() {
             ))}
 
             {/* IMC range card */}
-            <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
+            <div className="card p-4">
               <div className="flex items-center justify-between flex-wrap gap-1 mb-2">
                 <h3 className="font-semibold text-gray-800">Plage IMC sain</h3>
                 <span className="text-xl md:text-2xl font-bold text-green-600">

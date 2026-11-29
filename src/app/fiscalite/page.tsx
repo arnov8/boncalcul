@@ -54,7 +54,7 @@ export default function FiscalitePage() {
   return (
     <SiloHub silo={silo} faqQuestions={faqQuestions}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+        <div className="card p-6">
           <h3 className="font-bold text-gray-800 mb-3">Impôt sur le revenu</h3>
           <p className="text-sm text-gray-600 leading-relaxed">
             Simulez votre <Link href="/outils/simulateur-impot-revenu" className="text-blue-600 hover:underline">impôt sur le revenu 2026</Link> avec
@@ -63,7 +63,7 @@ export default function FiscalitePage() {
             en frais réels.
           </p>
         </div>
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+        <div className="card p-6">
           <h3 className="font-bold text-gray-800 mb-3">TVA et entreprise</h3>
           <p className="text-sm text-gray-600 leading-relaxed">
             Convertissez vos montants <Link href="/outils/calcul-tva" className="text-blue-600 hover:underline">HT/TTC</Link> avec
@@ -71,7 +71,7 @@ export default function FiscalitePage() {
             votre revenu net.
           </p>
         </div>
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 md:col-span-2">
+        <div className="card p-6 md:col-span-2">
           <h3 className="font-bold text-gray-800 mb-3">Plus-value immobilière</h3>
           <p className="text-sm text-gray-600 leading-relaxed">
             Estimez l&apos;impôt sur la <Link href="/outils/calcul-plus-value-immobiliere" className="text-blue-600 hover:underline">plus-value immobilière</Link> lors

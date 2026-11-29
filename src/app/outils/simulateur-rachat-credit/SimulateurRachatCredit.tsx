@@ -86,7 +86,7 @@ export default function SimulateurRachatCredit() {
   return (
     <div className="space-y-8">
       {/* ---------- Situation actuelle ---------- */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+      <div className="panel p-6 md:p-8">
         <h2 className="text-xl font-bold text-gray-800 mb-6">
           Votre cr&eacute;dit actuel
         </h2>
@@ -143,7 +143,7 @@ export default function SimulateurRachatCredit() {
       </div>
 
       {/* ---------- Nouveau cr&eacute;dit ---------- */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+      <div className="panel p-6 md:p-8">
         <h2 className="text-xl font-bold text-gray-800 mb-6">
           Nouveau cr&eacute;dit envisag&eacute;
         </h2>
@@ -251,7 +251,7 @@ export default function SimulateurRachatCredit() {
           </div>
 
           {/* Comparison */}
-          <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+          <div className="panel p-6 md:p-8">
             <h2 className="text-xl font-bold text-gray-800 mb-6">
               Comparaison ancien vs nouveau cr&eacute;dit
             </h2>

@@ -38,28 +38,31 @@ export default function TauxEndettementArticle() {
         })}
       />
 
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">Blog</Link>
             <span>/</span>
             <span>Immobilier</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="display t-lg mb-5">
             Taux d&apos;endettement : comment le calculer et que faire quand on dépasse les 35 % ?
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             La règle des 35 % est la première chose que votre banquier regarde quand vous déposez un
             dossier de prêt immobilier. Comprendre exactement comment elle est calculée — et surtout
             comment agir quand on la dépasse — peut changer le résultat de votre demande.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-05-12">12 mai 2026</time>
             <span>6 min de lecture</span>
           </div>
         </header>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
 
           <h2>La définition exacte du taux d&apos;endettement</h2>
           <p>
@@ -211,7 +214,7 @@ export default function TauxEndettementArticle() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/calcul-capacite-emprunt"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">Calculateur de capacité d&apos;emprunt</p>
             <p className="text-blue-100 text-sm mt-1">Calculez votre taux d&apos;endettement et votre capacité d&apos;emprunt maximale</p>

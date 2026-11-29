@@ -8,6 +8,8 @@ import {
   webApplicationJsonLd,
   faqJsonLd,
 } from "@/lib/jsonld";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Calcul rentabilit\u00e9 locative 2026 \u2014 Brute, nette et cash-flow",
@@ -84,17 +86,14 @@ export default function PageRentabiliteLocative() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      <div className="max-w-4xl mx-auto px-4 py-10 sm:py-14">
-        {/* ---------- En-t\u00eate ---------- */}
-        <header className="text-center mb-10 bg-gradient-to-b from-blue-50 to-transparent rounded-2xl py-10 px-4">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-3">
-            Calcul de la rentabilit&eacute; locative 2026
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Estimez gratuitement la rentabilit&eacute; brute, nette et le cash-flow
-            mensuel de votre investissement locatif en quelques secondes.
-          </p>
-        </header>
+      <ToolHero
+        slug="calcul-rentabilite-locative"
+        title={<>Calcul de la rentabilit&eacute; locative 2026</>}
+        lead={<>Estimez gratuitement la rentabilit&eacute; brute, nette et le cash-flow
+            mensuel de votre investissement locatif en quelques secondes.</>}
+      />
+
+      <div className="max-w-4xl mx-auto px-4 pb-10 sm:pb-14">
 
         {/* ---------- Calculateur ---------- */}
         <CalculRentabilite />
@@ -104,28 +103,7 @@ export default function PageRentabiliteLocative() {
 
         <InfographieRentabilite />
 
-        {/* ---------- FAQ ---------- */}
-        <section className="bg-gray-50 rounded-2xl py-10 px-6 mb-10">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions fr&eacute;quentes sur la rentabilit&eacute; locative
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((faq, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{faq.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <Faq items={faqQuestions} title={<>Questions fr&eacute;quentes sur la rentabilit&eacute; locative</>} />
 
         <div className="max-w-5xl mx-auto px-4 py-4">
           <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -133,33 +111,33 @@ export default function PageRentabiliteLocative() {
 
         {/* ---------- Contenu SEO ---------- */}
         <section className="max-w-5xl mx-auto px-0 py-12">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+          <h2 className="display t-md text-center mb-10">
             Tout savoir sur la rentabilit&eacute; locative
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Rentabilit&eacute; brute vs nette</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 La <strong>rentabilit&eacute; brute</strong> est le ratio entre les loyers annuels et le prix d&apos;achat. Simple &agrave; calculer, elle permet de comparer rapidement des biens. La <strong>rentabilit&eacute; nette</strong> int&egrave;gre toutes les charges (taxe fonci&egrave;re, copropri&eacute;t&eacute;, assurance, gestion) et la vacance locative, rapport&eacute;es au co&ucirc;t total d&apos;acquisition (prix + notaire + travaux). C&apos;est l&apos;indicateur cl&eacute; pour &eacute;valuer la performance r&eacute;elle de votre investissement.
               </p>
             </div>
 
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Le cash-flow, indicateur essentiel</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Le <strong>cash-flow</strong> repr&eacute;sente la diff&eacute;rence entre les loyers per&ccedil;us et l&apos;ensemble des d&eacute;penses (charges, cr&eacute;dit, imp&ocirc;ts). Un cash-flow positif signifie que le bien s&apos;autofinance et g&eacute;n&egrave;re un surplus de tr&eacute;sorerie chaque mois. C&apos;est l&apos;objectif de tout investisseur qui souhaite se constituer un patrimoine sans effort financier mensuel.
               </p>
             </div>
 
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Optimiser son investissement</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Pour am&eacute;liorer la rentabilit&eacute;, plusieurs leviers existent&nbsp;: <strong>n&eacute;gocier le prix d&apos;achat</strong>, r&eacute;aliser des <strong>travaux &agrave; valeur ajout&eacute;e</strong> pour justifier un loyer plus &eacute;lev&eacute;, choisir le <strong>r&eacute;gime fiscal adapt&eacute;</strong> (LMNP au r&eacute;el, d&eacute;ficit foncier), et <strong>r&eacute;duire la vacance</strong> en ciblant des zones &agrave; forte demande locative. L&apos;effet de levier du cr&eacute;dit immobilier est &eacute;galement un atout majeur.
               </p>
             </div>
 
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Les charges &agrave; ne pas oublier</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Un calcul r&eacute;aliste doit int&eacute;grer toutes les charges&nbsp;: <strong>taxe fonci&egrave;re</strong> (variable selon la commune), <strong>charges de copropri&eacute;t&eacute;</strong> non r&eacute;cup&eacute;rables, <strong>assurance PNO</strong> (propri&eacute;taire non occupant, obligatoire en copropri&eacute;t&eacute;), <strong>gestion locative</strong> (6 &agrave; 8&nbsp;% si d&eacute;l&eacute;gu&eacute;e), <strong>assurance GLI</strong> (garantie loyers impay&eacute;s, 2 &agrave; 3&nbsp;%), et une provision pour <strong>travaux d&apos;entretien</strong>.

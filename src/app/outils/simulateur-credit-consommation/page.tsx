@@ -8,6 +8,8 @@ import {
   webApplicationJsonLd,
   faqJsonLd,
 } from "@/lib/jsonld";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Simulateur cr\u00e9dit consommation 2026 — Calcul mensualit\u00e9",
@@ -84,18 +86,15 @@ export default function PageCreditConso() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      <div className="max-w-4xl mx-auto px-4 py-10 sm:py-14">
-        {/* ---------- En-t\u00eate ---------- */}
-        <header className="text-center mb-10 bg-gradient-to-b from-blue-50 to-transparent rounded-2xl py-10 px-4">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-3">
-            Simulateur de cr&eacute;dit &agrave; la consommation
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Calculez votre mensualit&eacute;, le co&ucirc;t des int&eacute;r&ecirc;ts et le co&ucirc;t total
+      <ToolHero
+        slug="simulateur-credit-consommation"
+        title={<>Simulateur de cr&eacute;dit &agrave; la consommation</>}
+        lead={<>Calculez votre mensualit&eacute;, le co&ucirc;t des int&eacute;r&ecirc;ts et le co&ucirc;t total
             de votre cr&eacute;dit conso. Comparez les r&eacute;sultats selon diff&eacute;rentes
-            dur&eacute;es de remboursement.
-          </p>
-        </header>
+            dur&eacute;es de remboursement.</>}
+      />
+
+      <div className="max-w-4xl mx-auto px-4 pb-10 sm:pb-14">
 
         {/* ---------- Calculateur ---------- */}
         <SimulateurCreditConso />
@@ -105,28 +104,7 @@ export default function PageCreditConso() {
 
         <InfographieCreditConso />
 
-        {/* ---------- FAQ ---------- */}
-        <section className="bg-gray-50 rounded-2xl py-10 px-6 mb-10">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions fr&eacute;quentes sur le cr&eacute;dit consommation
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((faq, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{faq.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <Faq items={faqQuestions} title={<>Questions fr&eacute;quentes sur le cr&eacute;dit consommation</>} />
 
         <div className="max-w-5xl mx-auto px-4 py-4">
           <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -134,33 +112,33 @@ export default function PageCreditConso() {
 
         {/* ---------- Contenu SEO ---------- */}
         <section className="max-w-5xl mx-auto px-0 py-12">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+          <h2 className="display t-md text-center mb-10">
             Tout savoir sur le cr&eacute;dit &agrave; la consommation
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Les types de cr&eacute;dit conso</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Il existe plusieurs formes de cr&eacute;dit &agrave; la consommation&nbsp;: le <strong>pr&ecirc;t personnel</strong> (libre d&apos;utilisation), le <strong>cr&eacute;dit affect&eacute;</strong> (li&eacute; &agrave; un achat pr&eacute;cis comme une voiture ou des travaux), le <strong>cr&eacute;dit renouvelable</strong> (r&eacute;serve d&apos;argent) et la <strong>location avec option d&apos;achat</strong> (LOA). Le pr&ecirc;t personnel et le cr&eacute;dit affect&eacute; sont les plus courants.
               </p>
             </div>
 
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Le d&eacute;lai de r&eacute;tractation</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Apr&egrave;s signature, vous disposez d&apos;un <strong>d&eacute;lai de r&eacute;tractation de 14 jours calendaires</strong> pour renoncer &agrave; votre cr&eacute;dit sans frais ni p&eacute;nalit&eacute;. Ce droit est garanti par le Code de la consommation. Si les fonds ont d&eacute;j&agrave; &eacute;t&eacute; vers&eacute;s, vous devrez les restituer dans un d&eacute;lai de 30 jours avec les int&eacute;r&ecirc;ts courus.
               </p>
             </div>
 
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">L&apos;assurance emprunteur</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 L&apos;assurance emprunteur n&apos;est pas obligatoire pour un cr&eacute;dit conso, mais elle est souvent propos&eacute;e. Elle couvre g&eacute;n&eacute;ralement le <strong>d&eacute;c&egrave;s et l&apos;invalidit&eacute;</strong>. Depuis la <strong>loi Lemoine (2022)</strong>, vous pouvez r&eacute;silier et changer d&apos;assurance &agrave; tout moment, ce qui permet de r&eacute;duire significativement le co&ucirc;t total du cr&eacute;dit.
               </p>
             </div>
 
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Taux d&apos;usure et protection</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Le <strong>taux d&apos;usure</strong> est le taux maximum l&eacute;gal que les &eacute;tablissements de cr&eacute;dit peuvent pratiquer. Il est fix&eacute; trimestriellement par la Banque de France et varie selon le type et le montant du cr&eacute;dit. Aucun pr&ecirc;teur ne peut vous proposer un TAEG sup&eacute;rieur au taux d&apos;usure en vigueur, ce qui constitue une protection essentielle pour l&apos;emprunteur.

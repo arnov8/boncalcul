@@ -39,27 +39,30 @@ export default function SmicArticle() {
         })}
       />
 
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">Blog</Link>
             <span>/</span>
             <span>Emploi</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="display t-lg mb-5">
             SMIC 2026 : montant horaire, mensuel et annuel
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             Le SMIC (Salaire Minimum Interprofessionnel de Croissance) est revalorisé chaque année au 1er janvier.
             Voici les montants en vigueur en 2026, en brut et en net.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-04-06">6 avril 2026</time>
             <span>4 min de lecture</span>
           </div>
         </header>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>Tableau récapitulatif du SMIC 2026</h2>
 
           <div className="not-prose overflow-x-auto my-6">
@@ -134,7 +137,7 @@ export default function SmicArticle() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/simulateur-smic"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">Simulateur SMIC 2026</p>
             <p className="text-blue-100 text-sm mt-1">Brut, net, temps partiel</p>

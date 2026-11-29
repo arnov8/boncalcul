@@ -44,26 +44,29 @@ export default function ArticlePlusValueImmobiliere() {
         })}
       />
 
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">
               Blog
             </Link>
             <span>/</span>
             <span>Immobilier</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight">
+          <h1 className="display t-lg mb-5">
             Plus-value immobilière : comment l'abattement pour durée de
             détention peut tout changer
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             Vendre un bien immobilier en dégageant une plus-value génère un
             impôt souvent sous-estimé. Mais la durée pendant laquelle vous
             avez détenu le bien peut réduire cette facture à zéro — à condition
             de bien comprendre les règles du jeu.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-05-12">12 mai 2026</time>
             <span>9 min de lecture</span>
           </div>
@@ -71,7 +74,7 @@ export default function ArticlePlusValueImmobiliere() {
 
         <AdBanner slot="blog-top" format="horizontal" className="mb-8" />
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>Comment se calcule la plus-value immobilière ?</h2>
           <p>
             La plus-value brute est la différence entre le <strong>prix de
@@ -256,7 +259,7 @@ export default function ArticlePlusValueImmobiliere() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/calcul-plus-value-immobiliere"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">
               Calculer ma plus-value immobilière
@@ -284,7 +287,7 @@ export default function ArticlePlusValueImmobiliere() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link
               href="/blog/rentabilite-locative-brute-vs-nette"
-              className="bg-white rounded-xl shadow p-5 hover:shadow-md transition"
+              className="card card-link p-5"
             >
               <h4 className="font-semibold text-gray-800">
                 Rentabilité locative brute vs nette
@@ -295,7 +298,7 @@ export default function ArticlePlusValueImmobiliere() {
             </Link>
             <Link
               href="/blog/guide-frais-de-notaire-2026"
-              className="bg-white rounded-xl shadow p-5 hover:shadow-md transition"
+              className="card card-link p-5"
             >
               <h4 className="font-semibold text-gray-800">
                 Guide des frais de notaire 2026

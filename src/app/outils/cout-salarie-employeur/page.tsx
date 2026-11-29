@@ -8,6 +8,8 @@ import {
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
 import InfographieCoutSalarie from "@/components/infographics/InfographieCoutSalarie";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Cout d'un salarie pour l'employeur — Simulateur charges patronales 2026",
@@ -85,18 +87,12 @@ export default function PageCoutSalarieEmployeur() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Cout d&apos;un salarie pour l&apos;employeur
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Calculez le cout total employeur (super brut), les charges
-            patronales et le detail de chaque cotisation. Cadre ou non-cadre.
-          </p>
-        </div>
-      </section>
+      <ToolHero
+        slug="cout-salarie-employeur"
+        title={<>Cout d&apos;un salarie pour l&apos;employeur</>}
+        lead={<>Calculez le cout total employeur (super brut), les charges
+            patronales et le detail de chaque cotisation. Cadre ou non-cadre.</>}
+      />
 
       {/* Calculateur */}
       <section className="max-w-3xl mx-auto px-4 py-10">
@@ -108,30 +104,7 @@ export default function PageCoutSalarieEmployeur() {
         <InfographieCoutSalarie />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur le cout d&apos;un salarie
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur le cout d&apos;un salarie</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -139,33 +112,33 @@ export default function PageCoutSalarieEmployeur() {
 
       {/* Contenu SEO */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Tout savoir sur le cout d&apos;un salarie pour l&apos;employeur
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Charges patronales : comment ca marche ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Les <strong>charges patronales</strong> sont les cotisations sociales que l&apos;employeur verse en plus du salaire brut. Elles financent la <strong>securite sociale</strong> (maladie, vieillesse), l&apos;<strong>assurance chomage</strong>, la <strong>retraite complementaire</strong>, la <strong>formation professionnelle</strong> et la <strong>prevoyance</strong>. Leur taux total varie de 25 &agrave; 42 % du brut selon le statut et le niveau de salaire.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Super brut : le vrai cout d&apos;un salarie</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le <strong>super brut</strong> est le montant total que l&apos;entreprise debourse pour un salarie. Il comprend le <strong>salaire brut</strong> + les <strong>charges patronales</strong>. Pour un salarie non-cadre &agrave; 2 500 &euro; brut, le super brut se situe autour de 3 300 &euro;. Pour un cadre, il peut depasser 3 500 &euro;. C&apos;est cette somme qui impacte reellement la tresorerie de l&apos;entreprise.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Cadre vs non-cadre : quelle difference de cout ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le statut <strong>cadre</strong> entraine des cotisations supplementaires : <strong>retraite complementaire</strong> plus elevee (12,95 % contre 7,87 % en tranche 1) et <strong>prevoyance cadre obligatoire</strong> (1,50 %). Au total, un cadre coute environ <strong>5 &agrave; 7 % de plus</strong> en charges patronales qu&apos;un non-cadre &agrave; salaire brut identique.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Comment optimiser le cout salarial ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Plusieurs leviers permettent de <strong>reduire les charges</strong> : la <strong>reduction generale</strong> (ex-Fillon) pour les bas salaires, les <strong>exonerations ZFU/ZRR</strong>, les <strong>aides &agrave; l&apos;embauche</strong> (apprentissage, contrats pro), les <strong>cheques-repas</strong>, l&apos;<strong>interessement</strong> et la <strong>participation</strong>. Ces dispositifs peuvent reduire significativement le cout total employeur.

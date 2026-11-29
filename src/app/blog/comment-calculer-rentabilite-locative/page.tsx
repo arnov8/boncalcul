@@ -40,31 +40,34 @@ export default function RentabiliteLocativeArticle() {
         })}
       />
 
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">
               Blog
             </Link>
             <span>/</span>
             <span>Immobilier</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight">
+          <h1 className="display t-lg mb-5">
             Rentabilité locative : comment la calculer (et les pièges à éviter)
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             Un investisseur vous parle de &laquo; 8 % de rendement &raquo; et vous êtes impressionné.
             Mais de quoi parle-t-il exactement ? Brut, net, nette-nette ? Trois calculs différents
             qui peuvent donner des résultats radicalement opposés — et beaucoup de déçus chez ceux
             qui ne font pas la distinction.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-05-10">10 mai 2026</time>
             <span>7 min de lecture</span>
           </div>
         </header>
 
-        <div className="prose prose-gray prose-lg max-w-none">
+        <div className="prose">
           <h2>La rentabilité brute : le chiffre qu&apos;on vous montre</h2>
           <p>
             C&apos;est la formule la plus simple, et la plus utilisée dans les annonces. Elle ne
@@ -226,7 +229,7 @@ export default function RentabiliteLocativeArticle() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/calcul-rentabilite-locative"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">
               Calculer la rentabilité de mon bien
@@ -244,7 +247,7 @@ export default function RentabiliteLocativeArticle() {
           </Link>
         </div>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>Articles liés</h2>
           <ul>
             <li>

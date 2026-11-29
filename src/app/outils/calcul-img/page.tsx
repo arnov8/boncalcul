@@ -4,6 +4,8 @@ import { JsonLd, webApplicationJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
 import InfographieIMG from "@/components/infographics/InfographieIMG";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Calcul IMG — Indice de masse grasse en ligne",
@@ -81,19 +83,13 @@ export default function PageCalculIMG() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Calcul de l&apos;IMG{" "}
-            <span className="text-blue-600">gratuit</span>
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Estimez votre pourcentage de masse grasse en quelques secondes
-            avec la formule de Deurenberg.
-          </p>
-        </div>
-      </section>
+      <ToolHero
+        slug="calcul-img"
+        title={<>Calcul de l&apos;IMG{" "}
+            <span className="text-blue-600">gratuit</span></>}
+        lead={<>Estimez votre pourcentage de masse grasse en quelques secondes
+            avec la formule de Deurenberg.</>}
+      />
 
       {/* Calculator */}
       <section className="max-w-3xl mx-auto px-4 -mt-4 relative z-10">
@@ -105,30 +101,7 @@ export default function PageCalculIMG() {
         <InfographieIMG />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur l&apos;IMG
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur l&apos;IMG</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -136,26 +109,26 @@ export default function PageCalculIMG() {
 
       {/* SEO Content */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Comprendre l&apos;Indice de Masse Grasse
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que l&apos;IMG ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               L&apos;<strong>Indice de Masse Grasse</strong> (<strong>IMG</strong>, <em>Body Fat Percentage</em>) estime la proportion de graisse dans le corps. Contrairement a l&apos;<strong>IMC</strong> (ratio poids/taille), l&apos;IMG integre le <strong>sexe</strong> et l&apos;<strong>age</strong> pour une estimation plus fine. La graisse corporelle est essentielle (isolation, protection, energie, hormones), mais un exces augmente les risques de maladies cardiovasculaires, diabete de type 2 et certains cancers.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Difference entre IMG et IMC</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               L&apos;<strong>IMC</strong> ne distingue pas muscle et graisse : un sportif muscle peut avoir un IMC &gt; 25 avec un taux de graisse bas, tandis qu&apos;une personne sedentaire peut avoir un IMC normal mais un exces de graisse (<em>skinny fat</em>). L&apos;<strong>IMG</strong> corrige ce biais en integrant sexe et age. Les femmes ont naturellement 5 a 10 points de graisse de plus que les hommes, et le taux augmente avec l&apos;age meme a poids constant.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">La formule de Deurenberg</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Notre calculateur utilise la <strong>formule de Deurenberg</strong> (1991), validee par pesee hydrostatique :
@@ -168,21 +141,21 @@ export default function PageCalculIMG() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Plages de reference</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               <strong>Chez l&apos;homme</strong> : &lt; 6 % masse grasse insuffisante (risques hormonaux), <strong>6-14 %</strong> profil athletique, <strong>14-18 %</strong> taux normal et sain, 18-25 % surpoids, &gt; 25 % obesite. <strong>Chez la femme</strong> : &lt; 14 % insuffisant (risque d&apos;amenorrhee), <strong>14-21 %</strong> profil athletique, <strong>21-25 %</strong> taux normal, 25-32 % surpoids, &gt; 32 % obesite.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Pourquoi la masse grasse compte</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Deux personnes de meme poids peuvent avoir des compositions corporelles radicalement differentes. Seul le taux de masse grasse fait la distinction. L&apos;exces de <strong>graisse viscerale</strong> (autour des organes) est un facteur de risque majeur pour les maladies cardiovasculaires, le syndrome metabolique et certains cancers. A l&apos;inverse, un taux trop bas perturbe les hormones, la thermoregulation et peut entrainer une amenorrhee chez la femme.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Methodes de mesure alternatives</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Pour plus de precision que la formule de Deurenberg : l&apos;<strong>impedancemetrie bioelectrique</strong> (balances connectees), la <strong>mesure des plis cutanes</strong> (adipometre), le <strong>DEXA</strong> (methode de reference par rayons X), la <strong>pesee hydrostatique</strong> et le <strong>Bodpod</strong> (deplacement d&apos;air). L&apos;essentiel est d&apos;utiliser toujours la meme methode pour suivre son evolution dans le temps.

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
 import { JsonLd, webApplicationJsonLd, faqJsonLd } from "@/lib/jsonld";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Calcul salaire brut net 2026 — Convertisseur instantane",
@@ -75,20 +77,14 @@ export default function PageSalaireBrutNet() {
       <JsonLd data={appJsonLd} />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Calcul salaire{" "}
-            <span className="text-blue-600">brut &harr; net</span> 2026
-          </h1>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Convertissez instantanement votre salaire brut en net ou votre
+      <ToolHero
+        slug="calcul-salaire-brut-net"
+        title={<>Calcul salaire{" "}
+            <span className="text-blue-600">brut &harr; net</span> 2026</>}
+        lead={<>Convertissez instantanement votre salaire brut en net ou votre
             salaire net en brut. Cadre ou non-cadre, mensuel ou annuel, avec le
-            detail des cotisations salariales.
-          </p>
-        </div>
-      </section>
+            detail des cotisations salariales.</>}
+      />
 
       {/* Tool */}
       <section className="max-w-4xl mx-auto px-4 py-8">
@@ -98,30 +94,7 @@ export default function PageSalaireBrutNet() {
         <ToolSourcesBadge slug="calcul-salaire-brut-net" />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur le calcul brut/net
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur le calcul brut/net</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -131,7 +104,7 @@ export default function PageSalaireBrutNet() {
       <div className="max-w-4xl mx-auto px-4 mb-10">
         <Link
           href="/blog/declaration-impots-2026-guide"
-          className="block bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 rounded-2xl p-6 hover:shadow-md transition group"
+          className="block bg-brand-soft border border-blue-100 rounded-2xl p-6 hover:shadow-md transition group"
         >
           <p className="text-xs font-medium text-blue-500 uppercase tracking-wide mb-1">
             Article associe
@@ -147,47 +120,47 @@ export default function PageSalaireBrutNet() {
 
       {/* SEO Content */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Comprendre le salaire brut et net en France
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Salaire brut vs salaire net</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le <strong>salaire brut</strong> est le montant total avant deduction, inscrit dans votre contrat de travail. Il inclut le salaire de base, les primes (13e mois, anciennete) et les heures supplementaires. Le <strong>salaire net</strong> (<strong>net a payer avant impot</strong>) est ce que vous recevez sur votre compte bancaire, apres deduction des <strong>cotisations sociales salariales</strong> qui financent la protection sociale (maladie, retraite, chomage). Depuis 2019, le prelevement a la source reduit encore le montant vire, mais le salaire net designe le net avant impot.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Detail des cotisations salariales</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Les cotisations representent environ <strong>22 % du brut pour un non-cadre</strong> et <strong>25 % pour un cadre</strong>. Elles se decomposent en : <strong>CSG-CRDS (~9,7 %)</strong>, le poste le plus important, finançant la Securite sociale ; <strong>retraite de base et complementaire (~11 %)</strong> via le regime general et AGIRC-ARRCO ; <strong>assurance chomage (0 % part salariale)</strong> depuis octobre 2018, seul l&apos;employeur cotise ; <strong>complementaire sante (~1,5 %)</strong>, mutuelle obligatoire partagee 50/50 avec l&apos;employeur depuis 2016.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Cadre vs non-cadre : les differences</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Depuis la fusion AGIRC-ARRCO en 2019, l&apos;ecart s&apos;est reduit mais reste notable. Les cadres cotisent a l&apos;<strong>APEC</strong> (~0,024 % du brut) et ont une tranche 2 de retraite complementaire plus elevee, augmentant leurs cotisations mais aussi leurs droits futurs. En moyenne, un cadre paie <strong>3 points de cotisations de plus</strong> qu&apos;un non-cadre (25 % contre 22 % du brut).
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les pieges a eviter</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               <strong>Confondre brut et net</strong> : 40 000 euros brut annuel donne environ 2 600 euros net/mois (non-cadre) ou 2 500 euros (cadre). <strong>Oublier les avantages en nature</strong> : tickets restaurant, voiture de fonction, interessement peuvent representer plusieurs centaines d&apos;euros mensuels. <strong>Ne pas comparer sur la meme base</strong> : certaines offres sont sur 12, 13 ou 14 mois. Ramenez toujours au net mensuel pour comparer les propositions.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Conseils pour negocier votre salaire</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               <strong>Renseignez-vous sur les salaires du marche</strong> via les etudes APEC, cabinets de recrutement et sites d&apos;emploi. <strong>Raisonnez en package global</strong> : variable, interessement/participation, conges supplementaires, teletravail et mutuelle comptent autant que le fixe. <strong>Preparez vos arguments</strong> en chiffrant vos realisations concretes. Utilisez notre <strong>convertisseur brut/net</strong> pour comparer les offres sans erreur.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Quand utiliser un convertisseur brut/net ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Un <strong>convertisseur salaire brut net</strong> est utile pour evaluer une offre d&apos;emploi exprimee en brut annuel, verifier votre fiche de paie, preparer une demande d&apos;augmentation, ou comprendre votre cout reel pour l&apos;employeur. Notre outil est mis a jour avec les <strong>taux de cotisations 2026</strong> et fournit une estimation fiable en quelques secondes.

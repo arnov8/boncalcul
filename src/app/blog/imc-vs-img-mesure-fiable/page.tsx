@@ -30,26 +30,29 @@ export default function ImcVsImg() {
           dateModified: "2026-05-12",
         })}
       />
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">Blog</Link>
             <span>/</span>
             <span>Santé</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="display t-lg mb-5">
             IMC vs IMG : quelle mesure est réellement plus fiable pour évaluer son poids santé ?
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             Deux personnes peuvent afficher exactement le même IMC et avoir des compositions corporelles radicalement différentes. L'une peut être en excellente santé, l'autre en surpoids de graisse. Voici ce que chaque indice mesure vraiment — et lequel choisir selon votre profil.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-05-12">12 mai 2026</time>
             <span>6 min de lecture</span>
           </div>
         </header>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>L'IMC : une formule rapide, mais pas universelle</h2>
           <p>
             L'Indice de Masse Corporelle se calcule en divisant le poids (en kg) par le carré de la taille (en mètres) : <strong>IMC = poids / taille²</strong>. C'est la mesure la plus connue, utilisée partout des cabinets médicaux aux formulaires d'assurance.
@@ -168,7 +171,7 @@ export default function ImcVsImg() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/calcul-imc"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">Calculer mon IMC</p>
             <p className="text-blue-100 text-sm mt-1">Résultat instantané avec interprétation par catégorie OMS</p>

@@ -40,31 +40,34 @@ export default function ImcArticle() {
         })}
       />
 
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">
               Blog
             </Link>
             <span>/</span>
             <span>Santé</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight">
+          <h1 className="display t-lg mb-5">
             Calculer son IMC : ce que l&apos;indice vous dit (et ce qu&apos;il ne dit pas)
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             L&apos;IMC est l&apos;indicateur de santé le plus utilisé au monde — et aussi l&apos;un
             des plus mal compris. Avant de vous inquiéter (ou de vous rassurer) en voyant votre
             résultat, voici ce que cet indice mesure réellement, et pourquoi les médecins eux-mêmes
             le considèrent avec beaucoup de précautions.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-05-10">10 mai 2026</time>
             <span>5 min de lecture</span>
           </div>
         </header>
 
-        <div className="prose prose-gray prose-lg max-w-none">
+        <div className="prose">
           <h2>La formule de l&apos;IMC</h2>
           <p>
             L&apos;Indice de Masse Corporelle (IMC), ou Body Mass Index (BMI) en anglais, se
@@ -225,7 +228,7 @@ export default function ImcArticle() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/calcul-imc"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">Calculer mon IMC</p>
             <p className="text-blue-100 text-sm mt-1">
@@ -243,7 +246,7 @@ export default function ImcArticle() {
           </Link>
         </div>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>Outils santé associés</h2>
           <ul>
             <li>

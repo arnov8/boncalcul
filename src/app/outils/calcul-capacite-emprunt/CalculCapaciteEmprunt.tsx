@@ -81,7 +81,7 @@ export default function CalculCapaciteEmprunt() {
   const dureeOptions = [10, 15, 20, 25, 30];
 
   return (
-    <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+    <div className="panel p-6 md:p-8">
       <h2 className="text-2xl font-bold text-gray-900 mb-6">
         Calculez votre capacite d&apos;emprunt
       </h2>

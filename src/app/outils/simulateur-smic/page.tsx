@@ -4,6 +4,8 @@ import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
 import { JsonLd, webApplicationJsonLd, faqJsonLd } from "@/lib/jsonld";
 import InfographieSmic from "@/components/infographics/InfographieSmic";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Simulateur SMIC 2026 — Calcul brut et net, temps partiel",
@@ -82,19 +84,13 @@ export default function PageSimulateurSmic() {
       <JsonLd data={appJsonLd} />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Simulateur <span className="text-blue-600">SMIC 2026</span>
-          </h1>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Calculez instantanement le SMIC brut et net selon votre nombre
+      <ToolHero
+        slug="simulateur-smic"
+        title={<>Simulateur <span className="text-blue-600">SMIC 2026</span></>}
+        lead={<>Calculez instantanement le SMIC brut et net selon votre nombre
             d&apos;heures de travail. Temps plein ou temps partiel, cadre ou
-            non-cadre, avec le detail horaire, mensuel et annuel.
-          </p>
-        </div>
-      </section>
+            non-cadre, avec le detail horaire, mensuel et annuel.</>}
+      />
 
       {/* Tool */}
       <section className="max-w-4xl mx-auto px-4 py-8">
@@ -106,30 +102,7 @@ export default function PageSimulateurSmic() {
         <InfographieSmic />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur le SMIC 2026
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur le SMIC 2026</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -137,33 +110,33 @@ export default function PageSimulateurSmic() {
 
       {/* SEO Content */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Tout savoir sur le SMIC en 2026
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Le SMIC en 2026 : montants et revalorisation</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le <strong>SMIC (Salaire Minimum Interprofessionnel de Croissance)</strong> est le salaire horaire minimum legal en France. En 2026, le SMIC horaire brut est estime a <strong>11,88&nbsp;&euro;</strong>, soit <strong>1&nbsp;801,84&nbsp;&euro; brut par mois</strong> pour un temps plein a 35 heures. Il est revalorise automatiquement chaque 1er janvier en fonction de l&apos;inflation et de l&apos;evolution des salaires. Environ 2 millions de salaries sont directement concernes par le SMIC en France.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">SMIC brut vs SMIC net : les cotisations</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               La difference entre le <strong>SMIC brut</strong> et le <strong>SMIC net</strong> correspond aux cotisations sociales salariales obligatoires. Elles representent environ <strong>22% pour un non-cadre</strong> et <strong>25% pour un cadre</strong>. Ces cotisations financent la Securite sociale (CSG-CRDS ~9,7%), la retraite de base et complementaire (~11%), et la complementaire sante (~1,5%). Depuis octobre 2018, la cotisation chomage salariale a ete supprimee.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">SMIC et temps partiel</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le SMIC a <strong>temps partiel</strong> se calcule proportionnellement au nombre d&apos;heures travaillees par semaine. La base de calcul est de <strong>151,67 heures mensuelles pour 35h/semaine</strong> (35 x 52 / 12). Pour un mi-temps a 17,5h, le SMIC mensuel brut est divise par deux, soit environ 900,92&nbsp;&euro;. Les salaries a temps partiel beneficient des memes droits proportionnels en matiere de conges payes, anciennete et protection sociale.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Droits et protections au SMIC</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Aucun employeur ne peut remunerer un salarie en dessous du SMIC, sous peine de sanctions penales. Le SMIC garantit un <strong>pouvoir d&apos;achat minimum</strong> et sert de reference pour de nombreux calculs : indemnites de licenciement, seuils d&apos;exoneration de charges, prime d&apos;activite, etc. En cas de non-respect, le salarie peut saisir le conseil de prud&apos;hommes pour obtenir un rappel de salaire avec effet retroactif.

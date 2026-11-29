@@ -30,26 +30,29 @@ export default function SurfaceCarrez() {
           dateModified: "2026-05-12",
         })}
       />
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">Blog</Link>
             <span>/</span>
             <span>Immobilier</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="display t-lg mb-5">
             Surface Carrez : ce qui est inclus, exclu, et les litiges fréquents entre vendeurs et acheteurs
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             Une différence de 3 m² entre la surface annoncée et la surface réelle peut sembler anodine. Mais en immobilier, ce petit écart peut ouvrir droit à une diminution du prix de vente — voire à la nullité du contrat. Voici ce que dit vraiment la loi Carrez.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-05-12">12 mai 2026</time>
             <span>6 min de lecture</span>
           </div>
         </header>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>Ce que mesure la surface Carrez</h2>
           <p>
             La loi Carrez, entrée en vigueur en 1997, s'applique à la vente de lots en copropriété de plus de 8 m². Elle impose au vendeur de mentionner dans l'acte de vente la <strong>superficie privative</strong> du lot, calculée selon des règles précises.
@@ -143,7 +146,7 @@ export default function SurfaceCarrez() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/calcul-surface-carrez"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">Calculer ma surface Carrez</p>
             <p className="text-blue-100 text-sm mt-1">Estimez la superficie privative de votre bien selon les règles légales</p>

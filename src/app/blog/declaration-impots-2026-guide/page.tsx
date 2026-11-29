@@ -45,26 +45,29 @@ export default function ArticleDeclarationImpots2026() {
         })}
       />
 
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         {/* Breadcrumb */}
-        <nav className="text-sm text-gray-400 mb-6">
+        <nav className="crumbs mb-6" aria-label="Fil d'Ariane">
           <Link href="/" className="hover:text-blue-600">
             Accueil
           </Link>
-          <span className="mx-2">/</span>
+          <span className="sep" aria-hidden="true">/</span>
           <Link href="/blog" className="hover:text-blue-600">
             Blog
           </Link>
-          <span className="mx-2">/</span>
+          <span className="sep" aria-hidden="true">/</span>
           <span className="text-gray-600">Declaration impots 2026</span>
         </nav>
 
         <header className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight">
+          <h1 className="display t-lg mb-5">
             Declaration d'impots 2026 : guide complet pour bien declarer vos
             revenus 2025
           </h1>
-          <div className="flex items-center gap-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-03-31">31 mars 2026</time>
             <span>·</span>
             <span>10 min de lecture</span>
@@ -73,7 +76,7 @@ export default function ArticleDeclarationImpots2026() {
 
         <AdBanner slot="blog-top" format="horizontal" className="mb-8" />
 
-        <div className="prose prose-gray prose-lg max-w-none">
+        <div className="prose">
           <p className="text-lg text-gray-600 leading-relaxed">
             La campagne de declaration des revenus 2025 approche a grands pas.
             Le service en ligne ouvrira le{" "}
@@ -569,7 +572,7 @@ export default function ArticleDeclarationImpots2026() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link
               href="/outils/simulateur-impot-revenu"
-              className="bg-white rounded-xl shadow p-5 hover:shadow-md transition"
+              className="card card-link p-5"
             >
               <span className="text-2xl">{"\uD83C\uDFDB\uFE0F"}</span>
               <h4 className="font-semibold mt-2">Simulateur impot revenu</h4>
@@ -579,7 +582,7 @@ export default function ArticleDeclarationImpots2026() {
             </Link>
             <Link
               href="/outils/calcul-salaire-brut-net"
-              className="bg-white rounded-xl shadow p-5 hover:shadow-md transition"
+              className="card card-link p-5"
             >
               <span className="text-2xl">{"\uD83D\uDCB0"}</span>
               <h4 className="font-semibold mt-2">Calcul salaire brut / net</h4>

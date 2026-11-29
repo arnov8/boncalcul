@@ -49,21 +49,21 @@ export default function AutoTransportPage() {
   return (
     <SiloHub silo={silo} faqQuestions={faqQuestions}>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+        <div className="card p-6">
           <h3 className="font-bold text-gray-800 mb-3">Consommation</h3>
           <p className="text-sm text-gray-600 leading-relaxed">
             Calculez votre <Link href="/outils/calcul-consommation-essence" className="text-blue-600 hover:underline">consommation en L/100km</Link> et
             le coût de vos trajets.
           </p>
         </div>
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+        <div className="card p-6">
           <h3 className="font-bold text-gray-800 mb-3">Budget auto</h3>
           <p className="text-sm text-gray-600 leading-relaxed">
             Estimez le <Link href="/outils/cout-km-voiture" className="text-blue-600 hover:underline">coût réel au km</Link> de
             votre véhicule (carburant, assurance, entretien, décote).
           </p>
         </div>
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+        <div className="card p-6">
           <h3 className="font-bold text-gray-800 mb-3">Frais fiscaux</h3>
           <p className="text-sm text-gray-600 leading-relaxed">
             Calculez vos <Link href="/outils/calcul-frais-kilometriques" className="text-blue-600 hover:underline">frais kilométriques</Link> déductibles

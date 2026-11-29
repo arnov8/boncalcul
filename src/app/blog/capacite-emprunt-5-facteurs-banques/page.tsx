@@ -44,26 +44,29 @@ export default function ArticleCapaciteEmprunt() {
         })}
       />
 
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">
               Blog
             </Link>
             <span>/</span>
             <span>Immobilier</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight">
+          <h1 className="display t-lg mb-5">
             Capacité d'emprunt : les 5 facteurs que les banques examinent
             vraiment
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             Une banque ne regarde pas uniquement vos revenus pour décider de vous
             prêter de l'argent. Elle passe votre dossier au crible selon cinq
             critères précis — et certains d'entre eux peuvent faire toute la
             différence entre un refus et un accord.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-05-12">12 mai 2026</time>
             <span>7 min de lecture</span>
           </div>
@@ -71,7 +74,7 @@ export default function ArticleCapaciteEmprunt() {
 
         <AdBanner slot="blog-top" format="horizontal" className="mb-8" />
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>Facteur n°1 : le taux d'endettement (plafonné à 35% TAEG inclus)</h2>
           <p>
             C'est le critère le plus connu, et pourtant il est souvent mal
@@ -224,7 +227,7 @@ export default function ArticleCapaciteEmprunt() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/calcul-capacite-emprunt"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">
               Calculer ma capacité d'emprunt
@@ -251,7 +254,7 @@ export default function ArticleCapaciteEmprunt() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link
               href="/blog/pret-immobilier-2026-mensualite-cout-total"
-              className="bg-white rounded-xl shadow p-5 hover:shadow-md transition"
+              className="card card-link p-5"
             >
               <h4 className="font-semibold text-gray-800">
                 Mensualité et coût total d'un prêt immobilier en 2026
@@ -262,7 +265,7 @@ export default function ArticleCapaciteEmprunt() {
             </Link>
             <Link
               href="/blog/ptz-2026-conditions-plafonds-simulation"
-              className="bg-white rounded-xl shadow p-5 hover:shadow-md transition"
+              className="card card-link p-5"
             >
               <h4 className="font-semibold text-gray-800">
                 PTZ 2026 : conditions, plafonds et simulation

@@ -39,29 +39,32 @@ export default function ArticleTvaTaux() {
           dateModified: "2026-05-12",
         })}
       />
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">Blog</Link>
             <span>/</span>
             <span>Fiscalité</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="display t-lg mb-5">
             TVA à 20%, 10%, 5,5% ou 2,1% : quel taux s&apos;applique à quoi en France ?
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             En France, il n&apos;y a pas un seul taux de TVA mais quatre. Et les subtilités sont nombreuses :
             un même repas peut être taxé à 5,5% ou à 10% selon qu&apos;il est consommé sur place ou emporté.
             Une facture de travaux à 20% au lieu de 10% peut coûter des milliers d&apos;euros de TVA en trop.
             Voici le guide complet, avec les erreurs que font le plus souvent les entrepreneurs.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-05-12">12 mai 2026</time>
             <span>6 min de lecture</span>
           </div>
         </header>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>Les quatre taux de TVA en vigueur en France</h2>
           <p>
             La France applique quatre niveaux de TVA, fixés par le Code général des impôts.
@@ -176,7 +179,7 @@ export default function ArticleTvaTaux() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/calcul-tva"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">Calculateur de TVA</p>
             <p className="text-blue-100 text-sm mt-1">HT vers TTC, TTC vers HT, tous les taux en un clic</p>

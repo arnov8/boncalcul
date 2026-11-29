@@ -8,6 +8,8 @@ import {
   webApplicationJsonLd,
   faqJsonLd,
 } from "@/lib/jsonld";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Simulateur rachat de cr\u00e9dit 2026 — Calculez vos \u00e9conomies",
@@ -84,18 +86,15 @@ export default function PageRachatCredit() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      <div className="max-w-4xl mx-auto px-4 py-10 sm:py-14">
-        {/* ---------- En-t\u00eate ---------- */}
-        <header className="text-center mb-10 bg-gradient-to-b from-blue-50 to-transparent rounded-2xl py-10 px-4">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-3">
-            Simulateur de rachat de cr&eacute;dit
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Comparez votre cr&eacute;dit actuel avec un rachat&nbsp;: nouvelle
+      <ToolHero
+        slug="simulateur-rachat-credit"
+        title={<>Simulateur de rachat de cr&eacute;dit</>}
+        lead={<>Comparez votre cr&eacute;dit actuel avec un rachat&nbsp;: nouvelle
             mensualit&eacute;, &eacute;conomie totale et frais de rachat. D&eacute;couvrez si
-            le rachat est int&eacute;ressant pour vous.
-          </p>
-        </header>
+            le rachat est int&eacute;ressant pour vous.</>}
+      />
+
+      <div className="max-w-4xl mx-auto px-4 pb-10 sm:pb-14">
 
         {/* ---------- Calculateur ---------- */}
         <SimulateurRachatCredit />
@@ -105,28 +104,7 @@ export default function PageRachatCredit() {
 
         <InfographieRachat />
 
-        {/* ---------- FAQ ---------- */}
-        <section className="bg-gray-50 rounded-2xl py-10 px-6 mb-10">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions fr&eacute;quentes sur le rachat de cr&eacute;dit
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((faq, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{faq.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <Faq items={faqQuestions} title={<>Questions fr&eacute;quentes sur le rachat de cr&eacute;dit</>} />
 
         <div className="max-w-5xl mx-auto px-4 py-4">
           <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -134,33 +112,33 @@ export default function PageRachatCredit() {
 
         {/* ---------- Contenu SEO ---------- */}
         <section className="max-w-5xl mx-auto px-0 py-12">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+          <h2 className="display t-md text-center mb-10">
             Tout savoir sur le rachat de cr&eacute;dit
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Rachat vs ren&eacute;gociation</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 La <strong>ren&eacute;gociation</strong> se fait aupr&egrave;s de votre banque actuelle&nbsp;: vous n&eacute;gociez un nouveau taux sans changer d&apos;&eacute;tablissement. Le <strong>rachat</strong> implique de faire reprendre votre cr&eacute;dit par une autre banque. Le rachat permet souvent d&apos;obtenir de meilleures conditions car la mise en concurrence fait baisser les taux, mais il entra&icirc;ne des frais suppl&eacute;mentaires (IRA, dossier, garantie).
               </p>
             </div>
 
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Les IRA (indemnit&eacute;s de remboursement anticip&eacute;)</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Lors d&apos;un rachat de cr&eacute;dit, votre ancienne banque peut exiger des <strong>indemnit&eacute;s de remboursement anticip&eacute;</strong>. Elles sont l&eacute;galement plafonn&eacute;es au plus faible de ces deux montants&nbsp;: <strong>3&nbsp;% du capital restant d&ucirc;</strong> ou <strong>6 mois d&apos;int&eacute;r&ecirc;ts</strong>. Certaines banques y renoncent &agrave; la n&eacute;gociation. V&eacute;rifiez les clauses de votre contrat.
               </p>
             </div>
 
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Le bon moment pour racheter</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Le rachat est plus int&eacute;ressant pendant les <strong>premi&egrave;res ann&eacute;es du pr&ecirc;t</strong>, quand les mensualit&eacute;s sont compos&eacute;es majoritairement d&apos;int&eacute;r&ecirc;ts. En fin de pr&ecirc;t, vous remboursez surtout du capital et le gain potentiel est faible. R&egrave;gle g&eacute;n&eacute;rale&nbsp;: &eacute;cart de taux &ge;&nbsp;0,7 point et au moins 70&nbsp;000&nbsp;&euro; de capital restant.
               </p>
             </div>
 
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">D&eacute;marches et d&eacute;lais</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Un rachat de cr&eacute;dit prend en moyenne <strong>4 &agrave; 8 semaines</strong>&nbsp;: demande d&apos;offre, &eacute;tude du dossier, accord de principe, &eacute;dition de l&apos;offre de pr&ecirc;t, d&eacute;lai l&eacute;gal de r&eacute;flexion (10 jours pour un pr&ecirc;t immobilier), puis d&eacute;blocage des fonds. Pensez &agrave; comparer plusieurs offres et &agrave; passer par un <strong>courtier</strong> pour gagner en efficacit&eacute;.

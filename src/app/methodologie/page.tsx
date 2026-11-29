@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageHero from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Méthodologie — Comment nous garantissons la fiabilité de nos outils",
@@ -10,17 +11,17 @@ export const metadata: Metadata = {
 
 export default function MethodologiePage() {
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12">
-      <h1 className="text-3xl font-bold text-gray-900 mb-3">
-        Notre méthodologie
-      </h1>
-      <p className="text-lg text-gray-600 mb-10 leading-relaxed">
-        BonCalcul.fr propose des outils de calcul dans des domaines sensibles
+    <>
+      <PageHero
+        crumbs={[{ name: "Accueil", href: "/" }, { name: "Notre méthodologie" }]}
+        title="Notre méthodologie"
+        lead={<>BonCalcul.fr propose des outils de calcul dans des domaines sensibles
         (finances, fiscalité, emploi, santé). Voici comment nous garantissons la
-        fiabilité de nos résultats.
-      </p>
+        fiabilité de nos résultats.</>}
+      />
+      <div className="wrap-sm pb-16">
 
-      <div className="prose prose-gray max-w-none space-y-8">
+      <div className="prose">
         {/* 1. Sources */}
         <section>
           <h2>1. Sources officielles uniquement</h2>
@@ -213,5 +214,6 @@ export default function MethodologiePage() {
         </Link>
       </div>
     </div>
+    </>
   );
 }

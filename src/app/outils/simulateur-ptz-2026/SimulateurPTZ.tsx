@@ -95,7 +95,7 @@ export default function SimulateurPTZ() {
   }, [revenu, nbPersonnes, zone, typeBien, prixBien]);
 
   return (
-    <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+    <div className="panel p-6 md:p-8">
       <h2 className="text-2xl font-bold text-gray-900 mb-6">
         Simulateur Pret a Taux Zero 2026
       </h2>

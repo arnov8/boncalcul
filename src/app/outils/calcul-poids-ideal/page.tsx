@@ -4,6 +4,8 @@ import { JsonLd, webApplicationJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
 import InfographiePoidsIdeal from "@/components/infographics/InfographiePoidsIdeal";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Calcul poids ideal — Estimez votre poids de forme",
@@ -81,19 +83,13 @@ export default function PageCalculPoidsIdeal() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Calcul du poids ideal{" "}
-            <span className="text-blue-600">multi-formules</span>
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Estimez votre poids de forme selon 4 formules medicales reconnues
-            et comparez les resultats instantanement.
-          </p>
-        </div>
-      </section>
+      <ToolHero
+        slug="calcul-poids-ideal"
+        title={<>Calcul du poids ideal{" "}
+            <span className="text-blue-600">multi-formules</span></>}
+        lead={<>Estimez votre poids de forme selon 4 formules medicales reconnues
+            et comparez les resultats instantanement.</>}
+      />
 
       {/* Calculator */}
       <section className="max-w-3xl mx-auto px-4 -mt-4 relative z-10">
@@ -105,30 +101,7 @@ export default function PageCalculPoidsIdeal() {
         <InfographiePoidsIdeal />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur le poids ideal
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur le poids ideal</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -136,33 +109,33 @@ export default function PageCalculPoidsIdeal() {
 
       {/* SEO Content */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Tout savoir sur le calcul du poids ideal
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que le poids ideal ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le <strong>poids ideal</strong> est une estimation theorique du poids optimal pour la sante, selon la taille, le sexe, l&apos;age et la morphologie. Il ne s&apos;agit pas d&apos;un chiffre absolu : il faut le distinguer du poids souhaite, souvent influence par des criteres esthetiques. Un vrai <strong>poids de forme</strong> est celui ou vous vous sentez bien, avec de bons indicateurs de sante (tension, glycemie, cholesterol).
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les formules de calcul</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               <strong>Lorentz (1929)</strong> : la plus repandue en France, tient compte du sexe et de la taille. <em>Hommes : Taille - 100 - (Taille - 150) / 4</em>. <em>Femmes : Taille - 100 - (Taille - 150) / 2,5</em>. <strong>Devine (1974)</strong> : reference anglo-saxonne, tend a donner des resultats plus bas pour les grandes tailles. <strong>Creff</strong> : la plus complete, integre taille, age et morphologie (gracile, normale, large). <strong>Fourchette IMC (OMS)</strong> : recommande un IMC entre 18,5 et 25, reconnaissant une zone de poids sain plutot qu&apos;un chiffre unique.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Limites des formules</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Ces formules presentent des <strong>limites importantes</strong>. Elles ne tiennent pas compte de la <strong>masse musculaire</strong> : un sportif peut legitimement depasser son poids ideal calcule. Elles sont basees sur des populations occidentales et peuvent ne pas convenir a toutes les origines ethniques. Elles ignorent la <strong>repartition des graisses</strong> (la graisse abdominale est plus risquee) et donnent un chiffre unique alors que le poids ideal est une zone large.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Approche saine du poids</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Plutot qu&apos;un chiffre precis, privilegiez une <strong>alimentation equilibree</strong> (fruits, legumes, cereales completes, proteines de qualite) et evitez les regimes restrictifs. <strong>Bougez regulierement</strong> pour ameliorer votre composition corporelle. Ecoutez votre corps : faim, satiete et energie sont de meilleurs indicateurs que la balance. Consultez un <strong>professionnel de sante</strong> pour une evaluation personnalisee de votre composition corporelle.

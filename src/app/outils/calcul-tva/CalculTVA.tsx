@@ -65,7 +65,7 @@ export default function CalculTVA() {
   return (
     <div className="space-y-8">
       {/* --------------- Formulaire --------------- */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+      <div className="panel p-6 md:p-8">
         <h2 className="text-xl font-bold text-gray-800 mb-6">
           Calculateur de TVA
         </h2>
@@ -182,7 +182,7 @@ export default function CalculTVA() {
       </div>
 
       {/* --------------- Resultats --------------- */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+      <div className="panel p-6 md:p-8">
         <h3 className="text-lg font-bold text-gray-800 mb-4">Resultat</h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
@@ -237,7 +237,7 @@ export default function CalculTVA() {
       />
 
       {/* --------------- Tableau comparatif --------------- */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+      <div className="panel p-6 md:p-8">
         <h3 className="text-lg font-bold text-gray-800 mb-4">
           Tableau comparatif pour {formatEuro(montantNum)}&nbsp;&euro;{" "}
           {direction === "ht-to-ttc" ? "HT" : "TTC"}

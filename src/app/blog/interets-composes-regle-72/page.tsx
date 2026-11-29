@@ -30,26 +30,29 @@ export default function InteretsComposesRegle72() {
           dateModified: "2026-05-12",
         })}
       />
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">Blog</Link>
             <span>/</span>
             <span>Épargne</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="display t-lg mb-5">
             Intérêts composés : la règle des 72 et pourquoi commencer tôt change vraiment tout
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             Il existe une formule mentale qui tient en cinq mots et change la façon dont on regarde l'épargne : "72 divisé par le taux". Le résultat ? Le nombre d'années pour doubler son capital. Simple, brutal, et souvent surprenant.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-05-12">12 mai 2026</time>
             <span>6 min de lecture</span>
           </div>
         </header>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>La règle des 72 : un calcul de tête qui révèle tout</h2>
           <p>
             La règle des 72 est une approximation mathématique remarquablement précise : divisez 72 par le taux d'intérêt annuel, et vous obtenez le nombre d'années nécessaires pour que votre capital double — sans ajouter un seul euro.
@@ -138,7 +141,7 @@ export default function InteretsComposesRegle72() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/calcul-interets-composes"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">Simuler mes intérêts composés</p>
             <p className="text-blue-100 text-sm mt-1">Visualisez l'effet boule de neige sur votre épargne avec taux et durée personnalisés</p>

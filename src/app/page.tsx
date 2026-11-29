@@ -1,14 +1,33 @@
-import OutilCard from "@/components/OutilCard";
+import Link from "next/link";
+import {
+  IconArrowRight,
+  IconLock,
+  IconLink,
+  IconSearch,
+  IconShieldCheck,
+  IconCalculator,
+  IconFileTypePdf,
+  IconShare3,
+} from "@tabler/icons-react";
 import TablerIcon from "@/components/TablerIcon";
-import { outils } from "@/data/outils";
+import HeroSearch from "@/components/home/HeroSearch";
+import MiniPret from "@/components/home/MiniPret";
+import CategoryTabs, { type CategoryTab } from "@/components/home/CategoryTabs";
+import CtaSearch from "@/components/home/CtaSearch";
+import Faq from "@/components/ui/Faq";
+import { outils, categories } from "@/data/outils";
+import { silos, getSiloTools } from "@/data/silos";
+import { toolSources } from "@/data/sources";
+import { articles } from "@/data/articles";
 import { JsonLd, faqJsonLd } from "@/lib/jsonld";
 import { AdBanner } from "@/lib/adsense";
+import { calculerPret, calculerSalaire, calculerNotaire, fmtEur, fmtEurDec } from "@/lib/calculateurs-server";
 
 const faqQuestions = [
   {
     question: "Les outils de BonCalcul.fr sont-ils vraiment gratuits ?",
     answer:
-      "Oui, tous nos outils de calcul sont 100% gratuits, sans inscription et sans limite d'utilisation. Nous nous finançons grâce à la publicité non intrusive.",
+      "Oui, tous nos outils de calcul sont 100 % gratuits, sans inscription et sans limite d'utilisation. Le site se finance grâce à une publicité discrète.",
   },
   {
     question: "Les résultats sont-ils fiables ?",
@@ -28,166 +47,434 @@ const faqQuestions = [
   {
     question: "Quelle est la différence entre salaire brut et salaire net ?",
     answer:
-      "Le salaire brut est la rémunération avant déduction des cotisations sociales (retraite, maladie, chômage). Le salaire net est ce que vous recevez sur votre compte. En France, les cotisations salariales représentent environ 22 à 25% du brut pour un non-cadre et 23 à 26% pour un cadre.",
+      "Le salaire brut est la rémunération avant déduction des cotisations sociales (retraite, maladie, chômage). Le salaire net est ce que vous recevez sur votre compte. En France, les cotisations salariales représentent environ 22 à 25 % du brut pour un non-cadre et 23 à 26 % pour un cadre.",
   },
   {
     question: "Les frais de notaire sont-ils les mêmes partout en France ?",
     answer:
-      "Non. Les droits de mutation varient selon le département (la plupart appliquent un taux de 4.5%, certains 3.8%). De plus, les frais diffèrent entre l'ancien (7-8% du prix) et le neuf (2-3% du prix). Notre calculateur prend en compte ces différences.",
+      "Non. Les droits de mutation varient selon le département (la plupart appliquent un taux de 4,5 %, certains 3,8 %). De plus, les frais diffèrent entre l'ancien (7-8 % du prix) et le neuf (2-3 % du prix). Notre calculateur prend en compte ces différences.",
   },
 ];
 
+/** Une phrase par famille d'outils (reprend le texte de présentation de l'ancienne page). */
+const categoryText: Record<string, string> = {
+  finance:
+    "Prêt immobilier avec tableau d'amortissement, frais de notaire, capacité d'emprunt (règle des 35 % du HCSF), salaire brut/net, impôt et TVA.",
+  emploi:
+    "Chômage (ARE), coût d'un salarié, heures supplémentaires, SMIC 2026, retraite, rupture conventionnelle et charges de micro-entrepreneur.",
+  immobilier:
+    "Rentabilité locative, plus-value et son impôt, surface Carrez, PTZ 2026, crédit consommation et rachat de crédit.",
+  quotidien: "Pourcentages, conversion d'unités, âge exact, durée entre deux dates et aide au logement (APL).",
+  auto: "Consommation en L/100 km, coût réel au kilomètre et frais kilométriques selon le barème fiscal 2026.",
+  sante: "IMC, poids idéal selon 4 formules, masse grasse, besoins caloriques, ovulation et date d'accouchement.",
+};
+
+const popular = [
+  "simulateur-pret-immobilier",
+  "calcul-salaire-brut-net",
+  "calcul-frais-de-notaire",
+  "simulateur-smic",
+  "calcul-tva",
+  "calcul-imc",
+];
+
 export default function HomePage() {
+  // Exemples réels, calculés au build avec les mêmes fonctions que les pages du site
+  const pret = calculerPret(250000, 20, 3.5);
+  const salaire = calculerSalaire(3000, "non-cadre");
+  const notaire = calculerNotaire(300000, "ancien");
+
+  const sourceNames = [...new Set(toolSources.flatMap((s) => s.sources.map((x) => x.name.split(" — ")[0])))].filter(
+    (n) => !/^Formule|^Code du travail$/.test(n),
+  );
+
+  const tabs: CategoryTab[] = silos.map((s) => {
+    const tools = getSiloTools(s);
+    const names = [
+      ...new Set(
+        toolSources
+          .filter((t) => s.toolSlugs.includes(t.slug))
+          .flatMap((t) => t.sources.map((x) => x.name.split(" — ")[0]))
+          .filter((n) => !/^Formule/.test(n)),
+      ),
+    ];
+    return {
+      slug: s.slug,
+      label: s.shortTitle,
+      intro: s.intro.split(". ").slice(0, 2).join(". ").replace(/\.?$/, "."),
+      count: tools.length,
+      sources: names.length,
+      sourceNames: names.join(", "),
+      tools: tools.map((o) => ({ slug: o.slug, shortTitle: o.shortTitle, icon: o.icon })),
+    };
+  });
+
+  const latest = [...articles].sort((a, b) => b.dateModified.localeCompare(a.dateModified)).slice(0, 3);
+
   return (
     <>
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-10 md:py-16">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Calculez tout, <span className="text-blue-600">simplement.</span>
+      {/* ───────────── Haut de page ───────────── */}
+      <section className="under-nav relative isolate overflow-hidden [--under-pad:48px] sm:[--under-pad:64px]">
+        <div className="aura aura-fade" aria-hidden="true">
+          <i />
+        </div>
+
+        <div className="wrap hero-in flex flex-col items-center text-center">
+          <div className="flex flex-wrap justify-center gap-3">
+            <span className="badge">
+              <IconCalculator size={22} stroke={1.7} className="text-brand" aria-hidden="true" />
+              <span>
+                <small>100 % gratuit</small>
+                <strong>{outils.length} outils de calcul</strong>
+              </span>
+            </span>
+            <span className="badge">
+              <IconShieldCheck size={22} stroke={1.7} className="text-brand" aria-hidden="true" />
+              <span>
+                <small>Sources officielles</small>
+                <strong>Barèmes et taux 2026</strong>
+              </span>
+            </span>
+          </div>
+
+          <h1 className="display t-hero mt-9">
+            Calculez tout,
+            <br />
+            <span className="accent">simplement.</span>
           </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Simulateurs et outils de calcul gratuits pour vos finances, vos
-            projets immobiliers et votre quotidien. Résultats instantanés, sans
-            inscription.
+
+          <p className="lead mt-6 max-w-[48ch]">
+            Simulateurs et outils de calcul gratuits pour vos finances, vos projets immobiliers et votre quotidien.
+            Résultats instantanés, sans inscription.
           </p>
-        </div>
-      </section>
 
-      {/* Tous les outils — grille dense */}
-      <section id="outils" className="max-w-6xl mx-auto px-4 py-10 scroll-mt-16">
-        <AdBanner slot="home-after-hero" format="horizontal" className="mb-8" />
+          <div className="mt-9 w-full max-w-[640px]">
+            <HeroSearch />
+          </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
-          {outils.map((outil) => (
-            <OutilCard key={outil.slug} outil={outil} />
-          ))}
-        </div>
-      </section>
-
-      {/* Contenu SEO */}
-      <section className="max-w-5xl mx-auto px-4 py-12">
-        <AdBanner slot="home-after-tools" format="auto" className="mb-8" />
-
-        <div className="text-center mb-10">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
-            Tous vos calculs du quotidien au même endroit
-          </h2>
-          <p className="text-gray-500 max-w-2xl mx-auto leading-relaxed">
-            BonCalcul.fr regroupe aujourd'hui <strong className="text-gray-700">plus de 30 outils de calcul gratuits</strong> couvrant
-            la finance, l'immobilier, l'emploi, la santé et l'automobile. Et ce n'est qu'un début : de nouveaux calculateurs sont ajoutés régulièrement.
-          </p>
+          <div className="mt-5 flex flex-wrap justify-center gap-2" aria-label="Outils les plus utilisés">
+            {popular.map((slug) => {
+              const o = outils.find((x) => x.slug === slug);
+              return o ? (
+                <Link key={slug} href={`/outils/${slug}`} className="chip">
+                  {o.shortTitle}
+                </Link>
+              ) : null;
+            })}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
-            <div className="flex items-center gap-2 mb-3">
-              <TablerIcon name="coins" size={22} className="text-blue-600" />
-              <h3 className="font-bold text-gray-800">Finance & Immobilier</h3>
-            </div>
-            <p className="text-sm text-gray-600 leading-relaxed">
-              Simulez votre <strong>prêt immobilier</strong> avec tableau d'amortissement,
-              estimez vos <strong>frais de notaire</strong> par département,
-              calculez votre <strong>capacité d'emprunt</strong> (règle HCSF 35%),
-              convertissez votre <strong>salaire brut en net</strong> 2026,
-              projetez vos <strong>intérêts composés</strong>,
-              simulez votre <strong>impôt sur le revenu</strong> et calculez vos <strong>indemnités de licenciement</strong>.
+        {/* Visuel : trois résultats réels sur un ruban */}
+        <div className="hv" aria-hidden="true">
+          <svg className="hv-ribbon" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMid slice">
+            <path id="hv-path" d="M-60 250 C 260 120, 520 300, 820 190 S 1340 60, 1680 170" fill="none" stroke="var(--brand)" strokeWidth="46" strokeLinecap="round" />
+            {/* 10 répétitions forcées à 640 unités chacune : le décalage de -640 boucle sans à-coup */}
+            <text className="hv-ribbon-text" dy="8">
+              <textPath href="#hv-path" startOffset="0" textLength="6400" lengthAdjust="spacing">
+                {"CALCULER · COMPARER · DÉCIDER · ".repeat(10)}
+                <animate attributeName="startOffset" from="0" to="-640" dur="16s" repeatCount="indefinite" />
+              </textPath>
+            </text>
+          </svg>
+
+          <div className="hv-card hv-1 glass">
+            <p className="hv-k">Prêt immobilier</p>
+            <p className="hv-s">250 000 € · 20 ans · 3,50 %</p>
+            <p className="hv-v num">
+              {fmtEurDec(pret.mensualite)}
+              <span> / mois</span>
             </p>
+            <div className="hv-bars">
+              {[38, 52, 46, 64, 58, 76, 70, 88].map((h, i) => (
+                <i key={i} style={{ height: `${h}%`, animationDelay: `${i * 60}ms` }} />
+              ))}
+            </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
-            <div className="flex items-center gap-2 mb-3">
-              <TablerIcon name="heartbeat" size={22} className="text-blue-600" />
-              <h3 className="font-bold text-gray-800">Santé & Bien-être</h3>
-            </div>
-            <p className="text-sm text-gray-600 leading-relaxed">
-              Calculez votre <strong>IMC</strong>, estimez votre <strong>poids idéal</strong> selon 4 formules,
-              évaluez votre <strong>masse grasse (IMG)</strong>,
-              déterminez vos <strong>besoins caloriques</strong> journaliers,
-              suivez votre <strong>cycle d'ovulation</strong> et votre <strong>date d'accouchement</strong>.
+          <div className="hv-card hv-2 glass">
+            <p className="hv-k">Salaire brut → net</p>
+            <p className="hv-s">3 000 € brut · non-cadre</p>
+            <p className="hv-v num">
+              {fmtEur(salaire.netMensuel)}
+              <span> net / mois</span>
             </p>
+            <div className="hv-split">
+              <i style={{ width: `${(1 - salaire.charges) * 100}%` }} />
+              <i />
+            </div>
+            <div className="hv-legend">
+              <span>Net {Math.round((1 - salaire.charges) * 100)} %</span>
+              <span>Cotisations {Math.round(salaire.charges * 100)} %</span>
+            </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
-            <div className="flex items-center gap-2 mb-3">
-              <TablerIcon name="briefcase" size={22} className="text-blue-600" />
-              <h3 className="font-bold text-gray-800">Emploi & Juridique</h3>
-            </div>
-            <p className="text-sm text-gray-600 leading-relaxed">
-              Simulez votre <strong>allocation chômage (ARE)</strong>,
-              calculez le <strong>coût d'un salarié</strong> pour l'employeur,
-              estimez une <strong>pension alimentaire</strong>,
-              vos <strong>heures supplémentaires</strong> et consultez le <strong>SMIC 2026</strong>.
-            </p>
-          </div>
-
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
-            <div className="flex items-center gap-2 mb-3">
-              <TablerIcon name="building-bank" size={22} className="text-blue-600" />
-              <h3 className="font-bold text-gray-800">Immobilier avancé</h3>
-            </div>
-            <p className="text-sm text-gray-600 leading-relaxed">
-              Calculez la <strong>rentabilité locative</strong> de votre investissement,
-              estimez votre <strong>plus-value immobilière</strong> et l'impôt associé,
-              mesurez la <strong>surface Carrez</strong>,
-              simulez un <strong>crédit consommation</strong> ou un <strong>rachat de crédit</strong>.
-            </p>
-          </div>
-
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
-            <div className="flex items-center gap-2 mb-3">
-              <TablerIcon name="home" size={22} className="text-blue-600" />
-              <h3 className="font-bold text-gray-800">Quotidien & Auto</h3>
-            </div>
-            <p className="text-sm text-gray-600 leading-relaxed">
-              <strong>Calcul de TVA</strong> HT/TTC, <strong>pourcentages</strong>,
-              <strong> conversion d'unités</strong>, <strong>durée entre deux dates</strong>,
-              <strong> calcul d'âge</strong> exact, <strong>consommation d'essence</strong> en L/100km
-              et <strong>coût réel au kilomètre</strong> de votre véhicule.
-            </p>
-          </div>
-
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
-            <div className="flex items-center gap-2 mb-3">
-              <TablerIcon name="lock" size={22} className="text-blue-600" />
-              <h3 className="font-bold text-gray-800">Gratuit & respectueux de votre vie privée</h3>
-            </div>
-            <p className="text-sm text-gray-600 leading-relaxed">
-              Tous les calculs sont effectués <strong>directement dans votre navigateur</strong>.
-              Aucune donnée envoyée à nos serveurs. Pas d'inscription, pas de limite, disponible
-              24h/24 sur tous vos appareils.
-            </p>
+          <div className="hv-card hv-3 glass">
+            <p className="hv-k">Frais de notaire · ancien</p>
+            <p className="hv-s">Bien à 300 000 €</p>
+            <p className="hv-v num">≈ {fmtEur(notaire.totalFrais)}</p>
+            <span className="hv-pill">{notaire.pourcentage.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} % du prix</span>
           </div>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="max-w-4xl mx-auto px-4 py-12">
-        <h2 className="text-2xl font-bold text-gray-800 mb-6">
-          Questions fréquentes
-        </h2>
-        <div className="space-y-4">
-          {faqQuestions.map((q, i) => (
-            <details
-              key={i}
-              className="bg-white rounded-xl shadow p-5 group"
-            >
-              <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between">
-                {q.question}
-                <span className="text-gray-400 group-open:rotate-180 transition-transform ml-2">
-                  ▼
-                </span>
-              </summary>
-              <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                {q.answer}
+      {/* ───────────── Pourquoi ───────────── */}
+      <section className="section !pt-8 sm:!pt-12">
+        <div className="wrap grid items-center gap-12 lg:grid-cols-[1fr_1.02fr] lg:gap-20">
+          <div className="reveal">
+            <h2 className="display t-lg">
+              Fini les tableurs et les calculs sur un coin de table.{" "}
+              <span className="accent">Le bon chiffre, en quelques secondes.</span>
+            </h2>
+            <ul className="dot-list mt-10">
+              <li>
+                <strong>Les futurs propriétaires</strong> comparent mensualité, frais de notaire et capacité d&apos;emprunt
+                avant de rencontrer leur banque.
+              </li>
+              <li>
+                <strong>Les salariés</strong> vérifient leur net, leurs heures supplémentaires ou une indemnité de
+                rupture.
+              </li>
+              <li>
+                <strong>Les indépendants</strong> estiment leurs cotisations, leur TVA et leur impôt sans attendre le
+                bilan.
+              </li>
+            </ul>
+            <p className="mt-9 flex items-start gap-2.5 text-[15px] leading-relaxed text-mute">
+              <IconLock size={19} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
+              Tout est calculé dans votre navigateur : aucune donnée n&apos;est envoyée à nos serveurs ni conservée.
+            </p>
+          </div>
+          <div className="reveal">
+            <MiniPret />
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── Sources (bandeau défilant) ───────────── */}
+      <section className="pb-6" aria-labelledby="sources-titre">
+        <p id="sources-titre" className="eyebrow block text-center">
+          Des calculs fondés sur les sources officielles
+        </p>
+        <div className="marquee mt-7">
+          <div className="marquee-track">
+            {[0, 1].map((k) => (
+              <div key={k} className="flex gap-14" aria-hidden={k === 1 ? "true" : undefined}>
+                {sourceNames.map((n) => (
+                  <span key={n} className="marquee-item">
+                    {n}
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── Tous les outils ───────────── */}
+      <section id="outils" className="section">
+        <div className="wrap">
+          <div className="max-w-3xl reveal">
+            <p className="eyebrow">{outils.length} outils gratuits</p>
+            <h2 className="display t-lg mt-4">Tous vos calculs du quotidien, au même endroit.</h2>
+            <p className="lead mt-5">
+              Finance, immobilier, emploi, santé, automobile : chaque outil applique les formules et barèmes officiels,
+              et de nouveaux calculateurs arrivent régulièrement.
+            </p>
+          </div>
+
+          <AdBanner slot="home-after-hero" format="horizontal" className="mt-10" />
+
+          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {categories.map((cat) => {
+              const list = outils.filter((o) => o.categorie === cat.id);
+              return (
+                <div key={cat.id} className="card reveal flex flex-col p-6">
+                  <div className="flex items-center gap-3">
+                    <span className="ico">
+                      <TablerIcon name={cat.icon} size={22} />
+                    </span>
+                    <h3 className="t-sm">{cat.label}</h3>
+                    <span className="ml-auto text-[13px] font-semibold text-mute num">{list.length}</span>
+                  </div>
+                  <p className="mt-3 text-[14.5px] leading-relaxed text-mute">{categoryText[cat.id]}</p>
+                  <div className="mt-4 border-t border-[var(--line)] pt-3">
+                    {list.map((o) => (
+                      <Link key={o.slug} href={`/outils/${o.slug}`} className="tool-row">
+                        <TablerIcon name={o.icon} size={18} className="shrink-0 text-mute" />
+                        <span className="truncate">{o.shortTitle}</span>
+                        <IconArrowRight size={16} className="arrow" aria-hidden="true" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── Comment ça marche (étapes reliées) ───────────── */}
+      <section className="section relative isolate">
+        <div className="aura aura-soft aura-fade-y" aria-hidden="true">
+          <i />
+        </div>
+        <div className="wrap">
+          <div className="mx-auto max-w-3xl text-center reveal">
+            <p className="eyebrow">Simple de bout en bout</p>
+            <h2 className="display t-lg mt-4">Un calcul juste, expliqué, prêt à partager.</h2>
+          </div>
+
+          <div className="steps mt-14">
+            <div className="step glass reveal">
+              <div className="step-visual dots grid place-items-center">
+                <div className="w-[82%]">
+                  <div className="flex h-11 items-center gap-2 rounded-full bg-white px-4 text-[14px] text-ink shadow-sm">
+                    <IconSearch size={16} className="text-brand" aria-hidden="true" />
+                    frais de n<span className="caret" />
+                  </div>
+                  <div className="mt-2 flex items-center gap-2 rounded-xl bg-brand-soft px-3 py-2 text-[13px] font-medium text-ink">
+                    <TablerIcon name="file-text" size={16} className="text-brand" /> Frais de notaire
+                  </div>
+                </div>
+              </div>
+              <span className="ico">
+                <IconSearch size={22} aria-hidden="true" />
+              </span>
+              <h3 className="t-sm mt-5">Trouvez votre outil</h3>
+              <p className="mt-2.5 text-[15.5px] leading-relaxed text-mute">
+                Tapez quelques lettres ou parcourez les catégories : chaque calcul du quotidien a son outil dédié.
               </p>
-            </details>
-          ))}
-        </div>
+            </div>
 
-        <AdBanner slot="home-after-faq" format="horizontal" className="mt-8" />
+            <div className="step glass reveal">
+              <span className="step-link" aria-hidden="true">
+                <IconLink size={17} />
+              </span>
+              <div className="step-visual dots grid place-items-center">
+                <div className="grid w-[82%] gap-2.5">
+                  <div className="flex h-10 items-center justify-between rounded-xl bg-white px-3.5 text-[14px] shadow-sm">
+                    <span className="text-mute">Prix du bien</span>
+                    <span className="num font-semibold text-ink">300 000 €</span>
+                  </div>
+                  <div className="flex h-10 items-center justify-between rounded-xl bg-white px-3.5 text-[14px] shadow-sm">
+                    <span className="text-mute">Type</span>
+                    <span className="font-semibold text-ink">Ancien</span>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-white">
+                    <div className="h-full w-[62%] rounded-full bg-brand" />
+                  </div>
+                </div>
+              </div>
+              <span className="ico">
+                <IconCalculator size={22} aria-hidden="true" />
+              </span>
+              <h3 className="t-sm mt-5">Entrez vos chiffres</h3>
+              <p className="mt-2.5 text-[15.5px] leading-relaxed text-mute">
+                Le résultat se met à jour à chaque saisie, avec le détail du calcul et les barèmes appliqués.
+              </p>
+            </div>
+
+            <div className="step glass reveal">
+              <span className="step-link" aria-hidden="true">
+                <IconLink size={17} />
+              </span>
+              <div className="step-visual dots grid place-items-center">
+                <div className="w-[82%] rounded-2xl bg-white p-4 shadow-sm">
+                  <p className="text-[12px] text-mute">Frais de notaire estimés</p>
+                  <p className="num text-[24px] font-semibold tracking-tight text-ink">{fmtEur(notaire.totalFrais)}</p>
+                  <div className="mt-2 flex gap-2">
+                    <span className="inline-flex h-7 items-center gap-1 rounded-full bg-ink px-2.5 text-[11.5px] font-semibold text-white">
+                      <IconFileTypePdf size={13} aria-hidden="true" /> PDF
+                    </span>
+                    <span className="inline-flex h-7 items-center gap-1 rounded-full border border-[var(--line-strong)] px-2.5 text-[11.5px] font-semibold text-ink">
+                      <IconShare3 size={13} aria-hidden="true" /> Partager
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <span className="ico">
+                <IconShare3 size={22} aria-hidden="true" />
+              </span>
+              <h3 className="t-sm mt-5">Gardez ou partagez</h3>
+              <p className="mt-2.5 text-[15.5px] leading-relaxed text-mute">
+                Exportez le résultat en PDF ou partagez-le par lien : pratique pour en parler avec votre banque ou vos
+                proches.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── Par thème (onglets) ───────────── */}
+      <section className="section">
+        <div className="wrap">
+          <div className="max-w-4xl reveal">
+            <p className="eyebrow">Par thème</p>
+            <h2 className="display t-lg mt-4">Un outil pour chaque étape de la vie : acheter, travailler, déclarer, rouler.</h2>
+          </div>
+          <div className="mt-12">
+            <CategoryTabs tabs={tabs} />
+          </div>
+        </div>
+      </section>
+
+      <AdBanner slot="home-after-tools" format="auto" className="wrap" />
+
+      {/* ───────────── Guides ───────────── */}
+      <section className="section">
+        <div className="wrap">
+          <div className="flex flex-wrap items-end justify-between gap-6 reveal">
+            <div className="max-w-2xl">
+              <p className="eyebrow">Guides pratiques</p>
+              <h2 className="display t-lg mt-4">Comprendre avant de calculer.</h2>
+            </div>
+            <Link href="/blog" className="btn btn-glass">
+              Tous les guides ({articles.length})
+              <IconArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {latest.map((a) => (
+              <Link key={a.slug} href={`/blog/${a.slug}`} className="card card-link reveal flex flex-col p-6">
+                <p className="text-[13px] text-mute">
+                  <time dateTime={a.dateModified}>
+                    {new Date(`${a.dateModified}T12:00:00Z`).toLocaleDateString("fr-FR", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                      timeZone: "UTC",
+                    })}
+                  </time>{" "}
+                  · {a.readTime} de lecture
+                </p>
+                <h3 className="mt-3 text-[19px] font-bold leading-snug tracking-[-0.015em] text-ink">{a.title}</h3>
+                <p className="mt-2.5 line-clamp-3 text-[15px] leading-relaxed text-mute">{a.description}</p>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[14.5px] font-semibold text-brand">
+                  Lire le guide <IconArrowRight size={16} aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Faq items={faqQuestions} />
+      <AdBanner slot="home-after-faq" format="horizontal" className="wrap" />
+
+      {/* ───────────── Appel final ───────────── */}
+      <section className="cta-band">
+        <div className="aura aura-bottom" aria-hidden="true">
+          <i />
+        </div>
+        <div className="wrap reveal">
+          <h2 className="display t-xl mx-auto max-w-[18ch]">Votre prochain calcul vous attend.</h2>
+          <p className="lead mt-5">Gratuit, sans inscription, sans envoi de données.</p>
+          <div className="mt-10">
+            <CtaSearch />
+          </div>
+        </div>
       </section>
     </>
   );

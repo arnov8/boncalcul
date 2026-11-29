@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { articles } from "@/data/articles";
+import PageHero from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Blog — Guides et conseils pratiques",
@@ -10,48 +11,40 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-  return (
-    <div className="max-w-4xl mx-auto px-4 py-12">
-      <h1 className="text-3xl font-bold text-gray-900 mb-2">Blog</h1>
-      <p className="text-gray-500 mb-8">
-        Guides et conseils pratiques pour vos finances et vos projets.
-      </p>
+  const list = [...articles].sort((a, b) => b.datePublished.localeCompare(a.datePublished));
+  const fmt = (iso: string) =>
+    new Date(`${iso}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
-      <div className="space-y-6">
-        {[...articles].reverse().map((article) => (
-          <Link
-            key={article.slug}
-            href={`/blog/${article.slug}`}
-            className="block bg-white rounded-xl shadow hover:shadow-md transition p-6 group"
-          >
-            <div className="flex items-center gap-3 text-xs text-gray-400 mb-2">
-              <time dateTime={article.datePublished}>
-                {new Date(article.datePublished).toLocaleDateString("fr-FR", {
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                })}
-              </time>
-              <span>·</span>
-              <span>{article.readTime} de lecture</span>
-            </div>
-            <h2 className="text-xl font-semibold text-gray-800 group-hover:text-blue-600 transition mb-2">
-              {article.title}
-            </h2>
-            <p className="text-gray-500 text-sm">{article.description}</p>
-            <div className="flex gap-2 mt-3">
-              {article.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </Link>
-        ))}
-      </div>
-    </div>
+  return (
+    <>
+      <PageHero
+        crumbs={[{ name: "Accueil", href: "/" }, { name: "Guides" }]}
+        eyebrow={`${articles.length} guides pratiques`}
+        title={<>Comprendre avant de <span className="accent">calculer.</span></>}
+        lead="Guides et conseils pratiques pour vos finances, votre emploi et vos projets immobiliers : les règles, les barèmes et les pièges à éviter."
+        size="xl"
+      />
+
+      <section className="wrap pb-10">
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {list.map((article) => (
+            <Link key={article.slug} href={`/blog/${article.slug}`} className="card card-link reveal flex flex-col p-6">
+              <p className="text-[13px] text-mute">
+                <time dateTime={article.datePublished}>{fmt(article.datePublished)}</time> · {article.readTime} de lecture
+              </p>
+              <h2 className="mt-3 text-[19px] font-bold leading-snug tracking-[-0.015em] text-ink">{article.title}</h2>
+              <p className="mt-2.5 line-clamp-3 text-[15px] leading-relaxed text-mute">{article.description}</p>
+              <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
+                {article.tags.slice(0, 3).map((tag) => (
+                  <span key={tag} className="rounded-full bg-brand-soft px-2.5 py-1 text-[12px] font-medium text-brand-2">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }

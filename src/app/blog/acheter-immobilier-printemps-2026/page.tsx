@@ -46,26 +46,29 @@ export default function ArticleAcheterImmobilier2026() {
         })}
       />
 
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         {/* Breadcrumb */}
-        <nav className="text-sm text-gray-400 mb-6">
+        <nav className="crumbs mb-6" aria-label="Fil d'Ariane">
           <Link href="/" className="hover:text-blue-600">
             Accueil
           </Link>
-          <span className="mx-2">/</span>
+          <span className="sep" aria-hidden="true">/</span>
           <Link href="/blog" className="hover:text-blue-600">
             Blog
           </Link>
-          <span className="mx-2">/</span>
+          <span className="sep" aria-hidden="true">/</span>
           <span className="text-gray-600">Acheter en 2026</span>
         </nav>
 
         <header className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight">
+          <h1 className="display t-lg mb-5">
             Acheter en 2026 : taux immobiliers, frais de notaire et capacite
             d'emprunt, le guide complet
           </h1>
-          <div className="flex items-center gap-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-03-31">31 mars 2026</time>
             <span>·</span>
             <span>12 min de lecture</span>
@@ -74,7 +77,7 @@ export default function ArticleAcheterImmobilier2026() {
 
         <AdBanner slot="blog-top" format="horizontal" className="mb-8" />
 
-        <div className="prose prose-gray prose-lg max-w-none">
+        <div className="prose">
           <p className="text-lg text-gray-600 leading-relaxed">
             Le printemps 2026 marque un tournant pour le marche immobilier
             francais. Apres deux annees de hausse rapide des taux suivie d'une
@@ -710,7 +713,7 @@ export default function ArticleAcheterImmobilier2026() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link
               href="/outils/simulateur-pret-immobilier"
-              className="bg-white rounded-xl shadow p-5 hover:shadow-md transition"
+              className="card card-link p-5"
             >
               <span className="text-2xl">{"\uD83C\uDFE0"}</span>
               <h4 className="font-semibold mt-2">
@@ -723,7 +726,7 @@ export default function ArticleAcheterImmobilier2026() {
             </Link>
             <Link
               href="/outils/calcul-frais-de-notaire"
-              className="bg-white rounded-xl shadow p-5 hover:shadow-md transition"
+              className="card card-link p-5"
             >
               <span className="text-2xl">{"\uD83D\uDCDC"}</span>
               <h4 className="font-semibold mt-2">Calcul des frais de notaire</h4>
@@ -734,7 +737,7 @@ export default function ArticleAcheterImmobilier2026() {
             </Link>
             <Link
               href="/outils/calcul-capacite-emprunt"
-              className="bg-white rounded-xl shadow p-5 hover:shadow-md transition"
+              className="card card-link p-5"
             >
               <span className="text-2xl">{"\uD83D\uDCB0"}</span>
               <h4 className="font-semibold mt-2">Capacite d'emprunt</h4>
@@ -745,7 +748,7 @@ export default function ArticleAcheterImmobilier2026() {
             </Link>
             <Link
               href="/outils/calcul-rentabilite-locative"
-              className="bg-white rounded-xl shadow p-5 hover:shadow-md transition"
+              className="card card-link p-5"
             >
               <span className="text-2xl">{"\uD83D\uDCC8"}</span>
               <h4 className="font-semibold mt-2">Rentabilite locative</h4>

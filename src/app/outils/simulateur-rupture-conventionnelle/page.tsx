@@ -3,6 +3,8 @@ import SimulateurRupture from "./SimulateurRupture";
 import { JsonLd, webApplicationJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Simulateur rupture conventionnelle 2026 — Calcul indemnite gratuit",
@@ -77,20 +79,14 @@ export default function PageSimulateurRuptureConventionnelle() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Simulateur{" "}
-            <span className="text-blue-600">rupture conventionnelle</span> 2026
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Calculez votre indemnite de rupture conventionnelle et estimez vos
+      <ToolHero
+        slug="simulateur-rupture-conventionnelle"
+        title={<>Simulateur{" "}
+            <span className="text-blue-600">rupture conventionnelle</span> 2026</>}
+        lead={<>Calculez votre indemnite de rupture conventionnelle et estimez vos
             allocations chomage ARE en quelques secondes. Gratuit, sans
-            inscription.
-          </p>
-        </div>
-      </section>
+            inscription.</>}
+      />
 
       {/* Tool */}
       <section className="max-w-3xl mx-auto px-4 py-10">
@@ -99,32 +95,7 @@ export default function PageSimulateurRuptureConventionnelle() {
         <ToolSourcesBadge slug="simulateur-rupture-conventionnelle" />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur la rupture conventionnelle
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">
-                    &#9660;
-                  </span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur la rupture conventionnelle</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -132,12 +103,12 @@ export default function PageSimulateurRuptureConventionnelle() {
 
       {/* SEO Content */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Tout savoir sur la rupture conventionnelle en 2026
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">
               La rupture conventionnelle en 2026
             </h3>
@@ -155,7 +126,7 @@ export default function PageSimulateurRuptureConventionnelle() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">
               L&apos;indemnite legale minimale
             </h3>
@@ -173,7 +144,7 @@ export default function PageSimulateurRuptureConventionnelle() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">
               La procedure etape par etape
             </h3>
@@ -193,7 +164,7 @@ export default function PageSimulateurRuptureConventionnelle() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">
               Les droits au chomage (ARE)
             </h3>
@@ -212,7 +183,7 @@ export default function PageSimulateurRuptureConventionnelle() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">
               La fiscalite de l&apos;indemnite
             </h3>
@@ -231,7 +202,7 @@ export default function PageSimulateurRuptureConventionnelle() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">
               Negocier au-dela du minimum legal
             </h3>

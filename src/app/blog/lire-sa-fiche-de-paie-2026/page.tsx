@@ -39,26 +39,29 @@ export default function FicheDePayeArticle() {
           dateModified: "2026-05-12",
         })}
       />
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">Blog</Link>
             <span>/</span>
             <span>Emploi</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="display t-lg mb-5">
             Salaire brut / net en 2026 : comment lire réellement sa fiche de paie ?
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             Marie, assistante commerciale à Lyon, reçoit chaque mois un bulletin de salaire de deux pages qu&apos;elle parcourt en diagonale avant de vérifier le virement. Elle n&apos;est pas seule. Pourtant, cette feuille contient tout ce qu&apos;il faut pour savoir si on est payé correctement — et comprendre pourquoi il y a autant d&apos;écart entre le brut annoncé à l&apos;embauche et le net qui tombe sur le compte.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-05-12">12 mai 2026</time>
             <span>7 min de lecture</span>
           </div>
         </header>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>Le haut de la fiche : les informations de base</h2>
           <p>
             Avant même les chiffres, la fiche de paie doit obligatoirement mentionner l&apos;identité de l&apos;employeur (raison sociale, adresse, numéro SIRET), votre nom, votre emploi, votre classification conventionnelle et la convention collective applicable. Ce dernier point est souvent négligé, mais il détermine les minima salariaux, les règles sur les heures sup&apos; et les primes légales.
@@ -144,7 +147,7 @@ export default function FicheDePayeArticle() {
           </table>
         </div>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>Net imposable vs net à payer : quelle différence ?</h2>
           <p>
             C&apos;est la confusion la plus fréquente. En bas de votre fiche de paie, vous trouverez deux lignes distinctes :
@@ -185,7 +188,7 @@ export default function FicheDePayeArticle() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/calcul-salaire-brut-net"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">Calculateur brut / net 2026</p>
             <p className="text-blue-100 text-sm mt-1">Résultat instantané, cadre et non-cadre</p>

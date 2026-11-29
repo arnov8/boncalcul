@@ -39,29 +39,32 @@ export default function ArticleApl2026() {
           dateModified: "2026-05-12",
         })}
       />
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">Blog</Link>
             <span>/</span>
             <span>Social</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="display t-lg mb-5">
             APL 2026 : qui y a droit, comment sont-elles calculées et combien espérer ?
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             Les APL (Aide Personnalisée au Logement) sont versées par la CAF à des millions de
             locataires français — mais beaucoup ne savent pas s&apos;ils y ont droit ni comment le montant
             est calculé. En 2026, après la revalorisation de janvier, les barèmes ont évolué.
             Voici tout ce qu&apos;il faut savoir, avec des exemples concrets pour un étudiant et un couple actif.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-05-12">12 mai 2026</time>
             <span>7 min de lecture</span>
           </div>
         </header>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>Conditions d&apos;éligibilité aux APL en 2026</h2>
           <p>
             Les APL ne s&apos;adressent pas à tous les locataires. Pour en bénéficier, trois conditions
@@ -207,7 +210,7 @@ export default function ArticleApl2026() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/simulateur-apl"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">Simulateur APL 2026</p>
             <p className="text-blue-100 text-sm mt-1">Estimez votre aide au logement en moins de 2 minutes</p>

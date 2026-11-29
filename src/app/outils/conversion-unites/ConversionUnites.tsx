@@ -216,7 +216,7 @@ export default function ConversionUnites() {
   return (
     <div className="space-y-8">
       {/* --------------- Formulaire --------------- */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+      <div className="panel p-6 md:p-8">
         <h2 className="text-xl font-bold text-gray-800 mb-6">
           Convertisseur d'unites
         </h2>
@@ -337,7 +337,7 @@ export default function ConversionUnites() {
       </div>
 
       {/* --------------- Resultat --------------- */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+      <div className="panel p-6 md:p-8">
         <h3 className="text-lg font-bold text-gray-800 mb-4">Resultat</h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
@@ -382,7 +382,7 @@ export default function ConversionUnites() {
       />
 
       {/* --------------- Tableau de reference --------------- */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+      <div className="panel p-6 md:p-8">
         <h3 className="text-lg font-bold text-gray-800 mb-4">
           Conversions rapides ({CATEGORIES[category].label})
         </h3>

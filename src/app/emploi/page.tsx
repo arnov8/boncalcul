@@ -56,7 +56,7 @@ export default function EmploiPage() {
   return (
     <SiloHub silo={silo} faqQuestions={faqQuestions}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+        <div className="card p-6">
           <h3 className="font-bold text-gray-800 mb-3">Salaire et rémunération</h3>
           <p className="text-sm text-gray-600 leading-relaxed">
             Convertissez votre <Link href="/outils/calcul-salaire-brut-net" className="text-blue-600 hover:underline">salaire brut en net</Link>,
@@ -65,7 +65,7 @@ export default function EmploiPage() {
             Employeurs : estimez le <Link href="/outils/cout-salarie-employeur" className="text-blue-600 hover:underline">coût total d&apos;un salarié</Link>.
           </p>
         </div>
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+        <div className="card p-6">
           <h3 className="font-bold text-gray-800 mb-3">Chômage et départ</h3>
           <p className="text-sm text-gray-600 leading-relaxed">
             Simulez vos <Link href="/outils/simulateur-chomage-are" className="text-blue-600 hover:underline">allocations chômage (ARE)</Link>,
@@ -73,7 +73,7 @@ export default function EmploiPage() {
             estimez l&apos;indemnité d&apos;une <Link href="/outils/simulateur-rupture-conventionnelle" className="text-blue-600 hover:underline">rupture conventionnelle</Link>.
           </p>
         </div>
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 md:col-span-2">
+        <div className="card p-6 md:col-span-2">
           <h3 className="font-bold text-gray-800 mb-3">Retraite et indépendants</h3>
           <p className="text-sm text-gray-600 leading-relaxed">
             Estimez votre future <Link href="/outils/simulateur-retraite" className="text-blue-600 hover:underline">pension de retraite</Link> et,

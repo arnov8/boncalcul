@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageHero from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Politique de confidentialité",
@@ -10,12 +11,12 @@ export const metadata: Metadata = {
 
 export default function Confidentialite() {
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12">
-      <h1 className="text-3xl font-bold text-gray-900 mb-8">
-        Politique de confidentialité
-      </h1>
-
-      <div className="prose prose-gray max-w-none space-y-6">
+    <>
+      <PageHero
+        crumbs={[{ name: "Accueil", href: "/" }, { name: "Politique de confidentialité" }]}
+        title="Politique de confidentialité"
+      />
+      <div className="wrap-sm pb-16"><div className="prose">
         <p>
           <strong>Dernière mise à jour :</strong> mars 2026
         </p>
@@ -175,5 +176,6 @@ export default function Confidentialite() {
         </section>
       </div>
     </div>
+    </>
   );
 }

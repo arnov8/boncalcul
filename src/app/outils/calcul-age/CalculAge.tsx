@@ -168,7 +168,7 @@ export default function CalculAge() {
   }, [dateNaissance, dateReference]);
 
   return (
-    <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+    <div className="panel p-6 md:p-8">
       <h2 className="text-xl font-bold text-gray-800 mb-6">
         Calculez votre age exact
       </h2>

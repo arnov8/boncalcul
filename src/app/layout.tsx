@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -6,6 +7,20 @@ import Footer from "@/components/Footer";
 import { JsonLd } from "@/lib/jsonld";
 
 const GA_ID = "G-1SRYNGFWJE";
+
+// Inter auto-hébergée par Next (aucun appel à Google Fonts côté visiteur),
+// police de repli ajustée pour éviter tout décalage au chargement.
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#f6f7fb",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.boncalcul.fr"),
@@ -72,7 +87,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="fr">
+    <html lang="fr" className={inter.variable}>
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />

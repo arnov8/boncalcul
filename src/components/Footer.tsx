@@ -1,188 +1,94 @@
 import Link from "next/link";
+import Logo from "@/components/Logo";
+import { silos } from "@/data/silos";
+
+const populaires = [
+  { href: "/outils/simulateur-pret-immobilier", label: "Prêt immobilier" },
+  { href: "/outils/calcul-salaire-brut-net", label: "Salaire brut / net" },
+  { href: "/outils/calcul-frais-de-notaire", label: "Frais de notaire" },
+  { href: "/outils/simulateur-impot-revenu", label: "Impôt sur le revenu" },
+  { href: "/outils/simulateur-smic", label: "SMIC 2026" },
+  { href: "/outils/calcul-imc", label: "Calcul IMC" },
+];
+
+const ressources = [
+  { href: "/blog", label: "Guides pratiques" },
+  { href: "/methodologie", label: "Méthodologie" },
+  { href: "/a-propos", label: "À propos" },
+];
+
+const legal = [
+  { href: "/mentions-legales", label: "Mentions légales" },
+  { href: "/confidentialite", label: "Confidentialité" },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-white border-t mt-16">
-      <div className="max-w-6xl mx-auto px-4 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
-          {/* Marque */}
-          <div>
-            <span className="text-lg font-bold text-gray-800">
-              Bon<span className="text-blue-600">Calcul</span>
-              <span className="text-gray-400">.fr</span>
-            </span>
-            <p className="text-sm text-gray-500 mt-2">
-              Outils de calcul gratuits, sourcés et respectueux de votre vie
-              privée. Barèmes officiels à jour.
+    <footer className="site-footer mt-auto pt-24">
+      <div className="aura aura-soft aura-bottom" aria-hidden="true">
+        <i />
+      </div>
+      <div className="footer-card">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div className="max-w-xs">
+            <Logo />
+            <p className="mt-4 text-[15px] leading-relaxed text-mute">
+              Des calculateurs gratuits, fondés sur les barèmes officiels. Tout se calcule dans votre navigateur : aucune
+              donnée n&apos;est envoyée.
             </p>
+            <a
+              href="https://www.bonnedemarche.fr"
+              className="mt-5 inline-flex items-center gap-2 text-[14px] font-medium text-ink-2 hover:text-ink"
+            >
+              Nos guides des démarches : BonneDemarche.fr <span aria-hidden="true">→</span>
+            </a>
           </div>
 
-          {/* Catégories (silos) */}
-          <div>
-            <h3 className="font-semibold text-gray-800 mb-3 text-sm">
-              Catégories
-            </h3>
-            <ul className="space-y-2 text-sm text-gray-500">
-              <li>
-                <Link
-                  href="/immobilier"
-                  className="hover:text-blue-600 transition"
-                >
-                  Immobilier
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/emploi"
-                  className="hover:text-blue-600 transition"
-                >
-                  Emploi & Salaire
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/fiscalite"
-                  className="hover:text-blue-600 transition"
-                >
-                  Fiscalité
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/sante"
-                  className="hover:text-blue-600 transition"
-                >
-                  Santé
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/auto-transport"
-                  className="hover:text-blue-600 transition"
-                >
-                  Auto & Transport
-                </Link>
-              </li>
+          <nav aria-label="Catégories">
+            <p className="footer-title">Catégories</p>
+            <ul className="footer-links">
+              {silos.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/${s.slug}`}>{s.shortTitle}</Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Outils populaires */}
-          <div>
-            <h3 className="font-semibold text-gray-800 mb-3 text-sm">
-              Outils populaires
-            </h3>
-            <ul className="space-y-2 text-sm text-gray-500">
-              <li>
-                <Link
-                  href="/outils/simulateur-pret-immobilier"
-                  className="hover:text-blue-600 transition"
-                >
-                  Prêt immobilier
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/outils/calcul-salaire-brut-net"
-                  className="hover:text-blue-600 transition"
-                >
-                  Salaire brut / net
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/outils/calcul-frais-de-notaire"
-                  className="hover:text-blue-600 transition"
-                >
-                  Frais de notaire
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/outils/simulateur-impot-revenu"
-                  className="hover:text-blue-600 transition"
-                >
-                  Impôt sur le revenu
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/outils/calcul-imc"
-                  className="hover:text-blue-600 transition"
-                >
-                  Calcul IMC
-                </Link>
-              </li>
+          <nav aria-label="Outils populaires">
+            <p className="footer-title">Populaires</p>
+            <ul className="footer-links">
+              {populaires.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href}>{l.label}</Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Ressources */}
-          <div>
-            <h3 className="font-semibold text-gray-800 mb-3 text-sm">
-              Ressources
-            </h3>
-            <ul className="space-y-2 text-sm text-gray-500">
-              <li>
-                <Link
-                  href="/blog"
-                  className="hover:text-blue-600 transition"
-                >
-                  Blog
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/a-propos"
-                  className="hover:text-blue-600 transition"
-                >
-                  À propos
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/methodologie"
-                  className="hover:text-blue-600 transition"
-                >
-                  Méthodologie
-                </Link>
-              </li>
+          <nav aria-label="Ressources">
+            <p className="footer-title">Ressources</p>
+            <ul className="footer-links">
+              {ressources.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href}>{l.label}</Link>
+                </li>
+              ))}
+              {legal.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href}>{l.label}</Link>
+                </li>
+              ))}
             </ul>
-          </div>
-
-          {/* Légal */}
-          <div>
-            <h3 className="font-semibold text-gray-800 mb-3 text-sm">
-              Informations légales
-            </h3>
-            <ul className="space-y-2 text-sm text-gray-500">
-              <li>
-                <Link
-                  href="/mentions-legales"
-                  className="hover:text-blue-600 transition"
-                >
-                  Mentions légales
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/confidentialite"
-                  className="hover:text-blue-600 transition"
-                >
-                  Politique de confidentialité
-                </Link>
-              </li>
-            </ul>
-          </div>
+          </nav>
         </div>
 
-        <div className="border-t mt-8 pt-6 text-center text-xs text-gray-400">
+        <div className="mt-12 flex flex-col gap-2 border-t border-[var(--line)] pt-6 text-[13px] text-mute sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} BonCalcul.fr</p>
           <p>
-            © {new Date().getFullYear()} BonCalcul.fr — Tous droits réservés.
-          </p>
-          <p className="mt-1">
-            Les résultats fournis sont indicatifs et ne constituent pas un
-            conseil professionnel.{" "}
-            <Link href="/methodologie" className="underline hover:text-blue-500">
-              En savoir plus sur notre méthodologie.
+            Résultats indicatifs, sans valeur de conseil professionnel —{" "}
+            <Link href="/methodologie" className="underline underline-offset-2 hover:text-ink">
+              notre méthode
             </Link>
           </p>
         </div>

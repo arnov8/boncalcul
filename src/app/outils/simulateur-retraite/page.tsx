@@ -7,6 +7,8 @@ import {
 } from "@/lib/jsonld";
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Simulateur retraite 2026 — Estimez votre pension gratuit",
@@ -77,19 +79,13 @@ export default function PageSimulateurRetraite() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Simulateur de retraite 2026
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Estimez instantanement le montant de votre future pension de
+      <ToolHero
+        slug="simulateur-retraite"
+        title={<>Simulateur de retraite 2026</>}
+        lead={<>Estimez instantanement le montant de votre future pension de
             retraite a partir de votre salaire, de vos trimestres cotises et de
-            votre statut professionnel. Gratuit, sans inscription.
-          </p>
-        </div>
-      </section>
+            votre statut professionnel. Gratuit, sans inscription.</>}
+      />
 
       {/* Calculateur */}
       <section className="max-w-3xl mx-auto px-4 py-10">
@@ -99,30 +95,7 @@ export default function PageSimulateurRetraite() {
         <ToolSourcesBadge slug="simulateur-retraite" />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur la retraite
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur la retraite</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -130,47 +103,47 @@ export default function PageSimulateurRetraite() {
 
       {/* Contenu SEO */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Comprendre la retraite en France
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que la retraite de base ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               La <strong>retraite de base</strong> est la pension versee par le regime general de la Securite sociale (CNAV) aux anciens salaries du secteur prive. Elle est financee par les cotisations sociales prelevees sur les salaires. Son montant depend de trois parametres : le <strong>salaire annuel moyen</strong> des 25 meilleures annees, le <strong>taux de liquidation</strong> (50 % au maximum) et la <strong>duree d&apos;assurance</strong> rapportee au nombre de trimestres requis pour votre generation.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Comment sont calcules les trimestres ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Un <strong>trimestre</strong> est valide lorsque vous avez cotise sur un revenu equivalent a <strong>150 fois le SMIC horaire</strong> au cours d&apos;une annee civile. Vous pouvez valider au maximum <strong>4 trimestres par an</strong>. Les periodes de chomage indemnise, de maladie, de maternite ou de service militaire peuvent egalement donner droit a des trimestres assimiles. Le rachat de trimestres est possible pour les periodes d&apos;etudes superieures ou les annees incompletes.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Le taux plein et la decote</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le <strong>taux plein de 50 %</strong> est accorde si vous reunissez le nombre de trimestres requis ou si vous atteignez 67 ans. En cas de trimestres manquants, une <strong>decote de 1,25 %</strong> par trimestre manquant s&apos;applique, dans la limite de <strong>20 trimestres</strong> (soit une decote maximale de 25 %). Le taux minimum est donc de 37,5 %. Inversement, si vous avez plus de trimestres que necessaire, une <strong>surcote de 1,25 %</strong> par trimestre supplementaire majore votre pension.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">La retraite complementaire AGIRC-ARRCO</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               En plus de la retraite de base, les salaries du prive cotisent obligatoirement a l&apos;<strong>AGIRC-ARRCO</strong>. Cette retraite complementaire fonctionne par <strong>points</strong> : chaque annee, vos cotisations sont converties en points selon une valeur d&apos;achat. A la retraite, le nombre total de points est multiplie par la <strong>valeur de service du point</strong> (1,4159 euros en 2026). La complementaire represente en moyenne <strong>25 a 30 %</strong> de la pension totale pour un cadre.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">L&apos;age legal apres la reforme 2023</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               La <strong>reforme des retraites de 2023</strong> releve progressivement l&apos;age legal de depart de 62 a <strong>64 ans</strong> et allonge la duree de cotisation a <strong>43 ans</strong> (172 trimestres). Le relevement est progressif : 3 mois supplementaires par generation a partir des nes en septembre 1961. Les dispositifs de depart anticipe sont maintenus pour les <strong>carrieres longues</strong> (debut avant 16, 18 ou 20 ans), les travailleurs handicapes et les metiers penibles (compte professionnel de prevention C2P).
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les strategies pour optimiser sa pension</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Plusieurs leviers permettent d&apos;<strong>optimiser sa retraite</strong> : valider ses trimestres chaque annee, <strong>racheter des trimestres</strong> d&apos;etudes (deductibles fiscalement), repousser son depart pour beneficier de la <strong>surcote</strong>, epargner via un <strong>PER (Plan d&apos;Epargne Retraite)</strong> pour completer ses revenus, et verifier regulierement son <strong>releve de carriere</strong> sur info-retraite.fr pour corriger les erreurs. Le cumul emploi-retraite et la retraite progressive sont aussi des options a envisager.

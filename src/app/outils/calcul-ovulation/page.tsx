@@ -4,6 +4,8 @@ import { JsonLd, webApplicationJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
 import InfographieOvulation from "@/components/infographics/InfographieOvulation";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Calcul ovulation — Calculez votre periode fertile",
@@ -80,19 +82,13 @@ export default function PageCalculOvulation() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-pink-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Calcul d&apos;ovulation{" "}
-            <span className="text-blue-600">gratuit</span>
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Estimez votre date d&apos;ovulation et votre periode fertile pour
-            mieux comprendre votre cycle menstruel.
-          </p>
-        </div>
-      </section>
+      <ToolHero
+        slug="calcul-ovulation"
+        title={<>Calcul d&apos;ovulation{" "}
+            <span className="text-blue-600">gratuit</span></>}
+        lead={<>Estimez votre date d&apos;ovulation et votre periode fertile pour
+            mieux comprendre votre cycle menstruel.</>}
+      />
 
       {/* Calculator */}
       <section className="max-w-3xl mx-auto px-4 -mt-4 relative z-10">
@@ -104,30 +100,7 @@ export default function PageCalculOvulation() {
         <InfographieOvulation />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur l&apos;ovulation
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur l&apos;ovulation</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -135,40 +108,40 @@ export default function PageCalculOvulation() {
 
       {/* SEO Content */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Tout savoir sur l&apos;ovulation et la fertilite
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que l&apos;ovulation ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               L&apos;<strong>ovulation</strong> est la liberation d&apos;un ovule mature par l&apos;ovaire dans la trompe de Fallope, une fois par <strong>cycle menstruel</strong>. L&apos;ovule reste viable 12 a 24 heures. Ce processus est declenche par un pic de l&apos;hormone luteinisante (<strong>LH</strong>), produit par l&apos;hypophyse 24 a 36 heures avant la liberation de l&apos;ovule. C&apos;est ce mecanisme que detectent les tests d&apos;ovulation en pharmacie.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Comprendre le cycle menstruel</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le cycle comporte deux phases principales. La <strong>phase folliculaire</strong> debute au premier jour des regles et dure jusqu&apos;a l&apos;ovulation (duree variable). La <strong>phase luteale</strong> suit l&apos;ovulation et dure generalement 14 jours (12 a 16). C&apos;est cette constance qui permet d&apos;estimer la date d&apos;ovulation : cycle de 28 jours = ovulation vers J14 ; cycle de 32 jours = ovulation vers J18.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Identifier sa fenetre fertile</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               La <strong>fenetre de fertilite</strong> dure environ 6 jours : 5 jours avant l&apos;ovulation + le jour meme (les spermatozoides survivent jusqu&apos;a 5 jours). Pour l&apos;identifier, combinez le <strong>calcul calendaire</strong> (notre methode), la <strong>courbe de temperature</strong> (+0,2 a 0,5 °C apres ovulation), l&apos;<strong>observation de la glaire cervicale</strong> (transparente et filante a l&apos;approche) et les <strong>tests d&apos;ovulation</strong> urinaires (detectent le pic de LH).
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les signes de l&apos;ovulation</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Certaines femmes ressentent des <strong>signes physiques</strong> : <strong>douleur ovarienne</strong> (Mittelschmerz) d&apos;un cote du bas-ventre, <strong>spotting</strong> (legeres pertes rosees dues a la chute des estrogenes), <strong>sensibilite mammaire</strong> liee aux fluctuations hormonales, <strong>augmentation de la libido</strong> sous l&apos;effet des estrogenes, et modification du col de l&apos;uterus qui devient plus haut, mou et ouvert.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 md:col-span-2">
+          <div className="card p-6 md:col-span-2">
             <h3 className="font-bold text-gray-800 mb-3">Quand consulter un medecin ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Consultez si vous essayez de concevoir depuis <strong>plus de 12 mois</strong> sans succes (6 mois apres 35 ans), si vos cycles sont tres <strong>irreguliers</strong> (&lt; 21 jours ou &gt; 35 jours), en cas d&apos;<strong>amenorrhee</strong>, de <strong>douleurs pelviennes intenses</strong>, ou d&apos;<strong>antecedents</strong> gynecologiques (endometriose, SOPK, fibromes, fausses couches). Un gynecologue pourra realiser un bilan de fertilite complet et vous orienter vers un centre de <strong>PMA</strong> si necessaire.

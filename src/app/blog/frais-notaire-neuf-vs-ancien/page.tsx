@@ -39,29 +39,32 @@ export default function ArticleFraisNotaireNeufAncien() {
           dateModified: "2026-05-12",
         })}
       />
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">Blog</Link>
             <span>/</span>
             <span>Immobilier</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="display t-lg mb-5">
             Frais de notaire : achat neuf vs ancien — ce qui change vraiment (et ce qui surprend)
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             On dit souvent que les frais de notaire sont de &quot;7-8% dans l&apos;ancien et 2-3% dans le
             neuf&quot;. C&apos;est globalement vrai — mais la plupart des acheteurs ne savent pas pourquoi,
             ni comment en réduire le montant. La réponse tient en trois mots : droits de mutation.
             Et l&apos;astuce des meubles, méconnue, peut faire économiser plusieurs milliers d&apos;euros.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-05-12">12 mai 2026</time>
             <span>7 min de lecture</span>
           </div>
         </header>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>La décomposition réelle : ce que vous payez vraiment</h2>
           <p>
             Les &quot;frais de notaire&quot; sont en réalité un fourre-tout regroupant trois postes bien
@@ -219,7 +222,7 @@ export default function ArticleFraisNotaireNeufAncien() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/calcul-frais-de-notaire"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">Calculateur de frais de notaire</p>
             <p className="text-blue-100 text-sm mt-1">Estimez vos frais pour un achat neuf ou ancien, avec ou sans meubles</p>

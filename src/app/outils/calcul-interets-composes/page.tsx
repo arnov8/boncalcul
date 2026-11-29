@@ -4,6 +4,8 @@ import Link from "next/link";
 import { JsonLd, webApplicationJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Calcul Interets Composes — Simulateur d'Epargne Gratuit",
@@ -93,19 +95,13 @@ export default function CalculInteretsComposesPage() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Calcul d&apos;Interets Composes
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl">
-            Simulez la croissance de votre epargne grace aux interets composes.
+      <ToolHero
+        slug="calcul-interets-composes"
+        title={<>Calcul d&apos;Interets Composes</>}
+        lead={<>Simulez la croissance de votre epargne grace aux interets composes.
             Ajoutez des versements mensuels et visualisez l&apos;evolution de
-            votre capital annee par annee. Gratuit, instantane, sans inscription.
-          </p>
-        </div>
-      </section>
+            votre capital annee par annee. Gratuit, instantane, sans inscription.</>}
+      />
 
       {/* Outil */}
       <section className="max-w-4xl mx-auto px-4 py-8">
@@ -115,30 +111,7 @@ export default function CalculInteretsComposesPage() {
         <ToolSourcesBadge slug="calcul-interets-composes" />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur les interets composes
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur les interets composes</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -148,7 +121,7 @@ export default function CalculInteretsComposesPage() {
       <div className="max-w-4xl mx-auto px-4 mb-10">
         <Link
           href="/blog/interets-composes-guide-epargne"
-          className="block bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 rounded-2xl p-6 hover:shadow-md transition group"
+          className="block bg-brand-soft border border-blue-100 rounded-2xl p-6 hover:shadow-md transition group"
         >
           <p className="text-xs font-medium text-blue-500 uppercase tracking-wide mb-1">
             Article associe
@@ -164,19 +137,19 @@ export default function CalculInteretsComposesPage() {
 
       {/* Contenu SEO */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Tout comprendre sur les interets composes
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que les interets composes ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Les <strong>interets composes</strong> sont un mecanisme ou les interets generes par un placement sont reinvestis et produisent eux-memes des interets. Cette <strong>capitalisation</strong> cree une croissance exponentielle, contrairement aux interets simples (croissance lineaire). C&apos;est le principe fondamental des livrets bancaires, assurance-vie, placements boursiers et plans d&apos;epargne retraite. Exemple : 10 000 euros a 5% pendant 30 ans atteignent 43 219 euros, dont 33 219 euros d&apos;interets cumules.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">La formule des interets composes</h3>
             <p className="bg-gray-50 border border-gray-200 rounded-lg p-3 text-center font-mono text-sm mb-3">
               A = P &times; (1 + r/n)<sup>n&times;t</sup>
@@ -192,28 +165,28 @@ export default function CalculInteretsComposesPage() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Interets simples vs composes : la puissance du temps</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Avec les <strong>interets simples</strong>, 10 000 euros a 5% rapportent 500 euros/an, soit 25 000 euros apres 30 ans. Avec les <strong>interets composes</strong>, le meme capital atteint 43 219 euros, soit <strong>18 219 euros de plus</strong>. Cet ecart provient des &quot;interets sur les interets&quot; qui s&apos;accumulent de maniere exponentielle. C&apos;est pourquoi commencer a epargner tot est bien plus efficace que d&apos;attendre pour investir des montants plus importants.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Exemples avec des placements francais</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               <strong>Livret A (3%) :</strong> 10 000 euros + 200 euros/mois pendant 20 ans = environ 75 641 euros, nets d&apos;impots. <strong>Assurance-vie fonds euros (2,5%) :</strong> meme schema = environ 71 780 euros, avec fiscalite avantageuse apres 8 ans. <strong>Bourse (7% historique) :</strong> meme schema = environ 114 562 euros, dont 56 562 euros de gains. Le PEA beneficie d&apos;une fiscalite reduite apres 5 ans.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Comment maximiser l&apos;effet des interets composes ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               <strong>Commencez tot</strong> : le temps est l&apos;allie numero un. 200 euros/mois des 25 ans rapportent plus que 400 euros/mois des 35 ans. <strong>Epargnez regulierement</strong> : la regularite compte plus que le montant. <strong>Reinvestissez tous les gains</strong> : chaque euro retire ne produira plus d&apos;interets futurs. Privilegiez les enveloppes qui capitalisent automatiquement (assurance-vie, PEA, PER). <strong>Optimisez le rendement</strong> : 5% au lieu de 3% sur 30 ans rapporte pratiquement le double.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Interets composes et fiscalite</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le <strong>prelevement forfaitaire unique (PFU)</strong> de 30% s&apos;applique par defaut aux revenus de l&apos;epargne (12,8% IR + 17,2% prelevements sociaux). Cependant, certaines enveloppes reduisent cette charge : le <strong>Livret A</strong> et le <strong>LDDS</strong> sont totalement exoneres, l&apos;<strong>assurance-vie</strong> beneficie d&apos;un abattement apres 8 ans, le <strong>PEA</strong> est exonere d&apos;IR apres 5 ans, et le <strong>PER</strong> permet de deduire les versements du revenu imposable.

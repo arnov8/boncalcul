@@ -8,6 +8,8 @@ import {
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
 import InfographieEssence from "@/components/infographics/InfographieEssence";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Calcul consommation essence — Calculateur gratuit",
@@ -85,18 +87,12 @@ export default function PageCalculConsommationEssence() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Calcul de consommation d&apos;essence
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Calculez votre consommation en L/100km ou estimez le cout d&apos;un
-            trajet en quelques clics. Gratuit, sans inscription.
-          </p>
-        </div>
-      </section>
+      <ToolHero
+        slug="calcul-consommation-essence"
+        title={<>Calcul de consommation d&apos;essence</>}
+        lead={<>Calculez votre consommation en L/100km ou estimez le cout d&apos;un
+            trajet en quelques clics. Gratuit, sans inscription.</>}
+      />
 
       {/* Calculateur */}
       <section className="max-w-3xl mx-auto px-4 py-10">
@@ -107,30 +103,7 @@ export default function PageCalculConsommationEssence() {
         <InfographieEssence />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur la consommation de carburant
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur la consommation de carburant</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -138,33 +111,33 @@ export default function PageCalculConsommationEssence() {
 
       {/* Contenu SEO */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Tout savoir sur la consommation de carburant
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Comment calculer sa consommation de carburant ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               La <strong>consommation de carburant</strong> s&apos;exprime en <strong>L/100km</strong> en France et en Europe. La formule : <strong>Consommation = (Litres consommes / Distance en km) x 100</strong>. Pour un resultat fiable, faites le calcul sur un plein complet : remplissez le reservoir, notez le kilometrage, puis relevez les litres ajoutes et le compteur au plein suivant.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que le L/100km ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le <strong>litre aux 100 kilometres</strong> est l&apos;unite standard en Europe. Plus le chiffre est bas, plus le vehicule est econome. Reperes : <strong>moins de 5 L/100km</strong> (citadine diesel, hybride), <strong>5 a 7</strong> (berline diesel, citadine essence), <strong>7 a 9</strong> (berline essence, petit SUV), <strong>plus de 9</strong> (gros SUV, sportive). Les valeurs constructeur (norme WLTP) sont generalement 10 a 20 % inferieures a la consommation reelle.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Conseils pour reduire sa consommation</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               <strong>Conduite souple</strong> : jusqu&apos;a 20 % d&apos;economie en evitant accelerations brutales et freinages tardifs. <strong>Vitesse moderee</strong> : 110 km/h au lieu de 130 reduit la consommation de 20 %. <strong>Pression des pneus</strong> : -0,5 bar = +2,4 % de consommation. <strong>Climatisation</strong> : +10 a 15 %, a limiter en ville. <strong>Poids</strong> : 100 kg supplementaires = +5 %. <strong>Entretien</strong> : filtres, bougies et huile adaptes evitent 5 a 10 % de surconsommation.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Diesel, essence ou electrique ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Comparaison pour un vehicule segment C (15 000 km/an) : <strong>Essence</strong> 7 L/100km a 1,75 &euro;/L = <strong>0,123 &euro;/km</strong> (1 838 &euro;/an). <strong>Diesel</strong> 5,5 L/100km a 1,70 &euro;/L = <strong>0,094 &euro;/km</strong> (1 403 &euro;/an). <strong>Electrique</strong> 17 kWh/100km a 0,25 &euro;/kWh = <strong>0,043 &euro;/km</strong> (638 &euro;/an). <strong>Hybride</strong> 4,5 L/100km = <strong>0,079 &euro;/km</strong>. Pensez aussi a l&apos;assurance, l&apos;entretien, la decote et les restrictions ZFE.

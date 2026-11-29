@@ -1,62 +1,103 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { IconCalculator } from "@tabler/icons-react";
+import { usePathname } from "next/navigation";
+import { IconMenu2, IconX, IconSearch, IconArrowRight } from "@tabler/icons-react";
+import Logo from "@/components/Logo";
+import SearchPalette, { openSearch, preloadSearch } from "@/components/SearchPalette";
+
+const links = [
+  { href: "/immobilier", label: "Immobilier" },
+  { href: "/emploi", label: "Emploi" },
+  { href: "/fiscalite", label: "Fiscalité" },
+  { href: "/sante", label: "Santé" },
+  { href: "/auto-transport", label: "Auto" },
+  { href: "/blog", label: "Guides" },
+];
 
 export default function Header() {
+  const pathname = usePathname();
+  // Le menu mémorise la page où il a été ouvert : il se referme tout seul
+  // quand on change de page (sans setState dans un effet).
+  const [openAt, setOpenAt] = useState<string | null>(null);
+  const menuOpen = openAt === pathname;
+  const shellRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenAt(null);
+    const onDown = (e: PointerEvent) => {
+      if (shellRef.current && !shellRef.current.contains(e.target as Node)) setOpenAt(null);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [menuOpen]);
+
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
   return (
-    <header className="bg-white shadow-sm sticky top-0 z-50">
-      <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2">
-          <IconCalculator size={28} className="text-blue-600" stroke={1.5} />
-          <span className="text-lg font-bold text-gray-800">
-            Bon<span className="text-blue-600">Calcul</span>
-            <span className="text-gray-400">.fr</span>
-          </span>
-        </Link>
-        <nav className="hidden md:flex items-center gap-6 text-sm">
-          <Link
-            href="/immobilier"
-            className="text-gray-600 hover:text-blue-600 transition"
+    <header className="nav-shell" ref={shellRef}>
+      <nav className="nav" aria-label="Navigation principale">
+        <Logo />
+
+        <div className="nav-links max-lg:hidden">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} className="nav-link" aria-current={isActive(l.href) ? "page" : undefined}>
+              {l.label}
+            </Link>
+          ))}
+        </div>
+
+        <div className="ml-auto flex items-center gap-1.5">
+          <button
+            type="button"
+            className="nav-search"
+            onClick={openSearch}
+            onPointerEnter={preloadSearch}
+            onFocus={preloadSearch}
+            aria-label="Rechercher un outil"
+            aria-keyshortcuts="Meta+K Control+K"
           >
-            Immobilier
-          </Link>
-          <Link
-            href="/emploi"
-            className="text-gray-600 hover:text-blue-600 transition"
-          >
-            Emploi
-          </Link>
-          <Link
-            href="/fiscalite"
-            className="text-gray-600 hover:text-blue-600 transition"
-          >
-            Fiscalité
-          </Link>
-          <Link
-            href="/sante"
-            className="text-gray-600 hover:text-blue-600 transition"
-          >
-            Santé
-          </Link>
-          <Link
-            href="/auto-transport"
-            className="text-gray-600 hover:text-blue-600 transition"
-          >
-            Auto
-          </Link>
-          <Link
-            href="/#outils"
-            className="text-blue-600 font-medium hover:text-blue-700 transition"
-          >
+            <IconSearch size={17} stroke={2} aria-hidden="true" />
+            <span className="max-xl:hidden">Rechercher</span>
+            <kbd className="kbd max-xl:hidden">⌘K</kbd>
+          </button>
+
+          <Link href="/#outils" className="btn btn-ink btn-sm max-sm:hidden">
             Tous les outils
           </Link>
-        </nav>
-        <Link
-          href="/"
-          className="md:hidden text-sm text-blue-600 font-medium"
-        >
-          Tous les outils
-        </Link>
-      </div>
+
+          <button
+            type="button"
+            className="lg:hidden grid place-items-center w-10 h-10 rounded-full text-ink hover:bg-black/5"
+            aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={menuOpen}
+            aria-controls="menu-mobile"
+            onClick={() => setOpenAt(menuOpen ? null : pathname)}
+          >
+            {menuOpen ? <IconX size={22} /> : <IconMenu2 size={22} />}
+          </button>
+        </div>
+
+        {menuOpen && (
+          <div id="menu-mobile" className="nav-menu lg:hidden">
+            {links.map((l) => (
+              <Link key={l.href} href={l.href} aria-current={isActive(l.href) ? "page" : undefined} onClick={() => setOpenAt(null)}>
+                {l.label}
+              </Link>
+            ))}
+            <Link href="/#outils" onClick={() => setOpenAt(null)} className="!mt-2 !justify-between !bg-[var(--ink)] !text-white">
+              Tous les outils <IconArrowRight size={18} />
+            </Link>
+          </div>
+        )}
+      </nav>
+      <SearchPalette />
     </header>
   );
 }

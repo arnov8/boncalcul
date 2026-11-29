@@ -10,6 +10,8 @@ import {
   breadcrumbJsonLd,
 } from '@/lib/seo-boncalcul';
 import { calculerNotaire, fmtEur, fmtNum } from '@/lib/calculateurs-server';
+import Faq from "@/components/ui/Faq";
+import ToolHero from "@/components/ui/ToolHero";
 
 export const revalidate = 86400;
 
@@ -97,29 +99,17 @@ export default async function NotaireParamsPage({
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <nav className="text-xs text-gray-400 mb-4">
-            <Link href="/" className="hover:text-blue-600">Accueil</Link>
-            {' › '}
-            <Link href="/outils/calcul-frais-de-notaire" className="hover:text-blue-600">Frais de notaire</Link>
-            {' › '}
-            <span className="text-gray-600">{fmtNum(montant)} € (bien {type})</span>
-          </nav>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Frais de notaire pour {fmtNum(montant)} € —{' '}
-            <span className="text-blue-600">{fmtEur(result.totalFrais)}</span>
-          </h1>
-          <p className="text-lg text-gray-600">
-            Bien {type} · {result.pourcentage.toFixed(2).replace('.', ',')} % du prix · Prix total : {fmtEur(result.prixTotal)}
-          </p>
-        </div>
-      </section>
+      <ToolHero
+        slug="calcul-frais-de-notaire"
+        extraCrumbs={[{ name: <>{fmtNum(montant)} € (bien {type})</> }]}
+        title={<>Frais de notaire pour {fmtNum(montant)} € —{' '}
+            <span className="accent">{fmtEur(result.totalFrais)}</span></>}
+        lead={<>Bien {type} · {result.pourcentage.toFixed(2).replace('.', ',')} % du prix · Prix total : {fmtEur(result.prixTotal)}</>}
+      />
 
       {/* Résultat */}
       <section className="max-w-3xl mx-auto px-4 py-10">
-        <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 mb-8">
+        <div className="panel p-6 sm:p-8 mb-8">
           <h2 className="text-xl font-bold text-gray-800 mb-6">
             Détail des frais — {fmtNum(montant)} € (bien {type})
           </h2>
@@ -214,7 +204,7 @@ export default async function NotaireParamsPage({
                 <Link
                   key={m}
                   href={`/outils/calcul-frais-de-notaire/${buildNotaireSlug(m, type)}`}
-                  className="bg-white rounded-xl border border-gray-200 p-4 hover:border-blue-400 hover:shadow-sm transition-all group"
+                  className="card card-link p-4 group"
                 >
                   <p className="text-xs text-gray-500 mb-1">{fmtNum(m)} €</p>
                   <p className="font-bold text-gray-800 group-hover:text-blue-600">{fmtEur(r.totalFrais)}</p>
@@ -226,26 +216,7 @@ export default async function NotaireParamsPage({
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">Questions fréquentes</h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">{q.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions fréquentes</>} />
     </>
   );
 }

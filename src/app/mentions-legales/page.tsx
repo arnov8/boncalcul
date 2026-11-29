@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageHero from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
@@ -9,12 +10,12 @@ export const metadata: Metadata = {
 
 export default function MentionsLegales() {
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12">
-      <h1 className="text-3xl font-bold text-gray-900 mb-8">
-        Mentions légales
-      </h1>
-
-      <div className="prose prose-gray max-w-none space-y-6">
+    <>
+      <PageHero
+        crumbs={[{ name: "Accueil", href: "/" }, { name: "Mentions légales" }]}
+        title="Mentions légales"
+      />
+      <div className="wrap-sm pb-16"><div className="prose">
         <section>
           <h2>Éditeur du site</h2>
           <p>
@@ -138,5 +139,6 @@ export default function MentionsLegales() {
         </section>
       </div>
     </div>
+    </>
   );
 }

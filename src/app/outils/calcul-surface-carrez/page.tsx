@@ -8,6 +8,8 @@ import {
   webApplicationJsonLd,
   faqJsonLd,
 } from "@/lib/jsonld";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Calcul surface loi Carrez 2026 — Simulateur gratuit",
@@ -84,18 +86,15 @@ export default function PageSurfaceCarrez() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      <div className="max-w-4xl mx-auto px-4 py-10 sm:py-14">
-        {/* ---------- En-t\u00eate ---------- */}
-        <header className="text-center mb-10 bg-gradient-to-b from-blue-50 to-transparent rounded-2xl py-10 px-4">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-3">
-            Calcul de la surface loi Carrez
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Ajoutez vos pi&egrave;ces une par une, renseignez leurs dimensions et
+      <ToolHero
+        slug="calcul-surface-carrez"
+        title={<>Calcul de la surface loi Carrez</>}
+        lead={<>Ajoutez vos pi&egrave;ces une par une, renseignez leurs dimensions et
             la hauteur sous plafond pour obtenir la surface Carrez exacte de
-            votre logement.
-          </p>
-        </header>
+            votre logement.</>}
+      />
+
+      <div className="max-w-4xl mx-auto px-4 pb-10 sm:pb-14">
 
         {/* ---------- Calculateur ---------- */}
         <CalculSurfaceCarrez />
@@ -105,28 +104,7 @@ export default function PageSurfaceCarrez() {
 
         <InfographieCarrez />
 
-        {/* ---------- FAQ ---------- */}
-        <section className="bg-gray-50 rounded-2xl py-10 px-6 mb-10">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions fr&eacute;quentes sur la surface Carrez
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((faq, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{faq.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <Faq items={faqQuestions} title={<>Questions fr&eacute;quentes sur la surface Carrez</>} />
 
         <div className="max-w-5xl mx-auto px-4 py-4">
           <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -134,33 +112,33 @@ export default function PageSurfaceCarrez() {
 
         {/* ---------- Contenu SEO ---------- */}
         <section className="max-w-5xl mx-auto px-0 py-12">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+          <h2 className="display t-md text-center mb-10">
             Tout savoir sur la loi Carrez
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que la loi Carrez&nbsp;?</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 La <strong>loi Carrez</strong> (loi n&deg;&nbsp;96-1107 du 18&nbsp;d&eacute;cembre 1996) impose de mentionner la <strong>superficie privative</strong> dans tout acte de vente d&apos;un lot de copropri&eacute;t&eacute;. Cette mesure prot&egrave;ge l&apos;acheteur en lui garantissant une information pr&eacute;cise sur la surface r&eacute;elle du bien qu&apos;il acquiert.
               </p>
             </div>
 
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Le seuil de 1,80&nbsp;m</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Seules les surfaces dont la <strong>hauteur sous plafond est &eacute;gale ou sup&eacute;rieure &agrave; 1,80&nbsp;m</strong> sont prises en compte. Les zones sous rampants, combles bas ou sous-pentes sont donc exclues si elles ne respectent pas ce seuil. Cette r&egrave;gle &eacute;vite de comptabiliser des espaces non fonctionnels.
               </p>
             </div>
 
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Qui peut mesurer&nbsp;?</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Le propri&eacute;taire peut r&eacute;aliser le mesurage lui-m&ecirc;me, mais en cas d&apos;erreur de plus de 5&nbsp;%, l&apos;acheteur peut exiger une <strong>r&eacute;duction du prix proportionnelle</strong>. Il est donc fortement recommand&eacute; de faire appel &agrave; un <strong>diagnostiqueur certifi&eacute;</strong> pour &eacute;viter tout litige.
               </p>
             </div>
 
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Dur&eacute;e de validit&eacute;</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Le diagnostic Carrez a une <strong>dur&eacute;e de validit&eacute; illimit&eacute;e</strong>, sauf si des travaux modifient la surface du lot (abattement de cloisons, am&eacute;nagement de combles, etc.). Dans ce cas, un nouveau mesurage doit &ecirc;tre effectu&eacute; avant la vente.

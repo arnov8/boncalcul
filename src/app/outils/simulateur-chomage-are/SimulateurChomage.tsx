@@ -92,7 +92,7 @@ export default function SimulateurChomage() {
   return (
     <div className="space-y-8">
       {/* --------------- Formulaire --------------- */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+      <div className="panel p-6 md:p-8">
         <h2 className="text-xl font-bold text-gray-800 mb-6">
           Simulateur d&apos;allocation chomage (ARE)
         </h2>
@@ -204,7 +204,7 @@ export default function SimulateurChomage() {
 
       {/* --------------- Resultats --------------- */}
       {result && result.dureeIndemnisation > 0 && (
-        <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+        <div className="panel p-6 md:p-8">
           <h3 className="text-lg font-bold text-gray-800 mb-4">
             Resultat de la simulation
           </h3>
@@ -269,7 +269,7 @@ export default function SimulateurChomage() {
 
       {/* --------------- Message si duree insuffisante --------------- */}
       {result && result.dureeIndemnisation === 0 && (
-        <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+        <div className="panel p-6 md:p-8">
           <div className="bg-red-50 rounded-xl p-5 text-center">
             <p className="text-red-700 font-semibold">
               La duree d&apos;emploi minimale requise est de 6 mois pour ouvrir

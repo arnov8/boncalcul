@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IconLock, IconCircleCheck, IconBolt, IconDeviceMobile, IconRefresh, IconShieldCheck } from "@tabler/icons-react";
+import PageHero from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "À propos — Qui sommes-nous et comment nous garantissons la fiabilité",
@@ -11,16 +12,16 @@ export const metadata: Metadata = {
 
 export default function APropos() {
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12">
-      <h1 className="text-3xl font-bold text-gray-900 mb-3">
-        À propos de BonCalcul.fr
-      </h1>
-      <p className="text-lg text-gray-600 mb-10 leading-relaxed">
-        Des outils de calcul gratuits, fiables et transparents pour vos
-        finances, votre emploi, votre fiscalité et votre santé.
-      </p>
+    <>
+      <PageHero
+        crumbs={[{ name: "Accueil", href: "/" }, { name: "À propos de BonCalcul.fr" }]}
+        title="À propos de BonCalcul.fr"
+        lead={<>Des outils de calcul gratuits, fiables et transparents pour vos
+        finances, votre emploi, votre fiscalité et votre santé.</>}
+      />
+      <div className="wrap-sm pb-16">
 
-      <div className="prose prose-gray max-w-none space-y-8">
+      <div className="prose">
         {/* Mission */}
         <section>
           <h2>Notre mission</h2>
@@ -208,5 +209,6 @@ export default function APropos() {
         </Link>
       </div>
     </div>
+    </>
   );
 }

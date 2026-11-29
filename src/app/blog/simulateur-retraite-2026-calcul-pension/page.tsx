@@ -41,31 +41,34 @@ export default function RetraiteArticle() {
         })}
       />
 
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">
               Blog
             </Link>
             <span>/</span>
             <span>Emploi &amp; retraite</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight">
+          <h1 className="display t-lg mb-5">
             Calcul retraite 2026 : comment estimer sa future pension
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             Vous approchez de la retraite — ou vous essayez juste de savoir où vous en êtes — et
             les notions de trimestres, de taux plein et de décote vous semblent floues ? Ce guide
             reprend les bases du calcul avec des exemples concrets, y compris après la réforme de
             2023.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-05-10">10 mai 2026</time>
             <span>8 min de lecture</span>
           </div>
         </header>
 
-        <div className="prose prose-gray prose-lg max-w-none">
+        <div className="prose">
           <h2>L'âge légal de départ : 64 ans depuis 2023</h2>
           <p>
             La réforme des retraites de 2023 a décalé l&apos;âge légal de départ de 62 à 64 ans.
@@ -252,7 +255,7 @@ export default function RetraiteArticle() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/simulateur-retraite"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">
               Estimer ma future pension
@@ -270,7 +273,7 @@ export default function RetraiteArticle() {
           </Link>
         </div>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>Articles liés</h2>
           <ul>
             <li>

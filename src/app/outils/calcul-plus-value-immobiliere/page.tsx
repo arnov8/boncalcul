@@ -8,6 +8,8 @@ import {
   webApplicationJsonLd,
   faqJsonLd,
 } from "@/lib/jsonld";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Calcul plus-value immobili\u00e8re 2026 \u2014 Imp\u00f4t et abattements",
@@ -84,18 +86,15 @@ export default function PagePlusValueImmobiliere() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      <div className="max-w-4xl mx-auto px-4 py-10 sm:py-14">
-        {/* ---------- En-t\u00eate ---------- */}
-        <header className="text-center mb-10 bg-gradient-to-b from-blue-50 to-transparent rounded-2xl py-10 px-4">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-3">
-            Calcul de la plus-value immobili&egrave;re 2026
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Estimez gratuitement l&apos;imp&ocirc;t sur la plus-value immobili&egrave;re
+      <ToolHero
+        slug="calcul-plus-value-immobiliere"
+        title={<>Calcul de la plus-value immobili&egrave;re 2026</>}
+        lead={<>Estimez gratuitement l&apos;imp&ocirc;t sur la plus-value immobili&egrave;re
             lors de la vente de votre bien, avec les abattements pour dur&eacute;e
-            de d&eacute;tention et la surtaxe &eacute;ventuelle.
-          </p>
-        </header>
+            de d&eacute;tention et la surtaxe &eacute;ventuelle.</>}
+      />
+
+      <div className="max-w-4xl mx-auto px-4 pb-10 sm:pb-14">
 
         {/* ---------- Calculateur ---------- */}
         <CalculPlusValue />
@@ -105,28 +104,7 @@ export default function PagePlusValueImmobiliere() {
 
         <InfographiePlusValue />
 
-        {/* ---------- FAQ ---------- */}
-        <section className="bg-gray-50 rounded-2xl py-10 px-6 mb-10">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions fr&eacute;quentes sur la plus-value immobili&egrave;re
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((faq, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{faq.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <Faq items={faqQuestions} title={<>Questions fr&eacute;quentes sur la plus-value immobili&egrave;re</>} />
 
         <div className="max-w-5xl mx-auto px-4 py-4">
           <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -134,33 +112,33 @@ export default function PagePlusValueImmobiliere() {
 
         {/* ---------- Contenu SEO ---------- */}
         <section className="max-w-5xl mx-auto px-0 py-12">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+          <h2 className="display t-md text-center mb-10">
             Tout savoir sur la plus-value immobili&egrave;re
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Le calcul de la plus-value</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 La <strong>plus-value immobili&egrave;re</strong> est la diff&eacute;rence entre le prix de vente et le <strong>prix d&apos;acquisition corrig&eacute;</strong>. Ce dernier comprend le prix d&apos;achat, les frais d&apos;acquisition (forfait 7,5&nbsp;% ou r&eacute;el) et les travaux (forfait 15&nbsp;% apr&egrave;s 5 ans ou montant r&eacute;el justifi&eacute;). Plus le prix d&apos;acquisition corrig&eacute; est &eacute;lev&eacute;, plus la plus-value imposable est faible.
               </p>
             </div>
 
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Les abattements pour dur&eacute;e de d&eacute;tention</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Le syst&egrave;me fiscal fran&ccedil;ais encourage la d&eacute;tention longue avec des <strong>abattements progressifs</strong>. Pour l&apos;IR, l&apos;exon&eacute;ration est totale apr&egrave;s <strong>22 ans</strong>. Pour les pr&eacute;l&egrave;vements sociaux, il faut attendre <strong>30 ans</strong>. Les premi&egrave;res ann&eacute;es (0 &agrave; 5 ans) ne b&eacute;n&eacute;ficient d&apos;aucun abattement, ce qui rend les reventes rapides particuli&egrave;rement co&ucirc;teuses fiscalement.
               </p>
             </div>
 
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">L&apos;imposition&nbsp;: IR + pr&eacute;l&egrave;vements sociaux</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 La plus-value (apr&egrave;s abattement) est soumise &agrave; un <strong>taux forfaitaire de 19&nbsp;%</strong> au titre de l&apos;imp&ocirc;t sur le revenu et de <strong>17,2&nbsp;%</strong> de pr&eacute;l&egrave;vements sociaux, soit un taux global de <strong>36,2&nbsp;%</strong> avant abattements. S&apos;y ajoute une <strong>surtaxe de 2 &agrave; 6&nbsp;%</strong> lorsque la plus-value nette (apr&egrave;s abattement IR) d&eacute;passe 50&nbsp;000&nbsp;&euro;.
               </p>
             </div>
 
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+            <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Les cas d&apos;exon&eacute;ration</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Plusieurs situations permettent d&apos;&eacute;chapper &agrave; l&apos;imp&ocirc;t&nbsp;: la <strong>r&eacute;sidence principale</strong> (exon&eacute;ration totale), la d&eacute;tention de plus de <strong>30 ans</strong>, un prix de cession inf&eacute;rieur &agrave; <strong>15&nbsp;000&nbsp;&euro;</strong>, la premi&egrave;re vente d&apos;un bien (hors r&eacute;sidence principale) sous conditions, ou encore une <strong>expropriation</strong> si le prix est r&eacute;investi dans l&apos;immobilier dans les 12 mois.

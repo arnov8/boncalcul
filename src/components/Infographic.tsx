@@ -23,7 +23,7 @@ export default function Infographic({
     <div className="my-10">
       <div className="bg-white rounded-2xl border border-gray-200 shadow-md overflow-hidden">
         {/* Header */}
-        <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4">
+        <div className="bg-brand px-6 py-4">
           <h3 className="text-white font-bold text-lg md:text-xl text-center">
             {title}
           </h3>

@@ -30,26 +30,29 @@ export default function PoidsIdeal5Formules() {
           dateModified: "2026-05-12",
         })}
       />
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">Blog</Link>
             <span>/</span>
             <span>Santé</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="display t-lg mb-5">
             Poids idéal : les 5 formules qui existent et pourquoi elles donnent des résultats différents
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             Si vous cherchez votre "poids idéal" en ligne, vous risquez de tomber sur des chiffres qui varient de 5 à 10 kg selon la source. Ce n'est pas une erreur : il existe cinq grandes formules, chacune avec sa propre logique — et ses propres limites.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-05-12">12 mai 2026</time>
             <span>6 min de lecture</span>
           </div>
         </header>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>Les 5 formules de référence</h2>
           <p>
             Prenons un exemple concret pour les comparer : <strong>Julien, homme de 1,75 m</strong>. Voici ce que donne chaque formule :
@@ -135,7 +138,7 @@ export default function PoidsIdeal5Formules() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/calcul-poids-ideal"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">Calculer mon poids idéal</p>
             <p className="text-blue-100 text-sm mt-1">Comparez les 5 formules en une seule fois selon votre profil</p>

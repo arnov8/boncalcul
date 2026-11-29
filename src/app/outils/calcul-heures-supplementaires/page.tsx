@@ -4,6 +4,8 @@ import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
 import { JsonLd, webApplicationJsonLd, faqJsonLd } from "@/lib/jsonld";
 import InfographieHeures from "@/components/infographics/InfographieHeures";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Calcul heures supplementaires 2026 — Simulateur majoration",
@@ -81,18 +83,12 @@ export default function PageHeuresSupplementaires() {
       <JsonLd data={appJsonLd} />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Calcul <span className="text-blue-600">heures suppl&eacute;mentaires</span> 2026
-          </h1>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Estimez le gain de vos heures suppl&eacute;mentaires : majoration 25% et 50%,
-            montant brut et net, exon&eacute;ration fiscale jusqu&apos;&agrave; 7&nbsp;500&nbsp;&euro; par an.
-          </p>
-        </div>
-      </section>
+      <ToolHero
+        slug="calcul-heures-supplementaires"
+        title={<>Calcul <span className="text-blue-600">heures suppl&eacute;mentaires</span> 2026</>}
+        lead={<>Estimez le gain de vos heures suppl&eacute;mentaires : majoration 25% et 50%,
+            montant brut et net, exon&eacute;ration fiscale jusqu&apos;&agrave; 7&nbsp;500&nbsp;&euro; par an.</>}
+      />
 
       {/* Tool */}
       <section className="max-w-4xl mx-auto px-4 py-8">
@@ -104,30 +100,7 @@ export default function PageHeuresSupplementaires() {
         <InfographieHeures />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions fr&eacute;quentes sur les heures suppl&eacute;mentaires
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions fr&eacute;quentes sur les heures suppl&eacute;mentaires</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -135,33 +108,33 @@ export default function PageHeuresSupplementaires() {
 
       {/* SEO Content */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Comprendre les heures suppl&eacute;mentaires en France
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les taux de majoration l&eacute;gaux</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le Code du travail pr&eacute;voit une <strong>majoration de 25%</strong> pour les 8 premi&egrave;res heures suppl&eacute;mentaires (de la 36e &agrave; la 43e heure) et de <strong>50% au-del&agrave;</strong> (44e heure et plus). Une convention ou un accord de branche peut fixer des taux diff&eacute;rents, avec un <strong>minimum l&eacute;gal de 10%</strong>. V&eacute;rifiez votre convention collective pour conna&icirc;tre les taux applicables.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">L&apos;exon&eacute;ration fiscale</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Depuis janvier 2019, les heures suppl&eacute;mentaires sont <strong>exon&eacute;r&eacute;es d&apos;imp&ocirc;t sur le revenu</strong> dans la limite de <strong>7&nbsp;500&nbsp;&euro; nets par an</strong>. Ce plafond a &eacute;t&eacute; temporairement relev&eacute; &agrave; 7&nbsp;500&nbsp;&euro; puis p&eacute;rennis&eacute;. Les heures suppl&eacute;mentaires b&eacute;n&eacute;ficient &eacute;galement d&apos;une <strong>r&eacute;duction de cotisations salariales</strong> d&apos;environ 11%, ce qui augmente le gain net r&eacute;el.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Le contingent annuel</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le <strong>contingent annuel d&apos;heures suppl&eacute;mentaires</strong> est fix&eacute; &agrave; <strong>220 heures par salari&eacute;</strong> (sauf accord collectif diff&eacute;rent). Au-del&agrave;, l&apos;employeur doit obtenir l&apos;accord du salari&eacute; et accorder une <strong>contrepartie obligatoire en repos</strong> : 50% des heures effectu&eacute;es pour les entreprises de 20 salari&eacute;s ou moins, 100% pour les plus grandes. Les heures au-del&agrave; du contingent restent major&eacute;es normalement.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Droits et obligations</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               L&apos;employeur doit <strong>d&eacute;compter pr&eacute;cis&eacute;ment les heures</strong> de travail et faire figurer les heures suppl&eacute;mentaires sur le <strong>bulletin de paie</strong>. Le salari&eacute; ne peut pas refuser les heures suppl&eacute;mentaires dans la limite du contingent, sauf en cas de <strong>d&eacute;passement des dur&eacute;es maximales</strong> (48h/semaine, 44h en moyenne sur 12 semaines, 10h/jour). En cas de litige, c&apos;est &agrave; l&apos;employeur de prouver les heures effectu&eacute;es.

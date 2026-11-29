@@ -159,7 +159,7 @@ export default function CoutSalarie() {
   return (
     <div className="space-y-8">
       {/* --------------- Formulaire --------------- */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+      <div className="panel p-6 md:p-8">
         <h2 className="text-xl font-bold text-gray-800 mb-6">
           Calculateur du cout d&apos;un salarie pour l&apos;employeur
         </h2>
@@ -216,7 +216,7 @@ export default function CoutSalarie() {
       {/* --------------- Resultats --------------- */}
       {resultats && (
         <>
-          <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+          <div className="panel p-6 md:p-8">
             <h3 className="text-lg font-bold text-gray-800 mb-4">Resultat</h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
@@ -279,7 +279,7 @@ export default function CoutSalarie() {
           />
 
           {/* --------------- Detail des charges --------------- */}
-          <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+          <div className="panel p-6 md:p-8">
             <h3 className="text-lg font-bold text-gray-800 mb-4">
               Detail des charges patronales
             </h3>

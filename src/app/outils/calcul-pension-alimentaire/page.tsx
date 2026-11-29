@@ -4,6 +4,8 @@ import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
 import { JsonLd, webApplicationJsonLd, faqJsonLd } from "@/lib/jsonld";
 import InfographiePension from "@/components/infographics/InfographiePension";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Calcul pension alimentaire 2026 — Simulateur bareme Justice",
@@ -81,19 +83,13 @@ export default function PagePensionAlimentaire() {
       <JsonLd data={appJsonLd} />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Calcul <span className="text-blue-600">pension alimentaire</span> 2026
-          </h1>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Estimez le montant indicatif de la pension alimentaire selon le
+      <ToolHero
+        slug="calcul-pension-alimentaire"
+        title={<>Calcul <span className="text-blue-600">pension alimentaire</span> 2026</>}
+        lead={<>Estimez le montant indicatif de la pension alimentaire selon le
             bar&egrave;me du minist&egrave;re de la Justice. S&eacute;lectionnez le mode de garde,
-            le nombre d&apos;enfants et le revenu du parent d&eacute;biteur.
-          </p>
-        </div>
-      </section>
+            le nombre d&apos;enfants et le revenu du parent d&eacute;biteur.</>}
+      />
 
       {/* Tool */}
       <section className="max-w-4xl mx-auto px-4 py-8">
@@ -105,30 +101,7 @@ export default function PagePensionAlimentaire() {
         <InfographiePension />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions fr&eacute;quentes sur la pension alimentaire
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions fr&eacute;quentes sur la pension alimentaire</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -136,33 +109,33 @@ export default function PagePensionAlimentaire() {
 
       {/* SEO Content */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Comprendre la pension alimentaire en France
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Le bar&egrave;me du minist&egrave;re de la Justice</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               La <strong>table de r&eacute;f&eacute;rence</strong> du minist&egrave;re de la Justice est un outil indicatif utilis&eacute; par les juges aux affaires familiales. Elle d&eacute;finit un pourcentage du revenu du parent d&eacute;biteur (apr&egrave;s d&eacute;duction du <strong>minimum vital</strong>) en fonction du nombre d&apos;enfants et du temps d&apos;h&eacute;bergement. Ce bar&egrave;me est r&eacute;guli&egrave;rement mis &agrave; jour et constitue la base de calcul la plus couramment utilis&eacute;e.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Le minimum vital (RSA)</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Avant d&apos;appliquer le pourcentage, on d&eacute;duit un <strong>minimum vital</strong> du revenu du parent d&eacute;biteur, correspondant au montant du <strong>RSA pour une personne seule</strong> (environ 636&nbsp;&euro; en 2026). Cette d&eacute;duction garantit que le parent conserve un revenu minimum pour subvenir &agrave; ses propres besoins. Si le revenu est inf&eacute;rieur au minimum vital, la pension calcul&eacute;e sera nulle.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les diff&eacute;rents modes de garde</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le mode de garde influence directement le montant de la pension. En <strong>droit de visite classique</strong> (un week-end sur deux), le taux est interm&eacute;diaire. En <strong>garde altern&eacute;e</strong> (r&eacute;sidence paritaire), le taux est plus faible car les frais sont partag&eacute;s &eacute;galement. En <strong>garde r&eacute;duite</strong>, le parent non-gardien h&eacute;berge peu l&apos;enfant et la pension est plus &eacute;lev&eacute;e pour compenser.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Au-del&agrave; du bar&egrave;me : les crit&egrave;res du juge</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le juge prend en compte de nombreux &eacute;l&eacute;ments au-del&agrave; du simple bar&egrave;me : les <strong>charges fixes</strong> de chaque parent (loyer, cr&eacute;dits), les <strong>besoins sp&eacute;cifiques des enfants</strong> (frais de scolarit&eacute;, activit&eacute;s, sant&eacute;), le <strong>niveau de vie ant&eacute;rieur</strong> de la famille, et les <strong>revenus de chaque parent</strong>. Le bar&egrave;me est un point de d&eacute;part, pas une r&egrave;gle absolue.

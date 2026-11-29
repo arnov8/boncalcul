@@ -4,6 +4,8 @@ import Link from "next/link";
 import { JsonLd, webApplicationJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Simulateur de Pret Immobilier Gratuit - Calcul Mensualites",
@@ -92,19 +94,13 @@ export default function SimulateurPretImmobilierPage() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* En-tete */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Simulateur de Pret Immobilier
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl">
-            Calculez vos mensualites, le cout total de votre credit et consultez
+      <ToolHero
+        slug="simulateur-pret-immobilier"
+        title={<>Simulateur de Pret Immobilier</>}
+        lead={<>Calculez vos mensualites, le cout total de votre credit et consultez
             le tableau d&apos;amortissement de votre pret immobilier. Gratuit,
-            instantane, sans inscription.
-          </p>
-        </div>
-      </section>
+            instantane, sans inscription.</>}
+      />
 
       {/* Outil */}
       <section className="max-w-4xl mx-auto px-4 py-8">
@@ -114,30 +110,7 @@ export default function SimulateurPretImmobilierPage() {
         <ToolSourcesBadge slug="simulateur-pret-immobilier" />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur le pret immobilier
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur le pret immobilier</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -147,7 +120,7 @@ export default function SimulateurPretImmobilierPage() {
       <div className="max-w-4xl mx-auto px-4 mb-10">
         <Link
           href="/blog/acheter-immobilier-printemps-2026"
-          className="block bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 rounded-2xl p-6 hover:shadow-md transition group"
+          className="block bg-brand-soft border border-blue-100 rounded-2xl p-6 hover:shadow-md transition group"
         >
           <p className="text-xs font-medium text-blue-500 uppercase tracking-wide mb-1">
             Article associe
@@ -163,19 +136,19 @@ export default function SimulateurPretImmobilierPage() {
 
       {/* Contenu SEO */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Tout comprendre sur le pret immobilier
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Comment fonctionne notre simulateur ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Notre <strong>simulateur de pret immobilier</strong> calcule en quelques secondes vos <strong>mensualites</strong> et le <strong>cout total du credit</strong>. Renseignez le montant emprunte, le taux d&apos;interet, la duree et le taux d&apos;assurance emprunteur. Le calcul s&apos;effectue dans votre navigateur, sans envoi de donnees personnelles. L&apos;outil genere un recapitulatif complet (mensualite hors assurance, mensualite totale, cout des interets, cout de l&apos;assurance) ainsi qu&apos;un <strong>tableau d&apos;amortissement</strong> detaillant mois par mois la repartition entre capital, interets et assurance.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">La formule de calcul des mensualites</h3>
             <p className="text-sm text-gray-600 leading-relaxed mb-3">
               Le calcul repose sur la formule de l&apos;<strong>annuite constante</strong>, utilisee par toutes les banques francaises :
@@ -188,21 +161,21 @@ export default function SimulateurPretImmobilierPage() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Obtenir le meilleur taux immobilier</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le <strong>taux d&apos;interet</strong> influence le plus le cout total : 0,5 point d&apos;ecart represente plusieurs milliers d&apos;euros. <strong>Comparez les offres</strong> d&apos;au moins 3-4 banques ou faites appel a un <strong>courtier en credit immobilier</strong>. <strong>Soignez votre profil</strong> : apport personnel d&apos;au moins 10 % (idealement 20 %), CDI avec anciennete, taux d&apos;endettement sous 35 %, comptes bancaires sans decouvert. <strong>Choisissez la bonne duree</strong> : un pret sur 15 ans offre un taux inferieur a un pret sur 25 ans, mais avec des mensualites plus elevees. Notre simulateur vous aide a trouver le meilleur compromis.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">L&apos;assurance emprunteur</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               L&apos;<strong>assurance emprunteur</strong> peut representer jusqu&apos;a <strong>30 % du cout total</strong> du credit. Elle couvre deces, invalidite et incapacite de travail. Le taux moyen des contrats de groupe bancaires est de 0,30 a 0,40 %, mais la <strong>delegation d&apos;assurance</strong> permet d&apos;obtenir des taux inferieurs a 0,10 % pour les profils jeunes. Depuis la <strong>loi Lemoine (2022)</strong>, vous pouvez changer d&apos;assurance a tout moment, sans frais ni preavis. Notre simulateur integre ce taux pour une estimation realiste.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 md:col-span-2">
+          <div className="card p-6 md:col-span-2">
             <h3 className="font-bold text-gray-800 mb-3">Conseils pour reussir votre projet immobilier</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Definissez votre <strong>budget global</strong> en incluant le prix du bien, les <strong>frais de notaire</strong> (7-8 % dans l&apos;ancien, 2-3 % dans le neuf), les travaux et une reserve de securite. Notre{" "}

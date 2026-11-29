@@ -8,6 +8,8 @@ import {
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
 import InfographieChomage from "@/components/infographics/InfographieChomage";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Simulateur allocation chomage ARE 2026 — Calcul gratuit et instantane",
@@ -86,19 +88,13 @@ export default function PageSimulateurChomage() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Simulateur d&apos;allocation chomage (ARE) 2026
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Estimez instantanement le montant et la duree de votre allocation
+      <ToolHero
+        slug="simulateur-chomage-are"
+        title={<>Simulateur d&apos;allocation chomage (ARE) 2026</>}
+        lead={<>Estimez instantanement le montant et la duree de votre allocation
             chomage ARE a partir de votre salaire brut et de votre duree
-            d&apos;emploi. Gratuit, sans inscription.
-          </p>
-        </div>
-      </section>
+            d&apos;emploi. Gratuit, sans inscription.</>}
+      />
 
       {/* Calculateur */}
       <section className="max-w-3xl mx-auto px-4 py-10">
@@ -110,30 +106,7 @@ export default function PageSimulateurChomage() {
         <InfographieChomage />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur l&apos;allocation chomage ARE
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur l&apos;allocation chomage ARE</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -141,33 +114,33 @@ export default function PageSimulateurChomage() {
 
       {/* Contenu SEO */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Comprendre l&apos;allocation chomage en France
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que l&apos;ARE ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               L&apos;<strong>Allocation de Retour a l&apos;Emploi (ARE)</strong> est le principal revenu de remplacement verse aux demandeurs d&apos;emploi en France. Elle est financee par les cotisations des employeurs et des salaries a l&apos;assurance chomage. Pour en beneficier, il faut avoir travaille au moins <strong>6 mois</strong> au cours des 24 derniers mois et etre inscrit aupres de <strong>France Travail</strong> (ex-Pole Emploi).
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Le salaire journalier de reference (SJR)</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le <strong>SJR</strong> est la base de calcul de l&apos;ARE. Il est obtenu en divisant le total des <strong>salaires bruts</strong> perçus pendant la periode de reference (24 mois maximum) par le nombre de <strong>jours calendaires</strong> de cette periode (30,42 jours par mois). Plus vos salaires ont ete eleves, plus votre SJR sera important, et donc plus votre allocation sera elevee.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Calcul du montant de l&apos;ARE</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               L&apos;allocation journaliere est calculee selon deux formules : <strong>40,4 % du SJR + 12,95 &euro;</strong> ou <strong>57 % du SJR</strong>. Le montant le plus favorable est retenu, dans la limite de <strong>75 % du SJR</strong>. Un minimum de <strong>31,59 &euro; par jour</strong> est garanti. L&apos;ARE mensuelle correspond a l&apos;allocation journaliere multipliee par le nombre de jours du mois.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Duree d&apos;indemnisation et degressivite</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               La duree d&apos;indemnisation correspond a la <strong>duree d&apos;emploi</strong>, avec un minimum de 6 mois. Le plafond varie selon l&apos;age : <strong>24 mois</strong> pour les moins de 53 ans, <strong>30 mois</strong> pour les 53-54 ans, <strong>36 mois</strong> pour les 55 ans et plus. Depuis 2023, une <strong>degressivite de 30 %</strong> s&apos;applique apres 6 mois pour les allocataires de moins de 57 ans dont le SJR depasse un certain seuil.

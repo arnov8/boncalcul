@@ -56,7 +56,7 @@ export default function ImmobilierPage() {
   return (
     <SiloHub silo={silo} faqQuestions={faqQuestions}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+        <div className="card p-6">
           <h3 className="font-bold text-gray-800 mb-3">Acheter un bien immobilier</h3>
           <p className="text-sm text-gray-600 leading-relaxed">
             Simulez votre <Link href="/outils/simulateur-pret-immobilier" className="text-blue-600 hover:underline">prêt immobilier</Link>,
@@ -65,7 +65,7 @@ export default function ImmobilierPage() {
             Si vous êtes primo-accédant, testez votre éligibilité au <Link href="/outils/simulateur-ptz-2026" className="text-blue-600 hover:underline">PTZ 2026</Link>.
           </p>
         </div>
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+        <div className="card p-6">
           <h3 className="font-bold text-gray-800 mb-3">Investir dans l&apos;immobilier</h3>
           <p className="text-sm text-gray-600 leading-relaxed">
             Calculez la <Link href="/outils/calcul-rentabilite-locative" className="text-blue-600 hover:underline">rentabilité locative</Link> de
@@ -73,7 +73,7 @@ export default function ImmobilierPage() {
             l&apos;impôt associé, et mesurez la <Link href="/outils/calcul-surface-carrez" className="text-blue-600 hover:underline">surface Carrez</Link>.
           </p>
         </div>
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 md:col-span-2">
+        <div className="card p-6 md:col-span-2">
           <h3 className="font-bold text-gray-800 mb-3">Financer et optimiser</h3>
           <p className="text-sm text-gray-600 leading-relaxed">
             Comparez les options de financement avec notre <Link href="/outils/simulateur-credit-consommation" className="text-blue-600 hover:underline">simulateur de crédit</Link>,

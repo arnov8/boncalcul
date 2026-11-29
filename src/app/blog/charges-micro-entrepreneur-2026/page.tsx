@@ -40,30 +40,33 @@ export default function MicroEntrepreneurArticle() {
         })}
       />
 
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">
               Blog
             </Link>
             <span>/</span>
             <span>Fiscalité &amp; indépendants</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight">
+          <h1 className="display t-lg mb-5">
             Charges micro-entrepreneur 2026 : taux, plafonds et simulation
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             Le régime micro-entrepreneur est souvent présenté comme simple — et il l&apos;est,
             comparé à d&apos;autres. Mais les taux de cotisations varient selon l&apos;activité, et
             quelques pièges existent. Voici ce qu&apos;il faut connaître pour 2026.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-05-10">10 mai 2026</time>
             <span>6 min de lecture</span>
           </div>
         </header>
 
-        <div className="prose prose-gray prose-lg max-w-none">
+        <div className="prose">
           <h2>Le principe : on paye sur ce qu&apos;on encaisse</h2>
           <p>
             C&apos;est la grande force du régime micro : pas de chiffre d&apos;affaires, pas de
@@ -247,7 +250,7 @@ export default function MicroEntrepreneurArticle() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/calcul-charges-micro-entrepreneur"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">
               Calculer mes charges micro-entrepreneur
@@ -265,7 +268,7 @@ export default function MicroEntrepreneurArticle() {
           </Link>
         </div>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>Articles liés</h2>
           <ul>
             <li>

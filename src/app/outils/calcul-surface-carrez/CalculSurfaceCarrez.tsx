@@ -89,7 +89,7 @@ export default function CalculSurfaceCarrez() {
   return (
     <div className="space-y-8">
       {/* ---------- Formulaire ---------- */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+      <div className="panel p-6 md:p-8">
         <h2 className="text-xl font-bold text-gray-800 mb-6">
           D&eacute;tail des pi&egrave;ces
         </h2>
@@ -229,7 +229,7 @@ export default function CalculSurfaceCarrez() {
           </div>
 
           {/* Table */}
-          <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+          <div className="panel p-6 md:p-8">
             <h2 className="text-xl font-bold text-gray-800 mb-6">
               D&eacute;tail par pi&egrave;ce
             </h2>

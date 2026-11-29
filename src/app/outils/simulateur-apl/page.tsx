@@ -7,6 +7,8 @@ import {
 } from "@/lib/jsonld";
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Simulateur APL 2026 — Estimez votre aide au logement",
@@ -77,19 +79,13 @@ export default function PageSimulateurAPL() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Simulateur APL 2026
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Estimez instantanement le montant de votre Aide Personnalisee au
+      <ToolHero
+        slug="simulateur-apl"
+        title={<>Simulateur APL 2026</>}
+        lead={<>Estimez instantanement le montant de votre Aide Personnalisee au
             Logement selon votre loyer, vos revenus et votre situation
-            familiale. Gratuit, sans inscription.
-          </p>
-        </div>
-      </section>
+            familiale. Gratuit, sans inscription.</>}
+      />
 
       {/* Calculateur */}
       <section className="max-w-3xl mx-auto px-4 py-10">
@@ -99,30 +95,7 @@ export default function PageSimulateurAPL() {
         <ToolSourcesBadge slug="simulateur-apl" />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur les APL
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur les APL</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -130,47 +103,47 @@ export default function PageSimulateurAPL() {
 
       {/* Contenu SEO */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Tout savoir sur l&apos;APL en France
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que l&apos;APL ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               L&apos;<strong>Aide Personnalisee au Logement (APL)</strong> est une aide financiere versee par la <strong>CAF</strong> ou la MSA pour reduire le montant du loyer ou de la mensualite d&apos;emprunt immobilier. Elle est destinee aux locataires, colocataires ou residents en foyer occupant un <strong>logement conventionne</strong>. L&apos;APL est la plus repandue des aides au logement en France, beneficiant a plus de <strong>6 millions de menages</strong>.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les conditions d&apos;attribution</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Pour beneficier de l&apos;APL, le logement doit etre <strong>conventionne</strong> (accord entre le bailleur et l&apos;Etat). Le demandeur doit y resider a titre de <strong>residence principale</strong> (au moins 8 mois par an). Les ressources du foyer sont evaluees sur les <strong>12 derniers mois glissants</strong> depuis la reforme de 2021. Il n&apos;y a pas de condition d&apos;age minimum, les etudiants et les jeunes actifs peuvent en beneficier.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Le calcul des APL en 2026</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le calcul des APL repose sur une formule prenant en compte le <strong>loyer plafonne</strong> selon la zone geographique, les <strong>charges forfaitaires</strong>, les <strong>revenus du foyer</strong> et la <strong>composition familiale</strong>. La participation personnelle du locataire est calculee avec un taux d&apos;effort progressif. L&apos;APL correspond a la difference entre le loyer de reference et cette participation. Un seuil minimum de <strong>15 &euro;</strong> s&apos;applique : en dessous, l&apos;aide n&apos;est pas versee.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">APL accession vs APL location</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               L&apos;<strong>APL location</strong> concerne les locataires d&apos;un logement conventionne et represente la grande majorite des beneficiaires. L&apos;<strong>APL accession</strong>, destinee aux proprietaires remboursant un pret immobilier, a ete <strong>supprimee en 2020</strong> pour les nouveaux demandeurs dans le cadre de la reforme des aides au logement. Seuls les beneficiaires anterieurs a cette date continuent de la percevoir jusqu&apos;a la fin de leur pret.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les plafonds de loyer</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Les plafonds de loyer varient selon la <strong>zone geographique</strong> (zone 1 : Paris et communes limitrophes, zone 2 : agglomerations de plus de 100 000 habitants, zone 3 : reste de la France) et la <strong>composition du foyer</strong>. En zone 1, le plafond pour une personne seule est de <strong>319,87 &euro;</strong>, contre <strong>260,82 &euro;</strong> en zone 3. Ces plafonds sont revalorises chaque annee et determinent le montant maximum de loyer pris en compte dans le calcul.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Comment faire sa demande CAF</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               La demande d&apos;APL se fait en ligne sur <strong>caf.fr</strong> ou via l&apos;application mobile Mon Compte CAF. Il faut fournir une <strong>attestation de loyer</strong> remplie par le bailleur, un <strong>RIB</strong>, une piece d&apos;identite et les informations sur les revenus du foyer. Le traitement prend generalement <strong>1 a 2 mois</strong>. L&apos;aide est versee retroactivement a compter du mois suivant l&apos;entree dans le logement, dans la limite de 3 mois de retard.

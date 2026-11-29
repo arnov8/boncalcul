@@ -8,6 +8,8 @@ import {
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
 import InfographieCoutKm from "@/components/infographics/InfographieCoutKm";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Cout au kilometre voiture — Calculateur gratuit",
@@ -86,19 +88,13 @@ export default function PageCoutKmVoiture() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Cout au kilometre voiture
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Calculez le cout reel de chaque kilometre parcouru en incluant
+      <ToolHero
+        slug="cout-km-voiture"
+        title={<>Cout au kilometre voiture</>}
+        lead={<>Calculez le cout reel de chaque kilometre parcouru en incluant
             carburant, assurance, entretien, decote et controle technique.
-            Gratuit, sans inscription.
-          </p>
-        </div>
-      </section>
+            Gratuit, sans inscription.</>}
+      />
 
       {/* Calculateur */}
       <section className="max-w-3xl mx-auto px-4 py-10">
@@ -109,30 +105,7 @@ export default function PageCoutKmVoiture() {
         <InfographieCoutKm />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur le cout au kilometre
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur le cout au kilometre</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -140,33 +113,33 @@ export default function PageCoutKmVoiture() {
 
       {/* Contenu SEO */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Comprendre le cout reel au kilometre de votre voiture
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que le cout reel au kilometre ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le <strong>cout au kilometre</strong> englobe l&apos;ensemble des frais lies a un vehicule : carburant, assurance, entretien, <strong>decote</strong>, controle technique, stationnement et peages. Selon l&apos;Automobile Club Association, le cout moyen annuel depasse 6 000 euros pour un vehicule de gamme moyenne parcourant 15 000 km/an, soit <strong>0,35 a 0,50 &euro;/km</strong> selon le modele et la motorisation.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les principaux postes de depenses</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               <strong>Carburant</strong> : 20 a 30 % du cout total. A 7 L/100km et 1,75 &euro;/L, comptez 0,12 &euro;/km soit ~1 838 &euro;/an. <strong>Assurance</strong> : obligatoire, entre 400 et 900 &euro;/an selon le profil et les garanties. <strong>Entretien</strong> : 800 a 1 500 &euro;/an (vidange, freins, pneus), +30 % apres 8 ans. <strong>Controle technique</strong> : 70 a 90 &euro; tous les 2 ans. <strong>Decote</strong> : poste souvent le plus important, un vehicule neuf perd 20 a 25 % la premiere annee puis 10 a 15 % par la suite.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Voiture vs transports en commun</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               En milieu urbain, les transports en commun sont presque toujours plus economiques : 360 a 1 030 &euro;/an contre 4 000 a 7 000 &euro; pour une voiture. Velo, trottinette electrique et autopartage sont aussi des alternatives competitives. En zone rurale, la voiture reste souvent indispensable. Pour reduire le cout : <strong>eco-conduite</strong> (-15 %), covoiturage, vehicule adapte, entretien preventif et comparaison d&apos;assurance annuelle.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Vehicule electrique : quel cout au kilometre ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Les vehicules electriques affichent un <strong>cout energetique</strong> nettement inferieur : environ 2 a 3 &euro;/100km contre 8 a 12 &euro; en thermique. L&apos;entretien est aussi reduit (pas de vidange, moins d&apos;usure des freins grace au freinage regeneratif). Cependant, le prix d&apos;achat plus eleve et la depreciation de la batterie doivent etre pris en compte. Sur la duree de vie, le cout total peut etre equivalent ou inferieur a un modele thermique comparable, surtout avec les aides a l&apos;achat.

@@ -41,30 +41,33 @@ export default function IndemnicesLicenciementArticle() {
         })}
       />
 
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">
               Blog
             </Link>
             <span>/</span>
             <span>Emploi</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight">
+          <h1 className="display t-lg mb-5">
             Indemnités de licenciement 2026 : comment calculer ce à quoi vous avez droit
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             Un licenciement, ça ne s&apos;anticipe pas toujours. Mais comprendre comment se calcule
             l&apos;indemnité légale peut vous aider à vérifier que vous recevez bien ce qui vous est
             dû — et à comparer avec ce que proposerait une rupture conventionnelle.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-05-10">10 mai 2026</time>
             <span>7 min de lecture</span>
           </div>
         </header>
 
-        <div className="prose prose-gray prose-lg max-w-none">
+        <div className="prose">
           <h2>Les conditions pour avoir droit à l&apos;indemnité</h2>
           <p>
             Pour percevoir l&apos;indemnité légale de licenciement, il faut avoir au moins{" "}
@@ -237,7 +240,7 @@ export default function IndemnicesLicenciementArticle() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/calcul-indemnites-licenciement"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">
               Calculer mes indemnités de licenciement
@@ -255,7 +258,7 @@ export default function IndemnicesLicenciementArticle() {
           </Link>
         </div>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>Articles liés</h2>
           <ul>
             <li>

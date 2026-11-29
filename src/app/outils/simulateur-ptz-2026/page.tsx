@@ -3,6 +3,8 @@ import SimulateurPTZ from "./SimulateurPTZ";
 import { JsonLd, webApplicationJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Simulateur PTZ 2026 — Calculez votre Pret a Taux Zero",
@@ -89,19 +91,13 @@ export default function SimulateurPTZ2026Page() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* En-tete */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Simulateur PTZ 2026
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl">
-            Verifiez votre eligibilite au Pret a Taux Zero et calculez le
+      <ToolHero
+        slug="simulateur-ptz-2026"
+        title={<>Simulateur PTZ 2026</>}
+        lead={<>Verifiez votre eligibilite au Pret a Taux Zero et calculez le
             montant auquel vous avez droit. Gratuit, instantane, sans
-            inscription.
-          </p>
-        </div>
-      </section>
+            inscription.</>}
+      />
 
       {/* Outil */}
       <section className="max-w-4xl mx-auto px-4 py-8">
@@ -111,30 +107,7 @@ export default function SimulateurPTZ2026Page() {
         <ToolSourcesBadge slug="simulateur-ptz-2026" />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur le PTZ 2026
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur le PTZ 2026</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -142,12 +115,12 @@ export default function SimulateurPTZ2026Page() {
 
       {/* Contenu SEO */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Tout comprendre sur le Pret a Taux Zero
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que le PTZ ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le <strong>Pret a Taux Zero (PTZ)</strong> est un dispositif de l&apos;Etat
@@ -161,7 +134,7 @@ export default function SimulateurPTZ2026Page() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Conditions d&apos;eligibilite 2026</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Pour obtenir le <strong>PTZ en 2026</strong>, vous devez remplir
@@ -176,7 +149,7 @@ export default function SimulateurPTZ2026Page() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les zones A bis, A, B1, B2 et C</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le <strong>zonage geographique</strong> determine les plafonds de
@@ -191,7 +164,7 @@ export default function SimulateurPTZ2026Page() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Montant et quotite du PTZ</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               La <strong>quotite</strong> est le pourcentage du prix du bien
@@ -206,7 +179,7 @@ export default function SimulateurPTZ2026Page() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Duree de remboursement du PTZ</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               La <strong>duree de remboursement</strong> du PTZ varie de 20 a
@@ -221,7 +194,7 @@ export default function SimulateurPTZ2026Page() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Combiner PTZ et pret classique</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le PTZ doit etre combine avec au moins un <strong>pret

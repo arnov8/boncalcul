@@ -8,6 +8,8 @@ import {
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
 import InfographieDuree from "@/components/infographics/InfographieDuree";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Calcul de jours entre deux dates — Calculateur gratuit",
@@ -85,19 +87,13 @@ export default function PageCalculDureeEntreDates() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Calcul de la duree entre deux dates
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Calculez instantanement le nombre de jours, semaines, mois et
+      <ToolHero
+        slug="calcul-duree-entre-dates"
+        title={<>Calcul de la duree entre deux dates</>}
+        lead={<>Calculez instantanement le nombre de jours, semaines, mois et
             annees entre deux dates. Jours ouvres inclus. Gratuit, sans
-            inscription.
-          </p>
-        </div>
-      </section>
+            inscription.</>}
+      />
 
       {/* Calculateur */}
       <section className="max-w-3xl mx-auto px-4 py-10">
@@ -108,30 +104,7 @@ export default function PageCalculDureeEntreDates() {
         <InfographieDuree />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur le calcul de duree entre dates
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur le calcul de duree entre dates</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -139,40 +112,40 @@ export default function PageCalculDureeEntreDates() {
 
       {/* Contenu SEO */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Tout savoir sur le calcul de duree entre deux dates
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Comment compter les jours entre deux dates ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Compter le <strong>nombre de jours entre deux dates</strong> implique de gerer des mois de longueurs differentes (28, 29, 30 ou 31 jours) et les <strong>annees bissextiles</strong>. Le principe : soustraire la date de debut de la date de fin. Du 1er janvier au 1er mars, le resultat varie selon l&apos;annee : 59 jours en annee normale, 60 en annee bissextile. Notre calculateur gere automatiquement toutes ces particularites.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Annees bissextiles : comment ca marche ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Une <strong>annee bissextile</strong> comporte 366 jours au lieu de 365 et se produit tous les 4 ans. Exception : les annees divisibles par 100 ne sont pas bissextiles, sauf si elles sont aussi divisibles par 400. Ainsi, 2000 etait bissextile mais 1900 ne l&apos;etait pas. Notre outil applique automatiquement cette regle du <strong>calendrier gregorien</strong> pour garantir la precision du resultat.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Jours ouvres vs jours calendaires</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Les <strong>jours calendaires</strong> comptent chaque jour sans exception. Les <strong>jours ouvres</strong> excluent samedis et dimanches (lundi a vendredi, 5 jours). En droit du travail francais, de nombreux delais sont en jours ouvres : preavis, retractation, conges payes. Un mois calendaire (30 jours) correspond a environ 22 jours ouvres. Attention a ne pas confondre avec les <strong>jours ouvrables</strong> (lundi a samedi, 6 jours), utilises dans d&apos;autres contextes juridiques.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Utilisations pratiques du calcul de duree</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               <strong>Gestion de projet :</strong> planifier les etapes et calculer les jours ouvres disponibles. <strong>Ressources humaines :</strong> anciennete, conges, preavis et delais legaux. <strong>Finance :</strong> interets, duree d&apos;un pret, echeance de facture a 30 ou 60 jours. <strong>Vie personnelle :</strong> compte a rebours avant un evenement, age exact, duree d&apos;un voyage. <strong>Juridique :</strong> delais de prescription, recours, retractation, duree d&apos;un bail.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 md:col-span-2">
+          <div className="card p-6 md:col-span-2">
             <h3 className="font-bold text-gray-800 mb-3">Decomposition en annees, mois et jours</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Notre calculateur decompose la duree en <strong>annees, mois et jours</strong> pour une lecture plus intuitive : &laquo;&nbsp;2 ans, 3 mois et 15 jours&nbsp;&raquo; est plus parlant que &laquo;&nbsp;837 jours&nbsp;&raquo;. Le nombre de <strong>semaines completes</strong> et jours restants est egalement affiche, particulierement utile pour la planification en sprints ou le suivi de grossesse.

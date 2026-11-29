@@ -8,6 +8,8 @@ import {
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
 import InfographieTVA from "@/components/infographics/InfographieTVA";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Calcul TVA — Convertisseur HT ↔ TTC instantane",
@@ -85,18 +87,12 @@ export default function PageCalculTVA() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Calcul de TVA en ligne
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Convertissez instantanement un montant HT en TTC ou TTC en HT avec
-            tous les taux de TVA francais. Gratuit, sans inscription.
-          </p>
-        </div>
-      </section>
+      <ToolHero
+        slug="calcul-tva"
+        title={<>Calcul de TVA en ligne</>}
+        lead={<>Convertissez instantanement un montant HT en TTC ou TTC en HT avec
+            tous les taux de TVA francais. Gratuit, sans inscription.</>}
+      />
 
       {/* Calculateur */}
       <section className="max-w-3xl mx-auto px-4 py-10">
@@ -108,30 +104,7 @@ export default function PageCalculTVA() {
         <InfographieTVA />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur la TVA
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur la TVA</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -139,40 +112,40 @@ export default function PageCalculTVA() {
 
       {/* Contenu SEO */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Tout savoir sur la TVA en France
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que la TVA ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               La <strong>TVA (Taxe sur la Valeur Ajoutee)</strong> est un impot indirect sur la consommation, preleve a chaque etape de la production et de la distribution. Instauree en France en 1954, elle est la premiere source de recettes fiscales de l&apos;Etat. Ce n&apos;est pas l&apos;entreprise qui supporte la charge finale, mais le <strong>consommateur final</strong>. Les entreprises collectent la TVA, deduisent celle payee sur leurs achats et reversent la difference au Tresor public. Elle s&apos;applique a la quasi-totalite des biens et services, sauf certaines activites medicales, bancaires et l&apos;enseignement.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les 4 taux de TVA en France</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               <strong>Taux normal (20 %)</strong> : s&apos;applique par defaut a la majorite des biens et services (electronique, vetements, mobilier, prestations informatiques, etc.). <strong>Taux intermediaire (10 %)</strong> : restauration sur place, travaux de renovation, transports, hebergement, spectacles vivants. <strong>Taux reduit (5,5 %)</strong> : alimentation, livres, abonnements gaz et electricite, travaux d&apos;amelioration energetique, cinema, cantines scolaires. <strong>Taux super reduit (2,1 %)</strong> : medicaments rembourses, presse, redevance audiovisuelle, et certains cas en Corse et DOM.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Comment calculer la TVA ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               <strong>Du HT vers le TTC :</strong> Montant TTC = Montant HT x (1 + taux). Exemple : 500 € HT a 20 % = 500 x 1,20 = 600 € TTC (TVA = 100 €). <strong>Du TTC vers le HT :</strong> Montant HT = Montant TTC / (1 + taux). Exemple : 600 € TTC a 20 % = 600 / 1,20 = 500 € HT. Pour obtenir uniquement la TVA : TVA = HT x taux, ou depuis le TTC : TVA = TTC - (TTC / (1 + taux)).
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Auto-entrepreneur et TVA</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Les <strong>auto-entrepreneurs</strong> beneficient de la <strong>franchise en base de TVA</strong> : ils ne facturent pas la TVA et ne la reversent pas, mais ne peuvent pas la deduire sur leurs achats. Ce regime s&apos;applique sous les seuils annuels (2024) : <strong>91 900 €</strong> pour les activites de vente et hebergement, <strong>36 800 €</strong> pour les prestations de services (BIC/BNC). Au-dela, la TVA doit etre facturee des le premier jour du mois de depassement. L&apos;option volontaire pour la TVA peut etre avantageuse si les achats professionnels sont importants.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 md:col-span-2">
+          <div className="card p-6 md:col-span-2">
             <h3 className="font-bold text-gray-800 mb-3">TVA intracommunautaire : les bases</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Pour les echanges au sein de l&apos;UE, chaque entreprise assujettie dispose d&apos;un <strong>numero de TVA intracommunautaire</strong>. En B2B, les <strong>ventes de biens</strong> ne sont pas facturees avec TVA par le vendeur : l&apos;acheteur auto-liquide la TVA dans son pays, evitant la double imposition. Le vendeur doit mentionner le numero intracommunautaire sur sa facture et declarer l&apos;operation (DES ou DEB). Pour les <strong>prestations de services</strong> en B2B, la TVA est due dans le pays de l&apos;acheteur. En B2C, elle est due dans le pays du prestataire, sauf pour les services electroniques (guichet unique OSS).

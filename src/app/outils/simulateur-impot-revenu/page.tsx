@@ -8,6 +8,8 @@ import {
 } from "@/lib/jsonld";
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Simulateur impôt sur le revenu 2026 — Calcul gratuit et instantané",
@@ -78,19 +80,13 @@ export default function PageSimulateurImpot() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Simulateur d&apos;impot sur le revenu 2026
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Calculez instantanement votre impot sur le revenu avec le bareme
+      <ToolHero
+        slug="simulateur-impot-revenu"
+        title={<>Simulateur d&apos;impot sur le revenu 2026</>}
+        lead={<>Calculez instantanement votre impot sur le revenu avec le bareme
             progressif 2025, le quotient familial et le detail par tranche.
-            Gratuit, sans inscription.
-          </p>
-        </div>
-      </section>
+            Gratuit, sans inscription.</>}
+      />
 
       {/* Calculateur */}
       <section className="max-w-3xl mx-auto px-4 py-10">
@@ -100,30 +96,7 @@ export default function PageSimulateurImpot() {
         <ToolSourcesBadge slug="simulateur-impot-revenu" />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur l&apos;impot sur le revenu
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur l&apos;impot sur le revenu</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -133,7 +106,7 @@ export default function PageSimulateurImpot() {
       <div className="max-w-4xl mx-auto px-4 mb-10">
         <Link
           href="/blog/declaration-impots-2026-guide"
-          className="block bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 rounded-2xl p-6 hover:shadow-md transition group"
+          className="block bg-brand-soft border border-blue-100 rounded-2xl p-6 hover:shadow-md transition group"
         >
           <p className="text-xs font-medium text-blue-500 uppercase tracking-wide mb-1">
             Article associe
@@ -149,40 +122,40 @@ export default function PageSimulateurImpot() {
 
       {/* Contenu SEO */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Comprendre l&apos;impot sur le revenu en France
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Comment fonctionne l&apos;impot sur le revenu ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               L&apos;<strong>impot sur le revenu (IR)</strong> est un impot direct preleve sur les revenus des personnes physiques residant en France, calcule chaque annee sur les revenus de l&apos;annee precedente. Depuis 2019, le <strong>prelevement a la source</strong> collecte l&apos;impot directement sur les salaires et pensions chaque mois. L&apos;IR est <strong>progressif</strong> : plus vos revenus sont eleves, plus le taux augmente, contrairement aux impots proportionnels comme la CSG.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Le bareme progressif 2025</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le bareme comporte <strong>5 tranches</strong> avec des taux croissants, chaque tranche ne s&apos;appliquant qu&apos;a la portion de revenu concernee. <strong>Jusqu&apos;a 11 294 euros :</strong> 0%. <strong>De 11 295 a 28 797 euros :</strong> 11%. <strong>De 28 798 a 82 341 euros :</strong> 30%. <strong>De 82 342 a 177 106 euros :</strong> 41%. <strong>Au-dela de 177 106 euros :</strong> 45%. Ces seuils sont revalorises chaque annee en fonction de l&apos;inflation.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Le quotient familial</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Le <strong>quotient familial</strong> adapte l&apos;impot a la taille du foyer en divisant le revenu imposable par un nombre de <strong>parts fiscales</strong>. Celibataire : 1 part. Couple marie/pacse : 2 parts. Les 2 premiers enfants ajoutent 0,5 part chacun, puis 1 part par enfant supplementaire. Le quotient est soumis au bareme, puis l&apos;impot est multiplie par le nombre de parts. L&apos;avantage est <strong>plafonne</strong> a 1 759 euros par demi-part supplementaire en 2025.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Deductions, reductions et credits d&apos;impot</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               <strong>Les deductions</strong> diminuent le revenu soumis au bareme (pensions alimentaires, cotisations PER, abattement de 10% pour frais professionnels). <strong>Les reductions d&apos;impot</strong> diminuent directement l&apos;impot sans remboursement possible (dons aux associations, investissement Pinel, capital PME). <strong>Les credits d&apos;impot</strong> fonctionnent comme les reductions mais peuvent donner lieu a un remboursement (garde d&apos;enfants, emploi a domicile, renovation energetique).
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 md:col-span-2">
+          <div className="card p-6 md:col-span-2">
             <h3 className="font-bold text-gray-800 mb-3">Comment optimiser son impot sur le revenu ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               <strong>Epargne retraite (PER) :</strong> versements deductibles du revenu imposable (plafond de 10% des revenus), particulierement efficace dans les tranches a 30% ou plus. <strong>Dons aux associations :</strong> reduction de 66% du montant verse (75% pour l&apos;aide aux personnes en difficulte), dans la limite de 20% du revenu imposable. <strong>Emploi a domicile :</strong> credit d&apos;impot de 50% des sommes versees, plafonne a 12 000 euros/an. <strong>Investissement locatif :</strong> dispositifs Pinel ou Denormandie pour des reductions etalees sur plusieurs annees. Pour une estimation complete, consultez <strong>impots.gouv.fr</strong>.

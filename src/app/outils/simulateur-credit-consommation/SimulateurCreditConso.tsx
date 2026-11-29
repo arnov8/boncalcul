@@ -64,7 +64,7 @@ export default function SimulateurCreditConso() {
   return (
     <div className="space-y-8">
       {/* ---------- Formulaire ---------- */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+      <div className="panel p-6 md:p-8">
         <h2 className="text-xl font-bold text-gray-800 mb-6">
           Param&egrave;tres du cr&eacute;dit
         </h2>
@@ -188,7 +188,7 @@ export default function SimulateurCreditConso() {
           />
 
           {/* Comparison table */}
-          <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+          <div className="panel p-6 md:p-8">
             <h2 className="text-xl font-bold text-gray-800 mb-6">
               Comparaison selon la dur&eacute;e
             </h2>

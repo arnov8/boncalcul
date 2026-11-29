@@ -8,6 +8,8 @@ import {
 } from "@/lib/jsonld";
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Calcul Capacité d'Emprunt — Combien pouvez-vous emprunter ?",
@@ -94,19 +96,13 @@ export default function PageCalculCapaciteEmprunt() {
       />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Calcul de capacite d&apos;emprunt
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Estimez le montant maximum que vous pouvez emprunter en fonction de
+      <ToolHero
+        slug="calcul-capacite-emprunt"
+        title={<>Calcul de capacite d&apos;emprunt</>}
+        lead={<>Estimez le montant maximum que vous pouvez emprunter en fonction de
             vos revenus, de vos charges et de la regle des 35 % du HCSF.
-            Gratuit, instantane, sans inscription.
-          </p>
-        </div>
-      </section>
+            Gratuit, instantane, sans inscription.</>}
+      />
 
       {/* Calculateur */}
       <section className="max-w-3xl mx-auto px-4 py-10">
@@ -116,30 +112,7 @@ export default function PageCalculCapaciteEmprunt() {
         <ToolSourcesBadge slug="calcul-capacite-emprunt" />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur la capacite d&apos;emprunt
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#9660;</span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur la capacite d&apos;emprunt</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -149,7 +122,7 @@ export default function PageCalculCapaciteEmprunt() {
       <div className="max-w-4xl mx-auto px-4 mb-10">
         <Link
           href="/blog/comment-calculer-capacite-emprunt-2026"
-          className="block bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 rounded-2xl p-6 hover:shadow-md transition group"
+          className="block bg-brand-soft border border-blue-100 rounded-2xl p-6 hover:shadow-md transition group"
         >
           <p className="text-xs font-medium text-blue-500 uppercase tracking-wide mb-1">
             Article associe
@@ -165,19 +138,19 @@ export default function PageCalculCapaciteEmprunt() {
 
       {/* Contenu SEO */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Tout comprendre sur la capacite d&apos;emprunt
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que la capacite d&apos;emprunt ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               La <strong>capacite d&apos;emprunt</strong> (ou capacite d&apos;endettement) designe le montant maximum qu&apos;un menage peut emprunter pour financer un projet immobilier, tout en conservant des charges compatibles avec ses revenus. C&apos;est le premier indicateur a calculer avant toute recherche de bien : il evite de viser trop haut ou de se limiter inutilement, et donne une base solide pour negocier avec les banques et agents immobiliers.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Formule et methode de calcul</h3>
             <p className="text-sm text-gray-600 leading-relaxed mb-3">
               Le <strong>HCSF</strong> impose que vos charges de credit ne depassent pas <strong>35 % de vos revenus nets</strong>. La mensualite max = Revenus nets x 0,35 - Credits en cours. Le capital empruntable se deduit par la formule d&apos;annuite inversee :
@@ -190,21 +163,21 @@ export default function PageCalculCapaciteEmprunt() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Facteurs cles : revenus et charges</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Les banques privilegient les <strong>revenus reguliers</strong> : CDI (apres periode d&apos;essai), pensions, fonction publique. Les revenus variables sont ponderes sur plusieurs annees, les revenus fonciers retenus a 70 %. Chaque <strong>credit en cours</strong> (auto, consommation, renouvelable) et les pensions alimentaires reduisent mecaniquement la mensualite disponible. Solder ses credits avant de deposer un dossier immobilier est souvent judicieux.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Taux, duree et assurance</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               Un <strong>taux d&apos;interet</strong> plus bas augmente le capital empruntable : 0,3 % d&apos;ecart sur 250 000 euros/20 ans represente ~10 000 euros. <strong>Allonger la duree</strong> de 20 a 25 ans augmente la capacite de 15-20 % (max HCSF : 25 ans, 27 ans en VEFA). L&apos;<strong>assurance emprunteur</strong> est incluse dans le taux d&apos;endettement a 35 % : la <strong>delegation d&apos;assurance</strong> (loi Lemoine) peut diviser son cout par 2 ou 3, liberant de la capacite d&apos;emprunt supplementaire.
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 md:col-span-2">
+          <div className="card p-6 md:col-span-2">
             <h3 className="font-bold text-gray-800 mb-3">Conseils pour augmenter sa capacite d&apos;emprunt</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               <strong>Soldez vos credits en cours</strong> : rembourser 300 euros/mois de credit auto libere 50 000-60 000 euros de capacite sur 20 ans. <strong>Allongez la duree</strong> jusqu&apos;a 25 ans pour reduire la mensualite, meme si le cout total augmente. <strong>Negociez le taux</strong> en comparant plusieurs banques ou via un courtier. <strong>Optimisez l&apos;assurance</strong> par la delegation, qui peut diviser le cout par 2 ou 3. <strong>Integrez un co-emprunteur</strong> pour cumuler les revenus. <strong>Utilisez les prets aides</strong> : le PTZ et le pret Action Logement ne sont generalement pas comptabilises dans le taux d&apos;endettement, completant votre financement sans grever votre capacite bancaire.

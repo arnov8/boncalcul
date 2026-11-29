@@ -39,26 +39,29 @@ export default function RuptureConventionnelleArticle() {
           dateModified: "2026-05-12",
         })}
       />
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">Blog</Link>
             <span>/</span>
             <span>Emploi</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="display t-lg mb-5">
             Rupture conventionnelle 2026 : comment calculer son indemnité et négocier intelligemment
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             La rupture conventionnelle est aujourd&apos;hui le mode de séparation le plus utilisé en France : plus de 500 000 conventions signées en 2025. Mais beaucoup de salariés négocient sans connaître le plancher légal, les règles de chômage ou les marges de manœuvre réelles. Voici tout ce qu&apos;il faut savoir avant de signer.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-05-12">12 mai 2026</time>
             <span>8 min de lecture</span>
           </div>
         </header>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>La formule légale de calcul de l&apos;indemnité</h2>
           <p>
             L&apos;indemnité spécifique de rupture conventionnelle (ISRC) ne peut pas être inférieure à l&apos;indemnité légale de licenciement, fixée par l&apos;article R1234-2 du Code du travail. La formule est la suivante :
@@ -137,7 +140,7 @@ export default function RuptureConventionnelleArticle() {
           </table>
         </div>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>Le délai de carence ARE : comment il est calculé</h2>
           <p>
             Après une rupture conventionnelle, France Travail applique un délai avant le versement des allocations chômage. Il se compose de :
@@ -167,7 +170,7 @@ export default function RuptureConventionnelleArticle() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/simulateur-rupture-conventionnelle"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">Simulateur rupture conventionnelle</p>
             <p className="text-blue-100 text-sm mt-1">Calcul de l&apos;indemnité légale et du délai de carence</p>

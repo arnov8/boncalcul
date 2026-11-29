@@ -1,8 +1,67 @@
 @import "tailwindcss";
+@import "./charte.css";
 
-@layer base {
-  body {
-    @apply m-0 bg-gray-50 text-gray-900 antialiased;
-    font-family: system-ui, -apple-system, sans-serif;
-  }
+/* Site en thème clair uniquement : les classes « dark: » ne suivent pas le mode sombre du téléphone. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Jetons de marque BonCalcul.fr (bleu du site conservé).
+ * La charte commune (charte.css) ne lit que ces variables.
+ */
+:root {
+  --paper: #f6f7fb;
+  --ink: #0f172a;
+  --ink-2: #475569;
+  --mute: #64748b;
+  --line: rgba(15, 23, 42, 0.07);
+  --line-strong: rgba(15, 23, 42, 0.1);
+
+  --brand: #155dfc;
+  --brand-2: #1447e6;
+  --brand-light: #6ea0ff;
+  --brand-soft: #eef4ff;
+  --brand-soft-2: #d6e4ff;
+  --brand-edge: rgba(21, 93, 252, 0.2);
+
+  --aura-1: #8db3ff;
+  --aura-2: #9fe3ff;
+  --aura-3: #c7b6ff;
+  --aura-shadow: rgba(30, 64, 175, 0.16);
+
+  --glass: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0.5) 100%);
+  --glass-edge: rgba(255, 255, 255, 0.92);
+  --glass-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255, 255, 255, 0.4), 0 1px 2px rgba(15, 23, 42, 0.04);
+
+  --card: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.84) 100%);
+  --card-edge: rgba(15, 23, 42, 0.06);
+  --card-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -22px rgba(30, 64, 175, 0.24);
+  --card-shadow-hover: inset 0 1px 0 #fff, 0 2px 4px rgba(15, 23, 42, 0.04), 0 24px 48px -24px rgba(30, 64, 175, 0.34);
+  --panel-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 32px 64px -36px rgba(30, 64, 175, 0.32);
 }
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-brand-soft: var(--brand-soft);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-mute: var(--mute);
+  --color-paper: var(--paper);
+}
+
+/* Arrondis et ombres plus doux sur TOUT le site (les ~200 fichiers qui utilisent
+   rounded-xl / shadow-sm / shadow-lg en héritent sans être modifiés). */
+@theme {
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: inset 0 1px 0 #fff, 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -20px rgba(30, 64, 175, 0.22);
+  --shadow-md: 0 1px 2px rgba(15, 23, 42, 0.04), 0 16px 36px -22px rgba(30, 64, 175, 0.3);
+  --shadow-lg: 0 1px 2px rgba(15, 23, 42, 0.04), 0 32px 64px -36px rgba(30, 64, 175, 0.32);
+  --shadow-xl: 0 2px 4px rgba(15, 23, 42, 0.05), 0 40px 80px -40px rgba(30, 64, 175, 0.38);
+}
+

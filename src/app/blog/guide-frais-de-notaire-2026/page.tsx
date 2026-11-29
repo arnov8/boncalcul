@@ -42,26 +42,29 @@ export default function ArticleFraisNotaire() {
         })}
       />
 
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         {/* Breadcrumb */}
-        <nav className="text-sm text-gray-400 mb-6">
+        <nav className="crumbs mb-6" aria-label="Fil d'Ariane">
           <Link href="/" className="hover:text-blue-600">
             Accueil
           </Link>
-          <span className="mx-2">/</span>
+          <span className="sep" aria-hidden="true">/</span>
           <Link href="/blog" className="hover:text-blue-600">
             Blog
           </Link>
-          <span className="mx-2">/</span>
+          <span className="sep" aria-hidden="true">/</span>
           <span className="text-gray-600">Frais de notaire 2026</span>
         </nav>
 
         <header className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight">
+          <h1 className="display t-lg mb-5">
             Frais de notaire 2026 : guide complet pour bien estimer vos frais
             d'achat immobilier
           </h1>
-          <div className="flex items-center gap-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-03-27">27 mars 2026</time>
             <span>·</span>
             <span>8 min de lecture</span>
@@ -70,7 +73,7 @@ export default function ArticleFraisNotaire() {
 
         <AdBanner slot="blog-top" format="horizontal" className="mb-8" />
 
-        <div className="prose prose-gray prose-lg max-w-none">
+        <div className="prose">
           <p className="text-lg text-gray-600 leading-relaxed">
             Vous projetez d'acheter un bien immobilier en 2026 ? Avant de
             signer, il est essentiel de bien comprendre les{" "}
@@ -339,7 +342,7 @@ export default function ArticleFraisNotaire() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link
               href="/outils/simulateur-pret-immobilier"
-              className="bg-white rounded-xl shadow p-5 hover:shadow-md transition"
+              className="card card-link p-5"
             >
               <span className="text-blue-600"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l-2 0l9 -9l9 9l-2 0" /><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" /><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /></svg></span>
               <h4 className="font-semibold mt-2">
@@ -351,7 +354,7 @@ export default function ArticleFraisNotaire() {
             </Link>
             <Link
               href="/outils/calcul-tva"
-              className="bg-white rounded-xl shadow p-5 hover:shadow-md transition"
+              className="card card-link p-5"
             >
               <span className="text-blue-600"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2" /><path d="M14 8h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" /><path d="M12 6v2m0 8v2" /></svg></span>
               <h4 className="font-semibold mt-2">Calcul de TVA</h4>

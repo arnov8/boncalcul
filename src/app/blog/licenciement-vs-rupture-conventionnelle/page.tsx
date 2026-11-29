@@ -39,26 +39,29 @@ export default function LicenciementVsRuptureArticle() {
           dateModified: "2026-05-12",
         })}
       />
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">Blog</Link>
             <span>/</span>
             <span>Emploi</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="display t-lg mb-5">
             Licenciement économique vs rupture conventionnelle : quel choix est plus avantageux ?
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             L&apos;entreprise de David restructure et lui propose le choix : licenciement économique ou rupture conventionnelle. Il hésite. Les deux ouvrent droit au chômage, mais les montants, les délais et les protections ne sont pas identiques. Voici comment trancher selon votre situation.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-05-12">12 mai 2026</time>
             <span>7 min de lecture</span>
           </div>
         </header>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>Les indemnités : un plancher identique, mais des plafonds différents</h2>
           <p>
             Le plancher légal de l&apos;indemnité est identique pour les deux modes de rupture : <strong>1/4 de mois par année pour les 10 premières années, 1/3 de mois au-delà</strong> (articles L1234-9 et R1234-2 du Code du travail). Le salaire de référence est le même également — la moyenne la plus favorable entre les 12 ou les 3 derniers mois.
@@ -131,7 +134,7 @@ export default function LicenciementVsRuptureArticle() {
           </table>
         </div>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>Le délai de carence ARE : avantage au licenciement économique</h2>
           <p>
             C&apos;est souvent l&apos;argument décisif en pratique. En cas de licenciement économique, le délai de carence se limite à :
@@ -178,7 +181,7 @@ export default function LicenciementVsRuptureArticle() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/calcul-indemnites-licenciement"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">Calculateur indemnités de licenciement</p>
             <p className="text-blue-100 text-sm mt-1">Plancher légal 2026, ancienneté et salaire</p>

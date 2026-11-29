@@ -39,26 +39,29 @@ export default function CoutSalarieArticle() {
           dateModified: "2026-05-12",
         })}
       />
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">Blog</Link>
             <span>/</span>
             <span>Emploi</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="display t-lg mb-5">
             Coût réel d&apos;un salarié : ce que paye vraiment l&apos;employeur au-delà du salaire brut
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             Un gérant de PME qui embauche son premier salarié au SMIC pense débourser 1 803 € par mois. La réalité est plus proche de 2 350 €. Ce gap de 550 €, c&apos;est la masse des charges patronales — souvent mal connues, jamais négligeables. Voici comment se décompose le vrai coût d&apos;un salarié en 2026.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-05-12">12 mai 2026</time>
             <span>7 min de lecture</span>
           </div>
         </header>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>La structure des charges patronales en 2026</h2>
           <p>
             Les charges patronales sont les cotisations sociales versées par l&apos;employeur <em>en plus</em> du salaire brut. Elles ne sont pas visibles sur le bulletin de paie du salarié (sauf dans la zone récapitulative introduite en 2019), mais elles représentent en moyenne <strong>40 à 45 % du salaire brut</strong> pour un non-cadre, et peuvent dépasser 50 % pour un cadre.
@@ -139,7 +142,7 @@ export default function CoutSalarieArticle() {
           </table>
         </div>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
           <h2>Exemple 1 : salarié au SMIC (non-cadre, secteur tertiaire)</h2>
           <p>
             Salaire brut mensuel : <strong>1 802,67 €</strong> (SMIC 2026, 35h)
@@ -187,7 +190,7 @@ export default function CoutSalarieArticle() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/cout-salarie-employeur"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">Calculateur coût salarié employeur</p>
             <p className="text-blue-100 text-sm mt-1">Coût total, charges patronales, réduction Fillon</p>

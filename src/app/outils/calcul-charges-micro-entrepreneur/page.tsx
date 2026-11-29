@@ -3,6 +3,8 @@ import CalculChargesMicro from "./CalculChargesMicro";
 import { JsonLd, webApplicationJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
+import ToolHero from "@/components/ui/ToolHero";
+import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "Calcul charges micro-entrepreneur 2026 — Simulateur gratuit",
@@ -78,20 +80,14 @@ export default function PageChargesMicroEntrepreneur() {
       <JsonLd data={appJsonLd} />
       <JsonLd data={faqJsonLd(faqQuestions)} />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Calcul charges{" "}
-            <span className="text-blue-600">micro-entrepreneur</span> 2026
-          </h1>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Estimez vos cotisations sociales, contributions et revenu net en
+      <ToolHero
+        slug="calcul-charges-micro-entrepreneur"
+        title={<>Calcul charges{" "}
+            <span className="text-blue-600">micro-entrepreneur</span> 2026</>}
+        lead={<>Estimez vos cotisations sociales, contributions et revenu net en
             micro-entreprise. Taux URSSAF 2026 a jour, avec option ACRE et
-            versement liberatoire.
-          </p>
-        </div>
-      </section>
+            versement liberatoire.</>}
+      />
 
       {/* Tool */}
       <section className="max-w-4xl mx-auto px-4 py-8">
@@ -101,32 +97,7 @@ export default function PageChargesMicroEntrepreneur() {
         <ToolSourcesBadge slug="calcul-charges-micro-entrepreneur" />
       </section>
 
-      {/* FAQ */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Questions frequentes sur les charges micro-entrepreneur
-          </h2>
-          <div className="space-y-3">
-            {faqQuestions.map((q, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 group"
-              >
-                <summary className="font-semibold text-gray-800 cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{q.question}</span>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform shrink-0">
-                    &#9660;
-                  </span>
-                </summary>
-                <p className="mt-3 text-gray-600 text-sm leading-relaxed">
-                  {q.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={faqQuestions} title={<>Questions frequentes sur les charges micro-entrepreneur</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -134,12 +105,12 @@ export default function PageChargesMicroEntrepreneur() {
 
       {/* SEO Content */}
       <section className="max-w-5xl mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="display t-md text-center mb-10">
           Tout savoir sur les charges micro-entrepreneur en 2026
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">
               Le statut micro-entrepreneur en 2026
             </h3>
@@ -156,7 +127,7 @@ export default function PageChargesMicroEntrepreneur() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">
               Les cotisations sociales
             </h3>
@@ -174,7 +145,7 @@ export default function PageChargesMicroEntrepreneur() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">
               Le versement liberatoire de l&apos;impot
             </h3>
@@ -192,7 +163,7 @@ export default function PageChargesMicroEntrepreneur() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">
               Les plafonds de chiffre d&apos;affaires
             </h3>
@@ -209,7 +180,7 @@ export default function PageChargesMicroEntrepreneur() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">
               L&apos;ACRE en premiere annee
             </h3>
@@ -227,7 +198,7 @@ export default function PageChargesMicroEntrepreneur() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">
               La CFE et autres taxes
             </h3>

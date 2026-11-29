@@ -55,7 +55,7 @@ export default function SantePage() {
   return (
     <SiloHub silo={silo} faqQuestions={faqQuestions}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+        <div className="card p-6">
           <h3 className="font-bold text-gray-800 mb-3">Poids et composition corporelle</h3>
           <p className="text-sm text-gray-600 leading-relaxed">
             Calculez votre <Link href="/outils/calcul-imc" className="text-blue-600 hover:underline">IMC</Link> selon les critères OMS,
@@ -63,14 +63,14 @@ export default function SantePage() {
             évaluez votre <Link href="/outils/calcul-img" className="text-blue-600 hover:underline">masse grasse (IMG)</Link>.
           </p>
         </div>
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+        <div className="card p-6">
           <h3 className="font-bold text-gray-800 mb-3">Nutrition</h3>
           <p className="text-sm text-gray-600 leading-relaxed">
             Déterminez vos <Link href="/outils/calcul-calories" className="text-blue-600 hover:underline">besoins caloriques</Link> journaliers
             avec la formule Mifflin-St Jeor, en tenant compte de votre niveau d&apos;activité physique.
           </p>
         </div>
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 md:col-span-2">
+        <div className="card p-6 md:col-span-2">
           <h3 className="font-bold text-gray-800 mb-3">Grossesse et fertilité</h3>
           <p className="text-sm text-gray-600 leading-relaxed">
             Estimez votre <Link href="/outils/calcul-date-accouchement" className="text-blue-600 hover:underline">date d&apos;accouchement</Link> et

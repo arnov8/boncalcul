@@ -113,7 +113,7 @@ export default function SimulateurImpot() {
   return (
     <div className="space-y-8">
       {/* --------------- Formulaire --------------- */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+      <div className="panel p-6 md:p-8">
         <h2 className="text-xl font-bold text-gray-800 mb-6">
           Simulateur d&apos;impot sur le revenu
         </h2>
@@ -214,7 +214,7 @@ export default function SimulateurImpot() {
       </div>
 
       {/* --------------- Resultats --------------- */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+      <div className="panel p-6 md:p-8">
         <h3 className="text-lg font-bold text-gray-800 mb-4">
           Resultat de la simulation
         </h3>
@@ -277,7 +277,7 @@ export default function SimulateurImpot() {
       )}
 
       {/* --------------- Detail par tranche --------------- */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+      <div className="panel p-6 md:p-8">
         <h3 className="text-lg font-bold text-gray-800 mb-4">
           Detail du calcul par tranche
         </h3>

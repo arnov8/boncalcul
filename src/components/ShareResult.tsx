@@ -66,7 +66,7 @@ export default function ShareResult({
       <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
         <button
           onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-semibold shadow hover:from-blue-700 hover:to-indigo-700 transition"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand text-white text-sm font-semibold shadow hover:from-blue-700 hover:to-indigo-700 transition"
         >
           <svg
             className="w-4 h-4"
@@ -122,7 +122,7 @@ export default function ShareResult({
           <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">
             Apercu du badge
           </p>
-          <div className="border border-gray-200 rounded-xl p-5 max-w-sm bg-gradient-to-br from-slate-50 to-blue-50">
+          <div className="border border-gray-200 rounded-xl p-5 max-w-sm bg-brand-soft">
             <p className="text-sm text-gray-500 mb-1">{toolName}</p>
             <p className="text-2xl font-bold text-gray-900 mb-1">{result}</p>
             {details && (

@@ -38,29 +38,32 @@ export default function BaremeKmMaximiserArticle() {
         })}
       />
 
-      <article className="max-w-3xl mx-auto px-4 py-12">
+      <article className="under-nav relative isolate wrap-sm pb-16 [--under-pad:32px] sm:[--under-pad:48px]">
+        <div className="aura aura-soft aura-fade aura-bleed" aria-hidden="true">
+          <i />
+        </div>
         <header className="mb-10">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          <div className="crumbs mb-6">
             <Link href="/blog" className="hover:text-blue-600 transition">Blog</Link>
             <span>/</span>
             <span>Fiscalité</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="display t-lg mb-5">
             Barème kilométrique 2026 : comment vraiment maximiser sa déduction fiscale
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="lead">
             L&apos;administration fiscale vous offre deux options pour déduire vos frais professionnels :
             la déduction forfaitaire de 10 % (automatique) ou les frais réels avec le barème kilométrique.
             Choisir la mauvaise option, c&apos;est laisser des centaines — parfois des milliers — d&apos;euros
             sur la table.
           </p>
-          <div className="flex items-center gap-4 mt-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-mute">
             <time dateTime="2026-05-12">12 mai 2026</time>
             <span>6 min de lecture</span>
           </div>
         </header>
 
-        <div className="prose prose-gray max-w-none">
+        <div className="prose">
 
           <h2>La déduction forfaitaire 10 % : simple, mais pas toujours optimale</h2>
           <p>
@@ -199,7 +202,7 @@ export default function BaremeKmMaximiserArticle() {
         <div className="my-8 flex flex-col sm:flex-row gap-4">
           <Link
             href="/outils/calcul-frais-kilometriques"
-            className="flex-1 block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">Calculateur de frais kilométriques</p>
             <p className="text-blue-100 text-sm mt-1">Calculez vos frais déductibles selon le barème 2026</p>

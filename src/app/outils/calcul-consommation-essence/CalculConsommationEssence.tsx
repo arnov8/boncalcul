@@ -68,7 +68,7 @@ export default function CalculConsommationEssence() {
   return (
     <div className="space-y-8">
       {/* --------------- Formulaire --------------- */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+      <div className="panel p-6 md:p-8">
         <h2 className="text-xl font-bold text-gray-800 mb-6">
           Calculateur de consommation d&apos;essence
         </h2>
@@ -202,7 +202,7 @@ export default function CalculConsommationEssence() {
       </div>
 
       {/* --------------- Resultats --------------- */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+      <div className="panel p-6 md:p-8">
         <h3 className="text-lg font-bold text-gray-800 mb-4">Resultat</h3>
 
         {mode === "consommation" ? (
@@ -289,7 +289,7 @@ export default function CalculConsommationEssence() {
       />
 
       {/* --------------- Tableau comparatif --------------- */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+      <div className="panel p-6 md:p-8">
         <h3 className="text-lg font-bold text-gray-800 mb-4">
           Tableau comparatif pour {formatNumber(distanceAffichee)}&nbsp;km
         </h3>
