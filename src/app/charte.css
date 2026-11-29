@@ -1430,9 +1430,19 @@
   }
 }
 
-/* Entrée du haut de page : une seule fois, au chargement */
+/* Entrée du haut de page : une seule fois, au chargement. Glissement SANS partir d'une
+   opacité nulle : le texte est « affiché » dès la 1re image (sinon l'indicateur LCP de
+   Google est retardé de la durée de l'animation). */
+@keyframes rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
 .hero-in > * {
-  animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 .hero-in > *:nth-child(2) {
   animation-delay: 0.06s;
