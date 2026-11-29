@@ -12,7 +12,7 @@ export default function PageHero({
   children,
   center = false,
   size = "lg",
-  wide = false,
+  width = "md",
 }: {
   crumbs?: Crumb[];
   eyebrow?: ReactNode;
@@ -21,15 +21,15 @@ export default function PageHero({
   children?: ReactNode;
   center?: boolean;
   size?: "xl" | "lg" | "md";
-  /** aligne l'en-tête sur une grille pleine largeur (1200 px) */
-  wide?: boolean;
+  /** largeur alignée sur le contenu qui suit : sm 760 px (texte), md 960 px, lg 1200 px (grilles) */
+  width?: "sm" | "md" | "lg";
 }) {
   return (
     <section className="page-hero">
       <div className="aura aura-soft aura-fade" aria-hidden="true">
         <i />
       </div>
-      <div className={`${wide ? "wrap" : "wrap-md"} hero-in ${center ? "text-center flex flex-col items-center" : ""}`}>
+      <div className={`${width === "lg" ? "wrap" : width === "sm" ? "wrap-sm" : "wrap-md"} hero-in ${center ? "text-center flex flex-col items-center" : ""}`}>
         {crumbs && crumbs.length > 0 && (
           <nav aria-label="Fil d'Ariane" className={`crumbs mb-6 ${center ? "justify-center" : ""}`}>
             {crumbs.map((c, i) => (

@@ -12,6 +12,7 @@ export default function MentionsLegales() {
   return (
     <>
       <PageHero
+        width="sm"
         crumbs={[{ name: "Accueil", href: "/" }, { name: "Mentions légales" }]}
         title="Mentions légales"
       />

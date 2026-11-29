@@ -13,6 +13,7 @@ export default function Confidentialite() {
   return (
     <>
       <PageHero
+        width="sm"
         crumbs={[{ name: "Accueil", href: "/" }, { name: "Politique de confidentialité" }]}
         title="Politique de confidentialité"
       />

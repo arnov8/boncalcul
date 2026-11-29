@@ -29,7 +29,7 @@ export default function SiloHub({
         title={silo.shortTitle}
         lead={silo.intro}
         size="xl"
-        wide
+        width="lg"
       />
 
       {/* Grille d'outils */}

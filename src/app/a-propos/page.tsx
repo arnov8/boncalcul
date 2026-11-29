@@ -14,6 +14,7 @@ export default function APropos() {
   return (
     <>
       <PageHero
+        width="sm"
         crumbs={[{ name: "Accueil", href: "/" }, { name: "À propos de BonCalcul.fr" }]}
         title="À propos de BonCalcul.fr"
         lead={<>Des outils de calcul gratuits, fiables et transparents pour vos

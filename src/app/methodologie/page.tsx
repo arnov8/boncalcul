@@ -13,6 +13,7 @@ export default function MethodologiePage() {
   return (
     <>
       <PageHero
+        width="sm"
         crumbs={[{ name: "Accueil", href: "/" }, { name: "Notre méthodologie" }]}
         title="Notre méthodologie"
         lead={<>BonCalcul.fr propose des outils de calcul dans des domaines sensibles
