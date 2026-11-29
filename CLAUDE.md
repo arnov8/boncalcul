@@ -83,7 +83,7 @@ git push origin main
 - Hardcoder les articles dans le sitemap (toujours passer par articles.ts)
 - Pousser sans builder
 
-## Charte « verre clair » façon spira.ai (29/11/2026, branche `refonte-spira`, PAS encore en ligne)
+## Charte « verre clair » façon spira.ai (29/11/2026) — EN LIGNE
 
 Demande d'Arnaud : organisation, animations et charte de https://spira.ai/ adaptées, expérience fluide, rapide, sans
 « aspect site fait par IA ». Même charte que BonneDemarche (fichier commun) et proche d'AchatImmo / Salon du Mariage.
@@ -106,3 +106,18 @@ Demande d'Arnaud : organisation, animations et charte de https://spira.ai/ adapt
 - Audit automatique : 237 pages du plan du site (ordi) + 106 (téléphone) : 0 erreur JS, 0 débordement, 1 H1/page, 0 lien mort.
 - À trancher par Arnaud (non fait) : FAQ « taux … en 2025 » du simulateur de prêt ; 14 outils avec sources datées de juin 2025
   (`data/sources.ts`, le repère « Barèmes vérifiés » n'apparaît que si la vérification a moins d'un an).
+
+## Mises en ligne du 29/11/2026 (GO d'Arnaud)
+- Refonte « verre clair » : `dpl_88LCuGC8sJzjzAoNMQ1S5GbPUrzU` ; consentement cookies : `dpl_5ka3Ntk315NvvqNu7Gange1fV3HQ` (production, ● Ready, servi par le domaine www).
+  Déployés depuis une copie `git archive HEAD` (sans `.git` ni `.env.local`) + `.vercel/project.json`.
+- Retour arrière vers la version d'avant refonte : `npx vercel@latest promote dpl_DvufT5rh214Y7SjR8kowZQG91e5n --scope arnauds-projects-84fc44a0`.
+- Vérifié en ligne : audit Playwright de toutes les pages du plan du site (ordi + téléphone) = 0 anomalie ; LCP ≈ 1,2 s, CLS 0.
+
+## Consentement cookies (29/11/2026) — `src/components/ConsentManager.tsx` (fichier identique sur les 2 sites)
+- Rien ne trace avant un choix : Google Analytics (`G-1SRYNGFWJE`) chargé seulement après « Accepter » ; demandes AdSense en pause
+  (`pauseAdRequests=1` posé dans le `<head>` AVANT le script AdSense, levé après accord). Le script AdSense reste dans le
+  `<head>` (validation du site par AdSense).
+- « Refuser » aussi simple qu'« Accepter » ; choix conservé 13 mois (accord) / 6 mois (refus) ; clé localStorage `consent-v1`.
+- « Gérer les cookies » : pied de page + page Confidentialité (§ 3.3-3.4). Le retrait efface les cookies `_ga`.
+- Testé en ligne (Playwright) : 1re visite / refus → aucun traceur ni cookie `_ga` ; accord → GA + annonces ; retrait → coupé.
+- Ne pas activer en plus le message « Réglementations européennes » d'AdSense sans retirer ce bandeau (deux bandeaux).
