@@ -87,8 +87,7 @@ export const toolSources: ToolSource[] = [
   {
     slug: "calcul-surface-carrez",
     sources: [
-      { name: "Service-public.fr", url: "https://www.service-public.fr/particuliers/vosdroits/F18682" },
-      { name: "Légifrance — Loi n°96-1107", url: "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000509310" },
+      { name: "Service-public.fr — Vente d'un logement en copropriété", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2604" },
     ],
     baremes: ["Hauteur minimale 1,80 m", "Exclusion caves, garages, parkings, combles non aménagés"],
     lastUpdated: "2025-06-01",
