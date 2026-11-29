@@ -6,7 +6,7 @@ const cotisations = [
   { label: "CSG-CRDS", pct: 9.7, color: "bg-red-400" },
   { label: "Retraite de base", pct: 6.9, color: "bg-orange-400" },
   { label: "Retraite compl.", pct: 4.01, color: "bg-amber-400" },
-  { label: "Complementaire sante", pct: 1.5, color: "bg-yellow-400" },
+  { label: "Complémentaire santé", pct: 1.5, color: "bg-yellow-400" },
   { label: "Autres cotisations", pct: 0.89, color: "bg-lime-400" },
 ];
 
@@ -17,7 +17,7 @@ const netMensuel = Math.round(brutMensuel * (1 - totalCotisations / 100));
 export default function InfographieSalaire() {
   return (
     <Infographic
-      title="De votre salaire brut a votre salaire net : ou va l'argent ?"
+      title="De votre salaire brut à votre salaire net : ou va l'argent ?"
       sourceUrl="https://www.boncalcul.fr/outils/calcul-salaire-brut-net"
       sourceLabel="BonCalcul.fr - Calcul salaire brut/net"
     >
@@ -48,7 +48,7 @@ export default function InfographieSalaire() {
       {/* Stacked bar */}
       <div className="mb-6">
         <p className="text-sm font-semibold text-gray-700 mb-3 text-center">
-          Decomposition du salaire brut
+          Décomposition du salaire brut
         </p>
         <div className="h-12 md:h-14 rounded-xl overflow-hidden flex shadow-inner border border-gray-200">
           {cotisations.map((c, i) => (

@@ -182,7 +182,7 @@ export default function CalculSalaire() {
         {/* Periode */}
         <div className="mb-6">
           <span className="block text-sm font-medium text-gray-700 mb-2">
-            Periode
+            Période
           </span>
           <div className="flex gap-2">
             <button
@@ -229,7 +229,7 @@ export default function CalculSalaire() {
         {/* Tableau recapitulatif */}
         <div className="bg-gray-50 rounded-xl p-5 mb-6">
           <h3 className="text-sm font-semibold text-gray-700 mb-3">
-            Recapitulatif mensuel / annuel
+            Récapitulatif mensuel / annuel
           </h3>
           <div className="space-y-2 text-sm">
             <div className="flex flex-wrap justify-between gap-1">
@@ -260,7 +260,7 @@ export default function CalculSalaire() {
         {/* Detail des charges */}
         <div className="bg-gray-50 rounded-xl p-5">
           <h3 className="text-sm font-semibold text-gray-700 mb-3">
-            Detail approximatif des cotisations (mensuel)
+            Détail approximatif des cotisations (mensuel)
           </h3>
           <div className="space-y-2 text-sm">
             <div className="flex flex-wrap justify-between gap-1">
@@ -274,7 +274,7 @@ export default function CalculSalaire() {
             </div>
             <div className="flex flex-wrap justify-between gap-1">
               <span className="text-gray-600">
-                Retraite (base + complementaire){" "}
+                Retraite (base + complémentaire){" "}
                 <span className="text-gray-400 text-xs">
                   (~{statut === "cadre" ? "11,3" : "11"}%)
                 </span>
@@ -285,7 +285,7 @@ export default function CalculSalaire() {
             </div>
             <div className="flex flex-wrap justify-between gap-1">
               <span className="text-gray-600">
-                Assurance chomage{" "}
+                Assurance chômage{" "}
                 <span className="text-gray-400 text-xs">(0%)</span>
               </span>
               <span className="text-gray-800">
@@ -294,7 +294,7 @@ export default function CalculSalaire() {
             </div>
             <div className="flex flex-wrap justify-between gap-1">
               <span className="text-gray-600">
-                Complementaire sante{" "}
+                Complémentaire santé{" "}
                 <span className="text-gray-400 text-xs">(~1,5%)</span>
               </span>
               <span className="text-gray-800">
@@ -332,8 +332,8 @@ export default function CalculSalaire() {
         />
 
         <p className="text-xs text-gray-400 mt-4 text-center">
-          Estimation indicative basee sur les taux moyens de cotisations
-          salariales 2026. Le montant reel peut varier selon votre convention
+          Estimation indicative basée sur les taux moyens de cotisations
+          salariales 2026. Le montant réel peut varier selon votre convention
           collective et votre situation personnelle.
         </p>
       </div>

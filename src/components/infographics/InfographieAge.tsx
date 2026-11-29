@@ -5,13 +5,13 @@ import Infographic from "@/components/Infographic";
 export default function InfographieAge() {
   return (
     <Infographic
-      title="Votre age en chiffres : le saviez-vous ?"
+      title="Votre âge en chiffres : le saviez-vous ?"
       sourceUrl="https://www.boncalcul.fr/outils/calcul-age"
-      sourceLabel="BonCalcul.fr - Calcul d'age"
+      sourceLabel="BonCalcul.fr - Calcul d'âge"
     >
       {/* Timeline 30 ans */}
       <div className="text-center mb-6">
-        <p className="text-sm text-gray-500 mb-4">A 30 ans, vous avez deja vecu environ...</p>
+        <p className="text-sm text-gray-500 mb-4">À 30 ans, vous avez déjà vécu environ...</p>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {[
             { label: "Jours", value: "10 950", emoji: "&#128197;" },
@@ -32,14 +32,14 @@ export default function InfographieAge() {
 
       {/* Age milestones */}
       <div className="bg-blue-50 rounded-xl p-5 border border-blue-200">
-        <p className="text-sm font-semibold text-blue-700 mb-3 text-center">Ages cles en France</p>
+        <p className="text-sm font-semibold text-blue-700 mb-3 text-center">Âges clés en France</p>
         <div className="flex flex-wrap justify-center gap-3">
           {[
             { age: "16 ans", label: "Permis AM" },
-            { age: "18 ans", label: "Majorite" },
+            { age: "18 ans", label: "Majorité" },
             { age: "25 ans", label: "Location sans garant" },
-            { age: "62 ans", label: "Retraite anticipee" },
-            { age: "64 ans", label: "Retraite legale" },
+            { age: "62 ans", label: "Retraite anticipée" },
+            { age: "64 ans", label: "Retraite légale" },
           ].map((m) => (
             <div key={m.age} className="bg-white rounded-lg px-3 py-2 border border-blue-100 text-center">
               <p className="text-sm font-bold text-blue-700">{m.age}</p>

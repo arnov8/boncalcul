@@ -4,7 +4,7 @@ import Infographic from "@/components/Infographic";
 
 const categories = [
   {
-    label: "Denutrition",
+    label: "Dénutrition",
     range: "< 16,5",
     color: "bg-blue-700",
     textColor: "text-white",
@@ -32,21 +32,21 @@ const categories = [
     width: "22%",
   },
   {
-    label: "Obesite I",
+    label: "Obésité I",
     range: "30 - 35",
     color: "bg-orange-400",
     textColor: "text-white",
     width: "15%",
   },
   {
-    label: "Obesite II",
+    label: "Obésité II",
     range: "35 - 40",
     color: "bg-red-500",
     textColor: "text-white",
     width: "10%",
   },
   {
-    label: "Obesite III",
+    label: "Obésité III",
     range: "> 40",
     color: "bg-red-800",
     textColor: "text-white",
@@ -60,7 +60,7 @@ const cursorPosition = 38; // percent from left (in the "Normal" zone)
 export default function InfographieIMC() {
   return (
     <Infographic
-      title="Echelle de l'Indice de Masse Corporelle (IMC) selon l'OMS"
+      title="Échelle de l'Indice de Masse Corporelle (IMC) selon l'OMS"
       sourceUrl="https://www.boncalcul.fr/outils/calcul-imc"
       sourceLabel="BonCalcul.fr - Calcul IMC"
     >
@@ -79,7 +79,7 @@ export default function InfographieIMC() {
       {/* Scale bar */}
       <div className="mb-2">
         <p className="text-sm font-semibold text-gray-700 mb-4 text-center">
-          Categories de l&apos;OMS pour les adultes
+          Catégories de l&apos;OMS pour les adultes
         </p>
 
         {/* Main scale */}
@@ -138,11 +138,11 @@ export default function InfographieIMC() {
         {[
           {
             imc: "< 18,5",
-            label: "Insuffisance ponderale",
+            label: "Insuffisance pondérale",
             icon: "&#9888;",
             color: "border-blue-300 bg-blue-50",
             textColor: "text-blue-700",
-            risk: "Carences, fatigue, fragilite osseuse",
+            risk: "Carences, fatigue, fragilité osseuse",
           },
           {
             imc: "18,5 - 25",
@@ -150,7 +150,7 @@ export default function InfographieIMC() {
             icon: "&#10003;",
             color: "border-green-300 bg-green-50",
             textColor: "text-green-700",
-            risk: "Risque minimal pour la sante",
+            risk: "Risque minimal pour la santé",
           },
           {
             imc: "25 - 30",
@@ -158,15 +158,15 @@ export default function InfographieIMC() {
             icon: "&#9888;",
             color: "border-yellow-300 bg-yellow-50",
             textColor: "text-yellow-700",
-            risk: "Risque accru cardiovasculaire, diabete",
+            risk: "Risque accru cardiovasculaire, diabète",
           },
           {
             imc: "> 30",
-            label: "Obesite",
+            label: "Obésité",
             icon: "&#9888;",
             color: "border-red-300 bg-red-50",
             textColor: "text-red-700",
-            risk: "Risque eleve, prise en charge recommandee",
+            risk: "Risque élevé, prise en charge recommandée",
           },
         ].map((card, i) => (
           <div
@@ -190,9 +190,9 @@ export default function InfographieIMC() {
 
       {/* Note */}
       <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-800">
-        <strong>Note :</strong> L&apos;IMC est un indicateur de depistage, pas un
+        <strong>Note :</strong> L&apos;IMC est un indicateur de dépistage, pas un
         diagnostic. Il ne distingue pas masse musculaire et masse graisseuse.
-        Consultez un professionnel de sante pour une evaluation complete.
+        Consultez un professionnel de santé pour une évaluation complète.
       </div>
     </Infographic>
   );

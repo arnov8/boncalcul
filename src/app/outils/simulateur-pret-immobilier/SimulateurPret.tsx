@@ -91,7 +91,7 @@ export default function SimulateurPret() {
   return (
     <div className="panel p-6 md:p-8">
       <h2 className="text-2xl font-bold text-gray-900 mb-6">
-        Simulateur de pret immobilier
+        Simulateur de prêt immobilier
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -118,7 +118,7 @@ export default function SimulateurPret() {
         {/* Taux */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
-            Taux d&apos;interet annuel
+            Taux d&apos;intérêt annuel
           </label>
           <div className="relative">
             <input
@@ -139,7 +139,7 @@ export default function SimulateurPret() {
         {/* Duree */}
         <div className="md:col-span-2">
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            Duree du pret
+            Durée du prêt
           </label>
           <div className="flex flex-wrap gap-2">
             {dureeOptions.map((d) => (
@@ -205,19 +205,19 @@ export default function SimulateurPret() {
       {resultats && (
         <div className="mt-8">
           <h3 className="text-lg font-semibold text-gray-800 mb-4">
-            Resultats de votre simulation
+            Résultats de votre simulation
           </h3>
 
           {resultats.capitalEmprunte !== parseFloat(montant) && (
             <p className="text-sm text-gray-500 mb-3">
-              Capital emprunte (apres apport) : {formatEur(resultats.capitalEmprunte)}
+              Capital emprunte (après apport) : {formatEur(resultats.capitalEmprunte)}
             </p>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div className="bg-blue-50 border border-blue-100 rounded-xl p-4">
               <p className="text-sm text-blue-600 font-medium">
-                Mensualite (hors assurance)
+                Mensualité (hors assurance)
               </p>
               <p className="text-xl md:text-2xl font-bold text-blue-700 mt-1">
                 {formatEur(resultats.mensualite)}
@@ -226,7 +226,7 @@ export default function SimulateurPret() {
 
             <div className="bg-blue-50 border border-blue-100 rounded-xl p-4">
               <p className="text-sm text-blue-600 font-medium">
-                Mensualite assurance
+                Mensualité assurance
               </p>
               <p className="text-xl md:text-2xl font-bold text-blue-700 mt-1">
                 {formatEur(resultats.mensualiteAssurance)}
@@ -235,7 +235,7 @@ export default function SimulateurPret() {
 
             <div className="bg-blue-600 rounded-xl p-4 text-white">
               <p className="text-sm font-medium text-blue-100">
-                Mensualite totale
+                Mensualité totale
               </p>
               <p className="text-xl md:text-2xl font-bold mt-1">
                 {formatEur(resultats.mensualiteTotale)}
@@ -244,7 +244,7 @@ export default function SimulateurPret() {
 
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-4">
               <p className="text-sm text-gray-500 font-medium">
-                Cout total du credit
+                Coût total du crédit
               </p>
               <p className="text-xl font-bold text-gray-800 mt-1">
                 {formatEur(resultats.coutTotalCredit)}
@@ -253,7 +253,7 @@ export default function SimulateurPret() {
 
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-4">
               <p className="text-sm text-gray-500 font-medium">
-                Cout total assurance
+                Coût total assurance
               </p>
               <p className="text-xl font-bold text-gray-800 mt-1">
                 {formatEur(resultats.coutTotalAssurance)}
@@ -271,9 +271,9 @@ export default function SimulateurPret() {
           </div>
 
           <ShareResult
-            toolName="Simulateur de pret immobilier"
-            result={`Mensualite : ${formatEur(resultats.mensualiteTotale)}`}
-            details={`Emprunt de ${formatEur(resultats.capitalEmprunte)} sur ${duree} ans a ${taux} % — Cout total : ${formatEur(resultats.montantTotalRembourse)}`}
+            toolName="Simulateur de prêt immobilier"
+            result={`Mensualité : ${formatEur(resultats.mensualiteTotale)}`}
+            details={`Emprunt de ${formatEur(resultats.capitalEmprunte)} sur ${duree} ans à ${taux} % — Coût total : ${formatEur(resultats.montantTotalRembourse)}`}
             toolSlug="simulateur-pret-immobilier"
           />
 
@@ -305,7 +305,7 @@ export default function SimulateurPret() {
                         Capital rembourse
                       </th>
                       <th className="text-right py-2 px-3 font-medium text-gray-600 whitespace-nowrap">
-                        Interets
+                        Intérêts
                       </th>
                       <th className="text-right py-2 px-3 font-medium text-gray-600 whitespace-nowrap">
                         Assurance

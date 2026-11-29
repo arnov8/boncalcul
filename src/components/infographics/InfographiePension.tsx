@@ -12,7 +12,7 @@ const bareme = [
 export default function InfographiePension() {
   return (
     <Infographic
-      title="Pension alimentaire : bareme du Ministere de la Justice"
+      title="Pension alimentaire : barème du Ministère de la Justice"
       sourceUrl="https://www.boncalcul.fr/outils/calcul-pension-alimentaire"
       sourceLabel="BonCalcul.fr - Calcul pension alimentaire"
     >
@@ -22,9 +22,9 @@ export default function InfographiePension() {
           <thead>
             <tr className="bg-gray-50">
               <th className="px-3 py-2 text-left text-xs font-semibold text-gray-600 border-b">Enfants</th>
-              <th className="px-3 py-2 text-center text-xs font-semibold text-orange-600 border-b">Droit reduit</th>
+              <th className="px-3 py-2 text-center text-xs font-semibold text-orange-600 border-b">Droit réduit</th>
               <th className="px-3 py-2 text-center text-xs font-semibold text-blue-600 border-b">Classique</th>
-              <th className="px-3 py-2 text-center text-xs font-semibold text-green-600 border-b">Elargi</th>
+              <th className="px-3 py-2 text-center text-xs font-semibold text-green-600 border-b">Élargi</th>
             </tr>
           </thead>
           <tbody>

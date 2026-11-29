@@ -344,7 +344,7 @@ export default function HomePage() {
               </span>
               <h3 className="t-sm mt-5">Trouvez votre outil</h3>
               <p className="mt-2.5 text-[15.5px] leading-relaxed text-mute">
-                Tapez quelques lettres ou parcourez les catégories : chaque calcul du quotidien a son outil dédié.
+                Tapez quelques lettres ou parcourez les catégories : chaque calcul du quotidien à son outil dédié.
               </p>
             </div>
 

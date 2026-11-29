@@ -115,7 +115,7 @@ export default function SimulateurImpot() {
       {/* --------------- Formulaire --------------- */}
       <div className="panel p-6 md:p-8">
         <h2 className="text-xl font-bold text-gray-800 mb-6">
-          Simulateur d&apos;impot sur le revenu
+          Simulateur d&apos;impôt sur le revenu
         </h2>
 
         {/* Revenu net imposable */}
@@ -142,7 +142,7 @@ export default function SimulateurImpot() {
           </div>
           <p className="text-xs text-gray-500 mt-1">
             Montant figurant sur votre avis d&apos;imposition ou fiche de paie
-            (revenu apres abattement de 10 %).
+            (revenu après abattement de 10 %).
           </p>
         </div>
 
@@ -153,8 +153,8 @@ export default function SimulateurImpot() {
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {([
-              { value: "celibataire" as Situation, label: "Celibataire" },
-              { value: "marie" as Situation, label: "Marie / Pacse" },
+              { value: "celibataire" as Situation, label: "Célibataire" },
+              { value: "marie" as Situation, label: "Marie / Pacsé" },
               { value: "veuf" as Situation, label: "Veuf(ve)" },
             ]).map((s) => (
               <button
@@ -178,7 +178,7 @@ export default function SimulateurImpot() {
             htmlFor="enfants"
             className="block text-sm font-medium text-gray-700 mb-1"
           >
-            Nombre d&apos;enfants a charge
+            Nombre d&apos;enfants à charge
           </label>
           <div className="flex items-center gap-3">
             <button
@@ -216,13 +216,13 @@ export default function SimulateurImpot() {
       {/* --------------- Resultats --------------- */}
       <div className="panel p-6 md:p-8">
         <h3 className="text-lg font-bold text-gray-800 mb-4">
-          Resultat de la simulation
+          Résultat de la simulation
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
           <div className="bg-gray-50 rounded-xl p-4 text-center">
             <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
-              Impot sur le revenu
+              Impôt sur le revenu
             </p>
             <p className="text-2xl font-bold text-gray-900">
               {formatEuro(result.impotTotal)}&nbsp;&euro;
@@ -230,7 +230,7 @@ export default function SimulateurImpot() {
           </div>
           <div className="bg-gray-50 rounded-xl p-4 text-center">
             <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
-              Revenu net mensuel apres impot
+              Revenu net mensuel après impôt
             </p>
             <p className="text-2xl font-bold text-gray-900">
               {formatEuro(result.revenuNetMensuel)}&nbsp;&euro;
@@ -261,7 +261,7 @@ export default function SimulateurImpot() {
             &mdash; {parts} part{parts > 1 ? "s" : ""} fiscale{parts > 1 ? "s" : ""}
           </p>
           <p className="text-2xl font-bold">
-            Impot : {formatEuro(result.impotTotal)} &euro; / an soit{" "}
+            Impôt : {formatEuro(result.impotTotal)} &euro; / an soit{" "}
             {formatEuro(result.impotTotal / 12)} &euro; / mois
           </p>
         </div>
@@ -269,8 +269,8 @@ export default function SimulateurImpot() {
 
       {revenuNum > 0 && (
         <ShareResult
-          toolName="Simulateur impot sur le revenu"
-          result={`Impot : ${formatEuro(result.impotTotal)} € / an`}
+          toolName="Simulateur impôt sur le revenu"
+          result={`Impôt : ${formatEuro(result.impotTotal)} € / an`}
           details={`Revenu : ${formatEuro(revenuNum)} € | ${parts} part${parts > 1 ? "s" : ""} | TMI : ${formatPercent(result.tmi)} % | Taux moyen : ${formatPercent(result.tauxMoyen)} %`}
           toolSlug="simulateur-impot-revenu"
         />
@@ -279,7 +279,7 @@ export default function SimulateurImpot() {
       {/* --------------- Detail par tranche --------------- */}
       <div className="panel p-6 md:p-8">
         <h3 className="text-lg font-bold text-gray-800 mb-4">
-          Detail du calcul par tranche
+          Détail du calcul par tranche
         </h3>
         <p className="text-sm text-gray-500 mb-4">
           Calcul effectue sur le quotient familial ({formatEuro(result.quotient)} &euro;),
@@ -300,7 +300,7 @@ export default function SimulateurImpot() {
                   Assiette
                 </th>
                 <th className="text-right py-3 px-2 font-semibold text-gray-600 whitespace-nowrap">
-                  Impot
+                  Impôt
                 </th>
               </tr>
             </thead>
@@ -333,7 +333,7 @@ export default function SimulateurImpot() {
                   colSpan={3}
                   className="py-3 px-2 font-bold text-gray-800 text-right whitespace-nowrap"
                 >
-                  Impot par part :
+                  Impôt par part :
                 </td>
                 <td className="py-3 px-2 text-right font-bold text-blue-700 whitespace-nowrap">
                   {formatEuro(
@@ -347,7 +347,7 @@ export default function SimulateurImpot() {
                   colSpan={3}
                   className="py-3 px-2 font-bold text-gray-800 text-right whitespace-nowrap"
                 >
-                  x {parts} part{parts > 1 ? "s" : ""} = Impot total :
+                  x {parts} part{parts > 1 ? "s" : ""} = Impôt total :
                 </td>
                 <td className="py-3 px-2 text-right font-bold text-blue-700 text-lg whitespace-nowrap">
                   {formatEuro(result.impotTotal)}&nbsp;&euro;

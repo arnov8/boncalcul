@@ -7,18 +7,18 @@ import ToolHero from "@/components/ui/ToolHero";
 import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
-  title: "Simulateur rupture conventionnelle 2026 — Calcul indemnite gratuit",
+  title: "Simulateur rupture conventionnelle 2026 — Calcul indemnité gratuit",
   description:
-    "Calculez gratuitement votre indemnite de rupture conventionnelle 2026. Indemnite legale minimale, estimation allocation chomage ARE, duree des droits. Resultat instantane, sans inscription.",
+    "Calculez gratuitement votre indemnité de rupture conventionnelle 2026. Indemnité légale minimale, estimation allocation chômage ARE, durée des droits. Résultat instantané, sans inscription.",
   keywords: [
     "rupture conventionnelle",
-    "indemnite rupture conventionnelle",
+    "indemnité rupture conventionnelle",
     "simulateur rupture conventionnelle",
-    "calcul indemnite rupture conventionnelle",
-    "chomage ARE rupture conventionnelle",
-    "indemnite legale rupture conventionnelle",
+    "calcul indemnité rupture conventionnelle",
+    "chômage ARE rupture conventionnelle",
+    "indemnité légale rupture conventionnelle",
     "rupture conventionnelle 2026",
-    "allocation chomage rupture conventionnelle",
+    "allocation chômage rupture conventionnelle",
   ],
   alternates: {
     canonical:
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title:
-      "Simulateur rupture conventionnelle 2026 — Calcul indemnite gratuit | BonCalcul.fr",
+      "Simulateur rupture conventionnelle 2026 — Calcul indemnité gratuit | BonCalcul.fr",
     description:
-      "Calculez votre indemnite de rupture conventionnelle et votre allocation chomage ARE. Simulateur 2026 gratuit et instantane.",
+      "Calculez votre indemnité de rupture conventionnelle et votre allocation chômage ARE. Simulateur 2026 gratuit et instantané.",
     url: "https://www.boncalcul.fr/outils/simulateur-rupture-conventionnelle",
     type: "website",
   },
@@ -38,31 +38,31 @@ const faqQuestions = [
   {
     question: "Qu'est-ce qu'une rupture conventionnelle ?",
     answer:
-      "La rupture conventionnelle est un mode de rupture amiable du CDI, negocie entre le salarie et l'employeur. Creee par la loi du 25 juin 2008, elle permet de mettre fin au contrat d'un commun accord, avec le versement d'une indemnite specifique au moins egale a l'indemnite legale de licenciement. Contrairement a la demission, elle ouvre droit aux allocations chomage (ARE). La procedure est encadree : un ou plusieurs entretiens, un delai de retractation de 15 jours calendaires, puis une demande d'homologation aupres de la DREETS.",
+      "La rupture conventionnelle est un mode de rupture amiable du CDI, negocie entre le salarié et l'employeur. Créée par la loi du 25 juin 2008, elle permet de mettre fin au contrat d'un commun accord, avec le versement d'une indemnité spécifique au moins égale à l'indemnité légale de licenciement. Contrairement à la démission, elle ouvre droit aux allocations chômage (ARE). La procédure est encadrée : un ou plusieurs entretiens, un délai de rétractation de 15 jours calendaires, puis une demande d'homologation auprès de la DREETS.",
   },
   {
     question:
-      "Comment est calculee l'indemnite minimale de rupture conventionnelle ?",
+      "Comment est calculée l'indemnité minimale de rupture conventionnelle ?",
     answer:
-      "L'indemnite specifique de rupture conventionnelle ne peut etre inferieure a l'indemnite legale de licenciement (article L.1237-13 du Code du travail). Le calcul repose sur le salaire de reference et l'anciennete : 1/4 de mois de salaire par annee d'anciennete pour les 10 premieres annees, puis 1/3 de mois de salaire par annee au-dela de 10 ans. Les mois incomplets sont pris en compte au prorata. Exemple : pour 5 ans d'anciennete et 3 000 euros brut mensuel, l'indemnite minimale est de 3 750 euros.",
+      "L'indemnité spécifique de rupture conventionnelle ne peut être inférieure à l'indemnité légale de licenciement (article L.1237-13 du Code du travail). Le calcul repose sur le salaire de référence et l'ancienneté : 1/4 de mois de salaire par année d'ancienneté pour les 10 premières années, puis 1/3 de mois de salaire par année au-delà de 10 ans. Les mois incomplets sont pris en compte au prorata. Exemple : pour 5 ans d'ancienneté et 3 000 euros brut mensuel, l'indemnité minimale est de 3 750 euros.",
   },
   {
     question:
-      "Quel est le delai de retractation et la procedure d'homologation ?",
+      "Quel est le délai de rétractation et la procédure d'homologation ?",
     answer:
-      "Apres la signature de la convention de rupture, chaque partie dispose d'un delai de retractation de 15 jours calendaires. Passe ce delai, la partie la plus diligente adresse une demande d'homologation a la DREETS (ex-Direccte). L'administration dispose alors de 15 jours ouvrables pour verifier la liberte du consentement et le respect de l'indemnite minimale. L'absence de reponse dans ce delai vaut homologation. Au total, la procedure dure au minimum 30 a 45 jours entre le premier entretien et la fin effective du contrat.",
+      "Après la signature de la convention de rupture, chaque partie dispose d'un délai de rétractation de 15 jours calendaires. Passe ce délai, la partie la plus diligente adresse une demande d'homologation à la DREETS (ex-Direccte). L'administration dispose alors de 15 jours ouvrables pour vérifier la liberté du consentement et le respect de l'indemnité minimale. L'absence de réponse dans ce délai vaut homologation. Au total, la procédure dure au minimum 30 à 45 jours entre le premier entretien et la fin effective du contrat.",
   },
   {
     question:
-      "A-t-on droit au chomage apres une rupture conventionnelle ?",
+      "A-t-on droit au chômage après une rupture conventionnelle ?",
     answer:
-      "Oui, c'est l'un des principaux avantages de la rupture conventionnelle. Le salarie beneficie des allocations chomage (ARE) dans les memes conditions qu'un licenciement. Il faut toutefois remplir les conditions generales : avoir travaille au moins 6 mois au cours des 24 derniers mois, s'inscrire a France Travail (ex-Pole Emploi) et rechercher activement un emploi. Un delai de carence s'applique : 7 jours + indemnite compensatrice de conges payes + differe specifique lie a l'indemnite supra-legale.",
+      "Oui, c'est l'un des principaux avantages de la rupture conventionnelle. Le salarié bénéficie des allocations chômage (ARE) dans les mêmes conditions qu'un licenciement. Il faut toutefois remplir les conditions générales : avoir travaille au moins 6 mois au cours des 24 derniers mois, s'inscrire a France Travail (ex-Pôle Emploi) et rechercher activement un emploi. Un délai de carence s'applique : 7 jours + indemnité compensatrice de congés payés + diffère spécifique lie à l'indemnité supra-légale.",
   },
   {
     question:
-      "Quelle est la fiscalite de l'indemnite de rupture conventionnelle ?",
+      "Quelle est la fiscalité de l'indemnité de rupture conventionnelle ?",
     answer:
-      "L'indemnite de rupture conventionnelle beneficie d'un regime fiscal avantageux. La fraction correspondant a l'indemnite legale ou conventionnelle est exoneree d'impot sur le revenu. Au-dela, l'exoneration est plafonnee au plus avantageux entre 2 fois la remuneration annuelle brute de l'annee precedente ou 50 % du montant total, dans la limite de 6 PASS (environ 278 208 euros en 2026). Un forfait social de 20 % est du par l'employeur sur la part exoneree de cotisations sociales. Depuis le 1er septembre 2023, ce forfait social est passe a 30 % pour les salaries en droit de faire valoir une pension de retraite.",
+      "L'indemnité de rupture conventionnelle bénéficie d'un régime fiscal avantageux. La fraction correspondant à l'indemnité légale ou conventionnelle est exonérée d'impôt sur le revenu. Au-delà, l'exonération est plafonnée au plus avantageux entre 2 fois la rémunération annuelle brute de l'année précédente ou 50 % du montant total, dans la limite de 6 PASS (environ 278 208 euros en 2026). Un forfait social de 20 % est du par l'employeur sur la part exonérée de cotisations sociales. Depuis le 1er septembre 2023, ce forfait social est passe à 30 % pour les salariés en droit de faire valoir une pension de retraite.",
   },
 ];
 
@@ -73,7 +73,7 @@ export default function PageSimulateurRuptureConventionnelle() {
         data={webApplicationJsonLd({
           name: "Simulateur rupture conventionnelle 2026",
           description:
-            "Calculez gratuitement votre indemnite de rupture conventionnelle et votre allocation chomage ARE. Simulateur 2026.",
+            "Calculez gratuitement votre indemnité de rupture conventionnelle et votre allocation chômage ARE. Simulateur 2026.",
           url: "https://www.boncalcul.fr/outils/simulateur-rupture-conventionnelle",
         })}
       />
@@ -83,8 +83,8 @@ export default function PageSimulateurRuptureConventionnelle() {
         slug="simulateur-rupture-conventionnelle"
         title={<>Simulateur{" "}
             <span className="text-blue-600">rupture conventionnelle</span> 2026</>}
-        lead={<>Calculez votre indemnite de rupture conventionnelle et estimez vos
-            allocations chomage ARE en quelques secondes. Gratuit, sans
+        lead={<>Calculez votre indemnité de rupture conventionnelle et estimez vos
+            allocations chômage ARE en quelques secondes. Gratuit, sans
             inscription.</>}
       />
 
@@ -95,7 +95,7 @@ export default function PageSimulateurRuptureConventionnelle() {
         <ToolSourcesBadge slug="simulateur-rupture-conventionnelle" />
       </section>
 
-      <Faq items={faqQuestions} title={<>Questions frequentes sur la rupture conventionnelle</>} />
+      <Faq items={faqQuestions} title={<>Questions fréquentes sur la rupture conventionnelle</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -115,108 +115,108 @@ export default function PageSimulateurRuptureConventionnelle() {
             <p className="text-sm text-gray-600 leading-relaxed">
               La <strong>rupture conventionnelle</strong> reste en 2026 le mode
               de rupture amiable le plus utilise en France, avec plus de 500 000
-              conventions homologuees chaque annee. Elle permet au salarie en CDI
+              conventions homologuées chaque année. Elle permet au salarié en CDI
               de quitter son entreprise d&apos;un commun accord tout en
-              conservant ses <strong>droits au chomage</strong>. Depuis sa
-              creation en 2008, les regles sont restees stables : entretien(s),
-              signature, <strong>delai de retractation de 15 jours</strong>, puis
-              homologation par la DREETS. Le principal changement recent concerne
-              le <strong>forfait social</strong>, passe a 30 % pour les salaries
-              en age de faire valoir leurs droits a la retraite.
+              conservant ses <strong>droits au chômage</strong>. Depuis sa
+              création en 2008, les règles sont restées stables : entretien(s),
+              signature, <strong>délai de rétractation de 15 jours</strong>, puis
+              homologation par la DREETS. Le principal changement récent concerne
+              le <strong>forfait social</strong>, passe à 30 % pour les salariés
+              en âge de faire valoir leurs droits à la retraite.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">
-              L&apos;indemnite legale minimale
+              L&apos;indemnité légale minimale
             </h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              L&apos;indemnite specifique de rupture conventionnelle ne peut etre
-              inferieure a l&apos;<strong>indemnite legale de licenciement</strong>{" "}
+              L&apos;indemnité spécifique de rupture conventionnelle ne peut être
+              inférieure à l&apos;<strong>indemnité légale de licenciement</strong>{" "}
               (art. L.1237-13 du Code du travail). Le calcul repose sur le{" "}
-              <strong>salaire de reference</strong> : <strong>1/4 de mois</strong>{" "}
-              par annee d&apos;anciennete pour les 10 premieres annees, puis{" "}
-              <strong>1/3 de mois</strong> au-dela. Les mois incomplets sont pris
-              en compte au prorata. Pour un salarie a 3 000 &euro; brut avec 5
-              ans d&apos;anciennete, le minimum est de{" "}
-              <strong>3 750 &euro;</strong>. Ce plancher est non negociable a la
+              <strong>salaire de référence</strong> : <strong>1/4 de mois</strong>{" "}
+              par année d&apos;ancienneté pour les 10 premières années, puis{" "}
+              <strong>1/3 de mois</strong> au-delà. Les mois incomplets sont pris
+              en compte au prorata. Pour un salarié à 3 000 &euro; brut avec 5
+              ans d&apos;ancienneté, le minimum est de{" "}
+              <strong>3 750 &euro;</strong>. Ce plancher est non négociable à la
               baisse.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">
-              La procedure etape par etape
+              La procédure étape par étape
             </h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               <strong>1. Entretien(s) :</strong> au moins un entretien entre le
-              salarie et l&apos;employeur. Le salarie peut se faire assister par
-              un collegue ou un conseiller.{" "}
-              <strong>2. Signature :</strong> la convention de rupture est signee
+              salarié et l&apos;employeur. Le salarié peut se faire assister par
+              un collègue ou un conseiller.{" "}
+              <strong>2. Signature :</strong> la convention de rupture est signée
               par les deux parties, fixant la date de fin et le montant de
-              l&apos;indemnite.{" "}
-              <strong>3. Retractation :</strong> chaque partie dispose de 15
-              jours calendaires pour se retracter par courrier.{" "}
-              <strong>4. Homologation :</strong> la demande est envoyee a la
-              DREETS qui dispose de 15 jours ouvrables pour repondre. Le silence
-              vaut acceptation. Comptez au minimum <strong>30 a 45 jours</strong>{" "}
+              l&apos;indemnité.{" "}
+              <strong>3. Rétractation :</strong> chaque partie dispose de 15
+              jours calendaires pour se rétracter par courrier.{" "}
+              <strong>4. Homologation :</strong> la demande est envoyée à la
+              DREETS qui dispose de 15 jours ouvrables pour répondre. Le silence
+              vaut acceptation. Comptez au minimum <strong>30 à 45 jours</strong>{" "}
               entre le premier entretien et la fin effective du contrat.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">
-              Les droits au chomage (ARE)
+              Les droits au chômage (ARE)
             </h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              La rupture conventionnelle ouvre droit a l&apos;
-              <strong>allocation de retour a l&apos;emploi (ARE)</strong> dans
-              les memes conditions qu&apos;un licenciement. Le montant
-              journalier est calcule a partir du{" "}
-              <strong>salaire journalier de reference (SJR)</strong> : le plus
-              eleve entre 40,4 % du SJR + 12,95 &euro; et 57 % du SJR. La duree
-              d&apos;indemnisation correspond a la duree d&apos;emploi, plafonnee
+              La rupture conventionnelle ouvre droit à l&apos;
+              <strong>allocation de retour à l&apos;emploi (ARE)</strong> dans
+              les mêmes conditions qu&apos;un licenciement. Le montant
+              journalier est calcule à partir du{" "}
+              <strong>salaire journalier de référence (SJR)</strong> : le plus
+              élevé entre 40,4 % du SJR + 12,95 &euro; et 57 % du SJR. La durée
+              d&apos;indemnisation correspond à la durée d&apos;emploi, plafonnée
               a <strong>24 mois</strong> (moins de 53 ans),{" "}
               <strong>27 mois</strong> (53-54 ans) ou{" "}
-              <strong>30 mois</strong> (55 ans et plus). Un delai de carence
+              <strong>30 mois</strong> (55 ans et plus). Un délai de carence
               s&apos;applique avant le premier versement.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">
-              La fiscalite de l&apos;indemnite
+              La fiscalité de l&apos;indemnité
             </h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              L&apos;indemnite de rupture conventionnelle beneficie d&apos;un{" "}
-              <strong>regime fiscal avantageux</strong>. La fraction
-              correspondant a l&apos;indemnite legale ou conventionnelle est{" "}
-              <strong>totalement exoneree d&apos;impot</strong> sur le revenu.
-              Au-dela, l&apos;exoneration est plafonnee au plus avantageux entre
-              2 fois la remuneration annuelle brute ou 50 % du montant total,
+              L&apos;indemnité de rupture conventionnelle bénéficie d&apos;un{" "}
+              <strong>régime fiscal avantageux</strong>. La fraction
+              correspondant à l&apos;indemnité légale ou conventionnelle est{" "}
+              <strong>totalement exonérée d&apos;impôt</strong> sur le revenu.
+              Au-delà, l&apos;exonération est plafonnée au plus avantageux entre
+              2 fois la rémunération annuelle brute ou 50 % du montant total,
               dans la limite de <strong>6 PASS</strong> (environ 278 208 &euro;
               en 2026). Cote employeur, un{" "}
               <strong>forfait social de 20 %</strong> s&apos;applique sur la part
-              exoneree de cotisations (30 % si le salarie peut liquider sa
+              exonérée de cotisations (30 % si le salarié peut liquider sa
               retraite).
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">
-              Negocier au-dela du minimum legal
+              Négocier au-delà du minimum légal
             </h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              En pratique, la majorite des ruptures conventionnelles sont
-              negociees <strong>au-dessus du minimum legal</strong>. L&apos;
-              <strong>indemnite supra-legale</strong> peut atteindre 1 a 3 mois
-              de salaire supplementaires selon le contexte : anciennete
-              importante, difficulte a retrouver un emploi, volonte de
-              l&apos;employeur d&apos;eviter un contentieux. Pour negocier
-              efficacement, preparez vos arguments (anciennete, competences
+              En pratique, la majorité des ruptures conventionnelles sont
+              négociées <strong>au-dessus du minimum légal</strong>. L&apos;
+              <strong>indemnité supra-légale</strong> peut atteindre 1 à 3 mois
+              de salaire supplémentaires selon le contexte : ancienneté
+              importante, difficulté à retrouver un emploi, volonté de
+              l&apos;employeur d&apos;éviter un contentieux. Pour négocier
+              efficacement, préparez vos arguments (ancienneté, compétences
               rares, projets en cours), connaissez votre convention collective et
-              n&apos;hesitez pas a prendre le temps de la reflexion pendant le{" "}
-              <strong>delai de retractation</strong>.
+              n&apos;hésitez pas à prendre le temps de la réflexion pendant le{" "}
+              <strong>délai de rétractation</strong>.
             </p>
           </div>
         </div>

@@ -43,7 +43,7 @@ const LABELS_ACTIVITE: Record<Activite, string> = {
   vente: "Vente de marchandises (BIC)",
   "service-bic": "Prestation de services (BIC)",
   "service-bnc": "Prestation de services (BNC)",
-  liberal: "Activite liberale (BNC)",
+  liberal: "Activité libérale (BNC)",
 };
 
 function formatEuro(n: number): string {
@@ -147,7 +147,7 @@ export default function CalculChargesMicro() {
             htmlFor="activite"
             className="block text-sm font-medium text-gray-700 mb-1"
           >
-            Type d&apos;activite
+            Type d&apos;activité
           </label>
           <select
             id="activite"
@@ -166,7 +166,7 @@ export default function CalculChargesMicro() {
         {/* ACRE */}
         <div className="mb-5">
           <span className="block text-sm font-medium text-gray-700 mb-2">
-            Beneficiez-vous de l&apos;ACRE ?
+            Bénéficiez-vous de l&apos;ACRE ?
           </span>
           <div className="flex gap-2">
             <button
@@ -195,7 +195,7 @@ export default function CalculChargesMicro() {
         {/* Versement liberatoire */}
         <div className="mb-6">
           <span className="block text-sm font-medium text-gray-700 mb-2">
-            Versement liberatoire de l&apos;impot ?
+            Versement libératoire de l&apos;impôt ?
           </span>
           <div className="flex gap-2">
             <button
@@ -239,7 +239,7 @@ export default function CalculChargesMicro() {
         {/* Tableau recapitulatif */}
         <div className="bg-gray-50 rounded-xl p-5 mb-6">
           <h3 className="text-sm font-semibold text-gray-700 mb-3">
-            Detail mensuel / annuel
+            Détail mensuel / annuel
           </h3>
           <div className="space-y-2 text-sm">
             <div className="flex flex-wrap justify-between gap-1">
@@ -291,7 +291,7 @@ export default function CalculChargesMicro() {
             {versementLiberatoire && (
               <div className="flex flex-wrap justify-between gap-1 text-red-600">
                 <span>
-                  Versement liberatoire IR{" "}
+                  Versement libératoire IR{" "}
                   <span className="text-red-400 text-xs">
                     ({formatPourcent(result.tauxVl)} %)
                   </span>
@@ -330,7 +330,7 @@ export default function CalculChargesMicro() {
         {result.caMensuel > 0 && (
           <div className="bg-gray-50 rounded-xl p-5 mb-6">
             <h3 className="text-sm font-semibold text-gray-700 mb-3">
-              Repartition du chiffre d&apos;affaires
+              Répartition du chiffre d&apos;affaires
             </h3>
             <div className="flex rounded-lg overflow-hidden h-8 text-xs font-semibold">
               <div
@@ -372,15 +372,15 @@ export default function CalculChargesMicro() {
             Plafond de chiffre d&apos;affaires
           </h3>
           <p className="text-sm text-amber-700">
-            Pour l&apos;activite{" "}
+            Pour l&apos;activité{" "}
             <strong>&laquo;&nbsp;{LABELS_ACTIVITE[activite]}&nbsp;&raquo;</strong>,
             le plafond annuel est de{" "}
             <strong>{formatEuro(result.plafond)}&nbsp;&euro;</strong>.
             {result.caAnnuel > 0 && (
               <>
                 {" "}
-                Votre CA annuel projete ({formatEuro(result.caAnnuel)}&nbsp;&euro;)
-                represente{" "}
+                Votre CA annuel projeté ({formatEuro(result.caAnnuel)}&nbsp;&euro;)
+                représente{" "}
                 <strong>
                   {((result.caAnnuel / result.plafond) * 100).toFixed(1)}&nbsp;%
                 </strong>{" "}
@@ -388,7 +388,7 @@ export default function CalculChargesMicro() {
                 {result.caAnnuel > result.plafond && (
                   <span className="text-red-600 font-semibold">
                     {" "}
-                    Attention : vous depassez le plafond !
+                    Attention : vous dépassez le plafond !
                   </span>
                 )}
               </>
@@ -397,10 +397,10 @@ export default function CalculChargesMicro() {
         </div>
 
         <p className="text-xs text-gray-400 mt-4 text-center">
-          Estimation indicative basee sur les taux de cotisations
-          micro-entrepreneur 2026. Le montant reel peut varier selon votre
-          situation personnelle. La CFE (Cotisation Fonciere des Entreprises)
-          n&apos;est pas incluse car elle depend de votre commune.
+          Estimation indicative basée sur les taux de cotisations
+          micro-entrepreneur 2026. Le montant réel peut varier selon votre
+          situation personnelle. La CFE (Cotisation Foncière des Entreprises)
+          n&apos;est pas incluse car elle dépend de votre commune.
         </p>
       </div>
     </div>

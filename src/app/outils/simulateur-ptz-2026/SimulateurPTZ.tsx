@@ -97,14 +97,14 @@ export default function SimulateurPTZ() {
   return (
     <div className="panel p-6 md:p-8">
       <h2 className="text-2xl font-bold text-gray-900 mb-6">
-        Simulateur Pret a Taux Zero 2026
+        Simulateur Prêt à Taux Zéro 2026
       </h2>
 
       <div className="grid gap-5 sm:grid-cols-2 mb-8">
         {/* Revenu fiscal */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
-            Revenu fiscal de reference du foyer
+            Revenu fiscal de référence du foyer
           </label>
           <div className="relative">
             <input
@@ -142,7 +142,7 @@ export default function SimulateurPTZ() {
         {/* Zone */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
-            Zone geographique
+            Zone géographique
           </label>
           <select
             value={zone}
@@ -200,11 +200,11 @@ export default function SimulateurPTZ() {
           {resultats.eligible ? (
             <div className="bg-green-50 border border-green-200 rounded-xl p-5 text-center">
               <p className="text-green-800 font-bold text-lg">
-                Vous etes eligible au PTZ 2026
+                Vous êtes éligible au PTZ 2026
               </p>
               <p className="text-green-600 text-sm mt-1">
                 Votre revenu fiscal ({formatEuro(parseFloat(revenu))}) est
-                inferieur au plafond de {formatEuro(resultats.plafondRessources)}{" "}
+                inférieur au plafond de {formatEuro(resultats.plafondRessources)}{" "}
                 en zone {ZONE_LABELS[resultats.zone]} pour {nbPersonnes}{" "}
                 {nbPersonnes === 1 ? "personne" : "personnes"}.
               </p>
@@ -212,10 +212,10 @@ export default function SimulateurPTZ() {
           ) : (
             <div className="bg-red-50 border border-red-200 rounded-xl p-5 text-center">
               <p className="text-red-800 font-bold text-lg">
-                Vous n&apos;etes pas eligible au PTZ 2026
+                Vous n&apos;êtes pas éligible au PTZ 2026
               </p>
               <p className="text-red-600 text-sm mt-1">
-                Votre revenu fiscal ({formatEuro(parseFloat(revenu))}) depasse
+                Votre revenu fiscal ({formatEuro(parseFloat(revenu))}) dépasse
                 le plafond de {formatEuro(resultats.plafondRessources)} en zone{" "}
                 {ZONE_LABELS[resultats.zone]} pour {nbPersonnes}{" "}
                 {nbPersonnes === 1 ? "personne" : "personnes"}.
@@ -233,7 +233,7 @@ export default function SimulateurPTZ() {
             </p>
             {!resultats.eligible && (
               <p className="text-xs text-blue-500 mt-2">
-                Montant indicatif si vous etiez eligible
+                Montant indicatif si vous étiez éligible
               </p>
             )}
           </div>
@@ -242,7 +242,7 @@ export default function SimulateurPTZ() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-4">
               <p className="text-sm text-gray-500 font-medium">
-                Zone geographique
+                Zone géographique
               </p>
               <p className="text-xl font-bold text-gray-800 mt-1">
                 Zone {ZONE_LABELS[resultats.zone]}
@@ -260,7 +260,7 @@ export default function SimulateurPTZ() {
 
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-4">
               <p className="text-sm text-gray-500 font-medium">
-                Quotite appliquee
+                Quotité appliquée
               </p>
               <p className="text-xl font-bold text-gray-800 mt-1">
                 {Math.round(resultats.quotite * 100)} %
@@ -269,7 +269,7 @@ export default function SimulateurPTZ() {
 
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-4">
               <p className="text-sm text-gray-500 font-medium">
-                Plafond d&apos;operation
+                Plafond d&apos;opération
               </p>
               <p className="text-xl font-bold text-gray-800 mt-1">
                 {formatEuro(resultats.plafondOperation)}
@@ -278,7 +278,7 @@ export default function SimulateurPTZ() {
 
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-4">
               <p className="text-sm text-gray-500 font-medium">
-                Economie d&apos;interets estimee
+                Économie d&apos;intérêts estimée
               </p>
               <p className="text-xl font-bold text-gray-800 mt-1">
                 {formatEuro(resultats.economieInterets)}
@@ -290,7 +290,7 @@ export default function SimulateurPTZ() {
 
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-4">
               <p className="text-sm text-gray-500 font-medium">
-                Mensualite equivalente economisee
+                Mensualité équivalente économisée
               </p>
               <p className="text-xl font-bold text-gray-800 mt-1">
                 {formatEuro(resultats.mensualiteEconomisee)}

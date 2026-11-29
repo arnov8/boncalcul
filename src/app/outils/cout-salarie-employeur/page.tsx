@@ -12,24 +12,24 @@ import ToolHero from "@/components/ui/ToolHero";
 import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
-  title: "Cout d'un salarie pour l'employeur — Simulateur charges patronales 2026",
+  title: "Coût d'un salarié pour l'employeur — Simulateur charges patronales 2026",
   description:
-    "Calculez le cout total d'un salarie pour l'employeur en France : charges patronales, super brut, detail de toutes les cotisations. Cadre et non-cadre. Gratuit.",
+    "Calculez le coût total d'un salarié pour l'employeur en France : charges patronales, super brut, détail de toutes les cotisations. Cadre et non-cadre. Gratuit.",
   keywords: [
-    "cout salarie employeur",
+    "coût salarié employeur",
     "charges patronales",
     "super brut",
-    "cout total employeur",
+    "coût total employeur",
     "cotisations patronales",
     "simulateur charges employeur",
-    "cout embauche salarie",
+    "coût embauche salarié",
     "charges sociales employeur 2026",
     "calcul super brut",
   ],
   openGraph: {
-    title: "Cout d'un salarie pour l'employeur — Simulateur charges patronales | BonCalcul.fr",
+    title: "Coût d'un salarié pour l'employeur — Simulateur charges patronales | BonCalcul.fr",
     description:
-      "Calculez le cout total d'un salarie pour l'employeur : charges patronales, super brut, detail des cotisations. Cadre et non-cadre.",
+      "Calculez le coût total d'un salarié pour l'employeur : charges patronales, super brut, détail des cotisations. Cadre et non-cadre.",
     url: "https://www.boncalcul.fr/outils/cout-salarie-employeur",
     type: "website",
     images: [
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
         url: `https://www.boncalcul.fr/api/og?slug=cout-salarie-employeur`,
         width: 1200,
         height: 630,
-        alt: "Cout Salarie Employeur — BonCalcul.fr",
+        alt: "Coût Salarié Employeur — BonCalcul.fr",
       },
     ],
   },
@@ -48,29 +48,29 @@ export const metadata: Metadata = {
 
 const faqQuestions = [
   {
-    question: "Quel est le cout reel d'un salarie pour l'employeur ?",
+    question: "Quel est le coût réel d'un salarié pour l'employeur ?",
     answer:
-      "Le cout reel d'un salarie pour l'employeur correspond au salaire brut auquel s'ajoutent les charges patronales. En France, ces charges representent en moyenne 25 a 42 % du salaire brut selon le statut (cadre ou non-cadre) et le niveau de remuneration. Le cout total, appele « super brut », inclut securite sociale, retraite, chomage, prevoyance, mutuelle, formation et taxes.",
+      "Le coût réel d'un salarié pour l'employeur correspond au salaire brut auquel s'ajoutent les charges patronales. En France, ces charges représentent en moyenne 25 à 42 % du salaire brut selon le statut (cadre ou non-cadre) et le niveau de rémunération. Le coût total, appelé « super brut », inclut sécurité sociale, retraite, chômage, prévoyance, mutuelle, formation et taxes.",
   },
   {
-    question: "Quelle est la difference entre les charges d'un cadre et d'un non-cadre ?",
+    question: "Quelle est la différence entre les charges d'un cadre et d'un non-cadre ?",
     answer:
-      "Les cadres ont des cotisations de retraite complementaire plus elevees (environ 12,95 % contre 7,87 % pour les non-cadres en tranche 1) et une cotisation prevoyance cadre obligatoire de 1,50 %. Au total, un cadre coute environ 5 a 7 % de plus en charges patronales qu'un non-cadre au meme salaire brut.",
+      "Les cadres ont des cotisations de retraite complémentaire plus élevées (environ 12,95 % contre 7,87 % pour les non-cadres en tranche 1) et une cotisation prévoyance cadre obligatoire de 1,50 %. Au total, un cadre coûte environ 5 à 7 % de plus en charges patronales qu'un non-cadre au même salaire brut.",
   },
   {
     question: "Qu'est-ce que le « super brut » ?",
     answer:
-      "Le « super brut » designe le cout total d'un salarie pour l'employeur, c'est-a-dire le salaire brut additionne de l'ensemble des charges patronales. C'est le montant reel que l'entreprise doit debourser chaque mois pour employer un salarie. Il est en general 1,25 a 1,45 fois le salaire brut.",
+      "Le « super brut » désigne le coût total d'un salarié pour l'employeur, c'est-a-dire le salaire brut additionne de l'ensemble des charges patronales. C'est le montant réel que l'entreprise doit débourser chaque mois pour employer un salarié. Il est en général 1,25 à 1,45 fois le salaire brut.",
   },
   {
     question: "Quelles sont les principales charges patronales en France ?",
     answer:
-      "Les principales charges patronales incluent : la securite sociale (maladie 7 %, vieillesse 10,57 %), les allocations familiales (3,45 ou 5,25 %), le chomage (4,05 %), la retraite complementaire (7,87 a 12,95 %), la CEG (2,15 %), le FNAL (0,50 %), les accidents du travail (~1,50 %), la CSA (0,30 %), la formation (1 %), la taxe d'apprentissage (0,68 %) et la mutuelle (~50 euros/mois).",
+      "Les principales charges patronales incluent : la sécurité sociale (maladie 7 %, vieillesse 10,57 %), les allocations familiales (3,45 ou 5,25 %), le chômage (4,05 %), la retraite complémentaire (7,87 à 12,95 %), la CEG (2,15 %), le FNAL (0,50 %), les accidents du travail (~1,50 %), la CSA (0,30 %), la formation (1 %), la taxe d'apprentissage (0,68 %) et la mutuelle (~50 euros/mois).",
   },
   {
-    question: "Comment reduire le cout d'un salarie pour l'employeur ?",
+    question: "Comment réduire le coût d'un salarié pour l'employeur ?",
     answer:
-      "Plusieurs dispositifs permettent de reduire le cout employeur : la reduction generale de cotisations (ex-reduction Fillon) pour les salaires inferieurs a 1,6 SMIC, les exonerations liees aux zones franches (ZFU, ZRR), le credit d'impot pour certaines embauches, les aides a l'apprentissage, et les allègements specifiques pour les jeunes entreprises innovantes (JEI).",
+      "Plusieurs dispositifs permettent de réduire le coût employeur : la réduction générale de cotisations (ex-réduction Fillon) pour les salaires inférieurs à 1,6 SMIC, les exonérations liées aux zones franches (ZFU, ZRR), le crédit d'impôt pour certaines embauches, les aides à l'apprentissage, et les allègements spécifiques pour les jeunes entreprises innovantes (JEI).",
   },
 ];
 
@@ -79,9 +79,9 @@ export default function PageCoutSalarieEmployeur() {
     <>
       <JsonLd
         data={webApplicationJsonLd({
-          name: "Cout d'un salarie pour l'employeur — Simulateur charges patronales 2026",
+          name: "Coût d'un salarié pour l'employeur — Simulateur charges patronales 2026",
           description:
-            "Calculez le cout total d'un salarie pour l'employeur en France : charges patronales, super brut, detail des cotisations.",
+            "Calculez le coût total d'un salarié pour l'employeur en France : charges patronales, super brut, détail des cotisations.",
           url: "https://www.boncalcul.fr/outils/cout-salarie-employeur",
         })}
       />
@@ -89,9 +89,9 @@ export default function PageCoutSalarieEmployeur() {
 
       <ToolHero
         slug="cout-salarie-employeur"
-        title={<>Cout d&apos;un salarie pour l&apos;employeur</>}
-        lead={<>Calculez le cout total employeur (super brut), les charges
-            patronales et le detail de chaque cotisation. Cadre ou non-cadre.</>}
+        title={<>Coût d&apos;un salarié pour l&apos;employeur</>}
+        lead={<>Calculez le coût total employeur (super brut), les charges
+            patronales et le détail de chaque cotisation. Cadre ou non-cadre.</>}
       />
 
       {/* Calculateur */}
@@ -104,7 +104,7 @@ export default function PageCoutSalarieEmployeur() {
         <InfographieCoutSalarie />
       </section>
 
-      <Faq items={faqQuestions} title={<>Questions frequentes sur le cout d&apos;un salarie</>} />
+      <Faq items={faqQuestions} title={<>Questions fréquentes sur le coût d&apos;un salarié</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -113,35 +113,35 @@ export default function PageCoutSalarieEmployeur() {
       {/* Contenu SEO */}
       <section className="max-w-5xl mx-auto px-4 py-12">
         <h2 className="display t-md text-center mb-10">
-          Tout savoir sur le cout d&apos;un salarie pour l&apos;employeur
+          Tout savoir sur le coût d&apos;un salarié pour l&apos;employeur
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Charges patronales : comment ca marche ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Les <strong>charges patronales</strong> sont les cotisations sociales que l&apos;employeur verse en plus du salaire brut. Elles financent la <strong>securite sociale</strong> (maladie, vieillesse), l&apos;<strong>assurance chomage</strong>, la <strong>retraite complementaire</strong>, la <strong>formation professionnelle</strong> et la <strong>prevoyance</strong>. Leur taux total varie de 25 &agrave; 42 % du brut selon le statut et le niveau de salaire.
+              Les <strong>charges patronales</strong> sont les cotisations sociales que l&apos;employeur verse en plus du salaire brut. Elles financent la <strong>sécurité sociale</strong> (maladie, vieillesse), l&apos;<strong>assurance chômage</strong>, la <strong>retraite complémentaire</strong>, la <strong>formation professionnelle</strong> et la <strong>prévoyance</strong>. Leur taux total varie de 25 &agrave; 42 % du brut selon le statut et le niveau de salaire.
             </p>
           </div>
 
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Super brut : le vrai cout d&apos;un salarie</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Super brut : le vrai coût d&apos;un salarié</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le <strong>super brut</strong> est le montant total que l&apos;entreprise debourse pour un salarie. Il comprend le <strong>salaire brut</strong> + les <strong>charges patronales</strong>. Pour un salarie non-cadre &agrave; 2 500 &euro; brut, le super brut se situe autour de 3 300 &euro;. Pour un cadre, il peut depasser 3 500 &euro;. C&apos;est cette somme qui impacte reellement la tresorerie de l&apos;entreprise.
+              Le <strong>super brut</strong> est le montant total que l&apos;entreprise débourse pour un salarié. Il comprend le <strong>salaire brut</strong> + les <strong>charges patronales</strong>. Pour un salarié non-cadre &agrave; 2 500 &euro; brut, le super brut se situe autour de 3 300 &euro;. Pour un cadre, il peut dépasser 3 500 &euro;. C&apos;est cette somme qui impacte réellement la trésorerie de l&apos;entreprise.
             </p>
           </div>
 
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Cadre vs non-cadre : quelle difference de cout ?</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Cadre vs non-cadre : quelle différence de coût ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le statut <strong>cadre</strong> entraine des cotisations supplementaires : <strong>retraite complementaire</strong> plus elevee (12,95 % contre 7,87 % en tranche 1) et <strong>prevoyance cadre obligatoire</strong> (1,50 %). Au total, un cadre coute environ <strong>5 &agrave; 7 % de plus</strong> en charges patronales qu&apos;un non-cadre &agrave; salaire brut identique.
+              Le statut <strong>cadre</strong> entraîne des cotisations supplémentaires : <strong>retraite complémentaire</strong> plus élevée (12,95 % contre 7,87 % en tranche 1) et <strong>prévoyance cadre obligatoire</strong> (1,50 %). Au total, un cadre coûte environ <strong>5 &agrave; 7 % de plus</strong> en charges patronales qu&apos;un non-cadre &agrave; salaire brut identique.
             </p>
           </div>
 
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Comment optimiser le cout salarial ?</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Comment optimiser le coût salarial ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Plusieurs leviers permettent de <strong>reduire les charges</strong> : la <strong>reduction generale</strong> (ex-Fillon) pour les bas salaires, les <strong>exonerations ZFU/ZRR</strong>, les <strong>aides &agrave; l&apos;embauche</strong> (apprentissage, contrats pro), les <strong>cheques-repas</strong>, l&apos;<strong>interessement</strong> et la <strong>participation</strong>. Ces dispositifs peuvent reduire significativement le cout total employeur.
+              Plusieurs leviers permettent de <strong>réduire les charges</strong> : la <strong>réduction générale</strong> (ex-Fillon) pour les bas salaires, les <strong>exonérations ZFU/ZRR</strong>, les <strong>aides &agrave; l&apos;embauche</strong> (apprentissage, contrats pro), les <strong>cheques-repas</strong>, l&apos;<strong>intéressement</strong> et la <strong>participation</strong>. Ces dispositifs peuvent réduire significativement le coût total employeur.
             </p>
           </div>
         </div>

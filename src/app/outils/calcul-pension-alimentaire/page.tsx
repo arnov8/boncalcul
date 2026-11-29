@@ -8,27 +8,27 @@ import ToolHero from "@/components/ui/ToolHero";
 import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
-  title: "Calcul pension alimentaire 2026 — Simulateur bareme Justice",
+  title: "Calcul pension alimentaire 2026 — Simulateur barème Justice",
   description:
-    "Calculez le montant indicatif de la pension alimentaire avec le bareme officiel du ministere de la Justice. Droit de visite classique, garde alternee ou reduite. Gratuit et sans inscription.",
+    "Calculez le montant indicatif de la pension alimentaire avec le barème officiel du ministère de la Justice. Droit de visite classique, garde alternée ou réduite. Gratuit et sans inscription.",
   keywords: [
     "pension alimentaire",
     "calcul pension alimentaire",
-    "bareme pension alimentaire",
+    "barème pension alimentaire",
     "simulateur pension alimentaire",
     "pension alimentaire 2026",
-    "pension alimentaire garde alternee",
+    "pension alimentaire garde alternée",
     "pension alimentaire droit de visite",
-    "table de reference pension",
+    "table de référence pension",
     "pension par enfant",
   ],
   alternates: {
     canonical: "https://www.boncalcul.fr/outils/calcul-pension-alimentaire",
   },
   openGraph: {
-    title: "Calcul pension alimentaire 2026 — Simulateur bareme Justice | BonCalcul.fr",
+    title: "Calcul pension alimentaire 2026 — Simulateur barème Justice | BonCalcul.fr",
     description:
-      "Estimez la pension alimentaire selon le bareme du ministere de la Justice. Garde classique, alternee ou reduite.",
+      "Estimez la pension alimentaire selon le barème du ministère de la Justice. Garde classique, alternée ou réduite.",
     url: "https://www.boncalcul.fr/outils/calcul-pension-alimentaire",
     type: "website",
     images: [
@@ -44,29 +44,29 @@ export const metadata: Metadata = {
 
 const faqQuestions = [
   {
-    question: "Comment est calculee la pension alimentaire en France ?",
+    question: "Comment est calculée la pension alimentaire en France ?",
     answer:
-      "La pension alimentaire est calculee en fonction des revenus du parent debiteur, du nombre d'enfants et du mode de garde. Le ministere de la Justice publie une table de reference indicative : on deduit un minimum vital (636 euros en 2026, equivalent au RSA) du revenu net mensuel, puis on applique un pourcentage qui varie selon le nombre d'enfants et le type de droit de visite.",
+      "La pension alimentaire est calculée en fonction des revenus du parent débiteur, du nombre d'enfants et du mode de garde. Le ministère de la Justice publie une table de référence indicative : on déduit un minimum vital (636 euros en 2026, équivalent au RSA) du revenu net mensuel, puis on applique un pourcentage qui varie selon le nombre d'enfants et le type de droit de visite.",
   },
   {
-    question: "Le bareme du ministere de la Justice est-il obligatoire ?",
+    question: "Le barème du ministère de la Justice est-il obligatoire ?",
     answer:
-      "Non, la table de reference du ministere de la Justice est indicative. Le juge aux affaires familiales fixe le montant en tenant compte de l'ensemble de la situation : revenus et charges de chaque parent, besoins reels des enfants, niveau de vie anterieur de la famille. Le bareme sert de base de discussion, mais le montant final peut s'en ecarter.",
+      "Non, la table de référence du ministère de la Justice est indicative. Le juge aux affaires familiales fixe le montant en tenant compte de l'ensemble de la situation : revenus et charges de chaque parent, besoins réels des enfants, niveau de vie antérieur de la famille. Le barème sert de base de discussion, mais le montant final peut s'en écarter.",
   },
   {
-    question: "Quelle est la difference entre les trois modes de garde ?",
+    question: "Quelle est la différence entre les trois modes de garde ?",
     answer:
-      "Le droit de visite classique correspond a un week-end sur deux et la moitie des vacances (le parent debiteur heberge l'enfant environ 25% du temps). La garde alternee signifie un partage egal du temps (50/50). La garde reduite correspond a un hebergement inferieur au droit de visite classique (moins de 25% du temps). Plus le parent debiteur heberge l'enfant, moins la pension est elevee.",
+      "Le droit de visite classique correspond à un week-end sur deux et la moitié des vacances (le parent débiteur hébergé l'enfant environ 25% du temps). La garde alternée signifie un partage égal du temps (50/50). La garde réduite correspond à un hébergement inférieur au droit de visite classique (moins de 25% du temps). Plus le parent débiteur hébergé l'enfant, moins la pension est élevée.",
   },
   {
-    question: "Le montant de la pension alimentaire peut-il etre revise ?",
+    question: "Le montant de la pension alimentaire peut-il être revise ?",
     answer:
-      "Oui, la pension alimentaire peut etre revisee a tout moment en cas de changement important de situation : hausse ou baisse significative des revenus, changement de mode de garde, naissance d'un nouvel enfant, etc. Il faut saisir le juge aux affaires familiales ou convenir d'un accord amiable homologue par le juge.",
+      "Oui, la pension alimentaire peut être révisée à tout moment en cas de changement important de situation : hausse ou baisse significative des revenus, changement de mode de garde, naissance d'un nouvel enfant, etc. Il faut saisir le juge aux affaires familiales ou convenir d'un accord amiable homologue par le juge.",
   },
   {
-    question: "La pension alimentaire est-elle deductible des impots ?",
+    question: "La pension alimentaire est-elle déductible des impôts ?",
     answer:
-      "Oui, pour le parent qui verse la pension alimentaire, celle-ci est deductible du revenu imposable dans la limite de 6 674 euros par enfant et par an (montant 2026). Pour le parent qui la recoit, elle doit etre declaree comme un revenu. En cas de garde alternee, la deduction n'est pas applicable car chaque parent beneficie d'une demi-part fiscale supplementaire.",
+      "Oui, pour le parent qui verse la pension alimentaire, celle-ci est déductible du revenu imposable dans la limite de 6 674 euros par enfant et par an (montant 2026). Pour le parent qui la reçoit, elle doit être déclarée comme un revenu. En cas de garde alternée, la déduction n'est pas applicable car chaque parent bénéficie d'une demi-part fiscale supplémentaire.",
   },
 ];
 
@@ -74,7 +74,7 @@ export default function PagePensionAlimentaire() {
   const appJsonLd = webApplicationJsonLd({
     name: "Simulateur pension alimentaire 2026",
     description:
-      "Outil gratuit pour calculer le montant indicatif de la pension alimentaire selon le bareme du ministere de la Justice.",
+      "Outil gratuit pour calculer le montant indicatif de la pension alimentaire selon le barème du ministère de la Justice.",
     url: "https://www.boncalcul.fr/outils/calcul-pension-alimentaire",
   });
 

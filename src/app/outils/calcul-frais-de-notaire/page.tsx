@@ -114,7 +114,7 @@ export default function PageFraisNotaire() {
               Frais de notaire 2026 : guide complet pour bien estimer vos frais d&apos;achat immobilier
             </h3>
             <p className="text-sm text-gray-500 mt-1">
-              Tout savoir sur les frais de notaire en 2026 : calcul detaille, difference ancien/neuf, baremes en vigueur et astuces pour les reduire.
+              Tout savoir sur les frais de notaire en 2026 : calcul detaille, différence ancien/neuf, barèmes en vigueur et astuces pour les réduire.
             </p>
           </Link>
         </div>

@@ -8,27 +8,27 @@ import ToolHero from "@/components/ui/ToolHero";
 import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
-  title: "Calcul poids ideal — Estimez votre poids de forme",
+  title: "Calcul poids idéal — Estimez votre poids de forme",
   description:
-    "Calculez votre poids ideal gratuitement selon plusieurs formules medicales reconnues : Lorentz, Devine, Creff et IMC. Comparez les resultats et trouvez votre poids de forme.",
+    "Calculez votre poids idéal gratuitement selon plusieurs formules médicales reconnues : Lorentz, Devine, Creff et IMC. Comparez les résultats et trouvez votre poids de forme.",
   keywords: [
     "calcul poids idéal",
-    "poids ideal",
+    "poids idéal",
     "poids de forme",
     "formule de Lorentz",
     "formule de Devine",
     "formule de Creff",
-    "poids sante",
-    "poids ideal femme",
-    "poids ideal homme",
+    "poids santé",
+    "poids idéal femme",
+    "poids idéal homme",
   ],
   alternates: {
     canonical: "https://www.boncalcul.fr/outils/calcul-poids-ideal",
   },
   openGraph: {
-    title: "Calcul poids ideal — Estimez votre poids de forme | BonCalcul.fr",
+    title: "Calcul poids idéal — Estimez votre poids de forme | BonCalcul.fr",
     description:
-      "Estimez votre poids ideal selon 4 formules medicales reconnues. Gratuit, sans inscription.",
+      "Estimez votre poids idéal selon 4 formules médicales reconnues. Gratuit, sans inscription.",
     url: "https://www.boncalcul.fr/outils/calcul-poids-ideal",
     type: "website",
     images: [
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
         url: `https://www.boncalcul.fr/api/og?slug=calcul-poids-ideal`,
         width: 1200,
         height: 630,
-        alt: "Calcul Poids Ideal — BonCalcul.fr",
+        alt: "Calcul Poids Idéal — BonCalcul.fr",
       },
     ],
   },
@@ -44,29 +44,29 @@ export const metadata: Metadata = {
 
 const faqQuestions = [
   {
-    question: "Comment calculer son poids ideal ?",
+    question: "Comment calculer son poids idéal ?",
     answer:
-      "Il n'existe pas une seule formule universelle pour calculer le poids ideal. Plusieurs methodes coexistent (Lorentz, Devine, Creff, IMC) et donnent chacune un resultat different. L'approche la plus fiable consiste a comparer les resultats de plusieurs formules pour obtenir une fourchette de poids de forme. Notre calculateur applique automatiquement 4 formules reconnues et vous donne une synthese.",
+      "Il n'existe pas une seule formule universelle pour calculer le poids idéal. Plusieurs méthodes coexistent (Lorentz, Devine, Creff, IMC) et donnent chacune un résultat différent. L'approche la plus fiable consiste à comparer les résultats de plusieurs formules pour obtenir une fourchette de poids de forme. Notre calculateur applique automatiquement 4 formules reconnues et vous donne une synthèse.",
   },
   {
-    question: "Quelle est la formule la plus fiable pour le poids ideal ?",
+    question: "Quelle est la formule la plus fiable pour le poids idéal ?",
     answer:
-      "Aucune formule n'est parfaite. La formule de Lorentz est la plus utilisee en France car elle tient compte du sexe. La formule de Creff est plus complete car elle integre l'age et la morphologie. La fourchette basee sur l'IMC (18,5 a 25) est celle recommandee par l'OMS. En pratique, la meilleure approche est de croiser plusieurs formules et de considerer le resultat comme une estimation, pas un objectif strict.",
+      "Aucune formule n'est parfaite. La formule de Lorentz est la plus utilisée en France car elle tient compte du sexe. La formule de Creff est plus complète car elle integre l'âge et la morphologie. La fourchette basée sur l'IMC (18,5 à 25) est celle recommandée par l'OMS. En pratique, la meilleure approche est de croiser plusieurs formules et de considérer le résultat comme une estimation, pas un objectif strict.",
   },
   {
-    question: "Le poids ideal est-il le meme pour un homme et une femme ?",
+    question: "Le poids idéal est-il le même pour un homme et une femme ?",
     answer:
-      "Non, le poids ideal differe entre hommes et femmes a taille egale. Les hommes ont generalement une masse musculaire et une ossature plus importantes, ce qui se traduit par un poids ideal plus eleve. Les formules de Lorentz et Devine appliquent des coefficients differents selon le sexe. La difference peut atteindre 5 a 10 kg pour une meme taille.",
+      "Non, le poids idéal diffère entre hommes et femmes à taille égale. Les hommes ont généralement une masse musculaire et une ossature plus importantes, ce qui se traduit par un poids idéal plus élevé. Les formules de Lorentz et Devine appliquent des coefficients différents selon le sexe. La différence peut atteindre 5 à 10 kg pour une même taille.",
   },
   {
-    question: "Pourquoi mon poids ideal calcule ne correspond pas a mon poids reel ?",
+    question: "Pourquoi mon poids idéal calcule ne correspond pas à mon poids réel ?",
     answer:
-      "Le poids ideal calcule par les formules est une estimation statistique basee sur des moyennes de population. Votre poids reel peut etre different pour de nombreuses raisons : masse musculaire, morphologie osseuse, genetique, niveau d'activite physique. Un sportif peut legitimement peser plus que son poids ideal calcule. L'important est de se sentir bien dans son corps et d'avoir des indicateurs de sante satisfaisants.",
+      "Le poids idéal calcule par les formules est une estimation statistique basée sur des moyennes de population. Votre poids réel peut être différent pour de nombreuses raisons : masse musculaire, morphologie osseuse, génétique, niveau d'activité physique. Un sportif peut légitimement peser plus que son poids idéal calcule. L'important est de se sentir bien dans son corps et d'avoir des indicateurs de santé satisfaisants.",
   },
   {
-    question: "A quel age le poids ideal change-t-il ?",
+    question: "A quel âge le poids idéal change-t-il ?",
     answer:
-      "La composition corporelle evolue tout au long de la vie. Apres 30 ans, la masse musculaire tend a diminuer progressivement tandis que la masse graisseuse augmente. La formule de Creff est la seule a integrer l'age dans son calcul. En general, un leger surplus de poids (IMC 25-27) est considere comme normal et meme protecteur apres 65 ans. Il est recommande de suivre l'evolution de son poids avec un professionnel de sante.",
+      "La composition corporelle evolue tout au long de la vie. Après 30 ans, la masse musculaire tend à diminuer progressivement tandis que la masse graisseuse augmente. La formule de Creff est la seule à intégrer l'âge dans son calcul. En général, un léger surplus de poids (IMC 25-27) est considere comme normal et même protecteur après 65 ans. Il est recommande de suivre l'évolution de son poids avec un professionnel de santé.",
   },
 ];
 
@@ -75,9 +75,9 @@ export default function PageCalculPoidsIdeal() {
     <>
       <JsonLd
         data={webApplicationJsonLd({
-          name: "Calcul poids ideal — Estimez votre poids de forme",
+          name: "Calcul poids idéal — Estimez votre poids de forme",
           description:
-            "Calculez votre poids ideal gratuitement selon plusieurs formules medicales reconnues : Lorentz, Devine, Creff et IMC.",
+            "Calculez votre poids idéal gratuitement selon plusieurs formules médicales reconnues : Lorentz, Devine, Creff et IMC.",
           url: "https://www.boncalcul.fr/outils/calcul-poids-ideal",
         })}
       />
@@ -85,10 +85,10 @@ export default function PageCalculPoidsIdeal() {
 
       <ToolHero
         slug="calcul-poids-ideal"
-        title={<>Calcul du poids ideal{" "}
+        title={<>Calcul du poids idéal{" "}
             <span className="text-blue-600">multi-formules</span></>}
-        lead={<>Estimez votre poids de forme selon 4 formules medicales reconnues
-            et comparez les resultats instantanement.</>}
+        lead={<>Estimez votre poids de forme selon 4 formules médicales reconnues
+            et comparez les résultats instantanément.</>}
       />
 
       {/* Calculator */}
@@ -101,7 +101,7 @@ export default function PageCalculPoidsIdeal() {
         <InfographiePoidsIdeal />
       </section>
 
-      <Faq items={faqQuestions} title={<>Questions frequentes sur le poids ideal</>} />
+      <Faq items={faqQuestions} title={<>Questions fréquentes sur le poids idéal</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -110,35 +110,35 @@ export default function PageCalculPoidsIdeal() {
       {/* SEO Content */}
       <section className="max-w-5xl mx-auto px-4 py-12">
         <h2 className="display t-md text-center mb-10">
-          Tout savoir sur le calcul du poids ideal
+          Tout savoir sur le calcul du poids idéal
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que le poids ideal ?</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que le poids idéal ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le <strong>poids ideal</strong> est une estimation theorique du poids optimal pour la sante, selon la taille, le sexe, l&apos;age et la morphologie. Il ne s&apos;agit pas d&apos;un chiffre absolu : il faut le distinguer du poids souhaite, souvent influence par des criteres esthetiques. Un vrai <strong>poids de forme</strong> est celui ou vous vous sentez bien, avec de bons indicateurs de sante (tension, glycemie, cholesterol).
+              Le <strong>poids idéal</strong> est une estimation théorique du poids optimal pour la santé, selon la taille, le sexe, l&apos;âge et la morphologie. Il ne s&apos;agit pas d&apos;un chiffre absolu : il faut le distinguer du poids souhaite, souvent influence par des critères esthétiques. Un vrai <strong>poids de forme</strong> est celui ou vous vous sentez bien, avec de bons indicateurs de santé (tension, glycémie, cholestérol).
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les formules de calcul</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              <strong>Lorentz (1929)</strong> : la plus repandue en France, tient compte du sexe et de la taille. <em>Hommes : Taille - 100 - (Taille - 150) / 4</em>. <em>Femmes : Taille - 100 - (Taille - 150) / 2,5</em>. <strong>Devine (1974)</strong> : reference anglo-saxonne, tend a donner des resultats plus bas pour les grandes tailles. <strong>Creff</strong> : la plus complete, integre taille, age et morphologie (gracile, normale, large). <strong>Fourchette IMC (OMS)</strong> : recommande un IMC entre 18,5 et 25, reconnaissant une zone de poids sain plutot qu&apos;un chiffre unique.
+              <strong>Lorentz (1929)</strong> : la plus répandue en France, tient compte du sexe et de la taille. <em>Hommes : Taille - 100 - (Taille - 150) / 4</em>. <em>Femmes : Taille - 100 - (Taille - 150) / 2,5</em>. <strong>Devine (1974)</strong> : référence anglo-saxonne, tend à donner des résultats plus bas pour les grandes tailles. <strong>Creff</strong> : la plus complète, integre taille, âge et morphologie (gracile, normale, large). <strong>Fourchette IMC (OMS)</strong> : recommande un IMC entre 18,5 et 25, reconnaissant une zone de poids sain plutôt qu&apos;un chiffre unique.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Limites des formules</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Ces formules presentent des <strong>limites importantes</strong>. Elles ne tiennent pas compte de la <strong>masse musculaire</strong> : un sportif peut legitimement depasser son poids ideal calcule. Elles sont basees sur des populations occidentales et peuvent ne pas convenir a toutes les origines ethniques. Elles ignorent la <strong>repartition des graisses</strong> (la graisse abdominale est plus risquee) et donnent un chiffre unique alors que le poids ideal est une zone large.
+              Ces formules présentent des <strong>limites importantes</strong>. Elles ne tiennent pas compte de la <strong>masse musculaire</strong> : un sportif peut légitimement dépasser son poids idéal calcule. Elles sont basées sur des populations occidentales et peuvent ne pas convenir à toutes les origines ethniques. Elles ignorent la <strong>répartition des graisses</strong> (la graisse abdominale est plus risquée) et donnent un chiffre unique alors que le poids idéal est une zone large.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Approche saine du poids</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Plutot qu&apos;un chiffre precis, privilegiez une <strong>alimentation equilibree</strong> (fruits, legumes, cereales completes, proteines de qualite) et evitez les regimes restrictifs. <strong>Bougez regulierement</strong> pour ameliorer votre composition corporelle. Ecoutez votre corps : faim, satiete et energie sont de meilleurs indicateurs que la balance. Consultez un <strong>professionnel de sante</strong> pour une evaluation personnalisee de votre composition corporelle.
+              Plutôt qu&apos;un chiffre précis, privilégiez une <strong>alimentation équilibrée</strong> (fruits, légumes, céréales complètes, protéines de qualité) et évitez les régimes restrictifs. <strong>Bougez régulièrement</strong> pour améliorer votre composition corporelle. Écoutez votre corps : faim, satiété et énergie sont de meilleurs indicateurs que la balance. Consultez un <strong>professionnel de santé</strong> pour une évaluation personnalisée de votre composition corporelle.
             </p>
           </div>
         </div>

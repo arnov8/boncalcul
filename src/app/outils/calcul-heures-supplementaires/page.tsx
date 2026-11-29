@@ -8,27 +8,27 @@ import ToolHero from "@/components/ui/ToolHero";
 import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
-  title: "Calcul heures supplementaires 2026 — Simulateur majoration",
+  title: "Calcul heures supplémentaires 2026 — Simulateur majoration",
   description:
-    "Calculez le montant de vos heures supplementaires : majoration 25% et 50%, estimation nette, exoneration fiscale. Taux 2026 a jour. Gratuit et sans inscription.",
+    "Calculez le montant de vos heures supplémentaires : majoration 25% et 50%, estimation nette, exonération fiscale. Taux 2026 à jour. Gratuit et sans inscription.",
   keywords: [
-    "heures supplementaires",
+    "heures supplémentaires",
     "calcul heures sup",
-    "majoration heures supplementaires",
+    "majoration heures supplémentaires",
     "heures sup 25%",
     "heures sup 50%",
-    "simulateur heures supplementaires",
-    "exoneration heures sup",
-    "heures supplementaires 2026",
+    "simulateur heures supplémentaires",
+    "exonération heures sup",
+    "heures supplémentaires 2026",
     "taux horaire majore",
   ],
   alternates: {
     canonical: "https://www.boncalcul.fr/outils/calcul-heures-supplementaires",
   },
   openGraph: {
-    title: "Calcul heures supplementaires 2026 — Simulateur majoration | BonCalcul.fr",
+    title: "Calcul heures supplémentaires 2026 — Simulateur majoration | BonCalcul.fr",
     description:
-      "Calculez vos heures sup avec majoration 25% et 50%. Estimation nette et exoneration fiscale.",
+      "Calculez vos heures sup avec majoration 25% et 50%. Estimation nette et exonération fiscale.",
     url: "https://www.boncalcul.fr/outils/calcul-heures-supplementaires",
     type: "website",
     images: [
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
         url: `https://www.boncalcul.fr/api/og?slug=calcul-heures-supplementaires`,
         width: 1200,
         height: 630,
-        alt: "Calcul Heures Supplementaires — BonCalcul.fr",
+        alt: "Calcul Heures Supplémentaires — BonCalcul.fr",
       },
     ],
   },
@@ -44,37 +44,37 @@ export const metadata: Metadata = {
 
 const faqQuestions = [
   {
-    question: "Comment sont majorees les heures supplementaires en France ?",
+    question: "Comment sont majorées les heures supplémentaires en France ?",
     answer:
-      "Les heures supplementaires sont majorees de 25% pour les 8 premieres heures (de la 36e a la 43e heure hebdomadaire) et de 50% au-dela (a partir de la 44e heure). Ces taux sont les taux legaux, mais une convention collective peut prevoir des taux differents (minimum 10%). La base de calcul est le taux horaire brut normal du salarie.",
+      "Les heures supplémentaires sont majorées de 25% pour les 8 premières heures (de la 36e à la 43e heure hebdomadaire) et de 50% au-delà (à partir de la 44e heure). Ces taux sont les taux légaux, mais une convention collective peut prévoir des taux différents (minimum 10%). La base de calcul est le taux horaire brut normal du salarié.",
   },
   {
-    question: "Les heures supplementaires sont-elles exonerees d'impots ?",
+    question: "Les heures supplémentaires sont-elles exonérées d'impôts ?",
     answer:
-      "Oui, depuis 2019, les heures supplementaires beneficient d'une exoneration d'impot sur le revenu dans la limite de 7 500 euros nets par an. Au-dela de ce plafond, les heures supplementaires sont imposables normalement. Cette mesure permet aux salaries de gagner plus sans augmentation proportionnelle de l'impot.",
+      "Oui, depuis 2019, les heures supplémentaires bénéficient d'une exonération d'impôt sur le revenu dans la limite de 7 500 euros nets par an. Au-delà de ce plafond, les heures supplémentaires sont imposables normalement. Cette mesure permet aux salariés de gagner plus sans augmentation proportionnelle de l'impôt.",
   },
   {
-    question: "Quelle est la difference entre heures supplementaires et complementaires ?",
+    question: "Quelle est la différence entre heures supplémentaires et complémentaires ?",
     answer:
-      "Les heures supplementaires s'appliquent aux salaries a temps plein qui depassent la duree legale de 35 heures par semaine. Les heures complementaires concernent les salaries a temps partiel qui depassent la duree prevue a leur contrat mais restent en dessous de 35 heures. Les taux de majoration sont differents : 10% pour les heures complementaires dans la limite de 1/10e de la duree contractuelle, 25% au-dela.",
+      "Les heures supplémentaires s'appliquent aux salariés à temps plein qui dépassent la durée légale de 35 heures par semaine. Les heures complémentaires concernent les salariés à temps partiel qui dépassent la durée prévue à leur contrat mais restent en dessous de 35 heures. Les taux de majoration sont différents : 10% pour les heures complémentaires dans la limite de 1/10e de la durée contractuelle, 25% au-delà.",
   },
   {
-    question: "Un employeur peut-il obliger un salarie a faire des heures supplementaires ?",
+    question: "Un employeur peut-il obliger un salarié a faire des heures supplémentaires ?",
     answer:
-      "Oui, l'employeur peut imposer des heures supplementaires dans la limite du contingent annuel (220 heures par an par defaut, sauf convention collective differente). Le salarie ne peut pas refuser sauf motif legitime (probleme de sante, non-respect du repos obligatoire). Au-dela du contingent, l'accord du salarie est requis et une contrepartie obligatoire en repos s'ajoute a la majoration salariale.",
+      "Oui, l'employeur peut imposer des heures supplémentaires dans la limite du contingent annuel (220 heures par an par défaut, sauf convention collective différente). Le salarié ne peut pas refuser sauf motif légitime (problème de santé, non-respect du repos obligatoire). Au-delà du contingent, l'accord du salarié est requis et une contrepartie obligatoire en repos s'ajoute à la majoration salariale.",
   },
   {
-    question: "Comment sont calculees les cotisations sur les heures supplementaires ?",
+    question: "Comment sont calculées les cotisations sur les heures supplémentaires ?",
     answer:
-      "Les heures supplementaires beneficient d'une reduction de cotisations salariales d'environ 11,31%, ce qui porte le taux effectif de charges a environ 11% au lieu de 22%. Cote employeur, une deduction forfaitaire de cotisations patronales s'applique egalement pour les entreprises de moins de 250 salaries (1,50 euro par heure supplementaire).",
+      "Les heures supplémentaires bénéficient d'une réduction de cotisations salariales d'environ 11,31%, ce qui porte le taux effectif de charges à environ 11% au lieu de 22%. Cote employeur, une déduction forfaitaire de cotisations patronales s'applique également pour les entreprises de moins de 250 salariés (1,50 euro par heure supplémentaire).",
   },
 ];
 
 export default function PageHeuresSupplementaires() {
   const appJsonLd = webApplicationJsonLd({
-    name: "Simulateur heures supplementaires 2026",
+    name: "Simulateur heures supplémentaires 2026",
     description:
-      "Outil gratuit pour calculer le montant de vos heures supplementaires avec majoration 25% et 50%, estimation nette et exoneration fiscale.",
+      "Outil gratuit pour calculer le montant de vos heures supplémentaires avec majoration 25% et 50%, estimation nette et exonération fiscale.",
     url: "https://www.boncalcul.fr/outils/calcul-heures-supplementaires",
   });
 

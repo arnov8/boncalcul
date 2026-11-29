@@ -135,7 +135,7 @@ export default function SimulateurRupture() {
         {/* Anciennete */}
         <div className="mb-5">
           <span className="block text-sm font-medium text-gray-700 mb-2">
-            Anciennete dans l&apos;entreprise
+            Ancienneté dans l&apos;entreprise
           </span>
           <div className="flex gap-3">
             <div className="flex-1">
@@ -143,7 +143,7 @@ export default function SimulateurRupture() {
                 htmlFor="annees"
                 className="block text-xs text-gray-500 mb-1"
               >
-                Annees
+                Années
               </label>
               <input
                 id="annees"
@@ -163,7 +163,7 @@ export default function SimulateurRupture() {
                 htmlFor="moisComp"
                 className="block text-xs text-gray-500 mb-1"
               >
-                Mois complementaires
+                Mois complémentaires
               </label>
               <input
                 id="moisComp"
@@ -195,14 +195,14 @@ export default function SimulateurRupture() {
             onChange={(e) => setConventionAvantageuse(e.target.value)}
             className="w-full border border-gray-300 rounded-lg px-4 py-3 text-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition bg-white"
           >
-            <option value="non">Non - indemnite legale uniquement</option>
+            <option value="non">Non - indemnité légale uniquement</option>
             <option value="oui">
-              Oui - indemnite conventionnelle superieure
+              Oui - indemnité conventionnelle supérieure
             </option>
           </select>
           <p className="text-xs text-gray-400 mt-1">
-            Si votre convention collective prevoit une indemnite superieure au
-            minimum legal, selectionnez &quot;Oui&quot; (estimation +25 %).
+            Si votre convention collective prévoit une indemnité supérieure au
+            minimum légal, sélectionnez &quot;Oui&quot; (estimation +25 %).
           </p>
         </div>
 
@@ -210,8 +210,8 @@ export default function SimulateurRupture() {
         {!result.eligible ? (
           <div className="bg-orange-50 border border-orange-200 rounded-xl p-6 text-center mb-6">
             <p className="text-sm text-orange-700 font-medium">
-              L&apos;anciennete minimum requise est de 8 mois pour beneficier de
-              l&apos;indemnite de rupture conventionnelle.
+              L&apos;ancienneté minimum requise est de 8 mois pour bénéficier de
+              l&apos;indemnité de rupture conventionnelle.
             </p>
           </div>
         ) : (
@@ -219,7 +219,7 @@ export default function SimulateurRupture() {
             {/* Indemnite principale */}
             <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 text-center mb-6">
               <p className="text-sm text-blue-600 font-medium mb-1">
-                Indemnite minimale de rupture conventionnelle
+                Indemnité minimale de rupture conventionnelle
               </p>
               <p className="text-2xl sm:text-4xl font-bold text-blue-700">
                 {formatEuro(result.indemniteRetenue)}&nbsp;&euro;
@@ -247,7 +247,7 @@ export default function SimulateurRupture() {
             {/* Detail salaire de reference */}
             <div className="bg-gray-50 rounded-xl p-5 mb-6">
               <h3 className="text-sm font-semibold text-gray-700 mb-3">
-                Salaire de reference
+                Salaire de référence
               </h3>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between flex-wrap gap-1">
@@ -259,7 +259,7 @@ export default function SimulateurRupture() {
                   </span>
                 </div>
                 <div className="flex justify-between flex-wrap gap-1">
-                  <span className="text-gray-600">Anciennete totale</span>
+                  <span className="text-gray-600">Ancienneté totale</span>
                   <span className="font-medium text-gray-800">
                     {parseInt(annees) || 0} an
                     {(parseInt(annees) || 0) > 1 ? "s" : ""} et{" "}
@@ -268,7 +268,7 @@ export default function SimulateurRupture() {
                       minimumFractionDigits: 2,
                       maximumFractionDigits: 2,
                     })}{" "}
-                    annees)
+                    années)
                   </span>
                 </div>
               </div>
@@ -277,7 +277,7 @@ export default function SimulateurRupture() {
             {/* Detail du calcul de l'indemnite */}
             <div className="bg-gray-50 rounded-xl p-5 mb-6">
               <h3 className="text-sm font-semibold text-gray-700 mb-3">
-                Calcul detaille de l&apos;indemnite
+                Calcul detaille de l&apos;indemnité
               </h3>
               <div className="space-y-2 text-sm">
                 {result.anneesJusqua10 > 0 && (
@@ -288,7 +288,7 @@ export default function SimulateurRupture() {
                         minimumFractionDigits: 2,
                         maximumFractionDigits: 2,
                       })}{" "}
-                      annees
+                      années
                     </span>
                     <span className="font-medium text-gray-800">
                       {formatEuro(result.indemnitePartie1)} &euro;
@@ -303,7 +303,7 @@ export default function SimulateurRupture() {
                         minimumFractionDigits: 2,
                         maximumFractionDigits: 2,
                       })}{" "}
-                      annees
+                      années
                     </span>
                     <span className="font-medium text-gray-800">
                       {formatEuro(result.indemnitePartie2)} &euro;
@@ -312,13 +312,13 @@ export default function SimulateurRupture() {
                 )}
                 <hr className="border-gray-200" />
                 <div className="flex justify-between flex-wrap gap-1 font-semibold text-blue-700">
-                  <span>Indemnite legale minimale</span>
+                  <span>Indemnité légale minimale</span>
                   <span>{formatEuro(result.indemniteLegale)} &euro;</span>
                 </div>
                 {conventionAvantageuse === "oui" && (
                   <div className="flex justify-between flex-wrap gap-1 font-semibold text-green-700">
                     <span>
-                      Indemnite conventionnelle estimee (+25 %)
+                      Indemnité conventionnelle estimée (+25 %)
                     </span>
                     <span>
                       {formatEuro(result.indemniteRetenue)} &euro;
@@ -331,12 +331,12 @@ export default function SimulateurRupture() {
             {/* Detail ARE */}
             <div className="bg-gray-50 rounded-xl p-5 mb-6">
               <h3 className="text-sm font-semibold text-gray-700 mb-3">
-                Estimation allocation chomage (ARE)
+                Estimation allocation chômage (ARE)
               </h3>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between flex-wrap gap-1">
                   <span className="text-gray-600">
-                    Salaire journalier de reference (SJR)
+                    Salaire journalier de référence (SJR)
                   </span>
                   <span className="font-medium text-gray-800">
                     {formatEuro(result.sjr)} &euro;
@@ -344,7 +344,7 @@ export default function SimulateurRupture() {
                 </div>
                 <div className="flex justify-between flex-wrap gap-1">
                   <span className="text-gray-600">
-                    ARE journaliere estimee
+                    ARE journalière estimée
                   </span>
                   <span className="font-medium text-gray-800">
                     {formatEuro(result.areJournalierePlafonnee)} &euro;
@@ -352,7 +352,7 @@ export default function SimulateurRupture() {
                 </div>
                 <div className="flex justify-between flex-wrap gap-1">
                   <span className="text-gray-600">
-                    ARE mensuelle estimee
+                    ARE mensuelle estimée
                   </span>
                   <span className="font-medium text-gray-800">
                     {formatEuro(result.areMensuelle)} &euro;
@@ -361,7 +361,7 @@ export default function SimulateurRupture() {
                 <hr className="border-gray-200" />
                 <div className="flex justify-between flex-wrap gap-1">
                   <span className="text-gray-600">
-                    Duree estimee des droits ARE
+                    Durée estimée des droits ARE
                   </span>
                   <span className="font-medium text-gray-800">
                     {result.dureeAREMois} mois (moins de 53 ans)
@@ -369,12 +369,12 @@ export default function SimulateurRupture() {
                 </div>
                 <div className="flex justify-between flex-wrap gap-1">
                   <span className="text-gray-600">
-                    Delai de carence estime
+                    Délai de carence estime
                   </span>
                   <span className="font-medium text-gray-800">
                     {result.delaiCarenceJours} jours (7 j. incompressibles
                     {result.differeSpecifique > 0
-                      ? ` + ${result.differeSpecifique} j. differe specifique`
+                      ? ` + ${result.differeSpecifique} j. diffère spécifique`
                       : ""}
                     )
                   </span>
@@ -385,7 +385,7 @@ export default function SimulateurRupture() {
             {/* Forfait social employeur */}
             <div className="bg-gray-50 rounded-xl p-5 mb-6">
               <h3 className="text-sm font-semibold text-gray-700 mb-3">
-                Cout employeur
+                Coût employeur
               </h3>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between flex-wrap gap-1">
@@ -397,7 +397,7 @@ export default function SimulateurRupture() {
                   </span>
                 </div>
                 <div className="flex justify-between flex-wrap gap-1 font-semibold text-gray-800">
-                  <span>Cout total employeur</span>
+                  <span>Coût total employeur</span>
                   <span>
                     {formatEuro(result.indemniteRetenue + result.forfaitSocial)}{" "}
                     &euro;
@@ -410,11 +410,11 @@ export default function SimulateurRupture() {
             <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-4">
               <p className="text-sm text-amber-800">
                 <strong>Important :</strong> ce simulateur fournit une{" "}
-                <strong>estimation indicative</strong> basee sur l&apos;indemnite
-                legale de licenciement (art. L.1237-13 du Code du travail).
-                L&apos;indemnite reelle peut etre superieure si votre{" "}
-                <strong>convention collective</strong> prevoit des dispositions
-                plus favorables. Verifiez systematiquement votre convention
+                <strong>estimation indicative</strong> basée sur l&apos;indemnité
+                légale de licenciement (art. L.1237-13 du Code du travail).
+                L&apos;indemnité réelle peut être supérieure si votre{" "}
+                <strong>convention collective</strong> prévoit des dispositions
+                plus favorables. Vérifiez systématiquement votre convention
                 collective ou consultez votre service RH avant de signer la
                 convention de rupture.
               </p>
@@ -423,8 +423,8 @@ export default function SimulateurRupture() {
         )}
 
         <p className="text-xs text-gray-400 mt-4 text-center">
-          Calcul realise dans votre navigateur. Aucune donnee transmise. Estimation
-          basee sur la reglementation en vigueur en 2026.
+          Calcul realise dans votre navigateur. Aucune donnée transmise. Estimation
+          basée sur la réglementation en vigueur en 2026.
         </p>
       </div>
     </div>

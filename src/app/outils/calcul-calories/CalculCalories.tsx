@@ -13,28 +13,28 @@ interface NiveauActivite {
 
 const niveauxActivite: NiveauActivite[] = [
   {
-    label: "Sedentaire",
+    label: "Sédentaire",
     description: "Peu ou pas d'exercice, travail de bureau",
     multiplier: 1.2,
   },
   {
-    label: "Legerement actif",
-    description: "Exercice leger 1 a 3 fois/semaine",
+    label: "Légèrement actif",
+    description: "Exercice léger 1 à 3 fois/semaine",
     multiplier: 1.375,
   },
   {
-    label: "Moderement actif",
-    description: "Exercice modere 3 a 5 fois/semaine",
+    label: "Modérément actif",
+    description: "Exercice modéré 3 à 5 fois/semaine",
     multiplier: 1.55,
   },
   {
-    label: "Tres actif",
-    description: "Exercice intense 6 a 7 fois/semaine",
+    label: "Très actif",
+    description: "Exercice intense 6 à 7 fois/semaine",
     multiplier: 1.725,
   },
   {
-    label: "Extremement actif",
-    description: "Athlete ou travail tres physique + sport",
+    label: "Extrêmement actif",
+    description: "Athlète ou travail très physique + sport",
     multiplier: 1.9,
   },
 ];
@@ -121,7 +121,7 @@ export default function CalculCalories() {
             htmlFor="age"
             className="block text-sm font-medium text-gray-700 mb-1"
           >
-            Age (annees)
+            Âge (années)
           </label>
           <input
             id="age"
@@ -181,7 +181,7 @@ export default function CalculCalories() {
       {/* Niveau d'activite */}
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          Niveau d&apos;activite
+          Niveau d&apos;activité
         </label>
         <div className="space-y-2">
           {niveauxActivite.map((niveau, i) => (
@@ -217,7 +217,7 @@ export default function CalculCalories() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="bg-gray-50 rounded-xl p-5 text-center">
               <p className="text-sm text-gray-500 uppercase tracking-wide mb-1">
-                Metabolisme de base (BMR)
+                Métabolisme de base (BMR)
               </p>
               <p className="text-2xl sm:text-4xl font-extrabold text-gray-800">
                 {Math.round(result.bmr)}
@@ -274,7 +274,7 @@ export default function CalculCalories() {
           {/* Macronutriments */}
           <div>
             <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-3">
-              Repartition des macronutriments (maintien)
+              Répartition des macronutriments (maintien)
             </h3>
             <div className="bg-gray-50 rounded-xl p-5">
               {/* Barre visuelle */}
@@ -282,7 +282,7 @@ export default function CalculCalories() {
                 <div
                   className="bg-blue-500"
                   style={{ width: "30%" }}
-                  title="Proteines 30%"
+                  title="Protéines 30%"
                 />
                 <div
                   className="bg-yellow-400"
@@ -299,7 +299,7 @@ export default function CalculCalories() {
                 <div>
                   <div className="inline-block w-3 h-3 rounded-full bg-blue-500 mr-1" />
                   <p className="text-sm font-semibold text-gray-800">
-                    Proteines
+                    Protéines
                   </p>
                   <p className="text-lg font-bold text-blue-600">
                     {calcMacros(result.tdee).proteines} g

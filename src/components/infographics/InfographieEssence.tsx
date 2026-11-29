@@ -20,13 +20,13 @@ export default function InfographieEssence() {
       {/* Formule */}
       <div className="bg-blue-50 rounded-xl p-5 border border-blue-200 mb-6 text-center">
         <p className="text-sm font-semibold text-blue-700 mb-2">Formule de calcul</p>
-        <p className="text-lg font-mono font-bold text-blue-800">(Litres consommes / Distance km) x 100</p>
+        <p className="text-lg font-mono font-bold text-blue-800">(Litres consommés / Distance km) x 100</p>
         <p className="text-xs text-gray-500 mt-2">Exemple : 45 L pour 600 km = (45/600) x 100 = <strong>7,5 L/100 km</strong></p>
       </div>
 
       {/* Comparaison par type */}
       <div className="mb-6">
-        <p className="text-sm font-semibold text-gray-700 mb-3 text-center">Consommation moyenne par type de vehicule</p>
+        <p className="text-sm font-semibold text-gray-700 mb-3 text-center">Consommation moyenne par type de véhicule</p>
         <div className="space-y-3">
           {vehicules.map((v) => (
             <div key={v.type}>

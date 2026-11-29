@@ -93,7 +93,7 @@ export default function BaremeImpotArticle() {
           <p className="text-sm text-gray-500 italic">
             Source :{" "}
             <a href="https://www.impots.gouv.fr/particulier/le-bareme-de-limpot" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
-              impots.gouv.fr
+              impôts.gouv.fr
             </a>
             . Barème applicable aux revenus 2025, déclarés en 2026.
           </p>

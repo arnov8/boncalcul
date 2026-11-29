@@ -12,9 +12,9 @@ const conversions = [
 export default function InfographieConversion() {
   return (
     <Infographic
-      title="Tableau des conversions d'unites courantes"
+      title="Tableau des conversions d'unités courantes"
       sourceUrl="https://www.boncalcul.fr/outils/conversion-unites"
-      sourceLabel="BonCalcul.fr - Conversion d'unites"
+      sourceLabel="BonCalcul.fr - Conversion d'unités"
     >
       <div className="grid md:grid-cols-2 gap-4 mb-6">
         {conversions.map((c) => (
@@ -35,7 +35,7 @@ export default function InfographieConversion() {
 
       {/* Formule temperature */}
       <div className="bg-gray-50 rounded-xl p-4 border border-gray-100 text-center">
-        <p className="text-sm font-semibold text-gray-700 mb-1">Formule de conversion de temperature</p>
+        <p className="text-sm font-semibold text-gray-700 mb-1">Formule de conversion de température</p>
         <p className="text-xs font-mono text-gray-600">F = (C x 9/5) + 32 | C = (F - 32) x 5/9</p>
       </div>
     </Infographic>

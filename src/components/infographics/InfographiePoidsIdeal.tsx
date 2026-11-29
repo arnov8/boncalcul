@@ -12,9 +12,9 @@ const formules = [
 export default function InfographiePoidsIdeal() {
   return (
     <Infographic
-      title="Poids ideal : comparaison des 4 formules"
+      title="Poids idéal : comparaison des 4 formules"
       sourceUrl="https://www.boncalcul.fr/outils/calcul-poids-ideal"
-      sourceLabel="BonCalcul.fr - Calcul poids ideal"
+      sourceLabel="BonCalcul.fr - Calcul poids idéal"
     >
       <div className="text-center mb-6">
         <p className="text-sm text-gray-500">Exemple : homme, 180 cm, 30 ans</p>
@@ -39,8 +39,8 @@ export default function InfographiePoidsIdeal() {
 
       <div className="bg-amber-50 rounded-xl p-4 border border-amber-200 text-center">
         <p className="text-xs text-amber-800">
-          <strong>Ces formules sont indicatives.</strong> Le poids ideal depend aussi de la masse musculaire,
-          de l&apos;ossature et du morphotype. Consultez un professionnel de sante pour un avis personnalise.
+          <strong>Ces formules sont indicatives.</strong> Le poids idéal dépend aussi de la masse musculaire,
+          de l&apos;ossature et du morphotype. Consultez un professionnel de santé pour un avis personnalise.
         </p>
       </div>
     </Infographic>

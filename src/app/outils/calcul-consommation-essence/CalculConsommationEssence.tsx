@@ -94,7 +94,7 @@ export default function CalculConsommationEssence() {
                   : "bg-gray-100 text-gray-700 hover:bg-gray-200"
               }`}
             >
-              Calculer le cout d&apos;un trajet
+              Calculer le coût d&apos;un trajet
             </button>
           </div>
         </div>
@@ -203,7 +203,7 @@ export default function CalculConsommationEssence() {
 
       {/* --------------- Resultats --------------- */}
       <div className="panel p-6 md:p-8">
-        <h3 className="text-lg font-bold text-gray-800 mb-4">Resultat</h3>
+        <h3 className="text-lg font-bold text-gray-800 mb-4">Résultat</h3>
 
         {mode === "consommation" ? (
           <>
@@ -218,7 +218,7 @@ export default function CalculConsommationEssence() {
               </div>
               <div className="bg-gray-50 rounded-xl p-4 text-center">
                 <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
-                  Details
+                  Détails
                 </p>
                 <p className="text-sm text-gray-700">
                   {formatNumber(parseInput(volume))} litres pour{" "}
@@ -230,7 +230,7 @@ export default function CalculConsommationEssence() {
             {/* Summary card */}
             <div className="bg-blue-600 text-white rounded-xl p-5">
               <p className="text-sm opacity-90 mb-1">
-                Votre vehicule consomme en moyenne
+                Votre véhicule consomme en moyenne
               </p>
               <p className="text-2xl font-bold">
                 {formatNumber(resultatConsommation)} litres aux 100 km
@@ -242,7 +242,7 @@ export default function CalculConsommationEssence() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
               <div className="bg-gray-50 rounded-xl p-4 text-center">
                 <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
-                  Litres necessaires
+                  Litres nécessaires
                 </p>
                 <p className="text-2xl font-bold text-gray-900">
                   {formatNumber(resultatCout.litresNecessaires)}&nbsp;L
@@ -250,7 +250,7 @@ export default function CalculConsommationEssence() {
               </div>
               <div className="bg-blue-50 rounded-xl p-4 text-center">
                 <p className="text-xs font-medium text-blue-600 uppercase tracking-wide mb-1">
-                  Cout total
+                  Coût total
                 </p>
                 <p className="text-2xl font-bold text-blue-700">
                   {formatNumber(resultatCout.coutTotal)}&nbsp;&euro;
@@ -283,7 +283,7 @@ export default function CalculConsommationEssence() {
         details={
           mode === "consommation"
             ? `${formatNumber(parseInput(volume))} litres pour ${formatNumber(parseInput(distance))} km`
-            : `${formatNumber(parseInput(consommation))} L/100km a ${prixLitre} €/L`
+            : `${formatNumber(parseInput(consommation))} L/100km à ${prixLitre} €/L`
         }
         toolSlug="calcul-consommation-essence"
       />
@@ -302,10 +302,10 @@ export default function CalculConsommationEssence() {
                   Consommation
                 </th>
                 <th className="text-right py-3 px-2 font-semibold text-gray-600">
-                  Litres necessaires
+                  Litres nécessaires
                 </th>
                 <th className="text-right py-3 px-2 font-semibold text-gray-600">
-                  Cout ({prixLitre} &euro;/L)
+                  Coût ({prixLitre} &euro;/L)
                 </th>
               </tr>
             </thead>

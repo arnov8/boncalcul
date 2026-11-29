@@ -142,7 +142,7 @@ export default function IndemnicesLicenciementArticle() {
             L&apos;indemnité légale est un plancher, pas un plafond. Votre convention collective
             peut prévoir des montants supérieurs — c&apos;est fréquent dans des secteurs comme la
             banque, les assurances, ou l&apos;industrie. Si vous n&apos;êtes pas sûr de ce que
-            prévoit votre convention, consultez le site <em>legifrance.gouv.fr</em> ou demandez à
+            prévoit votre convention, consultez le site <em>légifrance.gouv.fr</em> ou demandez à
             votre employeur de vous la communiquer (c&apos;est une obligation).
           </p>
 

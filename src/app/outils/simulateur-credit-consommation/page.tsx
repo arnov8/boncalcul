@@ -39,7 +39,7 @@ export const metadata: Metadata = {
         url: `https://www.boncalcul.fr/api/og?slug=simulateur-credit-consommation`,
         width: 1200,
         height: 630,
-        alt: "Simulateur Credit Consommation — BonCalcul.fr",
+        alt: "Simulateur Crédit Consommation — BonCalcul.fr",
       },
     ],
   },

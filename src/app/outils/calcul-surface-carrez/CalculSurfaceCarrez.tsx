@@ -302,7 +302,7 @@ export default function CalculSurfaceCarrez() {
           <ShareResult
             toolName="Surface Carrez"
             result={`${formatM2(totalCarrez)} m² Carrez`}
-            details={`Surface brute : ${formatM2(totalBrute)} m² | ${rooms.length} piece${rooms.length > 1 ? "s" : ""} | ${excludedCount} exclue${excludedCount > 1 ? "s" : ""}`}
+            details={`Surface brute : ${formatM2(totalBrute)} m² | ${rooms.length} pièce${rooms.length > 1 ? "s" : ""} | ${excludedCount} exclue${excludedCount > 1 ? "s" : ""}`}
             toolSlug="calcul-surface-carrez"
           />
 

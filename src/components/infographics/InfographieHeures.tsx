@@ -5,15 +5,15 @@ import Infographic from "@/components/Infographic";
 const tauxHoraire = 15;
 const heures = [
   { range: "H1 a H8", maj: 25, taux: tauxHoraire * 1.25, color: "bg-orange-400", w: 8 },
-  { range: "Au-dela de H8", maj: 50, taux: tauxHoraire * 1.5, color: "bg-red-500", w: 4 },
+  { range: "Au-delà de H8", maj: 50, taux: tauxHoraire * 1.5, color: "bg-red-500", w: 4 },
 ];
 
 export default function InfographieHeures() {
   return (
     <Infographic
-      title="Heures supplementaires : majorations legales"
+      title="Heures supplémentaires : majorations légales"
       sourceUrl="https://www.boncalcul.fr/outils/calcul-heures-supplementaires"
-      sourceLabel="BonCalcul.fr - Calcul heures supplementaires"
+      sourceLabel="BonCalcul.fr - Calcul heures supplémentaires"
     >
       {/* Visualisation en barres */}
       <div className="mb-6">
@@ -52,10 +52,10 @@ export default function InfographieHeures() {
 
       {/* Exemple concret */}
       <div className="bg-green-50 rounded-xl p-5 border border-green-200 text-center">
-        <p className="text-sm font-semibold text-green-700 mb-2">Exemple : 10 heures supplementaires</p>
+        <p className="text-sm font-semibold text-green-700 mb-2">Exemple : 10 heures supplémentaires</p>
         <div className="grid grid-cols-2 gap-3">
           <div className="bg-white rounded-lg p-3 border border-green-100">
-            <p className="text-xs text-gray-500">8 premieres heures</p>
+            <p className="text-xs text-gray-500">8 premières heures</p>
             <p className="text-lg font-bold text-orange-600">{(8 * tauxHoraire * 1.25).toFixed(0)} EUR</p>
           </div>
           <div className="bg-white rounded-lg p-3 border border-green-100">

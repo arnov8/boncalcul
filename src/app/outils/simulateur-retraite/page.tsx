@@ -13,23 +13,23 @@ import Faq from "@/components/ui/Faq";
 export const metadata: Metadata = {
   title: "Simulateur retraite 2026 — Estimez votre pension gratuit",
   description:
-    "Estimez le montant de votre future pension de retraite. Simulateur gratuit avec prise en compte du salaire, de la duree de cotisation et de l'age de depart.",
+    "Estimez le montant de votre future pension de retraite. Simulateur gratuit avec prise en compte du salaire, de la durée de cotisation et de l'âge de départ.",
   keywords: [
     "simulateur retraite",
     "pension retraite",
     "calcul retraite",
-    "age depart retraite",
+    "âge départ retraite",
     "trimestres retraite",
     "retraite 2026",
     "pension de base",
     "AGIRC-ARRCO",
     "taux plein retraite",
-    "decote retraite",
+    "décote retraite",
   ],
   openGraph: {
     title: "Simulateur retraite 2026 — Estimez votre pension | BonCalcul.fr",
     description:
-      "Estimez gratuitement votre future pension de retraite selon votre salaire et votre carriere.",
+      "Estimez gratuitement votre future pension de retraite selon votre salaire et votre carrière.",
     url: "https://www.boncalcul.fr/outils/simulateur-retraite",
     type: "website",
   },
@@ -40,29 +40,29 @@ export const metadata: Metadata = {
 
 const faqQuestions = [
   {
-    question: "Quel est l'age legal de depart a la retraite en France ?",
+    question: "Quel est l'âge légal de départ à la retraite en France ?",
     answer:
-      "Depuis la reforme des retraites de 2023, l'age legal de depart a la retraite est progressivement releve a 64 ans pour les personnes nees a partir de septembre 1961. Pour les personnes nees a partir de 1968, l'age legal est fixe a 64 ans. Avant la reforme, l'age legal etait de 62 ans. Il est possible de partir plus tot dans certains cas (carriere longue, handicap, penibilite).",
+      "Depuis la réforme des retraites de 2023, l'âge légal de départ à la retraite est progressivement releve à 64 ans pour les personnes nées à partir de septembre 1961. Pour les personnes nées à partir de 1968, l'âge légal est fixe à 64 ans. Avant la réforme, l'âge légal était de 62 ans. Il est possible de partir plus tôt dans certains cas (carrière longue, handicap, pénibilité).",
   },
   {
-    question: "Combien de trimestres faut-il pour une retraite a taux plein ?",
+    question: "Combien de trimestres faut-il pour une retraite à taux plein ?",
     answer:
-      "Le nombre de trimestres requis pour le taux plein depend de votre annee de naissance. Pour les personnes nees a partir de 1965, il faut 172 trimestres, soit 43 annees de cotisation. Ce nombre est progressivement releve par la reforme 2023 : 169 trimestres pour les nes en 1961, 170 pour 1962, 171 pour 1963-1964, et 172 pour 1965 et apres.",
+      "Le nombre de trimestres requis pour le taux plein dépend de votre année de naissance. Pour les personnes nées à partir de 1965, il faut 172 trimestres, soit 43 années de cotisation. Ce nombre est progressivement releve par la réforme 2023 : 169 trimestres pour les nés en 1961, 170 pour 1962, 171 pour 1963-1964, et 172 pour 1965 et après.",
   },
   {
-    question: "Comment est calculee la pension de retraite de base ?",
+    question: "Comment est calculée la pension de retraite de base ?",
     answer:
-      "La pension de base du regime general est calculee selon la formule : Salaire Annuel Moyen (SAM) x Taux de liquidation x (Trimestres cotises / Trimestres requis). Le SAM correspond a la moyenne des 25 meilleures annees de salaire revalorisees. Le taux plein est de 50 %. Si vous n'avez pas tous vos trimestres, une decote de 1,25 % par trimestre manquant s'applique (dans la limite de 20 trimestres).",
+      "La pension de base du régime général est calculée selon la formule : Salaire Annuel Moyen (SAM) x Taux de liquidation x (Trimestres cotisés / Trimestres requis). Le SAM correspond à la moyenne des 25 meilleures années de salaire revalorisées. Le taux plein est de 50 %. Si vous n'avez pas tous vos trimestres, une décote de 1,25 % par trimestre manquant s'applique (dans la limite de 20 trimestres).",
   },
   {
     question: "Quel est le montant minimum de la pension de retraite ?",
     answer:
-      "Le minimum contributif (retraite de base) est d'environ 747 euros par mois en 2026 pour une carriere complete au SMIC. Le minimum vieillesse (ASPA), verse sous conditions de ressources aux personnes de 65 ans et plus, est d'environ 1 012 euros par mois pour une personne seule. Ces montants sont revalorises chaque annee.",
+      "Le minimum contributif (retraite de base) est d'environ 747 euros par mois en 2026 pour une carrière complète au SMIC. Le minimum vieillesse (ASPA), verse sous conditions de ressources aux personnes de 65 ans et plus, est d'environ 1 012 euros par mois pour une personne seule. Ces montants sont revalorises chaque année.",
   },
   {
     question: "Peut-on cumuler emploi et retraite ?",
     answer:
-      "Oui, le cumul emploi-retraite est possible. Depuis la reforme 2023, le cumul emploi-retraite integral permet d'acquerir de nouveaux droits a la retraite. Pour en beneficier, il faut avoir liquide toutes ses pensions et remplir les conditions du taux plein. Le cumul partiel est egalement possible mais avec un plafonnement des revenus. Les revenus cumules sont soumis a l'impot sur le revenu.",
+      "Oui, le cumul emploi-retraite est possible. Depuis la réforme 2023, le cumul emploi-retraite intégral permet d'acquérir de nouveaux droits à la retraite. Pour en bénéficier, il faut avoir liquide toutes ses pensions et remplir les conditions du taux plein. Le cumul partiel est également possible mais avec un plafonnement des revenus. Les revenus cumules sont soumis à l'impôt sur le revenu.",
   },
 ];
 
@@ -73,7 +73,7 @@ export default function PageSimulateurRetraite() {
         data={webApplicationJsonLd({
           name: "Simulateur retraite 2026",
           description:
-            "Estimez le montant de votre future pension de retraite gratuitement. Salaire, trimestres, age de depart, taux plein ou decote.",
+            "Estimez le montant de votre future pension de retraite gratuitement. Salaire, trimestres, âge de départ, taux plein ou décote.",
           url: "https://www.boncalcul.fr/outils/simulateur-retraite",
         })}
       />
@@ -82,8 +82,8 @@ export default function PageSimulateurRetraite() {
       <ToolHero
         slug="simulateur-retraite"
         title={<>Simulateur de retraite 2026</>}
-        lead={<>Estimez instantanement le montant de votre future pension de
-            retraite a partir de votre salaire, de vos trimestres cotises et de
+        lead={<>Estimez instantanément le montant de votre future pension de
+            retraite à partir de votre salaire, de vos trimestres cotisés et de
             votre statut professionnel. Gratuit, sans inscription.</>}
       />
 
@@ -95,7 +95,7 @@ export default function PageSimulateurRetraite() {
         <ToolSourcesBadge slug="simulateur-retraite" />
       </section>
 
-      <Faq items={faqQuestions} title={<>Questions frequentes sur la retraite</>} />
+      <Faq items={faqQuestions} title={<>Questions fréquentes sur la retraite</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -111,42 +111,42 @@ export default function PageSimulateurRetraite() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que la retraite de base ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              La <strong>retraite de base</strong> est la pension versee par le regime general de la Securite sociale (CNAV) aux anciens salaries du secteur prive. Elle est financee par les cotisations sociales prelevees sur les salaires. Son montant depend de trois parametres : le <strong>salaire annuel moyen</strong> des 25 meilleures annees, le <strong>taux de liquidation</strong> (50 % au maximum) et la <strong>duree d&apos;assurance</strong> rapportee au nombre de trimestres requis pour votre generation.
+              La <strong>retraite de base</strong> est la pension versée par le régime général de la Sécurité sociale (CNAV) aux anciens salariés du secteur privé. Elle est financée par les cotisations sociales prélevées sur les salaires. Son montant dépend de trois paramètres : le <strong>salaire annuel moyen</strong> des 25 meilleures années, le <strong>taux de liquidation</strong> (50 % au maximum) et la <strong>durée d&apos;assurance</strong> rapportée au nombre de trimestres requis pour votre génération.
             </p>
           </div>
 
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Comment sont calcules les trimestres ?</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Comment sont calculés les trimestres ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Un <strong>trimestre</strong> est valide lorsque vous avez cotise sur un revenu equivalent a <strong>150 fois le SMIC horaire</strong> au cours d&apos;une annee civile. Vous pouvez valider au maximum <strong>4 trimestres par an</strong>. Les periodes de chomage indemnise, de maladie, de maternite ou de service militaire peuvent egalement donner droit a des trimestres assimiles. Le rachat de trimestres est possible pour les periodes d&apos;etudes superieures ou les annees incompletes.
+              Un <strong>trimestre</strong> est valide lorsque vous avez cotise sur un revenu équivalent a <strong>150 fois le SMIC horaire</strong> au cours d&apos;une année civile. Vous pouvez valider au maximum <strong>4 trimestres par an</strong>. Les périodes de chômage indemnise, de maladie, de maternité ou de service militaire peuvent également donner droit à des trimestres assimilés. Le rachat de trimestres est possible pour les périodes d&apos;études supérieures ou les années incomplètes.
             </p>
           </div>
 
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Le taux plein et la decote</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Le taux plein et la décote</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le <strong>taux plein de 50 %</strong> est accorde si vous reunissez le nombre de trimestres requis ou si vous atteignez 67 ans. En cas de trimestres manquants, une <strong>decote de 1,25 %</strong> par trimestre manquant s&apos;applique, dans la limite de <strong>20 trimestres</strong> (soit une decote maximale de 25 %). Le taux minimum est donc de 37,5 %. Inversement, si vous avez plus de trimestres que necessaire, une <strong>surcote de 1,25 %</strong> par trimestre supplementaire majore votre pension.
+              Le <strong>taux plein de 50 %</strong> est accorde si vous réunissez le nombre de trimestres requis ou si vous atteignez 67 ans. En cas de trimestres manquants, une <strong>décote de 1,25 %</strong> par trimestre manquant s&apos;applique, dans la limite de <strong>20 trimestres</strong> (soit une décote maximale de 25 %). Le taux minimum est donc de 37,5 %. Inversement, si vous avez plus de trimestres que nécessaire, une <strong>surcote de 1,25 %</strong> par trimestre supplémentaire majore votre pension.
             </p>
           </div>
 
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">La retraite complementaire AGIRC-ARRCO</h3>
+            <h3 className="font-bold text-gray-800 mb-3">La retraite complémentaire AGIRC-ARRCO</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              En plus de la retraite de base, les salaries du prive cotisent obligatoirement a l&apos;<strong>AGIRC-ARRCO</strong>. Cette retraite complementaire fonctionne par <strong>points</strong> : chaque annee, vos cotisations sont converties en points selon une valeur d&apos;achat. A la retraite, le nombre total de points est multiplie par la <strong>valeur de service du point</strong> (1,4159 euros en 2026). La complementaire represente en moyenne <strong>25 a 30 %</strong> de la pension totale pour un cadre.
+              En plus de la retraite de base, les salariés du privé cotisent obligatoirement à l&apos;<strong>AGIRC-ARRCO</strong>. Cette retraite complémentaire fonctionne par <strong>points</strong> : chaque année, vos cotisations sont converties en points selon une valeur d&apos;achat. À la retraite, le nombre total de points est multiplie par la <strong>valeur de service du point</strong> (1,4159 euros en 2026). La complémentaire représente en moyenne <strong>25 à 30 %</strong> de la pension totale pour un cadre.
             </p>
           </div>
 
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">L&apos;age legal apres la reforme 2023</h3>
+            <h3 className="font-bold text-gray-800 mb-3">L&apos;âge légal après la réforme 2023</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              La <strong>reforme des retraites de 2023</strong> releve progressivement l&apos;age legal de depart de 62 a <strong>64 ans</strong> et allonge la duree de cotisation a <strong>43 ans</strong> (172 trimestres). Le relevement est progressif : 3 mois supplementaires par generation a partir des nes en septembre 1961. Les dispositifs de depart anticipe sont maintenus pour les <strong>carrieres longues</strong> (debut avant 16, 18 ou 20 ans), les travailleurs handicapes et les metiers penibles (compte professionnel de prevention C2P).
+              La <strong>réforme des retraites de 2023</strong> releve progressivement l&apos;âge légal de départ de 62 a <strong>64 ans</strong> et allonge la durée de cotisation a <strong>43 ans</strong> (172 trimestres). Le relèvement est progressif : 3 mois supplémentaires par génération à partir des nés en septembre 1961. Les dispositifs de départ anticipe sont maintenus pour les <strong>carrières longues</strong> (début avant 16, 18 ou 20 ans), les travailleurs handicapes et les métiers pénibles (compte professionnel de prévention C2P).
             </p>
           </div>
 
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Les strategies pour optimiser sa pension</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Les stratégies pour optimiser sa pension</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Plusieurs leviers permettent d&apos;<strong>optimiser sa retraite</strong> : valider ses trimestres chaque annee, <strong>racheter des trimestres</strong> d&apos;etudes (deductibles fiscalement), repousser son depart pour beneficier de la <strong>surcote</strong>, epargner via un <strong>PER (Plan d&apos;Epargne Retraite)</strong> pour completer ses revenus, et verifier regulierement son <strong>releve de carriere</strong> sur info-retraite.fr pour corriger les erreurs. Le cumul emploi-retraite et la retraite progressive sont aussi des options a envisager.
+              Plusieurs leviers permettent d&apos;<strong>optimiser sa retraite</strong> : valider ses trimestres chaque année, <strong>racheter des trimestres</strong> d&apos;études (déductibles fiscalement), repousser son départ pour bénéficier de la <strong>surcote</strong>, épargner via un <strong>PER (Plan d&apos;Épargne Retraite)</strong> pour compléter ses revenus, et vérifier régulièrement son <strong>releve de carrière</strong> sur info-retraite.fr pour corriger les erreurs. Le cumul emploi-retraite et la retraite progressive sont aussi des options à envisager.
             </p>
           </div>
         </div>

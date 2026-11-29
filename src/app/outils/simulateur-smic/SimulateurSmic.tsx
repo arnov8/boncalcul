@@ -235,8 +235,8 @@ export default function SimulateurSmic() {
         />
 
         <p className="text-xs text-gray-400 mt-4 text-center">
-          Estimation indicative basee sur le SMIC horaire brut 2026 (11,88&nbsp;&euro;) et les taux
-          moyens de cotisations salariales. Le montant reel peut varier selon votre convention
+          Estimation indicative basée sur le SMIC horaire brut 2026 (11,88&nbsp;&euro;) et les taux
+          moyens de cotisations salariales. Le montant réel peut varier selon votre convention
           collective et votre situation personnelle.
         </p>
       </div>

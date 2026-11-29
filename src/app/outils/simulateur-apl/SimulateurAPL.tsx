@@ -92,7 +92,7 @@ export default function SimulateurAPL() {
       {/* --------------- Formulaire --------------- */}
       <div className="panel p-6 md:p-8">
         <h2 className="text-xl font-bold text-gray-800 mb-6">
-          Simulateur APL (Aide Personnalisee au Logement)
+          Simulateur APL (Aide Personnalisée au Logement)
         </h2>
 
         {/* Situation */}
@@ -109,7 +109,7 @@ export default function SimulateurAPL() {
             onChange={(e) => setSituation(e.target.value as Situation)}
             className="w-full rounded-lg border border-gray-300 px-4 py-3 text-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition bg-white"
           >
-            <option value="celibataire">Celibataire</option>
+            <option value="celibataire">Célibataire</option>
             <option value="couple">Couple sans enfant</option>
             <option value="couple-avec-enfants">Couple avec enfant(s)</option>
           </select>
@@ -122,7 +122,7 @@ export default function SimulateurAPL() {
               htmlFor="enfants"
               className="block text-sm font-medium text-gray-700 mb-1"
             >
-              Nombre d&apos;enfants a charge
+              Nombre d&apos;enfants à charge
             </label>
             <div className="relative">
               <input
@@ -173,7 +173,7 @@ export default function SimulateurAPL() {
             htmlFor="zone"
             className="block text-sm font-medium text-gray-700 mb-1"
           >
-            Zone geographique
+            Zone géographique
           </label>
           <select
             id="zone"
@@ -182,7 +182,7 @@ export default function SimulateurAPL() {
             className="w-full rounded-lg border border-gray-300 px-4 py-3 text-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition bg-white"
           >
             <option value="zone-1">Zone 1 — Paris et communes limitrophes</option>
-            <option value="zone-2">Zone 2 — Agglomerations de plus de 100 000 habitants</option>
+            <option value="zone-2">Zone 2 — Agglomérations de plus de 100 000 habitants</option>
             <option value="zone-3">Zone 3 — Reste de la France</option>
           </select>
         </div>
@@ -230,7 +230,7 @@ export default function SimulateurAPL() {
           >
             <option value="location">Location</option>
             <option value="colocation">Colocation</option>
-            <option value="foyer">Foyer (residence, FJT, CROUS...)</option>
+            <option value="foyer">Foyer (résidence, FJT, CROUS...)</option>
           </select>
         </div>
       </div>
@@ -239,7 +239,7 @@ export default function SimulateurAPL() {
       {result && (
         <div className="panel p-6 md:p-8">
           <h3 className="text-lg font-bold text-gray-800 mb-4">
-            Resultat de la simulation
+            Résultat de la simulation
           </h3>
 
           {/* Montant principal */}
@@ -249,7 +249,7 @@ export default function SimulateurAPL() {
               {result.apl > 0 ? (
                 <>{formatEuro(result.apl)}&nbsp;&euro; / mois</>
               ) : (
-                "Pas d\u0027APL estimee"
+                "Pas d\u0027APL estimée"
               )}
             </p>
           </div>
@@ -293,7 +293,7 @@ export default function SimulateurAPL() {
             </div>
             <div className="bg-blue-50 rounded-xl p-4 text-center sm:col-span-2">
               <p className="text-xs font-medium text-blue-600 uppercase tracking-wide mb-1">
-                Economie annuelle estimee
+                Économie annuelle estimée
               </p>
               <p className="text-2xl font-bold text-blue-700">
                 {formatEuro(result.economieAnnuelle)}&nbsp;&euro;
@@ -305,8 +305,8 @@ export default function SimulateurAPL() {
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
             <p className="text-sm text-amber-800">
               <span className="font-semibold">Estimation indicative :</span>{" "}
-              ce simulateur utilise une formule simplifiee basee sur les baremes 2026.
-              Le montant reel de votre APL peut varier en fonction de votre situation
+              ce simulateur utilise une formule simplifiée basée sur les barèmes 2026.
+              Le montant réel de votre APL peut varier en fonction de votre situation
               exacte. Pour une simulation officielle, rendez-vous sur{" "}
               <a
                 href="https://www.caf.fr"

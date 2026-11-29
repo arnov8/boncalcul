@@ -24,7 +24,7 @@ const categoriesHomme: Categorie[] = [
     textColor: "text-red-700",
   },
   {
-    label: "Athletique",
+    label: "Athlétique",
     min: 6,
     max: 14,
     color: "#2563eb",
@@ -48,7 +48,7 @@ const categoriesHomme: Categorie[] = [
     textColor: "text-orange-700",
   },
   {
-    label: "Obese",
+    label: "Obèse",
     min: 25,
     max: 50,
     color: "#dc2626",
@@ -67,7 +67,7 @@ const categoriesFemme: Categorie[] = [
     textColor: "text-red-700",
   },
   {
-    label: "Athletique",
+    label: "Athlétique",
     min: 14,
     max: 21,
     color: "#2563eb",
@@ -91,7 +91,7 @@ const categoriesFemme: Categorie[] = [
     textColor: "text-orange-700",
   },
   {
-    label: "Obese",
+    label: "Obèse",
     min: 32,
     max: 50,
     color: "#dc2626",
@@ -180,7 +180,7 @@ export default function CalculIMG() {
             htmlFor="age"
             className="block text-sm font-medium text-gray-700 mb-1"
           >
-            Age (ans)
+            Âge (ans)
           </label>
           <input
             id="age"
@@ -346,7 +346,7 @@ export default function CalculIMG() {
           {/* IMC reference */}
           <div className="bg-blue-50 rounded-xl p-4 text-center">
             <p className="text-sm text-blue-600 font-medium mb-1">
-              Votre IMC (pour reference)
+              Votre IMC (pour référence)
             </p>
             <p className="text-2xl font-bold text-blue-800">
               {result.imc.toFixed(1)}
@@ -359,8 +359,8 @@ export default function CalculIMG() {
           {/* Disclaimer */}
           <p className="text-xs text-gray-400 text-center leading-relaxed">
             Ce calcul est base sur la formule de Deurenberg et fournit une
-            estimation. Il ne remplace pas un avis medical ni une mesure
-            professionnelle (impedancemetrie, DEXA, plis cutanes).
+            estimation. Il ne remplace pas un avis médical ni une mesure
+            professionnelle (impédancemétrie, DEXA, plis cutanés).
           </p>
         </div>
       )}

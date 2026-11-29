@@ -7,7 +7,7 @@ export default function InfographieOvulation() {
 
   return (
     <Infographic
-      title="Cycle menstruel de 28 jours et fenetre de fertilite"
+      title="Cycle menstruel de 28 jours et fenêtre de fertilité"
       sourceUrl="https://www.boncalcul.fr/outils/calcul-ovulation"
       sourceLabel="BonCalcul.fr - Calcul ovulation"
     >
@@ -32,9 +32,9 @@ export default function InfographieOvulation() {
       {/* Legende */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
         {[
-          { label: "Regles", jours: "J1-J5", color: "bg-red-200" },
+          { label: "Règles", jours: "J1-J5", color: "bg-red-200" },
           { label: "Phase folliculaire", jours: "J6-J9", color: "bg-gray-100" },
-          { label: "Fenetre fertile", jours: "J10-J16", color: "bg-green-200" },
+          { label: "Fenêtre fertile", jours: "J10-J16", color: "bg-green-200" },
           { label: "Ovulation", jours: "J14", color: "bg-green-500" },
         ].map((l) => (
           <div key={l.label} className="flex items-center gap-2">
@@ -50,7 +50,7 @@ export default function InfographieOvulation() {
       {/* Info */}
       <div className="bg-pink-50 rounded-xl p-4 border border-pink-200 text-center">
         <p className="text-xs text-pink-800">
-          <strong>L&apos;ovulation survient generalement 14 jours avant les prochaines regles.</strong> La fenetre de fertilite s&apos;etend de 5 jours avant a 1 jour apres l&apos;ovulation. La duree du cycle peut varier de 21 a 35 jours.
+          <strong>L&apos;ovulation survient généralement 14 jours avant les prochaines règles.</strong> La fenêtre de fertilité s&apos;étend de 5 jours avant à 1 jour après l&apos;ovulation. La durée du cycle peut varier de 21 à 35 jours.
         </p>
       </div>
     </Infographic>

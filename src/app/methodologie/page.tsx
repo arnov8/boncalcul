@@ -33,11 +33,11 @@ export default function MethodologiePage() {
             <li>
               <strong>Fiscalité :</strong>{" "}
               <a href="https://www.impots.gouv.fr" target="_blank" rel="noopener noreferrer">
-                impots.gouv.fr
+                impôts.gouv.fr
               </a>
               , BOFIP (Bulletin Officiel des Finances Publiques),{" "}
               <a href="https://www.legifrance.gouv.fr" target="_blank" rel="noopener noreferrer">
-                Legifrance
+                Légifrance
               </a>
             </li>
             <li>
@@ -130,7 +130,7 @@ export default function MethodologiePage() {
             </li>
             <li>
               <strong>Vérification croisée</strong> : comparaison des résultats
-              avec les simulateurs institutionnels (impots.gouv.fr, CAF, France
+              avec les simulateurs institutionnels (impôts.gouv.fr, CAF, France
               Travail)
             </li>
             <li>

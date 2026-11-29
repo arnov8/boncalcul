@@ -94,7 +94,7 @@ export default function SimulateurChomage() {
       {/* --------------- Formulaire --------------- */}
       <div className="panel p-6 md:p-8">
         <h2 className="text-xl font-bold text-gray-800 mb-6">
-          Simulateur d&apos;allocation chomage (ARE)
+          Simulateur d&apos;allocation chômage (ARE)
         </h2>
 
         {/* Salaire brut mensuel moyen */}
@@ -131,7 +131,7 @@ export default function SimulateurChomage() {
             htmlFor="dureeEmploi"
             className="block text-sm font-medium text-gray-700 mb-1"
           >
-            Duree d&apos;emploi (en mois)
+            Durée d&apos;emploi (en mois)
           </label>
           <div className="relative">
             <input
@@ -148,7 +148,7 @@ export default function SimulateurChomage() {
             </span>
           </div>
           <p className="text-xs text-gray-500 mt-1">
-            Nombre de mois travailles au cours des 24 derniers mois (ou 36 mois
+            Nombre de mois travaillés au cours des 24 derniers mois (ou 36 mois
             si vous avez 53 ans ou plus). Minimum 6 mois requis.
           </p>
         </div>
@@ -159,7 +159,7 @@ export default function SimulateurChomage() {
             htmlFor="age"
             className="block text-sm font-medium text-gray-700 mb-1"
           >
-            Age a la date de fin de contrat
+            Âge à la date de fin de contrat
           </label>
           <div className="relative">
             <input
@@ -176,7 +176,7 @@ export default function SimulateurChomage() {
             </span>
           </div>
           <p className="text-xs text-gray-500 mt-1">
-            Votre age determine la duree maximale d&apos;indemnisation.
+            Votre âge détermine la durée maximale d&apos;indemnisation.
           </p>
         </div>
 
@@ -185,7 +185,7 @@ export default function SimulateurChomage() {
           <div className="bg-blue-50 rounded-xl p-4">
             <p className="text-sm text-blue-800">
               <span className="font-semibold">
-                Salaire journalier de reference (SJR) :
+                Salaire journalier de référence (SJR) :
               </span>{" "}
               <span className="text-lg font-bold">
                 {formatEuro(result.sjr)} &euro;
@@ -206,13 +206,13 @@ export default function SimulateurChomage() {
       {result && result.dureeIndemnisation > 0 && (
         <div className="panel p-6 md:p-8">
           <h3 className="text-lg font-bold text-gray-800 mb-4">
-            Resultat de la simulation
+            Résultat de la simulation
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
             <div className="bg-blue-50 rounded-xl p-4 text-center">
               <p className="text-xs font-medium text-blue-600 uppercase tracking-wide mb-1">
-                ARE journaliere
+                ARE journalière
               </p>
               <p className="text-2xl font-bold text-blue-700">
                 {formatEuro(result.areJournaliere)}&nbsp;&euro;
@@ -228,7 +228,7 @@ export default function SimulateurChomage() {
             </div>
             <div className="bg-gray-50 rounded-xl p-4 text-center">
               <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
-                Duree d&apos;indemnisation
+                Durée d&apos;indemnisation
               </p>
               <p className="text-2xl font-bold text-gray-900">
                 {result.dureeIndemnisation} mois
@@ -248,7 +248,7 @@ export default function SimulateurChomage() {
           <div className="bg-blue-600 text-white rounded-xl p-5">
             <p className="text-sm opacity-90 mb-1">
               Salaire brut mensuel : {formatEuro(salaireBrutNum)} &euro; &mdash;{" "}
-              {dureeEmploiNum} mois travailles &mdash; {ageNum} ans
+              {dureeEmploiNum} mois travaillés &mdash; {ageNum} ans
             </p>
             <p className="text-2xl font-bold">
               ARE : {formatEuro(result.areMensuelle)} &euro; / mois pendant{" "}
@@ -260,9 +260,9 @@ export default function SimulateurChomage() {
 
       {result && result.dureeIndemnisation > 0 && (
         <ShareResult
-          toolName="Simulateur chomage ARE"
+          toolName="Simulateur chômage ARE"
           result={`ARE : ${formatEuro(result.areMensuelle)} € / mois`}
-          details={`Duree : ${result.dureeIndemnisation} mois | ARE journaliere : ${formatEuro(result.areJournaliere)} € | Total estime : ${formatEuro(result.totalEstime)} €`}
+          details={`Durée : ${result.dureeIndemnisation} mois | ARE journalière : ${formatEuro(result.areJournaliere)} € | Total estime : ${formatEuro(result.totalEstime)} €`}
           toolSlug="simulateur-chomage-are"
         />
       )}
@@ -272,8 +272,8 @@ export default function SimulateurChomage() {
         <div className="panel p-6 md:p-8">
           <div className="bg-red-50 rounded-xl p-5 text-center">
             <p className="text-red-700 font-semibold">
-              La duree d&apos;emploi minimale requise est de 6 mois pour ouvrir
-              des droits a l&apos;ARE.
+              La durée d&apos;emploi minimale requise est de 6 mois pour ouvrir
+              des droits à l&apos;ARE.
             </p>
           </div>
         </div>

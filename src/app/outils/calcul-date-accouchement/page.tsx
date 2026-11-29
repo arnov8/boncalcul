@@ -8,17 +8,17 @@ import ToolHero from "@/components/ui/ToolHero";
 import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
-  title: "Calcul date d'accouchement — Date prevue gratuit",
+  title: "Calcul date d'accouchement — Date prévue gratuit",
   description:
-    "Calculez votre date prevue d'accouchement (DPA) gratuitement. Entrez la date de vos dernieres regles ou la date de conception pour connaitre votre terme, votre semaine de grossesse et votre trimestre.",
+    "Calculez votre date prévue d'accouchement (DPA) gratuitement. Entrez la date de vos dernières règles ou la date de conception pour connaître votre terme, votre semaine de grossesse et votre trimestre.",
   keywords: [
     "calcul date accouchement",
-    "date prevue accouchement",
+    "date prévue accouchement",
     "DPA",
     "calculateur grossesse",
-    "semaine amenorrhee",
+    "semaine aménorrhée",
     "date terme grossesse",
-    "regle de Naegele",
+    "règle de Naegele",
     "calendrier grossesse",
   ],
   alternates: {
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title:
-      "Calcul date d'accouchement — Date prevue gratuit | BonCalcul.fr",
+      "Calcul date d'accouchement — Date prévue gratuit | BonCalcul.fr",
     description:
-      "Calculez votre date prevue d'accouchement instantanement. Gratuit, sans inscription.",
+      "Calculez votre date prévue d'accouchement instantanément. Gratuit, sans inscription.",
     url: "https://www.boncalcul.fr/outils/calcul-date-accouchement",
     type: "website",
     images: [
@@ -46,27 +46,27 @@ const faqQuestions = [
   {
     question: "Comment calculer sa date d'accouchement ?",
     answer:
-      "La methode la plus courante est la regle de Naegele : on ajoute 280 jours (40 semaines) a la date du premier jour de vos dernieres regles (DDR). Si vous connaissez votre date de conception, ajoutez 266 jours (38 semaines). Ces deux methodes donnent la meme date prevue d'accouchement (DPA), car on considere que l'ovulation a lieu environ 14 jours apres le debut des regles.",
+      "La méthode la plus courante est la règle de Naegele : on ajoute 280 jours (40 semaines) à la date du premier jour de vos dernières règles (DDR). Si vous connaissez votre date de conception, ajoutez 266 jours (38 semaines). Ces deux méthodes donnent la même date prévue d'accouchement (DPA), car on considere que l'ovulation a lieu environ 14 jours après le début des règles.",
   },
   {
-    question: "Quelle est la difference entre semaines d'amenorrhee et semaines de grossesse ?",
+    question: "Quelle est la différence entre semaines d'aménorrhée et semaines de grossesse ?",
     answer:
-      "Les semaines d'amenorrhee (SA) se comptent a partir du premier jour des dernieres regles, tandis que les semaines de grossesse (SG) se comptent a partir de la date de conception. Il y a donc environ 2 semaines de difference : 40 SA correspondent a 38 SG. En France, les professionnels de sante utilisent principalement les semaines d'amenorrhee.",
+      "Les semaines d'aménorrhée (SA) se comptent à partir du premier jour des dernières règles, tandis que les semaines de grossesse (SG) se comptent à partir de la date de conception. Il y a donc environ 2 semaines de différence : 40 SA correspondent à 38 SG. En France, les professionnels de santé utilisent principalement les semaines d'aménorrhée.",
   },
   {
-    question: "La date prevue d'accouchement est-elle fiable ?",
+    question: "La date prévue d'accouchement est-elle fiable ?",
     answer:
-      "La DPA est une estimation. Seulement 4 a 5 % des bebes naissent exactement a la date prevue. La plupart des naissances ont lieu entre 37 et 42 semaines d'amenorrhee. L'echographie du premier trimestre (entre 11 et 14 SA) permet d'affiner la date de terme avec une precision de plus ou moins 3 a 5 jours.",
+      "La DPA est une estimation. Seulement 4 à 5 % des bébés naissent exactement à la date prévue. La plupart des naissances ont lieu entre 37 et 42 semaines d'aménorrhée. L'échographie du premier trimestre (entre 11 et 14 SA) permet d'affiner la date de terme avec une précision de plus ou moins 3 à 5 jours.",
   },
   {
-    question: "Qu'est-ce que la regle de Naegele ?",
+    question: "Qu'est-ce que la règle de Naegele ?",
     answer:
-      "La regle de Naegele est la formule medicale de reference pour calculer la date prevue d'accouchement. Elle consiste a ajouter 280 jours (soit 40 semaines ou 9 mois et 7 jours) a la date du premier jour des dernieres regles. Cette methode suppose un cycle menstruel regulier de 28 jours. Elle a ete etablie au XIXe siecle par le gynecologue allemand Franz Karl Naegele.",
+      "La règle de Naegele est la formule médicale de référence pour calculer la date prévue d'accouchement. Elle consiste à ajouter 280 jours (soit 40 semaines ou 9 mois et 7 jours) à la date du premier jour des dernières règles. Cette méthode suppose un cycle menstruel régulier de 28 jours. Elle a été établie au XIXe siècle par le gynécologue allemand Franz Karl Naegele.",
   },
   {
-    question: "A partir de quand le bebe est-il considere a terme ?",
+    question: "À partir de quand le bébé est-il considere à terme ?",
     answer:
-      "Un bebe est considere a terme a partir de 37 semaines d'amenorrhee (SA). Entre 37 et 41 SA, on parle de grossesse a terme. Au-dela de 41 SA, on parle de depassement de terme et une surveillance renforcee est mise en place. Au-dela de 42 SA, un declenchement de l'accouchement est generalement propose.",
+      "Un bébé est considere à terme à partir de 37 semaines d'aménorrhée (SA). Entre 37 et 41 SA, on parle de grossesse à terme. Au-delà de 41 SA, on parle de dépassement de terme et une surveillance renforcée est mise en place. Au-delà de 42 SA, un déclenchement de l'accouchement est généralement propose.",
   },
 ];
 
@@ -75,9 +75,9 @@ export default function PageCalculDateAccouchement() {
     <>
       <JsonLd
         data={webApplicationJsonLd({
-          name: "Calcul date d'accouchement — Date prevue gratuit",
+          name: "Calcul date d'accouchement — Date prévue gratuit",
           description:
-            "Calculez votre date prevue d'accouchement (DPA) gratuitement a partir de la date de vos dernieres regles ou de la date de conception.",
+            "Calculez votre date prévue d'accouchement (DPA) gratuitement à partir de la date de vos dernières règles ou de la date de conception.",
           url: "https://www.boncalcul.fr/outils/calcul-date-accouchement",
         })}
       />
@@ -87,7 +87,7 @@ export default function PageCalculDateAccouchement() {
         slug="calcul-date-accouchement"
         title={<>Calcul de la date d&apos;accouchement{" "}
             <span className="text-blue-600">gratuit</span></>}
-        lead={<>Estimez votre date prevue d&apos;accouchement (DPA), votre semaine
+        lead={<>Estimez votre date prévue d&apos;accouchement (DPA), votre semaine
             de grossesse et votre trimestre en quelques secondes.</>}
       />
 
@@ -101,7 +101,7 @@ export default function PageCalculDateAccouchement() {
         <InfographieAccouchement />
       </section>
 
-      <Faq items={faqQuestions} title={<>Questions frequentes sur la date d&apos;accouchement</>} />
+      <Faq items={faqQuestions} title={<>Questions fréquentes sur la date d&apos;accouchement</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -115,37 +115,37 @@ export default function PageCalculDateAccouchement() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Comment est calculee la date prevue d&apos;accouchement ?</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Comment est calculée la date prévue d&apos;accouchement ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              La <strong>date prevue d&apos;accouchement</strong> (DPA) est calculee selon la <strong>regle de Naegele</strong> : on ajoute <strong>280 jours (40 semaines)</strong> a la date du premier jour des dernieres regles (DDR), en supposant un cycle de 28 jours. Si vous connaissez votre <strong>date de conception</strong>, ajoutez <strong>266 jours (38 semaines)</strong>. Les deux methodes aboutissent au meme resultat, les 14 jours de difference correspondant au delai regles-ovulation.
+              La <strong>date prévue d&apos;accouchement</strong> (DPA) est calculée selon la <strong>règle de Naegele</strong> : on ajoute <strong>280 jours (40 semaines)</strong> à la date du premier jour des dernières règles (DDR), en supposant un cycle de 28 jours. Si vous connaissez votre <strong>date de conception</strong>, ajoutez <strong>266 jours (38 semaines)</strong>. Les deux méthodes aboutissent au même résultat, les 14 jours de différence correspondant au délai règles-ovulation.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les trois trimestres de la grossesse</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              <strong>Premier trimestre (1 a 14 SA)</strong> : formation des organes (organogenese), echographie de datation entre 11 et 14 SA avec depistage de la trisomie 21. <strong>Deuxieme trimestre (15 a 28 SA)</strong> : croissance rapide, mouvements perceptibles, echographie morphologique vers 22 SA. <strong>Troisieme trimestre (29 a 41 SA)</strong> : prise de poids et preparation a la naissance, echographie de croissance vers 32 SA. A partir de 37 SA, le bebe est considere a terme.
+              <strong>Premier trimestre (1 à 14 SA)</strong> : formation des organes (organogenèse), échographie de datation entre 11 et 14 SA avec dépistage de la trisomie 21. <strong>Deuxième trimestre (15 à 28 SA)</strong> : croissance rapide, mouvements perceptibles, échographie morphologique vers 22 SA. <strong>Troisième trimestre (29 à 41 SA)</strong> : prise de poids et préparation à la naissance, échographie de croissance vers 32 SA. À partir de 37 SA, le bébé est considere à terme.
             </p>
           </div>
 
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Amenorrhee ou date de conception : quelle difference ?</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Aménorrhée ou date de conception : quelle différence ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Les <strong>semaines d&apos;amenorrhee</strong> (SA) se comptent depuis le premier jour des dernieres regles (methode utilisee par les medecins en France). Les <strong>semaines de grossesse</strong> (SG) se comptent depuis la conception, environ 14 jours apres. La correspondance est simple : <strong>SA = SG + 2 semaines</strong>. Ainsi, 40 SA equivaut a 38 semaines de grossesse effective. Notre calculateur affiche les deux valeurs.
+              Les <strong>semaines d&apos;aménorrhée</strong> (SA) se comptent depuis le premier jour des dernières règles (méthode utilisée par les médecins en France). Les <strong>semaines de grossesse</strong> (SG) se comptent depuis la conception, environ 14 jours après. La correspondance est simple : <strong>SA = SG + 2 semaines</strong>. Ainsi, 40 SA équivaut à 38 semaines de grossesse effective. Notre calculateur affiche les deux valeurs.
             </p>
           </div>
 
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Quelle est la fiabilite du calcul ?</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Quelle est la fiabilité du calcul ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              La DPA est une <strong>estimation statistique</strong> : seulement 4 a 5 % des bebes naissent exactement a la date prevue. La majorite des accouchements surviennent dans une fenetre de <strong>plus ou moins 2 semaines</strong> (38 a 42 SA). La precision depend de la regularite de vos cycles, de la certitude de la date de conception et des caracteristiques individuelles de chaque grossesse.
+              La DPA est une <strong>estimation statistique</strong> : seulement 4 à 5 % des bébés naissent exactement à la date prévue. La majorité des accouchements surviennent dans une fenêtre de <strong>plus ou moins 2 semaines</strong> (38 à 42 SA). La précision dépend de la régularité de vos cycles, de la certitude de la date de conception et des caractéristiques individuelles de chaque grossesse.
             </p>
           </div>
 
           <div className="card p-6 md:col-span-2">
-            <h3 className="font-bold text-gray-800 mb-3">Le role essentiel de l&apos;echographie</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Le rôle essentiel de l&apos;échographie</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              L&apos;echographie du <strong>premier trimestre</strong> (11 a 14 SA) est le moyen le plus fiable pour dater une grossesse. En mesurant la longueur cranio-caudale (LCC), le medecin determine l&apos;age gestationnel avec une precision de <strong>plus ou moins 3 a 5 jours</strong>. Si l&apos;ecart avec la date calculee depasse 5 jours, c&apos;est la date echographique qui fait reference. Notre calculateur reste un outil d&apos;estimation ; seul votre medecin ou sage-femme peut confirmer votre date de terme.
+              L&apos;échographie du <strong>premier trimestre</strong> (11 à 14 SA) est le moyen le plus fiable pour dater une grossesse. En mesurant la longueur cranio-caudale (LCC), le médecin détermine l&apos;âge gestationnel avec une précision de <strong>plus ou moins 3 à 5 jours</strong>. Si l&apos;écart avec la date calculée dépasse 5 jours, c&apos;est la date échographique qui fait référence. Notre calculateur reste un outil d&apos;estimation ; seul votre médecin ou sage-femme peut confirmer votre date de terme.
             </p>
           </div>
         </div>

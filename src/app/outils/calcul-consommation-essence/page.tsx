@@ -14,22 +14,22 @@ import Faq from "@/components/ui/Faq";
 export const metadata: Metadata = {
   title: "Calcul consommation essence — Calculateur gratuit",
   description:
-    "Calculez votre consommation de carburant en L/100km et estimez le cout d'un trajet en essence, diesel ou electrique. Gratuit, sans inscription.",
+    "Calculez votre consommation de carburant en L/100km et estimez le coût d'un trajet en essence, diesel ou électrique. Gratuit, sans inscription.",
   keywords: [
     "calcul consommation essence",
     "consommation carburant",
     "L/100km",
-    "cout trajet essence",
+    "coût trajet essence",
     "consommation voiture",
     "prix carburant",
     "calculer consommation diesel",
-    "cout essence trajet",
-    "economie carburant",
+    "coût essence trajet",
+    "économie carburant",
   ],
   openGraph: {
     title: "Calcul consommation essence — Calculateur gratuit | BonCalcul.fr",
     description:
-      "Calculez votre consommation en L/100km et estimez le cout d'un trajet. Comparaison essence, diesel et electrique.",
+      "Calculez votre consommation en L/100km et estimez le coût d'un trajet. Comparaison essence, diesel et électrique.",
     url: "https://www.boncalcul.fr/outils/calcul-consommation-essence",
     type: "website",
     images: [
@@ -55,22 +55,22 @@ const faqQuestions = [
   {
     question: "Quelle est la consommation moyenne d'une voiture en France ?",
     answer:
-      "En France, la consommation moyenne d'une voiture essence est d'environ 7 a 8 L/100km, et d'environ 5 a 6 L/100km pour un diesel. Les vehicules hybrides consomment en moyenne 4 a 5 L/100km, tandis qu'un vehicule electrique consomme environ 15 a 20 kWh/100km.",
+      "En France, la consommation moyenne d'une voiture essence est d'environ 7 à 8 L/100km, et d'environ 5 à 6 L/100km pour un diesel. Les véhicules hybrides consomment en moyenne 4 à 5 L/100km, tandis qu'un véhicule électrique consomme environ 15 à 20 kWh/100km.",
   },
   {
-    question: "Comment calculer le cout d'un trajet en voiture ?",
+    question: "Comment calculer le coût d'un trajet en voiture ?",
     answer:
-      "Multipliez la distance du trajet (en km) par votre consommation (en L/100km), puis divisez par 100 pour obtenir le nombre de litres necessaires. Multipliez ensuite par le prix au litre. Exemple : 300 km x 7 L/100km / 100 = 21 litres, soit 21 x 1,75 € = 36,75 €.",
+      "Multipliez la distance du trajet (en km) par votre consommation (en L/100km), puis divisez par 100 pour obtenir le nombre de litres nécessaires. Multipliez ensuite par le prix au litre. Exemple : 300 km x 7 L/100km / 100 = 21 litres, soit 21 x 1,75 € = 36,75 €.",
   },
   {
     question: "Essence ou diesel : lequel consomme le moins ?",
     answer:
-      "Un moteur diesel consomme en moyenne 15 a 20 % de moins qu'un moteur essence equivalent. Cependant, le prix du diesel est desormais proche de celui de l'essence. L'avantage economique du diesel se retrouve principalement sur les gros rouleurs (plus de 20 000 km/an).",
+      "Un moteur diesel consomme en moyenne 15 à 20 % de moins qu'un moteur essence équivalent. Cependant, le prix du diesel est désormais proche de celui de l'essence. L'avantage économique du diesel se retrouve principalement sur les gros rouleurs (plus de 20 000 km/an).",
   },
   {
     question: "Quels sont les facteurs qui influencent la consommation ?",
     answer:
-      "Les principaux facteurs sont : le style de conduite (conduite agressive = +20 a 40 %), la vitesse (130 km/h consomme environ 20 % de plus que 110 km/h), le poids du vehicule et son chargement, la pression des pneus, l'utilisation de la climatisation (+10 a 15 %), et le type de trajet (ville vs autoroute).",
+      "Les principaux facteurs sont : le style de conduite (conduite agressive = +20 à 40 %), la vitesse (130 km/h consomme environ 20 % de plus que 110 km/h), le poids du véhicule et son chargement, la pression des pneus, l'utilisation de la climatisation (+10 à 15 %), et le type de trajet (ville vs autoroute).",
   },
 ];
 
@@ -81,7 +81,7 @@ export default function PageCalculConsommationEssence() {
         data={webApplicationJsonLd({
           name: "Calcul consommation essence — Calculateur gratuit",
           description:
-            "Calculez votre consommation de carburant en L/100km et estimez le cout d'un trajet en essence, diesel ou electrique.",
+            "Calculez votre consommation de carburant en L/100km et estimez le coût d'un trajet en essence, diesel ou électrique.",
           url: "https://www.boncalcul.fr/outils/calcul-consommation-essence",
         })}
       />
@@ -90,7 +90,7 @@ export default function PageCalculConsommationEssence() {
       <ToolHero
         slug="calcul-consommation-essence"
         title={<>Calcul de consommation d&apos;essence</>}
-        lead={<>Calculez votre consommation en L/100km ou estimez le cout d&apos;un
+        lead={<>Calculez votre consommation en L/100km ou estimez le coût d&apos;un
             trajet en quelques clics. Gratuit, sans inscription.</>}
       />
 
@@ -103,7 +103,7 @@ export default function PageCalculConsommationEssence() {
         <InfographieEssence />
       </section>
 
-      <Faq items={faqQuestions} title={<>Questions frequentes sur la consommation de carburant</>} />
+      <Faq items={faqQuestions} title={<>Questions fréquentes sur la consommation de carburant</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -119,28 +119,28 @@ export default function PageCalculConsommationEssence() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Comment calculer sa consommation de carburant ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              La <strong>consommation de carburant</strong> s&apos;exprime en <strong>L/100km</strong> en France et en Europe. La formule : <strong>Consommation = (Litres consommes / Distance en km) x 100</strong>. Pour un resultat fiable, faites le calcul sur un plein complet : remplissez le reservoir, notez le kilometrage, puis relevez les litres ajoutes et le compteur au plein suivant.
+              La <strong>consommation de carburant</strong> s&apos;exprime en <strong>L/100km</strong> en France et en Europe. La formule : <strong>Consommation = (Litres consommés / Distance en km) x 100</strong>. Pour un résultat fiable, faites le calcul sur un plein complet : remplissez le réservoir, notez le kilométrage, puis relevez les litres ajoutés et le compteur au plein suivant.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que le L/100km ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le <strong>litre aux 100 kilometres</strong> est l&apos;unite standard en Europe. Plus le chiffre est bas, plus le vehicule est econome. Reperes : <strong>moins de 5 L/100km</strong> (citadine diesel, hybride), <strong>5 a 7</strong> (berline diesel, citadine essence), <strong>7 a 9</strong> (berline essence, petit SUV), <strong>plus de 9</strong> (gros SUV, sportive). Les valeurs constructeur (norme WLTP) sont generalement 10 a 20 % inferieures a la consommation reelle.
+              Le <strong>litre aux 100 kilomètres</strong> est l&apos;unité standard en Europe. Plus le chiffre est bas, plus le véhicule est économe. Repères : <strong>moins de 5 L/100km</strong> (citadine diesel, hybride), <strong>5 à 7</strong> (berline diesel, citadine essence), <strong>7 à 9</strong> (berline essence, petit SUV), <strong>plus de 9</strong> (gros SUV, sportive). Les valeurs constructeur (norme WLTP) sont généralement 10 à 20 % inférieures à la consommation réelle.
             </p>
           </div>
 
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Conseils pour reduire sa consommation</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Conseils pour réduire sa consommation</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              <strong>Conduite souple</strong> : jusqu&apos;a 20 % d&apos;economie en evitant accelerations brutales et freinages tardifs. <strong>Vitesse moderee</strong> : 110 km/h au lieu de 130 reduit la consommation de 20 %. <strong>Pression des pneus</strong> : -0,5 bar = +2,4 % de consommation. <strong>Climatisation</strong> : +10 a 15 %, a limiter en ville. <strong>Poids</strong> : 100 kg supplementaires = +5 %. <strong>Entretien</strong> : filtres, bougies et huile adaptes evitent 5 a 10 % de surconsommation.
+              <strong>Conduite souple</strong> : jusqu&apos;a 20 % d&apos;économie en évitant accélérations brutales et freinages tardifs. <strong>Vitesse modérée</strong> : 110 km/h au lieu de 130 réduit la consommation de 20 %. <strong>Pression des pneus</strong> : -0,5 bar = +2,4 % de consommation. <strong>Climatisation</strong> : +10 à 15 %, à limiter en ville. <strong>Poids</strong> : 100 kg supplémentaires = +5 %. <strong>Entretien</strong> : filtres, bougies et huile adaptes évitent 5 à 10 % de surconsommation.
             </p>
           </div>
 
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Diesel, essence ou electrique ?</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Diesel, essence ou électrique ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Comparaison pour un vehicule segment C (15 000 km/an) : <strong>Essence</strong> 7 L/100km a 1,75 &euro;/L = <strong>0,123 &euro;/km</strong> (1 838 &euro;/an). <strong>Diesel</strong> 5,5 L/100km a 1,70 &euro;/L = <strong>0,094 &euro;/km</strong> (1 403 &euro;/an). <strong>Electrique</strong> 17 kWh/100km a 0,25 &euro;/kWh = <strong>0,043 &euro;/km</strong> (638 &euro;/an). <strong>Hybride</strong> 4,5 L/100km = <strong>0,079 &euro;/km</strong>. Pensez aussi a l&apos;assurance, l&apos;entretien, la decote et les restrictions ZFE.
+              Comparaison pour un véhicule segment C (15 000 km/an) : <strong>Essence</strong> 7 L/100km à 1,75 &euro;/L = <strong>0,123 &euro;/km</strong> (1 838 &euro;/an). <strong>Diesel</strong> 5,5 L/100km à 1,70 &euro;/L = <strong>0,094 &euro;/km</strong> (1 403 &euro;/an). <strong>Électrique</strong> 17 kWh/100km à 0,25 &euro;/kWh = <strong>0,043 &euro;/km</strong> (638 &euro;/an). <strong>Hybride</strong> 4,5 L/100km = <strong>0,079 &euro;/km</strong>. Pensez aussi à l&apos;assurance, l&apos;entretien, la décote et les restrictions ZFE.
             </p>
           </div>
         </div>

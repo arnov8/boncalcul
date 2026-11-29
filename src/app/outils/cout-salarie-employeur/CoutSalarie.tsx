@@ -49,21 +49,21 @@ export default function CoutSalarie() {
     // Deduction forfaitaire si brut < 2.5 SMIC
     const deductionMaladie = brut < seuil25Smic ? brut * (6.0 / 100) : 0;
     charges.push({
-      label: "Securite sociale maladie",
+      label: "Sécurité sociale maladie",
       taux: tauxMaladie,
       montant: montantMaladie - deductionMaladie,
     });
 
     // Vieillesse plafonnee
     charges.push({
-      label: "Vieillesse plafonnee",
+      label: "Vieillesse plafonnée",
       taux: 8.55,
       montant: brut * (8.55 / 100),
     });
 
     // Vieillesse deplafonnee
     charges.push({
-      label: "Vieillesse deplafonnee",
+      label: "Vieillesse déplafonnée",
       taux: 2.02,
       montant: brut * (2.02 / 100),
     });
@@ -92,7 +92,7 @@ export default function CoutSalarie() {
 
     // Chomage
     charges.push({
-      label: "Chomage",
+      label: "Chômage",
       taux: 4.05,
       montant: brut * (4.05 / 100),
     });
@@ -100,7 +100,7 @@ export default function CoutSalarie() {
     // Retraite complementaire
     const tauxRetraite = statut === "cadre" ? 12.95 : 7.87;
     charges.push({
-      label: "Retraite complementaire (T1)",
+      label: "Retraite complémentaire (T1)",
       taux: tauxRetraite,
       montant: brut * (tauxRetraite / 100),
     });
@@ -108,7 +108,7 @@ export default function CoutSalarie() {
     // Prevoyance cadre
     if (statut === "cadre") {
       charges.push({
-        label: "Prevoyance cadre",
+        label: "Prévoyance cadre",
         taux: 1.5,
         montant: brut * (1.5 / 100),
       });
@@ -130,7 +130,7 @@ export default function CoutSalarie() {
 
     // CSA
     charges.push({
-      label: "Contribution solidarite autonomie (CSA)",
+      label: "Contribution solidarité autonomie (CSA)",
       taux: 0.3,
       montant: brut * (0.3 / 100),
     });
@@ -161,13 +161,13 @@ export default function CoutSalarie() {
       {/* --------------- Formulaire --------------- */}
       <div className="panel p-6 md:p-8">
         <h2 className="text-xl font-bold text-gray-800 mb-6">
-          Calculateur du cout d&apos;un salarie pour l&apos;employeur
+          Calculateur du coût d&apos;un salarié pour l&apos;employeur
         </h2>
 
         {/* Toggle statut */}
         <div className="mb-6">
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            Statut du salarie
+            Statut du salarié
           </label>
           <div className="flex gap-3">
             <button
@@ -217,7 +217,7 @@ export default function CoutSalarie() {
       {resultats && (
         <>
           <div className="panel p-6 md:p-8">
-            <h3 className="text-lg font-bold text-gray-800 mb-4">Resultat</h3>
+            <h3 className="text-lg font-bold text-gray-800 mb-4">Résultat</h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
               <div className="bg-gray-50 rounded-xl p-4 text-center">
@@ -241,20 +241,20 @@ export default function CoutSalarie() {
             {/* Summary card */}
             <div className="bg-blue-600 text-white rounded-xl p-5 mb-6">
               <p className="text-sm opacity-90 mb-1">
-                Cout total employeur (&laquo;&nbsp;super brut&nbsp;&raquo;)
+                Coût total employeur (&laquo;&nbsp;super brut&nbsp;&raquo;)
               </p>
               <p className="text-2xl font-bold">
                 {formatEuro(resultats.coutTotal)}&nbsp;&euro; / mois
               </p>
               <p className="text-sm opacity-90 mt-2">
-                Ratio cout / brut : x{formatPct(resultats.ratio)}
+                Ratio coût / brut : x{formatPct(resultats.ratio)}
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="bg-gray-50 rounded-xl p-4 text-center">
                 <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
-                  Cout annuel employeur
+                  Coût annuel employeur
                 </p>
                 <p className="text-2xl font-bold text-gray-900">
                   {formatEuro(resultats.coutTotal * 12)}&nbsp;&euro;
@@ -272,8 +272,8 @@ export default function CoutSalarie() {
           </div>
 
           <ShareResult
-            toolName="Cout salarie employeur"
-            result={`Cout total : ${formatEuro(resultats.coutTotal)} € / mois`}
+            toolName="Coût salarié employeur"
+            result={`Coût total : ${formatEuro(resultats.coutTotal)} € / mois`}
             details={`Brut : ${formatEuro(resultats.brut)} € | Charges patronales : ${formatEuro(resultats.totalCharges)} € | Ratio : x${formatPct(resultats.ratio)} | Statut : ${statut}`}
             toolSlug="cout-salarie-employeur"
           />
@@ -281,7 +281,7 @@ export default function CoutSalarie() {
           {/* --------------- Detail des charges --------------- */}
           <div className="panel p-6 md:p-8">
             <h3 className="text-lg font-bold text-gray-800 mb-4">
-              Detail des charges patronales
+              Détail des charges patronales
             </h3>
 
             <div className="overflow-x-auto">

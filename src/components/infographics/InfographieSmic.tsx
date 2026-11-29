@@ -13,7 +13,7 @@ const smicData = [
 export default function InfographieSmic() {
   return (
     <Infographic
-      title="SMIC 2026 : montants et evolution"
+      title="SMIC 2026 : montants et évolution"
       sourceUrl="https://www.boncalcul.fr/outils/simulateur-smic"
       sourceLabel="BonCalcul.fr - Simulateur SMIC"
     >
@@ -36,13 +36,13 @@ export default function InfographieSmic() {
       {/* Net */}
       <div className="bg-green-50 rounded-xl p-4 border border-green-200 mb-6 text-center">
         <p className="text-sm text-green-700">
-          SMIC net mensuel 2026 : <strong>environ 1 452 EUR</strong> (apres cotisations ~21%)
+          SMIC net mensuel 2026 : <strong>environ 1 452 EUR</strong> (après cotisations ~21%)
         </p>
       </div>
 
       {/* Evolution historique */}
       <div className="mb-4">
-        <p className="text-sm font-semibold text-gray-700 mb-3 text-center">Evolution du SMIC mensuel brut</p>
+        <p className="text-sm font-semibold text-gray-700 mb-3 text-center">Évolution du SMIC mensuel brut</p>
         <div className="flex items-end justify-center gap-2 h-40">
           {smicData.map((s) => {
             const val = parseFloat(s.mensuel.replace(/\s/g, ""));

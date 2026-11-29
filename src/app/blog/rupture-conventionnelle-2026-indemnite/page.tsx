@@ -156,7 +156,7 @@ export default function RuptureConventionnelleArticle() {
 
           <h2>Comment négocier intelligemment</h2>
           <p>
-            Ce qu&apos;on oublie souvent : l&apos;employeur a tout autant intérêt que vous à signer une rupture conventionnelle. Elle lui évite le risque d&apos;un contentieux prud&apos;homal et la procédure contraignante du licenciement. Voici les leviers à actionner :
+            Ce qu&apos;on oublie souvent : l&apos;employeur à tout autant intérêt que vous à signer une rupture conventionnelle. Elle lui évite le risque d&apos;un contentieux prud&apos;homal et la procédure contraignante du licenciement. Voici les leviers à actionner :
           </p>
           <ul>
             <li><strong>Vérifiez d&apos;abord le plancher légal</strong> — ne signez rien avant d&apos;avoir calculé votre minimum.</li>

@@ -11,14 +11,14 @@ const maxVal = valeurs[valeurs.length - 1];
 export default function InfographieInteretsComposes() {
   return (
     <Infographic
-      title="La magie des interets composes : 10 000 EUR a 5% par an"
+      title="La magie des intérêts composés : 10 000 EUR à 5% par an"
       sourceUrl="https://www.boncalcul.fr/outils/calcul-interets-composes"
-      sourceLabel="BonCalcul.fr - Calcul interets composes"
+      sourceLabel="BonCalcul.fr - Calcul intérêts composés"
     >
       {/* Growth bars */}
       <div className="mb-8">
         <p className="text-sm font-semibold text-gray-700 mb-4 text-center">
-          Evolution du capital sur 20 ans (sans versement supplementaire)
+          Évolution du capital sur 20 ans (sans versement supplémentaire)
         </p>
         <div className="flex items-end justify-center gap-3 h-48">
           {annees.map((a, i) => {
@@ -54,16 +54,16 @@ export default function InfographieInteretsComposes() {
         </div>
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 rounded-sm bg-green-400" />
-          <span className="text-xs text-gray-600">Interets cumules</span>
+          <span className="text-xs text-gray-600">Intérêts cumules</span>
         </div>
       </div>
 
       {/* Key insight */}
       <div className="bg-amber-50 rounded-xl p-5 border border-amber-200 text-center">
-        <p className="text-sm font-semibold text-amber-800 mb-1">La regle de 72</p>
+        <p className="text-sm font-semibold text-amber-800 mb-1">La règle de 72</p>
         <p className="text-xs text-amber-700">
-          Divisez 72 par le taux d&apos;interet pour estimer le nombre d&apos;annees pour doubler votre capital.
-          A 5%, il faut environ <strong>14,4 ans</strong> pour doubler.
+          Divisez 72 par le taux d&apos;intérêt pour estimer le nombre d&apos;années pour doubler votre capital.
+          À 5%, il faut environ <strong>14,4 ans</strong> pour doubler.
         </p>
       </div>
     </Infographic>

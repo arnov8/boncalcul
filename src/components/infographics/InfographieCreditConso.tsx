@@ -13,9 +13,9 @@ const scenarios = [
 export default function InfographieCreditConso() {
   return (
     <Infographic
-      title="Credit consommation : duree courte vs longue"
+      title="Crédit consommation : durée courte vs longue"
       sourceUrl="https://www.boncalcul.fr/outils/simulateur-credit-consommation"
-      sourceLabel="BonCalcul.fr - Simulateur credit consommation"
+      sourceLabel="BonCalcul.fr - Simulateur crédit consommation"
     >
       <div className="text-center mb-6">
         <p className="text-sm text-gray-500">Exemple : emprunt de <strong>{montant.toLocaleString("fr-FR")} EUR</strong> a <strong>{taux}%</strong></p>
@@ -42,7 +42,7 @@ export default function InfographieCreditConso() {
 
       <div className="bg-amber-50 rounded-xl p-4 border border-amber-200 text-center">
         <p className="text-xs text-amber-800">
-          <strong>Plus la duree est longue, plus le cout total augmente.</strong> Sur cet exemple, passer de 24 a 72 mois triple le cout des interets (528 EUR vs 1 566 EUR).
+          <strong>Plus la durée est longue, plus le coût total augmente.</strong> Sur cet exemple, passer de 24 à 72 mois triple le coût des intérêts (528 EUR vs 1 566 EUR).
         </p>
       </div>
     </Infographic>

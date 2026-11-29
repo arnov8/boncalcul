@@ -60,14 +60,14 @@ const exTauxMoyen = ((exImpot / exRevenu) * 100).toFixed(1);
 export default function InfographieImpot() {
   return (
     <Infographic
-      title="Bareme progressif de l'impot sur le revenu 2025"
+      title="Barème progressif de l'impôt sur le revenu 2025"
       sourceUrl="https://www.boncalcul.fr/outils/simulateur-impot-revenu"
-      sourceLabel="BonCalcul.fr - Simulateur impot sur le revenu"
+      sourceLabel="BonCalcul.fr - Simulateur impôt sur le revenu"
     >
       {/* Intro */}
       <div className="text-center mb-8">
         <p className="text-sm text-gray-500 mb-2">
-          L&apos;impot est calcule par tranches : chaque tranche n&apos;est imposee
+          L&apos;impôt est calcule par tranches : chaque tranche n&apos;est imposée
           qu&apos;a son propre taux
         </p>
         <div className="inline-flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-lg px-4 py-2">
@@ -75,14 +75,14 @@ export default function InfographieImpot() {
           <span className="text-lg font-bold text-gray-800">5</span>
           <span className="text-xs text-gray-500 mx-2">|</span>
           <span className="text-xs text-gray-500">Taux :</span>
-          <span className="text-lg font-bold text-gray-800">0% a 45%</span>
+          <span className="text-lg font-bold text-gray-800">0% à 45%</span>
         </div>
       </div>
 
       {/* Visual staircase */}
       <div className="mb-8">
         <p className="text-sm font-semibold text-gray-700 mb-4 text-center">
-          Les 5 tranches du bareme progressif
+          Les 5 tranches du barème progressif
         </p>
 
         {/* Stacked horizontal bars as staircase */}
@@ -127,7 +127,7 @@ export default function InfographieImpot() {
       <div className="bg-blue-50 border border-blue-200 rounded-xl p-5 mb-6">
         <p className="text-sm font-semibold text-blue-800 mb-4 text-center">
           Exemple : revenu imposable de{" "}
-          {exRevenu.toLocaleString("fr-FR")} EUR (celibataire, 1 part)
+          {exRevenu.toLocaleString("fr-FR")} EUR (célibataire, 1 part)
         </p>
 
         <div className="space-y-2">
@@ -179,7 +179,7 @@ export default function InfographieImpot() {
         {/* Total */}
         <div className="mt-4 pt-3 border-t border-blue-200 flex items-center justify-between">
           <span className="text-sm font-semibold text-blue-800">
-            Impot total
+            Impôt total
           </span>
           <div className="text-right">
             <p className="text-xl font-bold text-blue-800">
@@ -204,8 +204,8 @@ export default function InfographieImpot() {
             </p>
             <p className="text-3xl font-bold text-orange-600">30%</p>
             <p className="text-xs text-gray-500 mt-2">
-              Taux de la tranche la plus elevee atteinte. S&apos;applique
-              uniquement a la part de revenu dans cette tranche.
+              Taux de la tranche la plus élevée atteinte. S&apos;applique
+              uniquement à la part de revenu dans cette tranche.
             </p>
           </div>
           <div className="bg-white rounded-lg p-4 border border-blue-100 text-center">
@@ -214,8 +214,8 @@ export default function InfographieImpot() {
             </p>
             <p className="text-3xl font-bold text-blue-600">{exTauxMoyen}%</p>
             <p className="text-xs text-gray-500 mt-2">
-              Pourcentage reel de votre revenu consacre a l&apos;impot. Toujours
-              inferieur au TMI grace a la progressivite.
+              Pourcentage réel de votre revenu consacre à l&apos;impôt. Toujours
+              inférieur au TMI grâce à la progressivité.
             </p>
           </div>
         </div>

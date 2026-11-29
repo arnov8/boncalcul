@@ -14,16 +14,16 @@ export default function InfographieRentabilite() {
 
   return (
     <Infographic
-      title="Rentabilite locative : brute, nette et nette-nette"
+      title="Rentabilité locative : brute, nette et nette-nette"
       sourceUrl="https://www.boncalcul.fr/outils/calcul-rentabilite-locative"
-      sourceLabel="BonCalcul.fr - Calcul rentabilite locative"
+      sourceLabel="BonCalcul.fr - Calcul rentabilité locative"
     >
       {/* 3 formules */}
       <div className="grid md:grid-cols-3 gap-4 mb-6">
         {[
-          { label: "Rentabilite brute", formule: "Loyers / Prix d'achat", taux: brute, color: "bg-blue-500", bgColor: "bg-blue-50 border-blue-200" },
-          { label: "Rentabilite nette", formule: "Loyers - Charges / Prix", taux: nette, color: "bg-orange-500", bgColor: "bg-orange-50 border-orange-200" },
-          { label: "Nette-nette", formule: "Loyers - Charges - Impots / Prix", taux: netteNette, color: "bg-green-500", bgColor: "bg-green-50 border-green-200" },
+          { label: "Rentabilité brute", formule: "Loyers / Prix d'achat", taux: brute, color: "bg-blue-500", bgColor: "bg-blue-50 border-blue-200" },
+          { label: "Rentabilité nette", formule: "Loyers - Charges / Prix", taux: nette, color: "bg-orange-500", bgColor: "bg-orange-50 border-orange-200" },
+          { label: "Nette-nette", formule: "Loyers - Charges - Impôts / Prix", taux: netteNette, color: "bg-green-500", bgColor: "bg-green-50 border-green-200" },
         ].map((r) => (
           <div key={r.label} className={`rounded-xl border p-4 text-center ${r.bgColor}`}>
             <p className="text-xs font-semibold text-gray-600 mb-1">{r.label}</p>
@@ -42,7 +42,7 @@ export default function InfographieRentabilite() {
           {[
             { label: "Loyers annuels", val: loyerAnnuel, color: "bg-blue-500" },
             { label: "- Charges (taxe, copro, assurance...)", val: -charges, color: "bg-orange-400" },
-            { label: "- Fiscalite", val: -impots, color: "bg-red-400" },
+            { label: "- Fiscalité", val: -impots, color: "bg-red-400" },
           ].map((l) => (
             <div key={l.label} className="flex items-center justify-between text-xs">
               <span className="text-gray-600">{l.label}</span>

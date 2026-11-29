@@ -21,7 +21,7 @@ const parts = [
     hex: "#3b82f6",
   },
   {
-    label: "Interets bancaires",
+    label: "Intérêts bancaires",
     montant: interets,
     pct: ((interets / total) * 100).toFixed(1),
     color: "bg-amber-500",
@@ -39,16 +39,16 @@ const parts = [
 export default function InfographiePret() {
   return (
     <Infographic
-      title="Cout total d'un pret immobilier : capital, interets et assurance"
+      title="Coût total d'un prêt immobilier : capital, intérêts et assurance"
       sourceUrl="https://www.boncalcul.fr/outils/simulateur-pret-immobilier"
-      sourceLabel="BonCalcul.fr - Simulateur pret immobilier"
+      sourceLabel="BonCalcul.fr - Simulateur prêt immobilier"
     >
       {/* Loan parameters */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
         {[
           { label: "Capital emprunte", value: `${(capital / 1000).toFixed(0)}k EUR` },
-          { label: "Duree", value: `${duree} ans` },
-          { label: "Taux d'interet", value: `${taux}%` },
+          { label: "Durée", value: `${duree} ans` },
+          { label: "Taux d'intérêt", value: `${taux}%` },
           { label: "Assurance", value: `${tauxAssurance}%` },
         ].map((p, i) => (
           <div
@@ -78,7 +78,7 @@ export default function InfographiePret() {
           />
           <div className="absolute inset-6 bg-white rounded-full flex items-center justify-center shadow-inner">
             <div className="text-center">
-              <p className="text-xs text-gray-500">Cout total</p>
+              <p className="text-xs text-gray-500">Coût total</p>
               <p className="text-lg font-bold text-gray-800">
                 {(total / 1000).toFixed(0)}k EUR
               </p>
@@ -108,7 +108,7 @@ export default function InfographiePret() {
                 />
               </div>
               <p className="text-[10px] text-gray-500 text-right mt-1">
-                {p.pct}% du cout total
+                {p.pct}% du coût total
               </p>
             </div>
           ))}
@@ -118,7 +118,7 @@ export default function InfographiePret() {
       {/* Monthly payment */}
       <div className="bg-blue-50 border border-blue-200 rounded-xl p-5 mb-6">
         <p className="text-sm font-semibold text-blue-800 mb-3 text-center">
-          Mensualite sur {duree} ans ({duree * 12} mois)
+          Mensualité sur {duree} ans ({duree * 12} mois)
         </p>
         <div className="flex items-center justify-center gap-4 flex-wrap">
           <div className="text-center">
@@ -136,7 +136,7 @@ export default function InfographiePret() {
           </div>
           <div className="text-xl text-gray-300">=</div>
           <div className="text-center">
-            <p className="text-xs text-gray-500">Mensualite totale</p>
+            <p className="text-xs text-gray-500">Mensualité totale</p>
             <p className="text-xl font-bold text-gray-900">
               {(mensualite + mensualiteAssurance).toLocaleString("fr-FR")} EUR
             </p>
@@ -147,15 +147,15 @@ export default function InfographiePret() {
       {/* Amortization timeline visual */}
       <div className="bg-gray-50 rounded-xl p-5 border border-gray-100">
         <p className="text-sm font-semibold text-gray-700 mb-3 text-center">
-          Evolution capital vs interets dans la mensualite
+          Évolution capital vs intérêts dans la mensualité
         </p>
         <div className="space-y-2">
           {[
-            { year: "Annee 1", capital: 35, interets: 65 },
-            { year: "Annee 5", capital: 45, interets: 55 },
-            { year: "Annee 10", capital: 60, interets: 40 },
-            { year: "Annee 15", capital: 78, interets: 22 },
-            { year: "Annee 20", capital: 95, interets: 5 },
+            { year: "Année 1", capital: 35, interets: 65 },
+            { year: "Année 5", capital: 45, interets: 55 },
+            { year: "Année 10", capital: 60, interets: 40 },
+            { year: "Année 15", capital: 78, interets: 22 },
+            { year: "Année 20", capital: 95, interets: 5 },
           ].map((row) => (
             <div key={row.year}>
               <div className="flex items-center gap-3">
@@ -179,7 +179,7 @@ export default function InfographiePret() {
                   >
                     {row.interets > 15 && (
                       <span className="text-[9px] font-bold text-white">
-                        Interets {row.interets}%
+                        Intérêts {row.interets}%
                       </span>
                     )}
                   </div>
@@ -189,7 +189,7 @@ export default function InfographiePret() {
           ))}
         </div>
         <p className="text-[10px] text-gray-400 text-center mt-3">
-          Au debut du pret, vous payez surtout des interets. La part du capital
+          Au début du prêt, vous payez surtout des intérêts. La part du capital
           rembourse augmente progressivement.
         </p>
       </div>

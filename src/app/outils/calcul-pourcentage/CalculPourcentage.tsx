@@ -135,7 +135,7 @@ export default function CalculPourcentage() {
         {mode === "proportion" && (
           <div className="space-y-4">
             <p className="text-sm text-gray-500 mb-2">
-              Trouver quel pourcentage represente X par rapport a Y.
+              Trouver quel pourcentage représente X par rapport à Y.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -224,7 +224,7 @@ export default function CalculPourcentage() {
 
       {/* --------------- Resultats --------------- */}
       <div className="panel p-6 md:p-8">
-        <h3 className="text-lg font-bold text-gray-800 mb-4">Resultat</h3>
+        <h3 className="text-lg font-bold text-gray-800 mb-4">Résultat</h3>
 
         {/* Mode 1 Result */}
         {mode === "pourcentage-de" && (
@@ -248,7 +248,7 @@ export default function CalculPourcentage() {
               </div>
               <div className="bg-blue-50 rounded-xl p-4 text-center">
                 <p className="text-xs font-medium text-blue-600 uppercase tracking-wide mb-1">
-                  Resultat
+                  Résultat
                 </p>
                 <p className="text-2xl font-bold text-blue-700">
                   {formatNumber(resultatPourcentageDe.resultat)}
@@ -298,7 +298,7 @@ export default function CalculPourcentage() {
             </div>
             <div className="bg-blue-600 text-white rounded-xl p-5">
               <p className="text-sm opacity-90 mb-1">
-                {formatNumber(resultatProportion.partielle)} represente par
+                {formatNumber(resultatProportion.partielle)} représente par
                 rapport a {formatNumber(resultatProportion.totale)}
               </p>
               <p className="text-2xl font-bold">
@@ -385,7 +385,7 @@ export default function CalculPourcentage() {
             ? `${formatNumber(resultatPourcentageDe.pct)} % de ${formatNumber(resultatPourcentageDe.num)} = ${formatNumber(resultatPourcentageDe.resultat)}`
             : mode === "proportion"
               ? `${formatNumber(resultatProportion.partielle)} sur ${formatNumber(resultatProportion.totale)} = ${formatNumber(resultatProportion.pct)} %`
-              : `Variation de ${formatNumber(resultatVariation.initiale)} a ${formatNumber(resultatVariation.finale)} = ${resultatVariation.variation >= 0 ? "+" : ""}${formatNumber(resultatVariation.variation)} %`
+              : `Variation de ${formatNumber(resultatVariation.initiale)} à ${formatNumber(resultatVariation.finale)} = ${resultatVariation.variation >= 0 ? "+" : ""}${formatNumber(resultatVariation.variation)} %`
         }
         toolSlug="calcul-pourcentage"
       />
@@ -404,7 +404,7 @@ export default function CalculPourcentage() {
                   Calcul
                 </th>
                 <th className="text-right py-3 px-2 font-semibold text-gray-600">
-                  Resultat
+                  Résultat
                 </th>
               </tr>
             </thead>

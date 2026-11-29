@@ -62,7 +62,7 @@ export default function Infographic({
             </svg>
             {showEmbed
               ? "Masquer le code"
-              : "Integrer cette infographie"}
+              : "Intégrer cette infographie"}
           </button>
         </div>
 
@@ -70,7 +70,7 @@ export default function Infographic({
         {showEmbed && (
           <div className="border-t border-gray-100 bg-gray-50 px-6 py-4">
             <p className="text-xs text-gray-500 mb-2">
-              Copiez ce code pour integrer cette infographie sur votre site :
+              Copiez ce code pour intégrer cette infographie sur votre site :
             </p>
             <div className="relative">
               <textarea

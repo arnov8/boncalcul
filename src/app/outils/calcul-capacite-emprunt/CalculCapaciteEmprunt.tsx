@@ -83,7 +83,7 @@ export default function CalculCapaciteEmprunt() {
   return (
     <div className="panel p-6 md:p-8">
       <h2 className="text-2xl font-bold text-gray-900 mb-6">
-        Calculez votre capacite d&apos;emprunt
+        Calculez votre capacité d&apos;emprunt
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -107,14 +107,14 @@ export default function CalculCapaciteEmprunt() {
             </span>
           </div>
           <p className="text-xs text-gray-400 mt-1">
-            Salaire net + autres revenus reguliers du foyer
+            Salaire net + autres revenus réguliers du foyer
           </p>
         </div>
 
         {/* Charges */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
-            Charges mensuelles (credits en cours)
+            Charges mensuelles (crédits en cours)
           </label>
           <div className="relative">
             <input
@@ -131,14 +131,14 @@ export default function CalculCapaciteEmprunt() {
             </span>
           </div>
           <p className="text-xs text-gray-400 mt-1">
-            Credit auto, credit conso, pension alimentaire...
+            Crédit auto, crédit conso, pension alimentaire...
           </p>
         </div>
 
         {/* Taux */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
-            Taux d&apos;interet annuel
+            Taux d&apos;intérêt annuel
           </label>
           <div className="relative">
             <input
@@ -182,7 +182,7 @@ export default function CalculCapaciteEmprunt() {
         {/* Duree */}
         <div className="md:col-span-2">
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            Duree du pret
+            Durée du prêt
           </label>
           <div className="flex flex-wrap gap-2">
             {dureeOptions.map((d) => (
@@ -206,7 +206,7 @@ export default function CalculCapaciteEmprunt() {
       {resultats && (
         <div className="mt-8">
           <h3 className="text-lg font-semibold text-gray-800 mb-4">
-            Votre capacite d&apos;emprunt
+            Votre capacité d&apos;emprunt
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -221,7 +221,7 @@ export default function CalculCapaciteEmprunt() {
 
             <div className="bg-blue-50 border border-blue-100 rounded-xl p-4">
               <p className="text-sm text-blue-600 font-medium">
-                Mensualite maximale
+                Mensualité maximale
               </p>
               <p className="text-xl md:text-2xl font-bold text-blue-700 mt-1">
                 {formatEur(resultats.mensualiteTotale)}
@@ -245,7 +245,7 @@ export default function CalculCapaciteEmprunt() {
 
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-4">
               <p className="text-sm text-gray-500 font-medium">
-                Cout total du credit
+                Coût total du crédit
               </p>
               <p className="text-xl font-bold text-gray-800 mt-1">
                 {formatEur(resultats.coutTotalCredit)}
@@ -254,7 +254,7 @@ export default function CalculCapaciteEmprunt() {
 
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-4">
               <p className="text-sm text-gray-500 font-medium">
-                Cout total assurance
+                Coût total assurance
               </p>
               <p className="text-xl font-bold text-gray-800 mt-1">
                 {formatEur(resultats.coutTotalAssurance)}
@@ -306,9 +306,9 @@ export default function CalculCapaciteEmprunt() {
 
       {resultats && (
         <ShareResult
-          toolName="Capacite d'emprunt"
+          toolName="Capacité d'emprunt"
           result={`${formatEur(resultats.capitalEmpruntable)} empruntables`}
-          details={`Mensualite : ${formatEur(resultats.mensualiteTotale)} sur ${duree} ans a ${taux} % | Taux d'endettement : ${formatNumber(resultats.tauxEndettement)} %`}
+          details={`Mensualité : ${formatEur(resultats.mensualiteTotale)} sur ${duree} ans à ${taux} % | Taux d'endettement : ${formatNumber(resultats.tauxEndettement)} %`}
           toolSlug="calcul-capacite-emprunt"
         />
       )}

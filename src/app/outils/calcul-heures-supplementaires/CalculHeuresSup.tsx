@@ -246,7 +246,7 @@ export default function CalculHeuresSup() {
         </div>
 
         <ShareResult
-          toolName="Heures supplementaires"
+          toolName="Heures supplémentaires"
           result={`+${formatMontant(result.totalNetHSMois)} € net / mois`}
           details={`${heuresSup} HS/semaine | Taux horaire : ${formatMontant(result.tauxHoraire)} € | Gain annuel net : ${formatMontant(result.totalNetHSAnnuel)} €`}
           toolSlug="calcul-heures-supplementaires"

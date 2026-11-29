@@ -120,7 +120,7 @@ export default function CalculOvulation() {
             htmlFor="ddr"
             className="block text-sm font-medium text-gray-700 mb-1"
           >
-            Date des dernieres regles
+            Date des dernières règles
           </label>
           <input
             id="ddr"
@@ -137,7 +137,7 @@ export default function CalculOvulation() {
             htmlFor="duree"
             className="block text-sm font-medium text-gray-700 mb-1"
           >
-            Duree du cycle (jours)
+            Durée du cycle (jours)
           </label>
           <input
             id="duree"
@@ -164,7 +164,7 @@ export default function CalculOvulation() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="bg-blue-50 rounded-xl p-4 text-center">
               <p className="text-xs text-blue-500 uppercase tracking-wide font-medium mb-1">
-                Date d&apos;ovulation estimee
+                Date d&apos;ovulation estimée
               </p>
               <p className="text-lg font-bold text-blue-700">
                 {formatDate(result.current.ovulation)}
@@ -172,7 +172,7 @@ export default function CalculOvulation() {
             </div>
             <div className="bg-green-50 rounded-xl p-4 text-center">
               <p className="text-xs text-green-600 uppercase tracking-wide font-medium mb-1">
-                Periode fertile
+                Période fertile
               </p>
               <p className="text-lg font-bold text-green-700">
                 {formatDateShort(result.current.fertileStart)} &mdash;{" "}
@@ -181,7 +181,7 @@ export default function CalculOvulation() {
             </div>
             <div className="bg-pink-50 rounded-xl p-4 text-center">
               <p className="text-xs text-pink-500 uppercase tracking-wide font-medium mb-1">
-                Prochaines regles
+                Prochaines règles
               </p>
               <p className="text-lg font-bold text-pink-700">
                 {formatDate(result.current.nextPeriod)}
@@ -201,13 +201,13 @@ export default function CalculOvulation() {
 
                 if (day.type === "regles") {
                   bgClass = "bg-red-400 text-white";
-                  title = "Regles";
+                  title = "Règles";
                 } else if (day.type === "ovulation") {
                   bgClass = "bg-blue-600 text-white ring-2 ring-blue-300";
                   title = "Jour d'ovulation";
                 } else if (day.type === "fertile") {
                   bgClass = "bg-green-400 text-white";
-                  title = "Fenetre fertile";
+                  title = "Fenêtre fertile";
                 }
 
                 return (
@@ -226,11 +226,11 @@ export default function CalculOvulation() {
             <div className="flex flex-wrap gap-4 mt-3 text-xs text-gray-500">
               <span className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded bg-red-400 inline-block" />
-                Regles
+                Règles
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded bg-green-400 inline-block" />
-                Fenetre fertile
+                Fenêtre fertile
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded bg-blue-600 inline-block" />
@@ -246,7 +246,7 @@ export default function CalculOvulation() {
           {/* Next 3 cycles */}
           <div>
             <h3 className="text-sm font-semibold text-gray-700 mb-3">
-              Previsions des 3 prochains cycles
+              Prévisions des 3 prochains cycles
             </h3>
             <div className="space-y-2">
               {result.nextCycles.map((cycle, i) => (
@@ -266,7 +266,7 @@ export default function CalculOvulation() {
                   </span>
                   <span className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-green-500 inline-block" />
-                    Fertilite :{" "}
+                    Fertilité :{" "}
                     <strong className="text-green-700">
                       {formatDateShort(cycle.fertileStart)} &mdash;{" "}
                       {formatDateShort(cycle.fertileEnd)}
@@ -274,7 +274,7 @@ export default function CalculOvulation() {
                   </span>
                   <span className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-pink-500 inline-block" />
-                    Regles :{" "}
+                    Règles :{" "}
                     <strong className="text-pink-700">
                       {formatDateShort(cycle.nextPeriod)}
                     </strong>
@@ -288,9 +288,9 @@ export default function CalculOvulation() {
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
             <p className="text-sm text-amber-800 leading-relaxed">
               <strong>Avertissement :</strong> Ce calcul est base sur un cycle
-              regulier. Il ne constitue pas une methode de contraception fiable.
+              régulier. Il ne constitue pas une méthode de contraception fiable.
               De nombreux facteurs peuvent influencer la date d&apos;ovulation.
-              Consultez un professionnel de sante pour tout projet de conception
+              Consultez un professionnel de santé pour tout projet de conception
               ou de contraception.
             </p>
           </div>
@@ -301,7 +301,7 @@ export default function CalculOvulation() {
         <ShareResult
           toolName="Calcul ovulation"
           result={`Ovulation : ${formatDate(result.current.ovulation)}`}
-          details={`Periode fertile : ${formatDateShort(result.current.fertileStart)} - ${formatDateShort(result.current.fertileEnd)} | Prochaines regles : ${formatDateShort(result.current.nextPeriod)} | Cycle : ${dureeCycle} jours`}
+          details={`Période fertile : ${formatDateShort(result.current.fertileStart)} - ${formatDateShort(result.current.fertileEnd)} | Prochaines règles : ${formatDateShort(result.current.nextPeriod)} | Cycle : ${dureeCycle} jours`}
           toolSlug="calcul-ovulation"
         />
       )}
@@ -323,7 +323,7 @@ export default function CalculOvulation() {
             />
           </svg>
           <p className="text-sm">
-            Entrez la date de vos dernieres regles pour calculer votre
+            Entrez la date de vos dernières règles pour calculer votre
             ovulation.
           </p>
         </div>

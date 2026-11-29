@@ -17,9 +17,9 @@ const parts = [
 export default function InfographieCoutSalarie() {
   return (
     <Infographic
-      title="Cout reel d'un salarie pour l'employeur"
+      title="Coût réel d'un salarié pour l'employeur"
       sourceUrl="https://www.boncalcul.fr/outils/cout-salarie-employeur"
-      sourceLabel="BonCalcul.fr - Cout salarie employeur"
+      sourceLabel="BonCalcul.fr - Coût salarié employeur"
     >
       {/* Header cards */}
       <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
@@ -34,14 +34,14 @@ export default function InfographieCoutSalarie() {
         </div>
         <div className="text-lg text-gray-300">&#8594;</div>
         <div className="bg-red-50 border border-red-200 rounded-xl px-5 py-3 text-center">
-          <p className="text-xs text-red-600 font-medium">Cout total employeur</p>
+          <p className="text-xs text-red-600 font-medium">Coût total employeur</p>
           <p className="text-xl font-bold text-red-700">{coutTotal.toLocaleString("fr-FR")} EUR</p>
         </div>
       </div>
 
       {/* Stacked bar */}
       <div className="mb-6">
-        <p className="text-sm font-semibold text-gray-700 mb-3 text-center">Decomposition du cout total</p>
+        <p className="text-sm font-semibold text-gray-700 mb-3 text-center">Décomposition du coût total</p>
         <div className="h-12 rounded-xl overflow-hidden flex border border-gray-200">
           {parts.map((p, i) => (
             <div key={i} className={`${p.color} flex items-center justify-center`} style={{ width: `${p.pct}%` }}>
@@ -65,7 +65,7 @@ export default function InfographieCoutSalarie() {
       <div className="bg-amber-50 rounded-xl p-5 border border-amber-200 text-center">
         <p className="text-sm text-amber-800">
           <strong>Ratio cout/net :</strong> pour chaque 1 EUR de salaire net verse,
-          l&apos;employeur debourse environ <strong>{(coutTotal / net).toFixed(2)} EUR</strong> au total.
+          l&apos;employeur débourse environ <strong>{(coutTotal / net).toFixed(2)} EUR</strong> au total.
         </p>
       </div>
     </Infographic>

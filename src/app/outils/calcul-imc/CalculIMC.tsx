@@ -14,7 +14,7 @@ interface Categorie {
 
 const categories: Categorie[] = [
   {
-    label: "Denutrition",
+    label: "Dénutrition",
     min: 0,
     max: 16.5,
     color: "#dc2626",
@@ -46,7 +46,7 @@ const categories: Categorie[] = [
     textColor: "text-orange-700",
   },
   {
-    label: "Obesite moderee",
+    label: "Obésité modérée",
     min: 30,
     max: 35,
     color: "#dc2626",
@@ -54,7 +54,7 @@ const categories: Categorie[] = [
     textColor: "text-red-700",
   },
   {
-    label: "Obesite severe",
+    label: "Obésité sévère",
     min: 35,
     max: 40,
     color: "#991b1b",
@@ -62,7 +62,7 @@ const categories: Categorie[] = [
     textColor: "text-red-900",
   },
   {
-    label: "Obesite morbide",
+    label: "Obésité morbide",
     min: 40,
     max: 60,
     color: "#991b1b",
@@ -244,21 +244,21 @@ export default function CalculIMC() {
           <ShareResult
             toolName="Calcul IMC"
             result={`IMC : ${result.imc.toFixed(1)} — ${result.cat.label}`}
-            details={`Poids ideal pour ${taille} cm : ${result.poidsIdealMin.toFixed(1)} kg a ${result.poidsIdealMax.toFixed(1)} kg`}
+            details={`Poids idéal pour ${taille} cm : ${result.poidsIdealMin.toFixed(1)} kg à ${result.poidsIdealMax.toFixed(1)} kg`}
             toolSlug="calcul-imc"
           />
 
           {/* Poids ideal */}
           <div className="bg-blue-50 rounded-xl p-4 text-center">
             <p className="text-sm text-blue-600 font-medium mb-1">
-              Poids ideal pour votre taille ({taille} cm)
+              Poids idéal pour votre taille ({taille} cm)
             </p>
             <p className="text-2xl font-bold text-blue-800">
               {result.poidsIdealMin.toFixed(1)} kg &mdash;{" "}
               {result.poidsIdealMax.toFixed(1)} kg
             </p>
             <p className="text-xs text-blue-500 mt-1">
-              Correspond a un IMC entre 18,5 et 25
+              Correspond à un IMC entre 18,5 et 25
             </p>
           </div>
         </div>

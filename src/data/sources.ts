@@ -72,7 +72,7 @@ export const toolSources: ToolSource[] = [
   {
     slug: "calcul-plus-value-immobiliere",
     sources: [
-      { name: "impots.gouv.fr", url: "https://www.impots.gouv.fr/particulier/questions/comment-est-imposee-la-plus-value-immobiliere" },
+      { name: "impôts.gouv.fr", url: "https://www.impots.gouv.fr/particulier/questions/comment-est-imposee-la-plus-value-immobiliere" },
       { name: "Service-public.fr", url: "https://www.service-public.fr/particuliers/vosdroits/F10864" },
     ],
     baremes: ["Abattements pour durée de détention (IR + prélèvements sociaux)", "Taux forfaitaire 19% + 17,2% PS"],
@@ -83,7 +83,7 @@ export const toolSources: ToolSource[] = [
     slug: "calcul-surface-carrez",
     sources: [
       { name: "Service-public.fr", url: "https://www.service-public.fr/particuliers/vosdroits/F18682" },
-      { name: "Legifrance — Loi n°96-1107", url: "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000509310" },
+      { name: "Légifrance — Loi n°96-1107", url: "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000509310" },
     ],
     baremes: ["Hauteur minimale 1,80 m", "Exclusion caves, garages, parkings, combles non aménagés"],
     lastUpdated: "2025-06-01",
@@ -232,7 +232,7 @@ export const toolSources: ToolSource[] = [
   {
     slug: "simulateur-impot-revenu",
     sources: [
-      { name: "impots.gouv.fr", url: "https://www.impots.gouv.fr/particulier/le-bareme-de-limpot" },
+      { name: "impôts.gouv.fr", url: "https://www.impots.gouv.fr/particulier/le-bareme-de-limpot" },
       { name: "Service-public.fr", url: "https://www.service-public.fr/particuliers/vosdroits/F1419" },
     ],
     baremes: ["Barème progressif IR 2026 (revenus 2025)", "Quotient familial", "Décote", "Plafonnement du QF"],
@@ -242,7 +242,7 @@ export const toolSources: ToolSource[] = [
   {
     slug: "calcul-tva",
     sources: [
-      { name: "impots.gouv.fr", url: "https://www.impots.gouv.fr/professionnel/tva" },
+      { name: "impôts.gouv.fr", url: "https://www.impots.gouv.fr/professionnel/tva" },
       { name: "Service-public.fr", url: "https://www.service-public.fr/professionnels-entreprises/vosdroits/F23566" },
     ],
     baremes: ["Taux normal 20%", "Taux intermédiaire 10%", "Taux réduit 5,5%", "Taux super-réduit 2,1%"],
@@ -252,7 +252,7 @@ export const toolSources: ToolSource[] = [
   {
     slug: "calcul-frais-kilometriques",
     sources: [
-      { name: "impots.gouv.fr", url: "https://www.impots.gouv.fr/particulier/questions/comment-calculer-mes-frais-kilometriques" },
+      { name: "impôts.gouv.fr", url: "https://www.impots.gouv.fr/particulier/questions/comment-calculer-mes-frais-kilometriques" },
       { name: "BOFIP", url: "https://bofip.impots.gouv.fr/bofip/2568-PGP.html" },
     ],
     baremes: ["Barème kilométrique fiscal 2026 (voitures)", "Barème motos/scooters", "Majoration +20% véhicules électriques"],

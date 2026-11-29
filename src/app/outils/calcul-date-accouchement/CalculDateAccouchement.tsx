@@ -12,11 +12,11 @@ interface Milestone {
 }
 
 const milestones: Milestone[] = [
-  { sa: 12, label: "Echo T1", color: "bg-purple-500" },
-  { sa: 22, label: "Echo T2", color: "bg-blue-500" },
-  { sa: 32, label: "Echo T3", color: "bg-teal-500" },
+  { sa: 12, label: "Écho T1", color: "bg-purple-500" },
+  { sa: 22, label: "Écho T2", color: "bg-blue-500" },
+  { sa: 32, label: "Écho T3", color: "bg-teal-500" },
   { sa: 37, label: "Terme", color: "bg-green-500" },
-  { sa: 41, label: "Depassement", color: "bg-red-500" },
+  { sa: 41, label: "Dépassement", color: "bg-red-500" },
 ];
 
 function addDays(date: Date, days: number): Date {
@@ -121,7 +121,7 @@ export default function CalculDateAccouchement() {
               : "bg-white text-gray-600 hover:bg-gray-50"
           }`}
         >
-          Date des dernieres regles
+          Date des dernières règles
         </button>
         <button
           onClick={() => {
@@ -145,8 +145,8 @@ export default function CalculDateAccouchement() {
           className="block text-sm font-medium text-gray-700 mb-1"
         >
           {mode === "ddr"
-            ? "Premier jour de vos dernieres regles"
-            : "Date estimee de conception"}
+            ? "Premier jour de vos dernières règles"
+            : "Date estimée de conception"}
         </label>
         <input
           id="date-input"
@@ -163,7 +163,7 @@ export default function CalculDateAccouchement() {
           {/* DPA */}
           <div className="text-center">
             <p className="text-sm text-gray-500 uppercase tracking-wide mb-1">
-              Date prevue d&apos;accouchement
+              Date prévue d&apos;accouchement
             </p>
             <p className="text-3xl md:text-4xl font-extrabold text-blue-600 mb-1">
               {formatDate(result.dpa)}
@@ -171,7 +171,7 @@ export default function CalculDateAccouchement() {
             <p className="text-sm text-gray-500">
               {result.joursRestants > 0
                 ? `Dans ${result.joursRestants} jour${result.joursRestants > 1 ? "s" : ""}`
-                : "Terme atteint ou depasse"}
+                : "Terme atteint ou dépasse"}
             </p>
           </div>
 
@@ -179,7 +179,7 @@ export default function CalculDateAccouchement() {
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <div className="bg-blue-50 rounded-xl p-4 text-center">
               <p className="text-xs text-blue-600 font-medium mb-1">
-                Semaines d&apos;amenorrhee
+                Semaines d&apos;aménorrhée
               </p>
               <p className="text-2xl font-bold text-blue-800">
                 {result.saComplete} SA
@@ -214,7 +214,7 @@ export default function CalculDateAccouchement() {
           {/* Progress bar */}
           <div className="space-y-2">
             <div className="flex justify-between text-xs text-gray-500">
-              <span>Debut</span>
+              <span>Début</span>
               <span>Terme (41 SA)</span>
             </div>
             <div className="relative h-4 bg-gray-100 rounded-full overflow-hidden">
@@ -259,7 +259,7 @@ export default function CalculDateAccouchement() {
           {/* Timeline milestones */}
           <div>
             <h3 className="text-sm font-semibold text-gray-700 mb-3">
-              Dates cles de votre grossesse
+              Dates clés de votre grossesse
             </h3>
             <div className="space-y-2">
               {milestones.map((m) => {
@@ -309,7 +309,7 @@ export default function CalculDateAccouchement() {
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
             <p className="text-sm text-amber-800 leading-relaxed">
               <strong>Avertissement :</strong> Ce calcul est indicatif. Seul
-              votre medecin ou sage-femme peut confirmer votre date
+              votre médecin ou sage-femme peut confirmer votre date
               d&apos;accouchement.
             </p>
           </div>
@@ -342,7 +342,7 @@ export default function CalculDateAccouchement() {
             />
           </svg>
           <p className="text-sm">
-            Entrez une date pour calculer votre date prevue
+            Entrez une date pour calculer votre date prévue
             d&apos;accouchement.
           </p>
         </div>

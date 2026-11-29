@@ -39,7 +39,7 @@ export const metadata: Metadata = {
         url: `https://www.boncalcul.fr/api/og?slug=simulateur-rachat-credit`,
         width: 1200,
         height: 630,
-        alt: "Simulateur Rachat Credit — BonCalcul.fr",
+        alt: "Simulateur Rachat Crédit — BonCalcul.fr",
       },
     ],
   },

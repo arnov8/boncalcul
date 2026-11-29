@@ -39,7 +39,7 @@ export const metadata: Metadata = {
         url: `https://www.boncalcul.fr/api/og?slug=calcul-plus-value-immobiliere`,
         width: 1200,
         height: 630,
-        alt: "Calcul Plus Value Immobiliere — BonCalcul.fr",
+        alt: "Calcul Plus Value Immobilière — BonCalcul.fr",
       },
     ],
   },

@@ -65,7 +65,7 @@ export default function APropos() {
                 Sources officielles
               </h3>
               <p className="text-sm text-gray-600 mt-1">
-                Chaque outil cite ses sources : impots.gouv.fr, URSSAF,
+                Chaque outil cite ses sources : impôts.gouv.fr, URSSAF,
                 Service-public.fr, OMS. Vous pouvez vérifier vous-même.
               </p>
             </div>

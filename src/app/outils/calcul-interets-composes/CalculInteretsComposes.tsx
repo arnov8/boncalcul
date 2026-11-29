@@ -106,7 +106,7 @@ export default function CalculInteretsComposes() {
   return (
     <div className="panel p-6 md:p-8">
       <h2 className="text-2xl font-bold text-gray-900 mb-6">
-        Simulateur d&apos;interets composes
+        Simulateur d&apos;intérêts composés
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -155,7 +155,7 @@ export default function CalculInteretsComposes() {
         {/* Taux annuel */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
-            Taux d&apos;interet annuel
+            Taux d&apos;intérêt annuel
           </label>
           <div className="relative">
             <input
@@ -177,7 +177,7 @@ export default function CalculInteretsComposes() {
         {/* Duree */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
-            Duree du placement
+            Durée du placement
           </label>
           <div className="relative">
             <input
@@ -199,7 +199,7 @@ export default function CalculInteretsComposes() {
         {/* Frequence de capitalisation */}
         <div className="md:col-span-2">
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            Frequence de capitalisation
+            Fréquence de capitalisation
           </label>
           <div className="flex flex-wrap gap-2">
             {frequenceOptions.map((opt) => (
@@ -223,7 +223,7 @@ export default function CalculInteretsComposes() {
       {resultats && (
         <div className="mt-8">
           <h3 className="text-lg font-semibold text-gray-800 mb-4">
-            Resultats de votre simulation
+            Résultats de votre simulation
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -247,7 +247,7 @@ export default function CalculInteretsComposes() {
 
             <div className="bg-green-50 border border-green-200 rounded-xl p-4">
               <p className="text-sm text-green-600 font-medium">
-                Interets gagnes
+                Intérêts gagnes
               </p>
               <p className="text-xl font-bold text-green-700 mt-1">
                 {formatEur(resultats.interetsGagnes)}
@@ -256,7 +256,7 @@ export default function CalculInteretsComposes() {
 
             <div className="bg-green-50 border border-green-200 rounded-xl p-4">
               <p className="text-sm text-green-600 font-medium">
-                Ratio interets / versements
+                Ratio intérêts / versements
               </p>
               <p className="text-xl font-bold text-green-700 mt-1">
                 {formatNum(resultats.ratioInteretsVersements)} %
@@ -277,7 +277,7 @@ export default function CalculInteretsComposes() {
               >
                 &#9660;
               </span>
-              Tableau d&apos;evolution annuel
+              Tableau d&apos;évolution annuel
             </button>
 
             {showTableau && (
@@ -286,13 +286,13 @@ export default function CalculInteretsComposes() {
                   <thead>
                     <tr className="bg-gray-100">
                       <th className="text-left py-2 px-3 font-medium text-gray-600 whitespace-nowrap rounded-tl-lg">
-                        Annee
+                        Année
                       </th>
                       <th className="text-right py-2 px-3 font-medium text-gray-600 whitespace-nowrap">
                         Versements cumules
                       </th>
                       <th className="text-right py-2 px-3 font-medium text-gray-600 whitespace-nowrap">
-                        Interets cumules
+                        Intérêts cumules
                       </th>
                       <th className="text-right py-2 px-3 font-medium text-gray-600 whitespace-nowrap rounded-tr-lg">
                         Capital total
@@ -329,9 +329,9 @@ export default function CalculInteretsComposes() {
 
       {resultats && (
         <ShareResult
-          toolName="Interets composes"
+          toolName="Intérêts composés"
           result={`Capital final : ${formatEur(resultats.capitalFinal)}`}
-          details={`${formatEur(resultats.totalVerse)} verses + ${formatEur(resultats.interetsGagnes)} d'interets sur ${duree} ans a ${tauxAnnuel} %`}
+          details={`${formatEur(resultats.totalVerse)} versés + ${formatEur(resultats.interetsGagnes)} d'intérêts sur ${duree} ans à ${tauxAnnuel} %`}
           toolSlug="calcul-interets-composes"
         />
       )}

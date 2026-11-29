@@ -66,7 +66,7 @@ export default function CalculIndemnites() {
       {/* Formulaire */}
       <div className="panel p-6 md:p-8">
         <h2 className="text-xl font-bold text-gray-800 mb-6">
-          Simulateur d&apos;indemnite de licenciement
+          Simulateur d&apos;indemnité de licenciement
         </h2>
 
         {/* Salaire moyen 12 mois */}
@@ -117,7 +117,7 @@ export default function CalculIndemnites() {
         {/* Anciennete */}
         <div className="mb-5">
           <span className="block text-sm font-medium text-gray-700 mb-2">
-            Anciennete dans l&apos;entreprise
+            Ancienneté dans l&apos;entreprise
           </span>
           <div className="flex gap-3">
             <div className="flex-1">
@@ -125,7 +125,7 @@ export default function CalculIndemnites() {
                 htmlFor="annees"
                 className="block text-xs text-gray-500 mb-1"
               >
-                Annees
+                Années
               </label>
               <input
                 id="annees"
@@ -196,15 +196,15 @@ export default function CalculIndemnites() {
         {!result.eligible ? (
           <div className="bg-orange-50 border border-orange-200 rounded-xl p-6 text-center mb-6">
             <p className="text-sm text-orange-700 font-medium">
-              L&apos;anciennete minimum requise est de 8 mois pour beneficier de
-              l&apos;indemnite legale de licenciement.
+              L&apos;ancienneté minimum requise est de 8 mois pour bénéficier de
+              l&apos;indemnité légale de licenciement.
             </p>
           </div>
         ) : (
           <>
             <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 text-center mb-6">
               <p className="text-sm text-blue-600 font-medium mb-1">
-                Indemnite legale brute{" "}
+                Indemnité légale brute{" "}
                 {motif === "rupture-conventionnelle"
                   ? "(rupture conventionnelle)"
                   : "(licenciement)"}
@@ -220,7 +220,7 @@ export default function CalculIndemnites() {
             {/* Detail du calcul */}
             <div className="bg-gray-50 rounded-xl p-5 mb-6">
               <h3 className="text-sm font-semibold text-gray-700 mb-3">
-                Salaire de reference
+                Salaire de référence
               </h3>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between flex-wrap gap-1">
@@ -250,12 +250,12 @@ export default function CalculIndemnites() {
             {/* Detail du calcul de l'indemnite */}
             <div className="bg-gray-50 rounded-xl p-5 mb-6">
               <h3 className="text-sm font-semibold text-gray-700 mb-3">
-                Detail du calcul
+                Détail du calcul
               </h3>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between flex-wrap gap-1">
                   <span className="text-gray-600">
-                    Anciennete totale
+                    Ancienneté totale
                   </span>
                   <span className="font-medium text-gray-800">
                     {parseInt(annees) || 0} an{(parseInt(annees) || 0) > 1 ? "s" : ""}{" "}
@@ -264,7 +264,7 @@ export default function CalculIndemnites() {
                       minimumFractionDigits: 2,
                       maximumFractionDigits: 2,
                     })}{" "}
-                    annees)
+                    années)
                   </span>
                 </div>
                 {result.anneesJusqua10 > 0 && (
@@ -275,7 +275,7 @@ export default function CalculIndemnites() {
                         minimumFractionDigits: 2,
                         maximumFractionDigits: 2,
                       })}{" "}
-                      annees
+                      années
                     </span>
                     <span className="font-medium text-gray-800">
                       {formatMontant(result.indemnitePartie1)} &euro;
@@ -290,7 +290,7 @@ export default function CalculIndemnites() {
                         minimumFractionDigits: 2,
                         maximumFractionDigits: 2,
                       })}{" "}
-                      annees
+                      années
                     </span>
                     <span className="font-medium text-gray-800">
                       {formatMontant(result.indemnitePartie2)} &euro;
@@ -299,7 +299,7 @@ export default function CalculIndemnites() {
                 )}
                 <hr className="border-gray-200" />
                 <div className="flex justify-between flex-wrap gap-1 font-semibold text-blue-700">
-                  <span>Indemnite legale brute</span>
+                  <span>Indemnité légale brute</span>
                   <span>{formatMontant(result.indemniteLegale)} &euro;</span>
                 </div>
               </div>
@@ -308,22 +308,22 @@ export default function CalculIndemnites() {
             {/* Note sur la convention collective */}
             <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-4">
               <p className="text-sm text-amber-800">
-                <strong>Important :</strong> ce montant correspond a
-                l&apos;indemnite <strong>legale minimale</strong>. Votre
-                convention collective peut prevoir une indemnite plus
+                <strong>Important :</strong> ce montant correspond à
+                l&apos;indemnité <strong>légale minimale</strong>. Votre
+                convention collective peut prévoir une indemnité plus
                 avantageuse. Consultez votre convention collective ou votre
-                service RH pour connaitre vos droits exacts.
+                service RH pour connaître vos droits exacts.
               </p>
             </div>
 
             {motif === "rupture-conventionnelle" && (
               <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 mb-4">
                 <p className="text-sm text-blue-800">
-                  <strong>Rupture conventionnelle :</strong> l&apos;indemnite
-                  affichee est le minimum legal. Dans le cadre d&apos;une
-                  negociation, vous pouvez convenir d&apos;un montant
-                  superieur (indemnite supra-legale). Vous conservez egalement
-                  vos droits aux allocations chomage.
+                  <strong>Rupture conventionnelle :</strong> l&apos;indemnité
+                  affichée est le minimum légal. Dans le cadre d&apos;une
+                  négociation, vous pouvez convenir d&apos;un montant
+                  supérieur (indemnité supra-légale). Vous conservez également
+                  vos droits aux allocations chômage.
                 </p>
               </div>
             )}
@@ -332,17 +332,17 @@ export default function CalculIndemnites() {
 
         {result.eligible && (
           <ShareResult
-            toolName="Indemnite de licenciement"
+            toolName="Indemnité de licenciement"
             result={`${formatMontant(result.indemniteLegale)} € brut`}
-            details={`Salaire ref. : ${formatMontant(result.salaireReference)} € | Anciennete : ${parseInt(annees) || 0} ans ${parseInt(moisAnciennete) || 0} mois | ${motif === "rupture-conventionnelle" ? "Rupture conventionnelle" : "Licenciement"}`}
+            details={`Salaire ref. : ${formatMontant(result.salaireReference)} € | Ancienneté : ${parseInt(annees) || 0} ans ${parseInt(moisAnciennete) || 0} mois | ${motif === "rupture-conventionnelle" ? "Rupture conventionnelle" : "Licenciement"}`}
             toolSlug="calcul-indemnites-licenciement"
           />
         )}
 
         <p className="text-xs text-gray-400 mt-4 text-center">
-          Estimation indicative basee sur l&apos;indemnite legale de
-          licenciement prevue par le Code du travail (art. R.1234-2). Le montant
-          reel peut varier selon votre convention collective et votre situation
+          Estimation indicative basée sur l&apos;indemnité légale de
+          licenciement prévue par le Code du travail (art. R.1234-2). Le montant
+          réel peut varier selon votre convention collective et votre situation
           personnelle.
         </p>
       </div>

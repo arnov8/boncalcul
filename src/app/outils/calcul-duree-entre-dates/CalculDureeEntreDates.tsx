@@ -121,13 +121,13 @@ export default function CalculDureeEntreDates() {
       {/* --------------- Formulaire --------------- */}
       <div className="panel p-6 md:p-8">
         <h2 className="text-xl font-bold text-gray-800 mb-6">
-          Calculateur de duree entre deux dates
+          Calculateur de durée entre deux dates
         </h2>
 
         <div className="space-y-4">
           <p className="text-sm text-gray-500 mb-2">
-            Selectionnez une date de debut et une date de fin pour calculer la
-            duree.
+            Sélectionnez une date de début et une date de fin pour calculer la
+            durée.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -136,7 +136,7 @@ export default function CalculDureeEntreDates() {
                 htmlFor="duree-debut"
                 className="block text-sm font-medium text-gray-700 mb-1"
               >
-                Date de debut
+                Date de début
               </label>
               <input
                 id="duree-debut"
@@ -193,11 +193,11 @@ export default function CalculDureeEntreDates() {
       {/* --------------- Resultats --------------- */}
       {resultats && (
         <div className="panel p-6 md:p-8">
-          <h3 className="text-lg font-bold text-gray-800 mb-4">Resultat</h3>
+          <h3 className="text-lg font-bold text-gray-800 mb-4">Résultat</h3>
 
           {/* Resultat principal */}
           <div className="bg-blue-600 text-white rounded-xl p-5 mb-6">
-            <p className="text-sm opacity-90 mb-1">Duree totale</p>
+            <p className="text-sm opacity-90 mb-1">Durée totale</p>
             <p className="text-2xl font-bold">
               {formatNumber(resultats.totalJours)} jour{resultats.totalJours > 1 ? "s" : ""}
             </p>
@@ -208,7 +208,7 @@ export default function CalculDureeEntreDates() {
             {/* Annees, mois, jours */}
             <div className="bg-gray-50 rounded-xl p-4">
               <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">
-                Annees, mois et jours
+                Années, mois et jours
               </p>
               <p className="text-xl font-bold text-gray-900">
                 {resultats.annees > 0 && (
@@ -260,13 +260,13 @@ export default function CalculDureeEntreDates() {
 
           {/* Jours ouvres et week-ends */}
           <h3 className="text-lg font-bold text-gray-800 mb-4">
-            Jours ouvres et week-ends
+            Jours ouvrés et week-ends
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="bg-blue-50 rounded-xl p-4">
               <p className="text-xs font-medium text-blue-600 uppercase tracking-wide mb-2">
-                Jours ouvres (lun-ven)
+                Jours ouvrés (lun-ven)
               </p>
               <p className="text-2xl font-bold text-blue-700">
                 {formatNumber(resultats.joursOuvres)} jour{resultats.joursOuvres > 1 ? "s" : ""}
@@ -290,9 +290,9 @@ export default function CalculDureeEntreDates() {
 
       {resultats && (
         <ShareResult
-          toolName="Duree entre deux dates"
+          toolName="Durée entre deux dates"
           result={`${formatNumber(resultats.totalJours)} jour${resultats.totalJours > 1 ? "s" : ""}`}
-          details={`${resultats.annees > 0 ? `${resultats.annees} an${resultats.annees > 1 ? "s" : ""}, ` : ""}${resultats.mois > 0 ? `${resultats.mois} mois, ` : ""}${resultats.joursRestantsYMD} jour${resultats.joursRestantsYMD > 1 ? "s" : ""} | ${formatNumber(resultats.joursOuvres)} jours ouvres`}
+          details={`${resultats.annees > 0 ? `${resultats.annees} an${resultats.annees > 1 ? "s" : ""}, ` : ""}${resultats.mois > 0 ? `${resultats.mois} mois, ` : ""}${resultats.joursRestantsYMD} jour${resultats.joursRestantsYMD > 1 ? "s" : ""} | ${formatNumber(resultats.joursOuvres)} jours ouvrés`}
           toolSlug="calcul-duree-entre-dates"
         />
       )}
@@ -300,7 +300,7 @@ export default function CalculDureeEntreDates() {
       {/* --------------- Exemples rapides --------------- */}
       <div className="panel p-6 md:p-8">
         <h3 className="text-lg font-bold text-gray-800 mb-4">
-          Durees courantes de reference
+          Durées courantes de référence
         </h3>
 
         <div className="overflow-x-auto">
@@ -308,13 +308,13 @@ export default function CalculDureeEntreDates() {
             <thead>
               <tr className="border-b border-gray-200">
                 <th className="text-left py-3 px-2 font-semibold text-gray-600">
-                  Periode
+                  Période
                 </th>
                 <th className="text-right py-3 px-2 font-semibold text-gray-600">
                   Jours calendaires
                 </th>
                 <th className="text-right py-3 px-2 font-semibold text-gray-600">
-                  Jours ouvres (~)
+                  Jours ouvrés (~)
                 </th>
               </tr>
             </thead>

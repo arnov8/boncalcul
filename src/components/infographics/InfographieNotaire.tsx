@@ -10,28 +10,28 @@ const fraisAncien = [
     montant: 14500,
     pct: 5.8,
     color: "bg-indigo-500",
-    desc: "Taxes reversees a l'Etat, au departement et a la commune",
+    desc: "Taxes reversées à l'État, au département et à la commune",
   },
   {
-    label: "Emoluments du notaire",
+    label: "Émoluments du notaire",
     montant: 2033,
     pct: 0.81,
     color: "bg-violet-500",
-    desc: "Remuneration du notaire (bareme officiel degressif)",
+    desc: "Rémunération du notaire (barème officiel dégressif)",
   },
   {
-    label: "Frais divers et debours",
+    label: "Frais divers et débours",
     montant: 1200,
     pct: 0.48,
     color: "bg-purple-400",
-    desc: "Copies d'actes, cadastre, hypotheques, timbres",
+    desc: "Copies d'actes, cadastre, hypothèques, timbres",
   },
   {
-    label: "Contribution de securite immo.",
+    label: "Contribution de sécurité immo.",
     montant: 250,
     pct: 0.1,
     color: "bg-fuchsia-400",
-    desc: "Taxe de publicite fonciere",
+    desc: "Taxe de publicité foncière",
   },
 ];
 
@@ -40,7 +40,7 @@ const totalAncien = fraisAncien.reduce((s, f) => s + f.montant, 0);
 export default function InfographieNotaire() {
   return (
     <Infographic
-      title="Repartition des frais de notaire pour un achat immobilier"
+      title="Répartition des frais de notaire pour un achat immobilier"
       sourceUrl="https://www.boncalcul.fr/outils/calcul-frais-de-notaire"
       sourceLabel="BonCalcul.fr - Calcul frais de notaire"
     >
@@ -121,7 +121,7 @@ export default function InfographieNotaire() {
       {/* Ancien vs Neuf comparison */}
       <div className="bg-gray-50 rounded-xl p-5 border border-gray-100">
         <p className="text-sm font-semibold text-gray-700 mb-4 text-center">
-          Ancien vs Neuf : comparaison pour un bien a 250 000 EUR
+          Ancien vs Neuf : comparaison pour un bien à 250 000 EUR
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="bg-white rounded-lg p-4 border border-indigo-100 text-center">

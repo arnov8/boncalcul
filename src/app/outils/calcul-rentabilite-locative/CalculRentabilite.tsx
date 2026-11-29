@@ -359,9 +359,9 @@ export default function CalculRentabilite() {
           </div>
 
           <ShareResult
-            toolName="Rentabilite locative"
+            toolName="Rentabilité locative"
             result={`Brute : ${resultats.rentaBrute.toFixed(2)} % | Nette : ${resultats.rentaNette.toFixed(2)} %`}
-            details={`Loyer : ${formatEuro(parseNum(loyerMensuel))} €/mois | Cout total : ${formatEuro(resultats.coutTotal)} € | Cash-flow : ${resultats.cashFlowMensuel >= 0 ? "+" : ""}${formatEuro(resultats.cashFlowMensuel)} €/mois`}
+            details={`Loyer : ${formatEuro(parseNum(loyerMensuel))} €/mois | Coût total : ${formatEuro(resultats.coutTotal)} € | Cash-flow : ${resultats.cashFlowMensuel >= 0 ? "+" : ""}${formatEuro(resultats.cashFlowMensuel)} €/mois`}
             toolSlug="calcul-rentabilite-locative"
           />
 

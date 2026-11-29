@@ -69,7 +69,7 @@ export default function AssuranceEmprunteurArticle() {
           <p>
             Avant 2022, changer d&apos;assurance emprunteur était possible — mais encadré : uniquement
             à la date anniversaire du contrat, avec un préavis de 2 mois. La loi Lemoine (entrée en vigueur
-            en septembre 2022 pour les contrats existants) a tout changé :
+            en septembre 2022 pour les contrats existants) à tout changé :
           </p>
           <ul>
             <li><strong>Résiliation à tout moment</strong>, sans frais, sans pénalité</li>
@@ -109,7 +109,7 @@ export default function AssuranceEmprunteurArticle() {
             <table className="w-full text-sm border-collapse">
               <thead>
                 <tr className="bg-gray-50">
-                  <th className="border border-gray-200 px-4 py-3 text-left font-semibold text-gray-700">Scenario</th>
+                  <th className="border border-gray-200 px-4 py-3 text-left font-semibold text-gray-700">Scénario</th>
                   <th className="border border-gray-200 px-4 py-3 text-center font-semibold text-gray-700">TAEA</th>
                   <th className="border border-gray-200 px-4 py-3 text-center font-semibold text-gray-700">Prime annuelle</th>
                   <th className="border border-gray-200 px-4 py-3 text-center font-semibold text-gray-700">Coût total 20 ans</th>

@@ -127,7 +127,7 @@ export default function SimulateurRetraite() {
               htmlFor="ageActuel"
               className="block text-sm font-medium text-gray-700 mb-1"
             >
-              Age actuel
+              Âge actuel
             </label>
             <div className="relative">
               <input
@@ -175,7 +175,7 @@ export default function SimulateurRetraite() {
               htmlFor="trimestres"
               className="block text-sm font-medium text-gray-700 mb-1"
             >
-              Trimestres deja cotises
+              Trimestres déjà cotisés
             </label>
             <input
               id="trimestres"
@@ -187,7 +187,7 @@ export default function SimulateurRetraite() {
               placeholder="Ex : 40"
             />
             <p className="text-xs text-gray-500 mt-1">
-              Consultez votre releve de carriere sur info-retraite.fr
+              Consultez votre releve de carrière sur info-retraite.fr
             </p>
           </div>
 
@@ -205,9 +205,9 @@ export default function SimulateurRetraite() {
               onChange={(e) => setStatut(e.target.value as Statut)}
               className="w-full rounded-lg border border-gray-300 px-4 py-3 text-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition bg-white"
             >
-              <option value="salarie-prive">Salarie du prive</option>
+              <option value="salarie-prive">Salarié du privé</option>
               <option value="fonctionnaire">Fonctionnaire</option>
-              <option value="independant">Independant / TNS</option>
+              <option value="independant">Indépendant / TNS</option>
             </select>
           </div>
         </div>
@@ -217,19 +217,19 @@ export default function SimulateurRetraite() {
       {result && (
         <div className="panel p-6 md:p-8">
           <h3 className="text-lg font-bold text-gray-800 mb-4">
-            Resultat de la simulation
+            Résultat de la simulation
           </h3>
 
           {/* Big highlight box */}
           <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 text-center mb-6">
             <p className="text-sm font-medium text-blue-600 uppercase tracking-wide mb-1">
-              Pension mensuelle nette estimee
+              Pension mensuelle nette estimée
             </p>
             <p className="text-4xl font-bold text-blue-700">
               {formatEuro(result.pensionNette)}&nbsp;&euro;
             </p>
             <p className="text-sm text-blue-500 mt-1">
-              par mois, a partir de {result.ageDepartEstime} ans
+              par mois, à partir de {result.ageDepartEstime} ans
             </p>
           </div>
 
@@ -237,14 +237,14 @@ export default function SimulateurRetraite() {
           <div className="bg-gray-50 rounded-xl p-5 mb-6">
             <dl className="space-y-3">
               <div className="flex items-center justify-between">
-                <dt className="text-sm text-gray-600">Age de depart estime</dt>
+                <dt className="text-sm text-gray-600">Âge de départ estime</dt>
                 <dd className="text-sm font-semibold text-gray-900">
                   {result.ageDepartEstime} ans
                 </dd>
               </div>
               <div className="flex items-center justify-between">
                 <dt className="text-sm text-gray-600">
-                  Trimestres projetes a la retraite
+                  Trimestres projetés à la retraite
                 </dt>
                 <dd className="text-sm font-semibold text-gray-900">
                   {result.trimestresProjection} / {result.trimestresRequis}
@@ -270,7 +270,7 @@ export default function SimulateurRetraite() {
               </div>
               <div className="flex items-center justify-between">
                 <dt className="text-sm text-gray-600">
-                  Complementaire estimee
+                  Complémentaire estimée
                 </dt>
                 <dd className="text-sm font-semibold text-gray-900">
                   {formatEuro(result.complementaireMensuelle)}&nbsp;&euro;
@@ -286,7 +286,7 @@ export default function SimulateurRetraite() {
               </div>
               <div className="flex items-center justify-between">
                 <dt className="text-sm font-medium text-gray-800">
-                  Pension nette estimee (~90 % du brut)
+                  Pension nette estimée (~90 % du brut)
                 </dt>
                 <dd className="text-base font-bold text-blue-700">
                   {formatEuro(result.pensionNette)}&nbsp;&euro;
@@ -299,10 +299,10 @@ export default function SimulateurRetraite() {
           <div className="bg-amber-50 border-l-4 border-amber-400 rounded-r-xl p-4">
             <p className="text-sm text-amber-800">
               <span className="font-semibold">Avertissement :</span> ce
-              simulateur fournit une estimation simplifiee a titre indicatif. Le
-              calcul reel depend de nombreux parametres (evolution de carriere,
-              revalorisations, regimes speciaux, periodes de chomage, etc.). Pour
-              une estimation officielle, consultez votre releve de carriere sur{" "}
+              simulateur fournit une estimation simplifiée à titre indicatif. Le
+              calcul réel dépend de nombreux paramètres (évolution de carrière,
+              revalorisations, régimes spéciaux, périodes de chômage, etc.). Pour
+              une estimation officielle, consultez votre releve de carrière sur{" "}
               <strong>info-retraite.fr</strong> ou contactez votre caisse de
               retraite.
             </p>

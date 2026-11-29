@@ -35,7 +35,7 @@ export default function ShareResult({
   <p style="margin:0 0 4px;font-size:13px;color:#64748b">${toolName}</p>
   <p style="margin:0 0 8px;font-size:22px;font-weight:700;color:#1e293b">${result}</p>
   ${details ? `<p style="margin:0 0 12px;font-size:13px;color:#475569">${details}</p>` : ""}
-  <a href="${toolUrl}" target="_blank" rel="noopener" style="display:inline-block;font-size:12px;color:#2563eb;text-decoration:none;font-weight:600">Calcule sur BonCalcul.fr &rarr;</a>
+  <a href="${toolUrl}" target="_blank" rel="noopener" style="display:inline-block;font-size:12px;color:#2563eb;text-décoration:none;font-weight:600">Calcule sur BonCalcul.fr &rarr;</a>
 </div>`;
 
   async function copyToClipboard(
@@ -81,7 +81,7 @@ export default function ShareResult({
               d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"
             />
           </svg>
-          Partager mon resultat
+          Partager mon résultat
         </button>
         <ExportPDF title={toolName} toolSlug={toolSlug} />
       </div>
@@ -93,7 +93,7 @@ export default function ShareResult({
       {/* Header */}
       <div className="flex items-center justify-between px-5 py-3 bg-gray-50 border-b border-gray-200">
         <h4 className="text-sm font-semibold text-gray-700">
-          Partager mon resultat
+          Partager mon résultat
         </h4>
         <button
           onClick={() => setOpen(false)}
@@ -120,7 +120,7 @@ export default function ShareResult({
         {/* Badge preview */}
         <div>
           <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">
-            Apercu du badge
+            Aperçu du badge
           </p>
           <div className="border border-gray-200 rounded-xl p-5 max-w-sm bg-brand-soft">
             <p className="text-sm text-gray-500 mb-1">{toolName}</p>

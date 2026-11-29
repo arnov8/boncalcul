@@ -16,13 +16,13 @@ export const metadata: Metadata = {
   description:
     "Simulez votre impôt sur le revenu 2026 (revenus 2025) gratuitement. Barème progressif, quotient familial, taux marginal et moyen d'imposition. Résultat instantané, sans inscription.",
   keywords: [
-    "simulateur impot 2026",
-    "calcul impot sur le revenu",
-    "simulateur impot revenu",
+    "simulateur impôt 2026",
+    "calcul impôt sur le revenu",
+    "simulateur impôt revenu",
     "barème impôt 2025",
     "quotient familial",
     "taux marginal imposition",
-    "calcul impot en ligne",
+    "calcul impôt en ligne",
     "impôt sur le revenu France",
     "simulateur fiscal",
     "tranches imposition 2025",
@@ -41,29 +41,29 @@ export const metadata: Metadata = {
 
 const faqQuestions = [
   {
-    question: "Comment est calcule l'impot sur le revenu en France ?",
+    question: "Comment est calcule l'impôt sur le revenu en France ?",
     answer:
-      "L'impot sur le revenu est calcule selon un bareme progressif compose de 5 tranches. Le revenu net imposable est d'abord divise par le nombre de parts fiscales du foyer (quotient familial). Ce quotient est ensuite soumis au bareme, et l'impot obtenu est multiplie par le nombre de parts. Ce mecanisme permet de tenir compte de la situation familiale du contribuable.",
+      "L'impôt sur le revenu est calcule selon un barème progressif compose de 5 tranches. Le revenu net imposable est d'abord divise par le nombre de parts fiscales du foyer (quotient familial). Ce quotient est ensuite soumis au barème, et l'impôt obtenu est multiplie par le nombre de parts. Ce mécanisme permet de tenir compte de la situation familiale du contribuable.",
   },
   {
     question: "Quelles sont les tranches d'imposition en 2025 ?",
     answer:
-      "Le bareme progressif de l'impot sur le revenu 2025 (applique aux revenus 2024) comporte 5 tranches : 0 % jusqu'a 11 294 euros, 11 % de 11 295 a 28 797 euros, 30 % de 28 798 a 82 341 euros, 41 % de 82 342 a 177 106 euros, et 45 % au-dela de 177 106 euros. Ces seuils sont revalorises chaque annee en fonction de l'inflation.",
+      "Le barème progressif de l'impôt sur le revenu 2025 (applique aux revenus 2024) comporte 5 tranches : 0 % jusqu'a 11 294 euros, 11 % de 11 295 à 28 797 euros, 30 % de 28 798 à 82 341 euros, 41 % de 82 342 à 177 106 euros, et 45 % au-delà de 177 106 euros. Ces seuils sont revalorises chaque année en fonction de l'inflation.",
   },
   {
     question: "Qu'est-ce que le quotient familial et comment fonctionne-t-il ?",
     answer:
-      "Le quotient familial est un mecanisme qui divise le revenu imposable par un nombre de parts fiscales dependant de la composition du foyer. Une personne celibataire a 1 part, un couple marie ou pacse a 2 parts. Chacun des deux premiers enfants a charge ajoute 0,5 part, et chaque enfant a partir du troisieme ajoute 1 part. Ce systeme reduit l'impot des familles en abaissant le taux marginal applique.",
+      "Le quotient familial est un mécanisme qui divise le revenu imposable par un nombre de parts fiscales dépendant de la composition du foyer. Une personne célibataire à 1 part, un couple marie ou pacsé à 2 parts. Chacun des deux premiers enfants à charge ajoute 0,5 part, et chaque enfant à partir du troisième ajoute 1 part. Ce système réduit l'impôt des familles en abaissant le taux marginal applique.",
   },
   {
-    question: "Quelle est la difference entre le taux marginal et le taux moyen d'imposition ?",
+    question: "Quelle est la différence entre le taux marginal et le taux moyen d'imposition ?",
     answer:
-      "Le taux marginal d'imposition (TMI) est le taux de la tranche la plus elevee dans laquelle se situe votre revenu. Il s'applique uniquement a la fraction de revenu qui depasse le seuil de cette tranche. Le taux moyen d'imposition represente le pourcentage reel de votre revenu total consacre a l'impot (impot divise par le revenu). Le taux moyen est toujours inferieur au taux marginal grace a la progressivite du bareme.",
+      "Le taux marginal d'imposition (TMI) est le taux de la tranche la plus élevée dans laquelle se situe votre revenu. Il s'applique uniquement à la fraction de revenu qui dépasse le seuil de cette tranche. Le taux moyen d'imposition représente le pourcentage réel de votre revenu total consacre à l'impôt (impôt divise par le revenu). Le taux moyen est toujours inférieur au taux marginal grâce à la progressivité du barème.",
   },
   {
-    question: "Les resultats de ce simulateur sont-ils fiables ?",
+    question: "Les résultats de ce simulateur sont-ils fiables ?",
     answer:
-      "Ce simulateur utilise le bareme officiel de l'impot sur le revenu 2025 et la methode de calcul par quotient familial conforme a la legislation fiscale francaise. Les calculs sont effectues integralement dans votre navigateur, aucune donnee n'est transmise a nos serveurs. Les resultats sont indicatifs et ne tiennent pas compte de certains dispositifs specifiques (decote, plafonnement du quotient familial, credits et reductions d'impot). Pour une declaration officielle, consultez le site impots.gouv.fr.",
+      "Ce simulateur utilise le barème officiel de l'impôt sur le revenu 2025 et la méthode de calcul par quotient familial conforme à la législation fiscale française. Les calculs sont effectués intégralement dans votre navigateur, aucune donnée n'est transmise à nos serveurs. Les résultats sont indicatifs et ne tiennent pas compte de certains dispositifs spécifiques (décote, plafonnement du quotient familial, crédits et réductions d'impôt). Pour une déclaration officielle, consultez le site impôts.gouv.fr.",
   },
 ];
 
@@ -72,9 +72,9 @@ export default function PageSimulateurImpot() {
     <>
       <JsonLd
         data={webApplicationJsonLd({
-          name: "Simulateur impot sur le revenu 2026",
+          name: "Simulateur impôt sur le revenu 2026",
           description:
-            "Simulez votre impot sur le revenu 2026 gratuitement. Bareme progressif, quotient familial, taux marginal et moyen d'imposition.",
+            "Simulez votre impôt sur le revenu 2026 gratuitement. Barème progressif, quotient familial, taux marginal et moyen d'imposition.",
           url: "https://www.boncalcul.fr/outils/simulateur-impot-revenu",
         })}
       />
@@ -82,9 +82,9 @@ export default function PageSimulateurImpot() {
 
       <ToolHero
         slug="simulateur-impot-revenu"
-        title={<>Simulateur d&apos;impot sur le revenu 2026</>}
-        lead={<>Calculez instantanement votre impot sur le revenu avec le bareme
-            progressif 2025, le quotient familial et le detail par tranche.
+        title={<>Simulateur d&apos;impôt sur le revenu 2026</>}
+        lead={<>Calculez instantanément votre impôt sur le revenu avec le barème
+            progressif 2025, le quotient familial et le détail par tranche.
             Gratuit, sans inscription.</>}
       />
 
@@ -96,7 +96,7 @@ export default function PageSimulateurImpot() {
         <ToolSourcesBadge slug="simulateur-impot-revenu" />
       </section>
 
-      <Faq items={faqQuestions} title={<>Questions frequentes sur l&apos;impot sur le revenu</>} />
+      <Faq items={faqQuestions} title={<>Questions fréquentes sur l&apos;impôt sur le revenu</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -112,10 +112,10 @@ export default function PageSimulateurImpot() {
             Article associe
           </p>
           <h3 className="text-lg font-bold text-gray-800 group-hover:text-blue-600 transition">
-            Declaration d&apos;impots 2026 : guide complet pour bien declarer vos revenus 2025
+            Déclaration d&apos;impôts 2026 : guide complet pour bien déclarer vos revenus 2025
           </h3>
           <p className="text-sm text-gray-500 mt-1">
-            Calendrier, bareme, nouveautes, deductions et erreurs a eviter : tout savoir pour reussir votre declaration d&apos;impots 2026.
+            Calendrier, barème, nouveautés, déductions et erreurs à éviter : tout savoir pour réussir votre déclaration d&apos;impôts 2026.
           </p>
         </Link>
       </div>
@@ -123,42 +123,42 @@ export default function PageSimulateurImpot() {
       {/* Contenu SEO */}
       <section className="max-w-5xl mx-auto px-4 py-12">
         <h2 className="display t-md text-center mb-10">
-          Comprendre l&apos;impot sur le revenu en France
+          Comprendre l&apos;impôt sur le revenu en France
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Comment fonctionne l&apos;impot sur le revenu ?</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Comment fonctionne l&apos;impôt sur le revenu ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              L&apos;<strong>impot sur le revenu (IR)</strong> est un impot direct preleve sur les revenus des personnes physiques residant en France, calcule chaque annee sur les revenus de l&apos;annee precedente. Depuis 2019, le <strong>prelevement a la source</strong> collecte l&apos;impot directement sur les salaires et pensions chaque mois. L&apos;IR est <strong>progressif</strong> : plus vos revenus sont eleves, plus le taux augmente, contrairement aux impots proportionnels comme la CSG.
+              L&apos;<strong>impôt sur le revenu (IR)</strong> est un impôt direct prélève sur les revenus des personnes physiques résidant en France, calcule chaque année sur les revenus de l&apos;année précédente. Depuis 2019, le <strong>prélèvement à la source</strong> collecte l&apos;impôt directement sur les salaires et pensions chaque mois. L&apos;IR est <strong>progressif</strong> : plus vos revenus sont élevés, plus le taux augmente, contrairement aux impôts proportionnels comme la CSG.
             </p>
           </div>
 
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Le bareme progressif 2025</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Le barème progressif 2025</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le bareme comporte <strong>5 tranches</strong> avec des taux croissants, chaque tranche ne s&apos;appliquant qu&apos;a la portion de revenu concernee. <strong>Jusqu&apos;a 11 294 euros :</strong> 0%. <strong>De 11 295 a 28 797 euros :</strong> 11%. <strong>De 28 798 a 82 341 euros :</strong> 30%. <strong>De 82 342 a 177 106 euros :</strong> 41%. <strong>Au-dela de 177 106 euros :</strong> 45%. Ces seuils sont revalorises chaque annee en fonction de l&apos;inflation.
+              Le barème comporte <strong>5 tranches</strong> avec des taux croissants, chaque tranche ne s&apos;appliquant qu&apos;a la portion de revenu concernée. <strong>Jusqu&apos;a 11 294 euros :</strong> 0%. <strong>De 11 295 à 28 797 euros :</strong> 11%. <strong>De 28 798 à 82 341 euros :</strong> 30%. <strong>De 82 342 à 177 106 euros :</strong> 41%. <strong>Au-delà de 177 106 euros :</strong> 45%. Ces seuils sont revalorises chaque année en fonction de l&apos;inflation.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Le quotient familial</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le <strong>quotient familial</strong> adapte l&apos;impot a la taille du foyer en divisant le revenu imposable par un nombre de <strong>parts fiscales</strong>. Celibataire : 1 part. Couple marie/pacse : 2 parts. Les 2 premiers enfants ajoutent 0,5 part chacun, puis 1 part par enfant supplementaire. Le quotient est soumis au bareme, puis l&apos;impot est multiplie par le nombre de parts. L&apos;avantage est <strong>plafonne</strong> a 1 759 euros par demi-part supplementaire en 2025.
+              Le <strong>quotient familial</strong> adapte l&apos;impôt à la taille du foyer en divisant le revenu imposable par un nombre de <strong>parts fiscales</strong>. Célibataire : 1 part. Couple marie/pacse : 2 parts. Les 2 premiers enfants ajoutent 0,5 part chacun, puis 1 part par enfant supplémentaire. Le quotient est soumis au barème, puis l&apos;impôt est multiplie par le nombre de parts. L&apos;avantage est <strong>plafonne</strong> à 1 759 euros par demi-part supplémentaire en 2025.
             </p>
           </div>
 
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Deductions, reductions et credits d&apos;impot</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Déductions, réductions et crédits d&apos;impôt</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              <strong>Les deductions</strong> diminuent le revenu soumis au bareme (pensions alimentaires, cotisations PER, abattement de 10% pour frais professionnels). <strong>Les reductions d&apos;impot</strong> diminuent directement l&apos;impot sans remboursement possible (dons aux associations, investissement Pinel, capital PME). <strong>Les credits d&apos;impot</strong> fonctionnent comme les reductions mais peuvent donner lieu a un remboursement (garde d&apos;enfants, emploi a domicile, renovation energetique).
+              <strong>Les déductions</strong> diminuent le revenu soumis au barème (pensions alimentaires, cotisations PER, abattement de 10% pour frais professionnels). <strong>Les réductions d&apos;impôt</strong> diminuent directement l&apos;impôt sans remboursement possible (dons aux associations, investissement Pinel, capital PME). <strong>Les crédits d&apos;impôt</strong> fonctionnent comme les réductions mais peuvent donner lieu à un remboursement (garde d&apos;enfants, emploi à domicile, rénovation énergétique).
             </p>
           </div>
 
           <div className="card p-6 md:col-span-2">
-            <h3 className="font-bold text-gray-800 mb-3">Comment optimiser son impot sur le revenu ?</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Comment optimiser son impôt sur le revenu ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              <strong>Epargne retraite (PER) :</strong> versements deductibles du revenu imposable (plafond de 10% des revenus), particulierement efficace dans les tranches a 30% ou plus. <strong>Dons aux associations :</strong> reduction de 66% du montant verse (75% pour l&apos;aide aux personnes en difficulte), dans la limite de 20% du revenu imposable. <strong>Emploi a domicile :</strong> credit d&apos;impot de 50% des sommes versees, plafonne a 12 000 euros/an. <strong>Investissement locatif :</strong> dispositifs Pinel ou Denormandie pour des reductions etalees sur plusieurs annees. Pour une estimation complete, consultez <strong>impots.gouv.fr</strong>.
+              <strong>Épargne retraite (PER) :</strong> versements déductibles du revenu imposable (plafond de 10% des revenus), particulièrement efficace dans les tranches à 30% ou plus. <strong>Dons aux associations :</strong> réduction de 66% du montant verse (75% pour l&apos;aide aux personnes en difficulté), dans la limite de 20% du revenu imposable. <strong>Emploi à domicile :</strong> crédit d&apos;impôt de 50% des sommes versées, plafonne à 12 000 euros/an. <strong>Investissement locatif :</strong> dispositifs Pinel ou Denormandie pour des réductions étalées sur plusieurs années. Pour une estimation complète, consultez <strong>impôts.gouv.fr</strong>.
             </p>
           </div>
         </div>

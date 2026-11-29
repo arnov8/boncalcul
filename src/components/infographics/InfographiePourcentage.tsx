@@ -14,7 +14,7 @@ const modes = [
   {
     title: "Variation en pourcentage",
     formula: "((Nouveau - Ancien) / Ancien) x 100",
-    example: "De 80 a 100 = +25%",
+    example: "De 80 à 100 = +25%",
     emoji: "&#128200;",
     color: "bg-green-50 border-green-200",
     textColor: "text-green-700",
@@ -49,7 +49,7 @@ export default function InfographiePourcentage() {
 
       {/* Quick reference */}
       <div className="bg-gray-50 rounded-xl p-5 border border-gray-100">
-        <p className="text-sm font-semibold text-gray-700 mb-3 text-center">Equivalences rapides</p>
+        <p className="text-sm font-semibold text-gray-700 mb-3 text-center">Équivalences rapides</p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {[
             { pct: "10%", frac: "1/10", dec: "0,1" },

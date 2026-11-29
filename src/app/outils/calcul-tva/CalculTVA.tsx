@@ -5,9 +5,9 @@ import ShareResult from "@/components/ShareResult";
 
 const TAUX_TVA = [
   { label: "20 %", value: 20, description: "Normal" },
-  { label: "10 %", value: 10, description: "Intermediaire" },
-  { label: "5,5 %", value: 5.5, description: "Reduit" },
-  { label: "2,1 %", value: 2.1, description: "Super reduit" },
+  { label: "10 %", value: 10, description: "Intermédiaire" },
+  { label: "5,5 %", value: 5.5, description: "Réduit" },
+  { label: "2,1 %", value: 2.1, description: "Super réduit" },
 ];
 
 type Direction = "ht-to-ttc" | "ttc-to-ht";
@@ -183,7 +183,7 @@ export default function CalculTVA() {
 
       {/* --------------- Resultats --------------- */}
       <div className="panel p-6 md:p-8">
-        <h3 className="text-lg font-bold text-gray-800 mb-4">Resultat</h3>
+        <h3 className="text-lg font-bold text-gray-800 mb-4">Résultat</h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
           <div className="bg-gray-50 rounded-xl p-4 text-center">

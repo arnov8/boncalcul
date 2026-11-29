@@ -13,10 +13,10 @@ import Faq from "@/components/ui/Faq";
 export const metadata: Metadata = {
   title: "Simulateur APL 2026 — Estimez votre aide au logement",
   description:
-    "Calculez votre APL (Aide Personnalisee au Logement) 2026 gratuitement. Estimation du montant mensuel selon votre loyer, vos revenus et votre situation familiale. Resultat instantane, sans inscription.",
+    "Calculez votre APL (Aide Personnalisée au Logement) 2026 gratuitement. Estimation du montant mensuel selon votre loyer, vos revenus et votre situation familiale. Résultat instantané, sans inscription.",
   keywords: [
     "simulateur APL",
-    "aide personnalisee au logement",
+    "aide personnalisée au logement",
     "calcul APL",
     "APL 2026",
     "aide au logement",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Simulateur APL 2026 — Estimez votre aide au logement | BonCalcul.fr",
     description:
-      "Calculez votre APL gratuitement selon votre loyer, vos revenus et votre situation. Estimation instantanee et detaillee.",
+      "Calculez votre APL gratuitement selon votre loyer, vos revenus et votre situation. Estimation instantanée et détaillée.",
     url: "https://www.boncalcul.fr/outils/simulateur-apl",
     type: "website",
   },
@@ -40,29 +40,29 @@ export const metadata: Metadata = {
 
 const faqQuestions = [
   {
-    question: "Qui peut beneficier des APL ?",
+    question: "Qui peut bénéficier des APL ?",
     answer:
-      "Les APL sont accessibles aux locataires, colocataires et residents en foyer dont le logement est conventionnee. Il faut etre de nationalite francaise ou disposer d'un titre de sejour valide, et occuper le logement a titre de residence principale. Les revenus du foyer doivent etre inferieurs a certains plafonds fixes par la CAF, variables selon la composition familiale et la zone geographique.",
+      "Les APL sont accessibles aux locataires, colocataires et résidents en foyer dont le logement est conventionnée. Il faut être de nationalité française ou disposer d'un titre de séjour valide, et occuper le logement à titre de résidence principale. Les revenus du foyer doivent être inférieurs à certains plafonds fixes par la CAF, variables selon la composition familiale et la zone géographique.",
   },
   {
-    question: "Comment sont calculees les APL ?",
+    question: "Comment sont calculées les APL ?",
     answer:
-      "Les APL sont calculees en fonction du loyer (dans la limite d'un plafond selon la zone), des charges forfaitaires, des revenus du foyer et de la composition familiale. La CAF applique un taux d'effort progressif sur les revenus pour determiner la participation personnelle du locataire. L'APL correspond a la difference entre le loyer de reference (loyer plafonne + charges) et cette participation personnelle.",
+      "Les APL sont calculées en fonction du loyer (dans la limite d'un plafond selon la zone), des charges forfaitaires, des revenus du foyer et de la composition familiale. La CAF applique un taux d'effort progressif sur les revenus pour déterminer la participation personnelle du locataire. L'APL correspond à la différence entre le loyer de référence (loyer plafonne + charges) et cette participation personnelle.",
   },
   {
-    question: "Quand sont versees les APL ?",
+    question: "Quand sont versées les APL ?",
     answer:
-      "Les APL sont versees mensuellement, generalement le 5 du mois suivant. Elles peuvent etre versees directement au bailleur (tiers payant) ou au locataire. Lors de la premiere demande, un delai de traitement de 1 a 2 mois est courant, avec un versement retroactif. Les droits sont revises automatiquement chaque trimestre en fonction des revenus declares.",
+      "Les APL sont versées mensuellement, généralement le 5 du mois suivant. Elles peuvent être versées directement au bailleur (tiers payant) ou au locataire. Lors de la première demande, un délai de traitement de 1 à 2 mois est courant, avec un versement rétroactif. Les droits sont révisés automatiquement chaque trimestre en fonction des revenus déclarés.",
   },
   {
     question: "APL et colocation : comment ca marche ?",
     answer:
-      "En colocation, chaque colocataire peut faire une demande d'APL individuelle. Le loyer pris en compte est la part de loyer de chaque colocataire (loyer total divise par le nombre de colocataires). Les plafonds de loyer applicables sont ceux d'une personne seule pour chaque colocataire. Les revenus pris en compte sont uniquement ceux du colocataire demandeur (et de son eventuel conjoint).",
+      "En colocation, chaque colocataire peut faire une demande d'APL individuelle. Le loyer pris en compte est la part de loyer de chaque colocataire (loyer total divise par le nombre de colocataires). Les plafonds de loyer applicables sont ceux d'une personne seule pour chaque colocataire. Les revenus pris en compte sont uniquement ceux du colocataire demandeur (et de son éventuel conjoint).",
   },
   {
-    question: "Qu'est-ce que la reforme APL en temps reel ?",
+    question: "Qu'est-ce que la réforme APL en temps réel ?",
     answer:
-      "Depuis janvier 2021, les APL sont calculees en temps reel, c'est-a-dire sur la base des revenus des 12 derniers mois glissants et non plus sur les revenus d'il y a deux ans (N-2). Cette reforme permet un ajustement plus rapide du montant de l'aide en cas de changement de situation (perte d'emploi, augmentation de salaire, etc.). Les droits sont recalcules automatiquement chaque trimestre.",
+      "Depuis janvier 2021, les APL sont calculées en temps réel, c'est-a-dire sur la base des revenus des 12 derniers mois glissants et non plus sur les revenus d'il y a deux ans (N-2). Cette réforme permet un ajustement plus rapide du montant de l'aide en cas de changement de situation (perte d'emploi, augmentation de salaire, etc.). Les droits sont recalculés automatiquement chaque trimestre.",
   },
 ];
 
@@ -73,7 +73,7 @@ export default function PageSimulateurAPL() {
         data={webApplicationJsonLd({
           name: "Simulateur APL 2026",
           description:
-            "Calculez votre APL (Aide Personnalisee au Logement) gratuitement. Estimation du montant mensuel selon votre loyer, vos revenus et votre situation familiale.",
+            "Calculez votre APL (Aide Personnalisée au Logement) gratuitement. Estimation du montant mensuel selon votre loyer, vos revenus et votre situation familiale.",
           url: "https://www.boncalcul.fr/outils/simulateur-apl",
         })}
       />
@@ -82,7 +82,7 @@ export default function PageSimulateurAPL() {
       <ToolHero
         slug="simulateur-apl"
         title={<>Simulateur APL 2026</>}
-        lead={<>Estimez instantanement le montant de votre Aide Personnalisee au
+        lead={<>Estimez instantanément le montant de votre Aide Personnalisée au
             Logement selon votre loyer, vos revenus et votre situation
             familiale. Gratuit, sans inscription.</>}
       />
@@ -95,7 +95,7 @@ export default function PageSimulateurAPL() {
         <ToolSourcesBadge slug="simulateur-apl" />
       </section>
 
-      <Faq items={faqQuestions} title={<>Questions frequentes sur les APL</>} />
+      <Faq items={faqQuestions} title={<>Questions fréquentes sur les APL</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -111,42 +111,42 @@ export default function PageSimulateurAPL() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que l&apos;APL ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              L&apos;<strong>Aide Personnalisee au Logement (APL)</strong> est une aide financiere versee par la <strong>CAF</strong> ou la MSA pour reduire le montant du loyer ou de la mensualite d&apos;emprunt immobilier. Elle est destinee aux locataires, colocataires ou residents en foyer occupant un <strong>logement conventionne</strong>. L&apos;APL est la plus repandue des aides au logement en France, beneficiant a plus de <strong>6 millions de menages</strong>.
+              L&apos;<strong>Aide Personnalisée au Logement (APL)</strong> est une aide financière versée par la <strong>CAF</strong> ou la MSA pour réduire le montant du loyer ou de la mensualité d&apos;emprunt immobilier. Elle est destinée aux locataires, colocataires ou résidents en foyer occupant un <strong>logement conventionné</strong>. L&apos;APL est la plus répandue des aides au logement en France, bénéficiant à plus de <strong>6 millions de ménages</strong>.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les conditions d&apos;attribution</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Pour beneficier de l&apos;APL, le logement doit etre <strong>conventionne</strong> (accord entre le bailleur et l&apos;Etat). Le demandeur doit y resider a titre de <strong>residence principale</strong> (au moins 8 mois par an). Les ressources du foyer sont evaluees sur les <strong>12 derniers mois glissants</strong> depuis la reforme de 2021. Il n&apos;y a pas de condition d&apos;age minimum, les etudiants et les jeunes actifs peuvent en beneficier.
+              Pour bénéficier de l&apos;APL, le logement doit être <strong>conventionné</strong> (accord entre le bailleur et l&apos;État). Le demandeur doit y résider à titre de <strong>résidence principale</strong> (au moins 8 mois par an). Les ressources du foyer sont évaluées sur les <strong>12 derniers mois glissants</strong> depuis la réforme de 2021. Il n&apos;y a pas de condition d&apos;âge minimum, les étudiants et les jeunes actifs peuvent en bénéficier.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Le calcul des APL en 2026</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le calcul des APL repose sur une formule prenant en compte le <strong>loyer plafonne</strong> selon la zone geographique, les <strong>charges forfaitaires</strong>, les <strong>revenus du foyer</strong> et la <strong>composition familiale</strong>. La participation personnelle du locataire est calculee avec un taux d&apos;effort progressif. L&apos;APL correspond a la difference entre le loyer de reference et cette participation. Un seuil minimum de <strong>15 &euro;</strong> s&apos;applique : en dessous, l&apos;aide n&apos;est pas versee.
+              Le calcul des APL repose sur une formule prenant en compte le <strong>loyer plafonne</strong> selon la zone géographique, les <strong>charges forfaitaires</strong>, les <strong>revenus du foyer</strong> et la <strong>composition familiale</strong>. La participation personnelle du locataire est calculée avec un taux d&apos;effort progressif. L&apos;APL correspond à la différence entre le loyer de référence et cette participation. Un seuil minimum de <strong>15 &euro;</strong> s&apos;applique : en dessous, l&apos;aide n&apos;est pas versée.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">APL accession vs APL location</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              L&apos;<strong>APL location</strong> concerne les locataires d&apos;un logement conventionne et represente la grande majorite des beneficiaires. L&apos;<strong>APL accession</strong>, destinee aux proprietaires remboursant un pret immobilier, a ete <strong>supprimee en 2020</strong> pour les nouveaux demandeurs dans le cadre de la reforme des aides au logement. Seuls les beneficiaires anterieurs a cette date continuent de la percevoir jusqu&apos;a la fin de leur pret.
+              L&apos;<strong>APL location</strong> concerne les locataires d&apos;un logement conventionné et représente la grande majorité des bénéficiaires. L&apos;<strong>APL accession</strong>, destinée aux propriétaires remboursant un prêt immobilier, a été <strong>supprimée en 2020</strong> pour les nouveaux demandeurs dans le cadre de la réforme des aides au logement. Seuls les bénéficiaires antérieurs à cette date continuent de la percevoir jusqu&apos;a la fin de leur prêt.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les plafonds de loyer</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Les plafonds de loyer varient selon la <strong>zone geographique</strong> (zone 1 : Paris et communes limitrophes, zone 2 : agglomerations de plus de 100 000 habitants, zone 3 : reste de la France) et la <strong>composition du foyer</strong>. En zone 1, le plafond pour une personne seule est de <strong>319,87 &euro;</strong>, contre <strong>260,82 &euro;</strong> en zone 3. Ces plafonds sont revalorises chaque annee et determinent le montant maximum de loyer pris en compte dans le calcul.
+              Les plafonds de loyer varient selon la <strong>zone géographique</strong> (zone 1 : Paris et communes limitrophes, zone 2 : agglomérations de plus de 100 000 habitants, zone 3 : reste de la France) et la <strong>composition du foyer</strong>. En zone 1, le plafond pour une personne seule est de <strong>319,87 &euro;</strong>, contre <strong>260,82 &euro;</strong> en zone 3. Ces plafonds sont revalorises chaque année et déterminent le montant maximum de loyer pris en compte dans le calcul.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Comment faire sa demande CAF</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              La demande d&apos;APL se fait en ligne sur <strong>caf.fr</strong> ou via l&apos;application mobile Mon Compte CAF. Il faut fournir une <strong>attestation de loyer</strong> remplie par le bailleur, un <strong>RIB</strong>, une piece d&apos;identite et les informations sur les revenus du foyer. Le traitement prend generalement <strong>1 a 2 mois</strong>. L&apos;aide est versee retroactivement a compter du mois suivant l&apos;entree dans le logement, dans la limite de 3 mois de retard.
+              La demande d&apos;APL se fait en ligne sur <strong>caf.fr</strong> ou via l&apos;application mobile Mon Compte CAF. Il faut fournir une <strong>attestation de loyer</strong> remplie par le bailleur, un <strong>RIB</strong>, une pièce d&apos;identité et les informations sur les revenus du foyer. Le traitement prend généralement <strong>1 à 2 mois</strong>. L&apos;aide est versée rétroactivement à compter du mois suivant l&apos;entrée dans le logement, dans la limite de 3 mois de retard.
             </p>
           </div>
         </div>

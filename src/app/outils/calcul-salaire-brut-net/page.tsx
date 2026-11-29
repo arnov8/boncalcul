@@ -8,9 +8,9 @@ import ToolHero from "@/components/ui/ToolHero";
 import Faq from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
-  title: "Calcul salaire brut net 2026 — Convertisseur instantane",
+  title: "Calcul salaire brut net 2026 — Convertisseur instantané",
   description:
-    "Convertissez votre salaire brut en net (et inversement) en un clic. Cadre ou non-cadre, mensuel ou annuel. Taux de cotisations 2026 a jour. Gratuit et sans inscription.",
+    "Convertissez votre salaire brut en net (et inversement) en un clic. Cadre ou non-cadre, mensuel ou annuel. Taux de cotisations 2026 à jour. Gratuit et sans inscription.",
   keywords: [
     "salaire brut net",
     "convertisseur salaire",
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
     canonical: "https://www.boncalcul.fr/outils/calcul-salaire-brut-net",
   },
   openGraph: {
-    title: "Calcul salaire brut net 2026 — Convertisseur instantane | BonCalcul.fr",
+    title: "Calcul salaire brut net 2026 — Convertisseur instantané | BonCalcul.fr",
     description:
-      "Convertissez votre salaire brut en net et inversement. Cadre ou non-cadre, taux 2026 a jour.",
+      "Convertissez votre salaire brut en net et inversement. Cadre ou non-cadre, taux 2026 à jour.",
     url: "https://www.boncalcul.fr/outils/calcul-salaire-brut-net",
     type: "website",
   },
@@ -37,30 +37,30 @@ export const metadata: Metadata = {
 const faqQuestions = [
   {
     question:
-      "Quelle est la difference entre le salaire brut et le salaire net ?",
+      "Quelle est la différence entre le salaire brut et le salaire net ?",
     answer:
-      "Le salaire brut est le montant total de votre remuneration avant deduction des cotisations sociales obligatoires (CSG-CRDS, retraite, complementaire sante, etc.). Le salaire net est ce que vous recevez effectivement sur votre compte bancaire chaque mois. En France, les cotisations salariales representent environ 22% du brut pour un non-cadre et 25% pour un cadre.",
+      "Le salaire brut est le montant total de votre rémunération avant déduction des cotisations sociales obligatoires (CSG-CRDS, retraite, complémentaire santé, etc.). Le salaire net est ce que vous recevez effectivement sur votre compte bancaire chaque mois. En France, les cotisations salariales représentent environ 22% du brut pour un non-cadre et 25% pour un cadre.",
   },
   {
-    question: "Pourquoi un cadre a-t-il des cotisations plus elevees ?",
+    question: "Pourquoi un cadre a-t-il des cotisations plus élevées ?",
     answer:
-      "Les cadres cotisent davantage principalement en raison de cotisations de retraite complementaire plus elevees (AGIRC-ARRCO tranche 2) et d'une contribution a l'APEC (Association pour l'emploi des cadres). En contrepartie, ils beneficient de droits a la retraite complementaire plus importants et d'un accompagnement specifique en cas de perte d'emploi.",
+      "Les cadres cotisent davantage principalement en raison de cotisations de retraite complémentaire plus élevées (AGIRC-ARRCO tranche 2) et d'une contribution à l'APEC (Association pour l'emploi des cadres). En contrepartie, ils bénéficient de droits à la retraite complémentaire plus importants et d'un accompagnement spécifique en cas de perte d'emploi.",
   },
   {
     question:
-      "Le taux de cotisation chomage est-il vraiment de 0% pour les salaries ?",
+      "Le taux de cotisation chômage est-il vraiment de 0% pour les salariés ?",
     answer:
-      "Oui. Depuis le 1er octobre 2018, la part salariale de la cotisation chomage a ete supprimee en France. Seul l'employeur cotise desormais a l'assurance chomage (a hauteur d'environ 4,05% du brut). C'est pourquoi le taux affiche pour le salarie est de 0%.",
+      "Oui. Depuis le 1er octobre 2018, la part salariale de la cotisation chômage a été supprimée en France. Seul l'employeur cotise désormais à l'assurance chômage (à hauteur d'environ 4,05% du brut). C'est pourquoi le taux affiche pour le salarié est de 0%.",
   },
   {
-    question: "Ce calculateur prend-il en compte le prelevement a la source ?",
+    question: "Ce calculateur prend-il en compte le prélèvement à la source ?",
     answer:
-      "Non. Notre convertisseur calcule le salaire net avant impot sur le revenu. Le prelevement a la source (PAS) depend de votre taux d'imposition personnel, qui varie selon vos revenus globaux, votre situation familiale et vos deductions. Le montant affiche correspond au net a payer avant impot, tel qu'il figure en haut de votre bulletin de salaire.",
+      "Non. Notre convertisseur calcule le salaire net avant impôt sur le revenu. Le prélèvement à la source (PAS) dépend de votre taux d'imposition personnel, qui varie selon vos revenus globaux, votre situation familiale et vos déductions. Le montant affiche correspond au net à payer avant impôt, tel qu'il figure en haut de votre bulletin de salaire.",
   },
   {
-    question: "Comment negocier son salaire en brut ou en net ?",
+    question: "Comment négocier son salaire en brut ou en net ?",
     answer:
-      "En France, les salaires sont generalement negocies et communiques en brut annuel, surtout pour les postes cadres. Pour un poste non-cadre, il est courant de raisonner en net mensuel. Dans tous les cas, utilisez notre convertisseur pour comparer les offres sur une base identique. Pensez aussi a prendre en compte les avantages complementaires : mutuelle, tickets restaurant, interessement, qui peuvent representer un complement significatif.",
+      "En France, les salaires sont généralement négociés et communiques en brut annuel, surtout pour les postes cadres. Pour un poste non-cadre, il est courant de raisonner en net mensuel. Dans tous les cas, utilisez notre convertisseur pour comparer les offres sur une base identique. Pensez aussi à prendre en compte les avantages complémentaires : mutuelle, tickets restaurant, intéressement, qui peuvent représenter un complément significatif.",
   },
 ];
 
@@ -81,9 +81,9 @@ export default function PageSalaireBrutNet() {
         slug="calcul-salaire-brut-net"
         title={<>Calcul salaire{" "}
             <span className="text-blue-600">brut &harr; net</span> 2026</>}
-        lead={<>Convertissez instantanement votre salaire brut en net ou votre
+        lead={<>Convertissez instantanément votre salaire brut en net ou votre
             salaire net en brut. Cadre ou non-cadre, mensuel ou annuel, avec le
-            detail des cotisations salariales.</>}
+            détail des cotisations salariales.</>}
       />
 
       {/* Tool */}
@@ -94,7 +94,7 @@ export default function PageSalaireBrutNet() {
         <ToolSourcesBadge slug="calcul-salaire-brut-net" />
       </section>
 
-      <Faq items={faqQuestions} title={<>Questions frequentes sur le calcul brut/net</>} />
+      <Faq items={faqQuestions} title={<>Questions fréquentes sur le calcul brut/net</>} />
 
       <div className="max-w-5xl mx-auto px-4 py-4">
         <AdBanner slot="tool-after-faq" format="horizontal" />
@@ -110,10 +110,10 @@ export default function PageSalaireBrutNet() {
             Article associe
           </p>
           <h3 className="text-lg font-bold text-gray-800 group-hover:text-blue-600 transition">
-            Declaration d&apos;impots 2026 : guide complet pour bien declarer vos revenus 2025
+            Déclaration d&apos;impôts 2026 : guide complet pour bien déclarer vos revenus 2025
           </h3>
           <p className="text-sm text-gray-500 mt-1">
-            Comprenez le lien entre votre salaire net et votre declaration d&apos;impots. Guide complet avec le bareme 2026.
+            Comprenez le lien entre votre salaire net et votre déclaration d&apos;impôts. Guide complet avec le barème 2026.
           </p>
         </Link>
       </div>
@@ -128,42 +128,42 @@ export default function PageSalaireBrutNet() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Salaire brut vs salaire net</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le <strong>salaire brut</strong> est le montant total avant deduction, inscrit dans votre contrat de travail. Il inclut le salaire de base, les primes (13e mois, anciennete) et les heures supplementaires. Le <strong>salaire net</strong> (<strong>net a payer avant impot</strong>) est ce que vous recevez sur votre compte bancaire, apres deduction des <strong>cotisations sociales salariales</strong> qui financent la protection sociale (maladie, retraite, chomage). Depuis 2019, le prelevement a la source reduit encore le montant vire, mais le salaire net designe le net avant impot.
+              Le <strong>salaire brut</strong> est le montant total avant déduction, inscrit dans votre contrat de travail. Il inclut le salaire de base, les primes (13e mois, ancienneté) et les heures supplémentaires. Le <strong>salaire net</strong> (<strong>net à payer avant impôt</strong>) est ce que vous recevez sur votre compte bancaire, après déduction des <strong>cotisations sociales salariales</strong> qui financent la protection sociale (maladie, retraite, chômage). Depuis 2019, le prélèvement à la source réduit encore le montant vire, mais le salaire net désigne le net avant impôt.
             </p>
           </div>
 
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Detail des cotisations salariales</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Détail des cotisations salariales</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Les cotisations representent environ <strong>22 % du brut pour un non-cadre</strong> et <strong>25 % pour un cadre</strong>. Elles se decomposent en : <strong>CSG-CRDS (~9,7 %)</strong>, le poste le plus important, finançant la Securite sociale ; <strong>retraite de base et complementaire (~11 %)</strong> via le regime general et AGIRC-ARRCO ; <strong>assurance chomage (0 % part salariale)</strong> depuis octobre 2018, seul l&apos;employeur cotise ; <strong>complementaire sante (~1,5 %)</strong>, mutuelle obligatoire partagee 50/50 avec l&apos;employeur depuis 2016.
+              Les cotisations représentent environ <strong>22 % du brut pour un non-cadre</strong> et <strong>25 % pour un cadre</strong>. Elles se décomposent en : <strong>CSG-CRDS (~9,7 %)</strong>, le poste le plus important, finançant la Sécurité sociale ; <strong>retraite de base et complémentaire (~11 %)</strong> via le régime général et AGIRC-ARRCO ; <strong>assurance chômage (0 % part salariale)</strong> depuis octobre 2018, seul l&apos;employeur cotise ; <strong>complémentaire santé (~1,5 %)</strong>, mutuelle obligatoire partagée 50/50 avec l&apos;employeur depuis 2016.
             </p>
           </div>
 
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Cadre vs non-cadre : les differences</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Cadre vs non-cadre : les différences</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Depuis la fusion AGIRC-ARRCO en 2019, l&apos;ecart s&apos;est reduit mais reste notable. Les cadres cotisent a l&apos;<strong>APEC</strong> (~0,024 % du brut) et ont une tranche 2 de retraite complementaire plus elevee, augmentant leurs cotisations mais aussi leurs droits futurs. En moyenne, un cadre paie <strong>3 points de cotisations de plus</strong> qu&apos;un non-cadre (25 % contre 22 % du brut).
+              Depuis la fusion AGIRC-ARRCO en 2019, l&apos;écart s&apos;est réduit mais reste notable. Les cadres cotisent à l&apos;<strong>APEC</strong> (~0,024 % du brut) et ont une tranche 2 de retraite complémentaire plus élevée, augmentant leurs cotisations mais aussi leurs droits futurs. En moyenne, un cadre paie <strong>3 points de cotisations de plus</strong> qu&apos;un non-cadre (25 % contre 22 % du brut).
             </p>
           </div>
 
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Les pieges a eviter</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Les pièges à éviter</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              <strong>Confondre brut et net</strong> : 40 000 euros brut annuel donne environ 2 600 euros net/mois (non-cadre) ou 2 500 euros (cadre). <strong>Oublier les avantages en nature</strong> : tickets restaurant, voiture de fonction, interessement peuvent representer plusieurs centaines d&apos;euros mensuels. <strong>Ne pas comparer sur la meme base</strong> : certaines offres sont sur 12, 13 ou 14 mois. Ramenez toujours au net mensuel pour comparer les propositions.
+              <strong>Confondre brut et net</strong> : 40 000 euros brut annuel donne environ 2 600 euros net/mois (non-cadre) ou 2 500 euros (cadre). <strong>Oublier les avantages en nature</strong> : tickets restaurant, voiture de fonction, intéressement peuvent représenter plusieurs centaines d&apos;euros mensuels. <strong>Ne pas comparer sur la même base</strong> : certaines offres sont sur 12, 13 ou 14 mois. Ramenez toujours au net mensuel pour comparer les propositions.
             </p>
           </div>
 
           <div className="card p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Conseils pour negocier votre salaire</h3>
+            <h3 className="font-bold text-gray-800 mb-3">Conseils pour négocier votre salaire</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              <strong>Renseignez-vous sur les salaires du marche</strong> via les etudes APEC, cabinets de recrutement et sites d&apos;emploi. <strong>Raisonnez en package global</strong> : variable, interessement/participation, conges supplementaires, teletravail et mutuelle comptent autant que le fixe. <strong>Preparez vos arguments</strong> en chiffrant vos realisations concretes. Utilisez notre <strong>convertisseur brut/net</strong> pour comparer les offres sans erreur.
+              <strong>Renseignez-vous sur les salaires du marche</strong> via les études APEC, cabinets de recrutement et sites d&apos;emploi. <strong>Raisonnez en package global</strong> : variable, interessement/participation, congés supplémentaires, télétravail et mutuelle comptent autant que le fixe. <strong>Préparez vos arguments</strong> en chiffrant vos réalisations concrètes. Utilisez notre <strong>convertisseur brut/net</strong> pour comparer les offres sans erreur.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Quand utiliser un convertisseur brut/net ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Un <strong>convertisseur salaire brut net</strong> est utile pour evaluer une offre d&apos;emploi exprimee en brut annuel, verifier votre fiche de paie, preparer une demande d&apos;augmentation, ou comprendre votre cout reel pour l&apos;employeur. Notre outil est mis a jour avec les <strong>taux de cotisations 2026</strong> et fournit une estimation fiable en quelques secondes.
+              Un <strong>convertisseur salaire brut net</strong> est utile pour évaluer une offre d&apos;emploi exprimée en brut annuel, vérifier votre fiche de paie, préparer une demande d&apos;augmentation, ou comprendre votre coût réel pour l&apos;employeur. Notre outil est mis à jour avec les <strong>taux de cotisations 2026</strong> et fournit une estimation fiable en quelques secondes.
             </p>
           </div>
         </div>

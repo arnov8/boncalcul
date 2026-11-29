@@ -5,21 +5,21 @@ import Infographic from "@/components/Infographic";
 export default function InfographieDuree() {
   return (
     <Infographic
-      title="Calculer une duree entre deux dates : jours calendaires vs ouvres"
+      title="Calculer une durée entre deux dates : jours calendaires vs ouvrés"
       sourceUrl="https://www.boncalcul.fr/outils/calcul-duree-entre-dates"
-      sourceLabel="BonCalcul.fr - Calcul duree entre dates"
+      sourceLabel="BonCalcul.fr - Calcul durée entre dates"
     >
       {/* Comparison */}
       <div className="grid md:grid-cols-2 gap-4 mb-6">
         <div className="bg-blue-50 rounded-xl p-5 border border-blue-200 text-center">
           <p className="text-sm font-semibold text-blue-700 mb-2">Jours calendaires</p>
           <p className="text-3xl font-bold text-blue-800">365</p>
-          <p className="text-xs text-blue-600 mt-1">Tous les jours de l&apos;annee (y compris week-ends et jours feries)</p>
+          <p className="text-xs text-blue-600 mt-1">Tous les jours de l&apos;année (y compris week-ends et jours fériés)</p>
         </div>
         <div className="bg-green-50 rounded-xl p-5 border border-green-200 text-center">
-          <p className="text-sm font-semibold text-green-700 mb-2">Jours ouvres</p>
+          <p className="text-sm font-semibold text-green-700 mb-2">Jours ouvrés</p>
           <p className="text-3xl font-bold text-green-800">~251</p>
-          <p className="text-xs text-green-600 mt-1">Lundi au vendredi, hors jours feries (environ 11 par an)</p>
+          <p className="text-xs text-green-600 mt-1">Lundi au vendredi, hors jours fériés (environ 11 par an)</p>
         </div>
       </div>
 

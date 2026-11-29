@@ -37,10 +37,10 @@ const CATEGORIES: Record<Category, CategoryDef> = {
     label: "Longueur",
     baseUnit: "m",
     units: [
-      { label: "Millimetres", symbol: "mm", toBase: 0.001 },
-      { label: "Centimetres", symbol: "cm", toBase: 0.01 },
-      { label: "Metres", symbol: "m", toBase: 1 },
-      { label: "Kilometres", symbol: "km", toBase: 1000 },
+      { label: "Millimètres", symbol: "mm", toBase: 0.001 },
+      { label: "Centimètres", symbol: "cm", toBase: 0.01 },
+      { label: "Mètres", symbol: "m", toBase: 1 },
+      { label: "Kilomètres", symbol: "km", toBase: 1000 },
       { label: "Pouces", symbol: "in", toBase: 0.0254 },
       { label: "Pieds", symbol: "ft", toBase: 0.3048 },
       { label: "Yards", symbol: "yd", toBase: 0.9144 },
@@ -66,13 +66,13 @@ const CATEGORIES: Record<Category, CategoryDef> = {
       { label: "Millilitres", symbol: "mL", toBase: 0.001 },
       { label: "Centilitres", symbol: "cL", toBase: 0.01 },
       { label: "Litres", symbol: "L", toBase: 1 },
-      { label: "Metres cubes", symbol: "m³", toBase: 1000 },
+      { label: "Mètres cubes", symbol: "m³", toBase: 1000 },
       { label: "Gallons US", symbol: "gal", toBase: 3.78541 },
       { label: "Cups", symbol: "cup", toBase: 0.236588 },
     ],
   },
   temperature: {
-    label: "Temperature",
+    label: "Température",
     baseUnit: "°C",
     units: [
       { label: "Celsius", symbol: "°C", toBase: 1 },
@@ -84,10 +84,10 @@ const CATEGORIES: Record<Category, CategoryDef> = {
     label: "Surface",
     baseUnit: "m²",
     units: [
-      { label: "Millimetres carres", symbol: "mm²", toBase: 0.000001 },
-      { label: "Centimetres carres", symbol: "cm²", toBase: 0.0001 },
-      { label: "Metres carres", symbol: "m²", toBase: 1 },
-      { label: "Kilometres carres", symbol: "km²", toBase: 1000000 },
+      { label: "Millimètres carres", symbol: "mm²", toBase: 0.000001 },
+      { label: "Centimètres carres", symbol: "cm²", toBase: 0.0001 },
+      { label: "Mètres carres", symbol: "m²", toBase: 1 },
+      { label: "Kilomètres carres", symbol: "km²", toBase: 1000000 },
       { label: "Hectares", symbol: "ha", toBase: 10000 },
       { label: "Acres", symbol: "ac", toBase: 4046.8564224 },
     ],
@@ -96,8 +96,8 @@ const CATEGORIES: Record<Category, CategoryDef> = {
     label: "Vitesse",
     baseUnit: "m/s",
     units: [
-      { label: "Metres par seconde", symbol: "m/s", toBase: 1 },
-      { label: "Kilometres par heure", symbol: "km/h", toBase: 1 / 3.6 },
+      { label: "Mètres par seconde", symbol: "m/s", toBase: 1 },
+      { label: "Kilomètres par heure", symbol: "km/h", toBase: 1 / 3.6 },
       { label: "Miles par heure", symbol: "mph", toBase: 0.44704 },
       { label: "Noeuds", symbol: "kn", toBase: 0.514444 },
     ],
@@ -218,7 +218,7 @@ export default function ConversionUnites() {
       {/* --------------- Formulaire --------------- */}
       <div className="panel p-6 md:p-8">
         <h2 className="text-xl font-bold text-gray-800 mb-6">
-          Convertisseur d'unites
+          Convertisseur d'unités
         </h2>
 
         {/* Category Tabs */}
@@ -243,7 +243,7 @@ export default function ConversionUnites() {
         {/* Conversion inputs */}
         <div className="space-y-4">
           <p className="text-sm text-gray-500 mb-2">
-            Saisissez une valeur et selectionnez les unites source et cible.
+            Saisissez une valeur et sélectionnez les unités source et cible.
           </p>
 
           {/* From */}
@@ -270,7 +270,7 @@ export default function ConversionUnites() {
                 htmlFor="conv-from"
                 className="block text-sm font-medium text-gray-700 mb-1"
               >
-                Unite source
+                Unité source
               </label>
               <select
                 id="conv-from"
@@ -292,7 +292,7 @@ export default function ConversionUnites() {
             <button
               onClick={handleSwap}
               className="flex items-center gap-2 rounded-lg bg-gray-100 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-200 transition"
-              aria-label="Inverser les unites"
+              aria-label="Inverser les unités"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -318,7 +318,7 @@ export default function ConversionUnites() {
               htmlFor="conv-to"
               className="block text-sm font-medium text-gray-700 mb-1"
             >
-              Unite cible
+              Unité cible
             </label>
             <select
               id="conv-to"
@@ -338,7 +338,7 @@ export default function ConversionUnites() {
 
       {/* --------------- Resultat --------------- */}
       <div className="panel p-6 md:p-8">
-        <h3 className="text-lg font-bold text-gray-800 mb-4">Resultat</h3>
+        <h3 className="text-lg font-bold text-gray-800 mb-4">Résultat</h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
           <div className="bg-gray-50 rounded-xl p-4 text-center">
@@ -354,7 +354,7 @@ export default function ConversionUnites() {
           </div>
           <div className="bg-blue-50 rounded-xl p-4 text-center">
             <p className="text-xs font-medium text-blue-600 uppercase tracking-wide mb-1">
-              Resultat
+              Résultat
             </p>
             <p className="text-xl md:text-2xl font-bold text-blue-700">
               {formatPrecise(result)}{" "}
@@ -376,7 +376,7 @@ export default function ConversionUnites() {
       </div>
 
       <ShareResult
-        toolName="Conversion d'unites"
+        toolName="Conversion d'unités"
         result={`${formatNumber(parseInput(inputValue))} ${fromUnitDef?.symbol} = ${formatPrecise(result)} ${toUnitDef?.symbol}`}
         toolSlug="conversion-unites"
       />

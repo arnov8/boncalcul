@@ -82,8 +82,8 @@ const PUISSANCE_OPTIONS: Record<VehiculeType, { value: string; label: string }[]
     { value: "7CV+", label: "7 CV et plus" },
   ],
   moto: [
-    { value: "1-2CV", label: "1 a 2 CV" },
-    { value: "3-5CV", label: "3 a 5 CV" },
+    { value: "1-2CV", label: "1 à 2 CV" },
+    { value: "3-5CV", label: "3 à 5 CV" },
     { value: ">5CV", label: "Plus de 5 CV" },
   ],
   cyclomoteur: [],
@@ -117,9 +117,9 @@ function getFormuleLabel(d: number, tranche: Tranche): string {
 
 function getTrancheLabels(type: VehiculeType): string[] {
   if (type === "voiture") {
-    return ["d <= 5 000 km", "5 001 a 20 000 km", "d > 20 000 km"];
+    return ["d <= 5 000 km", "5 001 à 20 000 km", "d > 20 000 km"];
   }
-  return ["d <= 3 000 km", "3 001 a 6 000 km", "d > 6 000 km"];
+  return ["d <= 3 000 km", "3 001 à 6 000 km", "d > 6 000 km"];
 }
 
 /* ------------------------------------------------------------------ */
@@ -164,7 +164,7 @@ function BaremeTable({ type }: { type: VehiculeType }) {
 
   if (type === "moto") {
     const keys = ["1-2CV", "3-5CV", ">5CV"];
-    const labels = ["1 a 2 CV", "3 a 5 CV", "Plus de 5 CV"];
+    const labels = ["1 à 2 CV", "3 à 5 CV", "Plus de 5 CV"];
     return (
       <div className="overflow-x-auto">
         <table className="w-full text-sm border-collapse">
@@ -280,13 +280,13 @@ export default function CalculFraisKm() {
       {/* --------------- Formulaire --------------- */}
       <div className="panel p-6 md:p-8">
         <h2 className="text-xl font-bold text-gray-800 mb-6">
-          Simulateur de frais kilometriques
+          Simulateur de frais kilométriques
         </h2>
 
         {/* Type de vehicule */}
         <fieldset className="mb-6">
           <legend className="text-sm font-semibold text-blue-600 uppercase tracking-wide mb-3">
-            Type de vehicule
+            Type de véhicule
           </legend>
           <select
             id="vehiculeType"
@@ -331,7 +331,7 @@ export default function CalculFraisKm() {
               htmlFor="km"
               className="block text-sm font-medium text-gray-700 mb-1"
             >
-              Kilometres parcourus dans l&apos;annee
+              Kilomètres parcourus dans l&apos;année
             </label>
             <input
               id="km"
@@ -348,7 +348,7 @@ export default function CalculFraisKm() {
         {/* Vehicule electrique */}
         <fieldset>
           <legend className="text-sm font-semibold text-blue-600 uppercase tracking-wide mb-3">
-            Vehicule electrique
+            Véhicule électrique
           </legend>
           <button
             type="button"
@@ -373,12 +373,12 @@ export default function CalculFraisKm() {
 
       {/* --------------- Resultat principal --------------- */}
       <div className="panel p-6 md:p-8">
-        <h3 className="text-lg font-bold text-gray-800 mb-4">Resultat</h3>
+        <h3 className="text-lg font-bold text-gray-800 mb-4">Résultat</h3>
 
         {/* Big highlight */}
         <div className="bg-blue-600 text-white rounded-xl p-5 mb-6">
           <p className="text-sm opacity-90 mb-1">
-            Montant deductible des frais kilometriques
+            Montant déductible des frais kilométriques
           </p>
           <p className="text-2xl md:text-3xl font-bold">
             {formatEuro(result.montantTotal)}&nbsp;&euro;
@@ -388,7 +388,7 @@ export default function CalculFraisKm() {
         {/* Breakdown */}
         <div className="space-y-3 mb-6">
           <div className="flex items-center justify-between text-sm py-2 border-b border-gray-100">
-            <span className="text-gray-600">Type de vehicule</span>
+            <span className="text-gray-600">Type de véhicule</span>
             <span className="font-medium text-gray-800">{typeLabel}</span>
           </div>
           <div className="flex items-center justify-between text-sm py-2 border-b border-gray-100">
@@ -400,7 +400,7 @@ export default function CalculFraisKm() {
             <span className="font-medium text-gray-800">{formatNumber(result.d)} km</span>
           </div>
           <div className="flex items-center justify-between text-sm py-2 border-b border-gray-100">
-            <span className="text-gray-600">Formule appliquee</span>
+            <span className="text-gray-600">Formule appliquée</span>
             <span className="font-medium text-gray-800 text-right">{result.formule}</span>
           </div>
           <div className="flex items-center justify-between text-sm py-2 border-b border-gray-100">
@@ -409,16 +409,16 @@ export default function CalculFraisKm() {
           </div>
           {electrique && (
             <div className="flex items-center justify-between text-sm py-2 border-b border-gray-100">
-              <span className="text-gray-600">Majoration electrique (+20 %)</span>
+              <span className="text-gray-600">Majoration électrique (+20 %)</span>
               <span className="font-medium text-green-600">+{formatEuro(result.majorationElec)} &euro;</span>
             </div>
           )}
           <div className="flex items-center justify-between text-sm py-2 border-b border-gray-200">
-            <span className="font-semibold text-gray-800">Montant total deductible</span>
+            <span className="font-semibold text-gray-800">Montant total déductible</span>
             <span className="font-bold text-blue-600 text-lg">{formatEuro(result.montantTotal)} &euro;</span>
           </div>
           <div className="flex items-center justify-between text-sm py-2">
-            <span className="text-gray-600">Economie d&apos;impot estimee (TMI 30 %)</span>
+            <span className="text-gray-600">Économie d&apos;impôt estimée (TMI 30 %)</span>
             <span className="font-medium text-emerald-600">{formatEuro(result.economieImpot)} &euro;</span>
           </div>
         </div>
@@ -433,7 +433,7 @@ export default function CalculFraisKm() {
             }}
           >
             <span className={`transition-transform inline-block ${showBareme ? "rotate-90" : ""}`}>&#9654;</span>
-            Voir le bareme complet ({typeLabel.toLowerCase()})
+            Voir le barème complet ({typeLabel.toLowerCase()})
           </summary>
         </details>
         {showBareme && (
@@ -441,7 +441,7 @@ export default function CalculFraisKm() {
             <BaremeTable type={vehiculeType} />
             {electrique && (
               <p className="text-xs text-gray-500 mt-2">
-                * Vehicule electrique : majoration de 20 % sur le montant obtenu.
+                * Véhicule électrique : majoration de 20 % sur le montant obtenu.
               </p>
             )}
           </div>
@@ -450,7 +450,7 @@ export default function CalculFraisKm() {
         {/* Comparison box */}
         <div className="bg-gray-50 rounded-xl p-5">
           <h4 className="text-sm font-bold text-gray-800 mb-3">
-            Comparaison : frais reels vs abattement 10 %
+            Comparaison : frais réels vs abattement 10 %
           </h4>
           <p className="text-xs text-gray-500 mb-3">
             L&apos;abattement forfaitaire de 10 % est applique automatiquement.
@@ -503,7 +503,7 @@ function SalaireComparison({ montantFraisKm }: { montantFraisKm: number }) {
           }`}
         >
           <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
-            Frais reels (km)
+            Frais réels (km)
           </p>
           <p className="text-lg font-bold text-gray-900">
             {formatEuro(montantFraisKm)} &euro;
@@ -537,15 +537,15 @@ function SalaireComparison({ montantFraisKm }: { montantFraisKm: number }) {
 
       {fraisReelsAvantage ? (
         <p className="text-xs text-green-700 mt-2">
-          Vos frais kilometriques seuls ({formatEuro(montantFraisKm)} &euro;) depassent deja
+          Vos frais kilométriques seuls ({formatEuro(montantFraisKm)} &euro;) dépassent déjà
           l&apos;abattement de 10 % ({formatEuro(abattement10)} &euro;).
-          L&apos;option frais reels est avantageuse, sans compter les autres frais deductibles (repas, etc.).
+          L&apos;option frais réels est avantageuse, sans compter les autres frais déductibles (repas, etc.).
         </p>
       ) : (
         <p className="text-xs text-gray-500 mt-2">
-          Vos frais kilometriques ({formatEuro(montantFraisKm)} &euro;) sont inferieurs a
+          Vos frais kilométriques ({formatEuro(montantFraisKm)} &euro;) sont inférieurs à
           l&apos;abattement de 10 % ({formatEuro(abattement10)} &euro;).
-          L&apos;option frais reels peut rester avantageuse si vous ajoutez d&apos;autres frais (repas, formation...).
+          L&apos;option frais réels peut rester avantageuse si vous ajoutez d&apos;autres frais (repas, formation...).
         </p>
       )}
     </div>

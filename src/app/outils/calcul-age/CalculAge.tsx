@@ -33,7 +33,7 @@ const SIGNES = [
   { nom: "Poissons", emoji: "\u2653", debut: [2, 19], fin: [3, 20] },
   { nom: "Belier", emoji: "\u2648", debut: [3, 21], fin: [4, 19] },
   { nom: "Taureau", emoji: "\u2649", debut: [4, 20], fin: [5, 20] },
-  { nom: "Gemeaux", emoji: "\u264A", debut: [5, 21], fin: [6, 20] },
+  { nom: "Gémeaux", emoji: "\u264A", debut: [5, 21], fin: [6, 20] },
   { nom: "Cancer", emoji: "\u264B", debut: [6, 21], fin: [7, 22] },
   { nom: "Lion", emoji: "\u264C", debut: [7, 23], fin: [8, 22] },
   { nom: "Vierge", emoji: "\u264D", debut: [8, 23], fin: [9, 22] },
@@ -170,7 +170,7 @@ export default function CalculAge() {
   return (
     <div className="panel p-6 md:p-8">
       <h2 className="text-xl font-bold text-gray-800 mb-6">
-        Calculez votre age exact
+        Calculez votre âge exact
       </h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
@@ -198,7 +198,7 @@ export default function CalculAge() {
             htmlFor="dateReference"
             className="block text-sm font-medium text-gray-700 mb-1"
           >
-            Date de reference
+            Date de référence
           </label>
           <input
             id="dateReference"
@@ -217,7 +217,7 @@ export default function CalculAge() {
           {/* Age principal */}
           <div className="text-center">
             <p className="text-sm text-gray-500 uppercase tracking-wide mb-1">
-              Votre age exact
+              Votre âge exact
             </p>
             <p className="text-5xl md:text-6xl font-extrabold text-blue-600 mb-1">
               {result.annees}{" "}
@@ -310,7 +310,7 @@ export default function CalculAge() {
 
       {result && (
         <ShareResult
-          toolName="Calcul d'age"
+          toolName="Calcul d'âge"
           result={`${result.annees} ans, ${result.mois} mois et ${result.jours} jour${result.jours > 1 ? "s" : ""}`}
           details={`${formatNombre(result.totalJours)} jours | Ne un ${result.jourNaissance} | ${result.signEmoji} ${result.signe} | Prochain anniversaire dans ${result.joursRestants} jour${result.joursRestants > 1 ? "s" : ""}`}
           toolSlug="calcul-age"
@@ -334,7 +334,7 @@ export default function CalculAge() {
             />
           </svg>
           <p className="text-sm">
-            Entrez votre date de naissance pour calculer votre age exact.
+            Entrez votre date de naissance pour calculer votre âge exact.
           </p>
         </div>
       )}

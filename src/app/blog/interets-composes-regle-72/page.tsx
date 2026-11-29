@@ -120,7 +120,7 @@ export default function InteretsComposesRegle72() {
 
           <h2>L'exemple qui claque : Emma à 20 ans vs Lucas à 40 ans</h2>
           <p>
-            Emma a 20 ans. Elle investit <strong>200 € par mois</strong> pendant 20 ans (de 20 à 40 ans), puis s'arrête complètement. Total versé : 48 000 €. Elle laisse son capital fructifier jusqu'à 65 ans, à 6 % par an.
+            Emma à 20 ans. Elle investit <strong>200 € par mois</strong> pendant 20 ans (de 20 à 40 ans), puis s'arrête complètement. Total versé : 48 000 €. Elle laisse son capital fructifier jusqu'à 65 ans, à 6 % par an.
           </p>
           <p>
             Lucas attend d'avoir 40 ans pour commencer. Il investit lui aussi <strong>200 € par mois</strong>, mais pendant 25 ans (de 40 à 65 ans). Total versé : 60 000 €.

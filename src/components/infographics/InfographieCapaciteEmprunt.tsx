@@ -12,16 +12,16 @@ export default function InfographieCapaciteEmprunt() {
 
   return (
     <Infographic
-      title="Capacite d'emprunt : la regle des 35% du HCSF expliquee"
+      title="Capacité d'emprunt : la règle des 35% du HCSF expliquée"
       sourceUrl="https://www.boncalcul.fr/outils/calcul-capacite-emprunt"
-      sourceLabel="BonCalcul.fr - Calcul capacite d'emprunt"
+      sourceLabel="BonCalcul.fr - Calcul capacité d'emprunt"
     >
       {/* Rule visualization */}
       <div className="text-center mb-8">
         <div className="inline-flex items-center gap-2 bg-amber-50 border border-amber-200 rounded-xl px-5 py-3 mb-4">
           <span className="text-2xl">&#9888;&#65039;</span>
           <p className="text-sm font-semibold text-amber-800">
-            Depuis 2022, le HCSF limite le taux d&apos;endettement a 35% des revenus nets
+            Depuis 2022, le HCSF limite le taux d&apos;endettement à 35% des revenus nets
           </p>
         </div>
       </div>
@@ -41,19 +41,19 @@ export default function InfographieCapaciteEmprunt() {
           </div>
           <span className="text-xl text-gray-400">=</span>
           <div className="bg-green-50 border border-green-200 rounded-lg px-4 py-2 text-center">
-            <p className="text-xs text-green-600">Mensualite max</p>
+            <p className="text-xs text-green-600">Mensualité max</p>
             <p className="text-lg font-bold text-green-700">{mensualiteMax.toLocaleString("fr-FR")} EUR</p>
           </div>
         </div>
         <p className="text-xs text-gray-500 text-center">
-          Formule : (Revenus x 35%) - Charges existantes = Mensualite maximale
+          Formule : (Revenus x 35%) - Charges existantes = Mensualité maximale
         </p>
       </div>
 
       {/* Capacity by duration */}
       <div className="mb-6">
         <p className="text-sm font-semibold text-gray-700 mb-3 text-center">
-          Capacite d&apos;emprunt selon la duree (taux moyen 2025)
+          Capacité d&apos;emprunt selon la durée (taux moyen 2025)
         </p>
         <div className="space-y-3">
           {[
@@ -80,13 +80,13 @@ export default function InfographieCapaciteEmprunt() {
 
       {/* Endettement bar */}
       <div className="bg-gray-50 rounded-xl p-5 border border-gray-100">
-        <p className="text-sm font-semibold text-gray-700 mb-3 text-center">Repartition du revenu</p>
+        <p className="text-sm font-semibold text-gray-700 mb-3 text-center">Répartition du revenu</p>
         <div className="h-10 rounded-xl overflow-hidden flex border border-gray-200">
           <div className="bg-red-400 flex items-center justify-center" style={{ width: "35%" }}>
-            <span className="text-xs font-bold text-white">35% max credit</span>
+            <span className="text-xs font-bold text-white">35% max crédit</span>
           </div>
           <div className="bg-green-500 flex items-center justify-center" style={{ width: "65%" }}>
-            <span className="text-xs font-bold text-white">65% reste a vivre</span>
+            <span className="text-xs font-bold text-white">65% reste à vivre</span>
           </div>
         </div>
       </div>

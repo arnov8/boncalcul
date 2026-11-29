@@ -112,7 +112,7 @@ export default function CalculPoidsIdeal() {
   return (
     <div className="panel p-6 md:p-8">
       <h2 className="text-xl font-bold text-gray-800 mb-6">
-        Calculez votre poids ideal
+        Calculez votre poids idéal
       </h2>
 
       {/* Sexe */}
@@ -173,7 +173,7 @@ export default function CalculPoidsIdeal() {
             htmlFor="age"
             className="block text-sm font-medium text-gray-700 mb-1"
           >
-            Age (ans)
+            Âge (ans)
           </label>
           <input
             id="age"
@@ -228,14 +228,14 @@ export default function CalculPoidsIdeal() {
             min="10"
             max="25"
             step="0.1"
-            placeholder="Auto-detecte la morphologie"
+            placeholder="Auto-détecte la morphologie"
             value={tourPoignet}
             onChange={(e) => setTourPoignet(e.target.value)}
             className="w-full rounded-lg border border-gray-300 px-4 py-3 text-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition"
           />
           {tourPoignet && parseFloat(tourPoignet) > 0 && (
             <p className="text-xs text-blue-600 mt-1">
-              Morphologie detectee : {morphologieEffective}
+              Morphologie détectée : {morphologieEffective}
             </p>
           )}
         </div>
@@ -247,7 +247,7 @@ export default function CalculPoidsIdeal() {
           {/* Synthesis */}
           <div className="bg-blue-50 rounded-xl p-5 text-center">
             <p className="text-sm text-blue-600 font-medium mb-1">
-              Synthese — Votre poids ideal estime
+              Synthèse — Votre poids idéal estime
             </p>
             <p className="text-3xl font-extrabold text-blue-800">
               {results.moyennePoids.toFixed(1)} kg
@@ -290,7 +290,7 @@ export default function CalculPoidsIdeal() {
                 </span>
               </div>
               <p className="text-xs text-gray-500 font-mono">
-                IMC 18,5 a 25 pour {taille} cm
+                IMC 18,5 à 25 pour {taille} cm
               </p>
             </div>
           </div>
@@ -298,7 +298,7 @@ export default function CalculPoidsIdeal() {
           {/* Visual comparison bar */}
           <div className="bg-gray-50 rounded-xl p-4">
             <p className="text-sm font-medium text-gray-700 mb-3">
-              Comparaison des resultats
+              Comparaison des résultats
             </p>
             <div className="space-y-2">
               {results.formules.map((f) => {
@@ -363,12 +363,12 @@ export default function CalculPoidsIdeal() {
           {/* Disclaimer */}
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
             <p className="text-sm text-amber-800">
-              <strong>Avertissement :</strong> Ces resultats sont des
-              estimations basees sur des formules statistiques. Le poids ideal
-              est individuel et depend de nombreux facteurs (masse musculaire,
-              ossature, genetique, activite physique). Ces calculs ne
-              remplacent pas un avis medical. Consultez un professionnel de
-              sante pour une evaluation personnalisee.
+              <strong>Avertissement :</strong> Ces résultats sont des
+              estimations basées sur des formules statistiques. Le poids idéal
+              est individuel et dépend de nombreux facteurs (masse musculaire,
+              ossature, génétique, activité physique). Ces calculs ne
+              remplacent pas un avis médical. Consultez un professionnel de
+              santé pour une évaluation personnalisée.
             </p>
           </div>
         </div>
@@ -376,7 +376,7 @@ export default function CalculPoidsIdeal() {
 
       {results && (
         <ShareResult
-          toolName="Poids ideal"
+          toolName="Poids idéal"
           result={`${results.moyennePoids.toFixed(1)} kg`}
           details={`Fourchette : ${results.minPoids.toFixed(1)} - ${results.maxPoids.toFixed(1)} kg | ${sexe === "homme" ? "Homme" : "Femme"}, ${taille} cm, ${age} ans | IMC sain : ${results.imcRange.min.toFixed(1)} - ${results.imcRange.max.toFixed(1)} kg`}
           toolSlug="calcul-poids-ideal"
@@ -400,7 +400,7 @@ export default function CalculPoidsIdeal() {
             />
           </svg>
           <p className="text-sm">
-            Entrez votre taille et votre age pour calculer votre poids ideal.
+            Entrez votre taille et votre âge pour calculer votre poids idéal.
           </p>
         </div>
       )}

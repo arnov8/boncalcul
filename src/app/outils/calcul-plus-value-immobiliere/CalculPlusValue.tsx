@@ -430,9 +430,9 @@ export default function CalculPlusValue() {
           </div>
 
           <ShareResult
-            toolName="Plus-value immobiliere"
+            toolName="Plus-value immobilière"
             result={`Plus-value nette : ${resultats.plusValueNette >= 0 ? "+" : ""}${formatEuro(resultats.plusValueNette)} €`}
-            details={`PV brute : ${resultats.plusValueBrute >= 0 ? "+" : ""}${formatEuro(resultats.plusValueBrute)} € | Imposition : ${formatEuro(resultats.totalImpot)} € | Detention : ${dureeDetention} ans`}
+            details={`PV brute : ${resultats.plusValueBrute >= 0 ? "+" : ""}${formatEuro(resultats.plusValueBrute)} € | Imposition : ${formatEuro(resultats.totalImpot)} € | Détention : ${dureeDetention} ans`}
             toolSlug="calcul-plus-value-immobiliere"
           />
 

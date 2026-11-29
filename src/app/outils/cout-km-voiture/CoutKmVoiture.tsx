@@ -14,8 +14,8 @@ const COLORS = [
   { bg: "bg-red-500", label: "Carburant" },
   { bg: "bg-blue-500", label: "Assurance" },
   { bg: "bg-amber-500", label: "Entretien" },
-  { bg: "bg-purple-500", label: "Controle technique" },
-  { bg: "bg-emerald-500", label: "Decote / amortissement" },
+  { bg: "bg-purple-500", label: "Contrôle technique" },
+  { bg: "bg-emerald-500", label: "Décote / amortissement" },
 ];
 
 export default function CoutKmVoiture() {
@@ -64,8 +64,8 @@ export default function CoutKmVoiture() {
       { label: "Carburant", montant: carburantAnnuel },
       { label: "Assurance", montant: assurance },
       { label: "Entretien", montant: entretien },
-      { label: "Controle technique", montant: ctAnnuel },
-      { label: "Decote / amortissement", montant: decoteAnnuelle },
+      { label: "Contrôle technique", montant: ctAnnuel },
+      { label: "Décote / amortissement", montant: decoteAnnuelle },
     ];
 
     return { totalAnnuel, totalMensuel, coutKm, postes, km };
@@ -87,7 +87,7 @@ export default function CoutKmVoiture() {
       {/* --------------- Formulaire --------------- */}
       <div className="panel p-6 md:p-8">
         <h2 className="text-xl font-bold text-gray-800 mb-6">
-          Calculateur de cout au kilometre
+          Calculateur de coût au kilomètre
         </h2>
 
         {/* Carburant */}
@@ -143,7 +143,7 @@ export default function CoutKmVoiture() {
               htmlFor="assurance"
               className="block text-sm font-medium text-gray-700 mb-1"
             >
-              Cout annuel (euros)
+              Coût annuel (euros)
             </label>
             <input
               id="assurance"
@@ -167,7 +167,7 @@ export default function CoutKmVoiture() {
               htmlFor="entretien"
               className="block text-sm font-medium text-gray-700 mb-1"
             >
-              Cout annuel moyen (pneus, vidange, freins...)
+              Coût annuel moyen (pneus, vidange, freins...)
             </label>
             <input
               id="entretien"
@@ -184,14 +184,14 @@ export default function CoutKmVoiture() {
         {/* Controle technique */}
         <fieldset className="mb-6">
           <legend className="text-sm font-semibold text-blue-600 uppercase tracking-wide mb-3">
-            Controle technique
+            Contrôle technique
           </legend>
           <div>
             <label
               htmlFor="ct"
               className="block text-sm font-medium text-gray-700 mb-1"
             >
-              Cout tous les 2 ans (euros)
+              Coût tous les 2 ans (euros)
             </label>
             <input
               id="ct"
@@ -208,7 +208,7 @@ export default function CoutKmVoiture() {
         {/* Decote / amortissement */}
         <fieldset className="mb-6">
           <legend className="text-sm font-semibold text-blue-600 uppercase tracking-wide mb-3">
-            Decote / amortissement
+            Décote / amortissement
           </legend>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -216,7 +216,7 @@ export default function CoutKmVoiture() {
                 htmlFor="prixAchat"
                 className="block text-sm font-medium text-gray-700 mb-1"
               >
-                Prix d&apos;achat du vehicule (euros)
+                Prix d&apos;achat du véhicule (euros)
               </label>
               <input
                 id="prixAchat"
@@ -233,7 +233,7 @@ export default function CoutKmVoiture() {
                 htmlFor="duree"
                 className="block text-sm font-medium text-gray-700 mb-1"
               >
-                Duree de detention (annees)
+                Durée de détention (années)
               </label>
               <input
                 id="duree"
@@ -251,14 +251,14 @@ export default function CoutKmVoiture() {
         {/* Kilometrage annuel */}
         <fieldset>
           <legend className="text-sm font-semibold text-blue-600 uppercase tracking-wide mb-3">
-            Kilometrage annuel
+            Kilométrage annuel
           </legend>
           <div>
             <label
               htmlFor="km"
               className="block text-sm font-medium text-gray-700 mb-1"
             >
-              Kilometres parcourus par an
+              Kilomètres parcourus par an
             </label>
             <input
               id="km"
@@ -275,12 +275,12 @@ export default function CoutKmVoiture() {
 
       {/* --------------- Resultats --------------- */}
       <div className="panel p-6 md:p-8">
-        <h3 className="text-lg font-bold text-gray-800 mb-4">Resultat</h3>
+        <h3 className="text-lg font-bold text-gray-800 mb-4">Résultat</h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
           <div className="bg-gray-50 rounded-xl p-4 text-center">
             <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
-              Cout annuel
+              Coût annuel
             </p>
             <p className="text-xl md:text-2xl font-bold text-gray-900">
               {formatEuro(result.totalAnnuel)}&nbsp;&euro;
@@ -288,7 +288,7 @@ export default function CoutKmVoiture() {
           </div>
           <div className="bg-blue-50 rounded-xl p-4 text-center">
             <p className="text-xs font-medium text-blue-600 uppercase tracking-wide mb-1">
-              Cout au kilometre
+              Coût au kilomètre
             </p>
             <p className="text-xl md:text-2xl font-bold text-blue-700">
               {formatEuro(result.coutKm)}&nbsp;&euro;
@@ -296,7 +296,7 @@ export default function CoutKmVoiture() {
           </div>
           <div className="bg-gray-50 rounded-xl p-4 text-center">
             <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
-              Cout mensuel
+              Coût mensuel
             </p>
             <p className="text-xl md:text-2xl font-bold text-gray-900">
               {formatEuro(result.totalMensuel)}&nbsp;&euro;
@@ -315,15 +315,15 @@ export default function CoutKmVoiture() {
         </div>
 
         <ShareResult
-          toolName="Cout km voiture"
+          toolName="Coût km voiture"
           result={`${formatEuro(result.coutKm)} € / km`}
-          details={`${formatEuro(result.km)} km/an | Cout annuel : ${formatEuro(result.totalAnnuel)} € | Mensuel : ${formatEuro(result.totalMensuel)} €`}
+          details={`${formatEuro(result.km)} km/an | Coût annuel : ${formatEuro(result.totalAnnuel)} € | Mensuel : ${formatEuro(result.totalMensuel)} €`}
           toolSlug="cout-km-voiture"
         />
 
         {/* Breakdown */}
         <h4 className="text-sm font-semibold text-gray-700 mb-3">
-          Repartition par poste
+          Répartition par poste
         </h4>
         <div className="space-y-3">
           {result.postes.map((poste, i) => {

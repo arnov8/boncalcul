@@ -330,9 +330,9 @@ export default function SimulateurRachatCredit() {
           </div>
 
           <ShareResult
-            toolName="Rachat de credit"
+            toolName="Rachat de crédit"
             result={`${resultat.economieTotale >= 0 ? "Economie" : "Surcout"} : ${formatEuro(Math.abs(resultat.economieTotale))} €`}
-            details={`Mensualite : ${formatEuro(mensActNum)} € -> ${formatEuro(resultat.nouvelleMensualite)} € | Economie mensuelle : ${resultat.economieMensuelle >= 0 ? "+" : ""}${formatEuro(resultat.economieMensuelle)} €`}
+            details={`Mensualité : ${formatEuro(mensActNum)} € -> ${formatEuro(resultat.nouvelleMensualite)} € | Économie mensuelle : ${resultat.economieMensuelle >= 0 ? "+" : ""}${formatEuro(resultat.economieMensuelle)} €`}
             toolSlug="simulateur-rachat-credit"
           />
 

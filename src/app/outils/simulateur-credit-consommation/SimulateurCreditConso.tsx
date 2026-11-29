@@ -181,9 +181,9 @@ export default function SimulateurCreditConso() {
           </div>
 
           <ShareResult
-            toolName="Credit consommation"
-            result={`Mensualite : ${formatEuro(resultat.mensualite)} €`}
-            details={`Montant : ${formatEuro(montantNum)} € | Taux : ${taux} % | Duree : ${dureeNum} mois | Cout interets : ${formatEuro(resultat.coutInterets)} €`}
+            toolName="Crédit consommation"
+            result={`Mensualité : ${formatEuro(resultat.mensualite)} €`}
+            details={`Montant : ${formatEuro(montantNum)} € | Taux : ${taux} % | Durée : ${dureeNum} mois | Coût intérêts : ${formatEuro(resultat.coutInterets)} €`}
             toolSlug="simulateur-credit-consommation"
           />
 
