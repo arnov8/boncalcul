@@ -244,8 +244,8 @@ export default function ArticleCapaciteEmprunt() {
           <h3>La durée du prêt</h3>
           <p>
             Plus la durée est longue, plus la mensualité est faible pour un
-            même montant emprunte — donc plus vous pouvez emprunter. Le HCSF
-            limite cependant la durée a <strong>25 ans maximum</strong> (27 ans
+            même montant emprunté — donc plus vous pouvez emprunter. Le HCSF
+            limite cependant la durée à <strong>25 ans maximum</strong> (27 ans
             en cas d'achat en VEFA ou avec travaux importants). Allonger de 20
             à 25 ans peut augmenter votre capacité d'emprunt de 15 à 20%.
           </p>
@@ -298,7 +298,7 @@ export default function ArticleCapaciteEmprunt() {
           <h3>1. Remboursez vos crédits en cours</h3>
           <p>
             C'est le levier le plus immédiat. Chaque mensualité de crédit
-            rembousee libere de la capacité. Le crédit auto de 500 €/mois de
+            remboursée libère de la capacité. Le crédit auto de 500 €/mois de
             notre exemple précédent ampute la capacité de plus de 100 000 €.
             Si vous pouvez le solder avant de déposer votre dossier de prêt,
             faites-le. Certaines banques acceptent même de financer le

@@ -101,20 +101,20 @@ export default function PageFraisNotaire() {
           <AdBanner slot="tool-after-faq" format="horizontal" />
         </div>
 
-        {/* Article associe */}
+        {/* Article associé */}
         <div className="max-w-4xl mx-auto px-4 mb-10">
           <Link
             href="/blog/guide-frais-de-notaire-2026"
             className="block bg-brand-soft border border-blue-100 rounded-2xl p-6 hover:shadow-md transition group"
           >
             <p className="text-xs font-medium text-blue-500 uppercase tracking-wide mb-1">
-              Article associe
+              Article associé
             </p>
             <h3 className="text-lg font-bold text-gray-800 group-hover:text-blue-600 transition">
               Frais de notaire 2026 : guide complet pour bien estimer vos frais d&apos;achat immobilier
             </h3>
             <p className="text-sm text-gray-500 mt-1">
-              Tout savoir sur les frais de notaire en 2026 : calcul detaille, différence ancien/neuf, barèmes en vigueur et astuces pour les réduire.
+              Tout savoir sur les frais de notaire en 2026 : calcul détaillé, différence ancien/neuf, barèmes en vigueur et astuces pour les réduire.
             </p>
           </Link>
         </div>

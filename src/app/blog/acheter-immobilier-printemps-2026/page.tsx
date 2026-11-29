@@ -92,7 +92,7 @@ export default function ArticleAcheterImmobilier2026() {
             notaire, aides disponibles et outils de simulation gratuits.
           </p>
 
-          <h2>État du marche immobilier au printemps 2026</h2>
+          <h2>État du marché immobilier au printemps 2026</h2>
           <p>
             Le marche immobilier français traverse une phase de{" "}
             <strong>stabilisation après la correction de 2024-2025</strong>.
@@ -118,7 +118,7 @@ export default function ArticleAcheterImmobilier2026() {
             ont connu des baisses limitées de 2 à 5%. Les zones rurales
             attractives (littoral atlantique, arrière-pays méditerranéen)
             maintiennent leurs niveaux de prix grâce à une demande soutenue liee
-            au télétravail. Le marche est globalement plus equilibre qu'il ne
+            au télétravail. Le marché est globalement plus équilibré qu'il ne
             l'a été depuis 2019.
           </p>
 
@@ -331,7 +331,7 @@ export default function ArticleAcheterImmobilier2026() {
 
           <h2>Les frais de notaire en détail</h2>
           <p>
-            Les frais de notaire représentent un coût souvent sous-estime par
+            Les frais de notaire représentent un coût souvent sous-estimé par
             les acheteurs. Ils varient significativement selon que le bien est{" "}
             <strong>ancien ou neuf</strong>.
           </p>
@@ -432,7 +432,7 @@ export default function ArticleAcheterImmobilier2026() {
             </li>
             <li>
               <strong>Rôle de l'apport</strong> : chaque euro d'apport
-              supplémentaire réduit le montant emprunte et donc les intérêts
+              supplémentaire réduit le montant emprunté et donc les intérêts
               payés
             </li>
             <li>
@@ -470,7 +470,7 @@ export default function ArticleAcheterImmobilier2026() {
             uniquement les zones tendues) et a été ouvert aux maisons
             individuelles neuves. Pour l'ancien avec travaux, il reste
             disponible en zones B2 et C. Le montant maximum du PTZ peut
-            atteindre <strong>jusqu'a 100 000 euros</strong> selon la zone
+            atteindre <strong>jusqu'à 100 000 euros</strong> selon la zone
             géographique, les revenus du ménage et la composition familiale.
             C'est un levier majeur pour les primo-accédants car il permet de
             financer une partie de l'achat sans payer d'intérêts.
@@ -495,7 +495,7 @@ export default function ArticleAcheterImmobilier2026() {
             accordée automatiquement sous reserve de déposer une déclaration
             auprès du centre des impôts dans les 90 jours suivant l'achèvement.
             Certaines communes accordent une exonération supplémentaire pouvant
-            aller jusqu'a 5 ans pour les logements neufs a haute performance
+            aller jusqu'à 5 ans pour les logements neufs a haute performance
             énergétique.
           </p>
 
@@ -504,10 +504,10 @@ export default function ArticleAcheterImmobilier2026() {
               Bon à savoir : cumul des aides
             </p>
             <p className="text-blue-700 text-sm">
-              Un primo-accédant peut cumuler le PTZ (jusqu'a 100 000 euros à
-              0%), le prêt Action Logement (jusqu'a 30 000 euros à 1%) et un
+              Un primo-accédant peut cumuler le PTZ (jusqu'à 100 000 euros à
+              0%), le prêt Action Logement (jusqu'à 30 000 euros à 1%) et un
               prêt bancaire classique. Pour un achat de 250 000 euros, il est
-              ainsi possible de n'emprunter que 120 000 euros au taux du marche,
+              ainsi possible de n'emprunter que 120 000 euros au taux du marché,
               réduisant considérablement le coût total du crédit et les
               mensualités.
             </p>
@@ -641,7 +641,7 @@ export default function ArticleAcheterImmobilier2026() {
             <li>
               <strong>Signez l'acte authentique chez le notaire</strong> :
               c'est le jour ou vous devenez officiellement propriétaire. Le
-              notaire vous remet les clés et le titre de propriété est enregistre.
+              notaire vous remet les clés et le titre de propriété est enregistré.
             </li>
           </ol>
 

@@ -45,7 +45,7 @@ const faqQuestions = [
   {
     question: "Comment calculer son IMC ?",
     answer:
-      "L'IMC se calcule en divisant votre poids (en kilogrammes) par le carré de votre taille (en mètres). Par exemple, pour une personne de 70 kg mesurant 1,75 m : IMC = 70 / (1,75 x 1,75) = 22,9. Un IMC entre 18,5 et 25 est considere comme normal par l'Organisation mondiale de la santé (OMS).",
+      "L'IMC se calcule en divisant votre poids (en kilogrammes) par le carré de votre taille (en mètres). Par exemple, pour une personne de 70 kg mesurant 1,75 m : IMC = 70 / (1,75 x 1,75) = 22,9. Un IMC entre 18,5 et 25 est considéré comme normal par l'Organisation mondiale de la santé (OMS).",
   },
   {
     question: "Quel est l'IMC idéal ?",
@@ -55,12 +55,12 @@ const faqQuestions = [
   {
     question: "L'IMC est-il fiable pour tout le monde ?",
     answer:
-      "Non, l'IMC a des limites. Il ne distingue pas la masse graisseuse de la masse musculaire. Un sportif très muscle peut avoir un IMC élevé sans être en surpoids. L'IMC n'est pas non plus adapte aux enfants, aux adolescents, aux femmes enceintes ou aux personnes âgées. Il doit être considere comme un indicateur parmi d'autres et ne remplace pas un avis médical.",
+      "Non, l'IMC a des limites. Il ne distingue pas la masse graisseuse de la masse musculaire. Un sportif très muscle peut avoir un IMC élevé sans être en surpoids. L'IMC n'est pas non plus adapte aux enfants, aux adolescents, aux femmes enceintes ou aux personnes âgées. Il doit être considéré comme un indicateur parmi d'autres et ne remplace pas un avis médical.",
   },
   {
     question: "À partir de quel IMC faut-il consulter un médecin ?",
     answer:
-      "Il est recommande de consulter un médecin si votre IMC est inférieur à 18,5 (insuffisance pondérale) ou supérieur à 30 (obésité). Un IMC entre 25 et 30 (surpoids) mérite également une attention particulière, surtout s'il s'accompagne d'autres facteurs de risque comme l'hypertension, le diabète ou un tour de taille élevé.",
+      "Il est recommandé de consulter un médecin si votre IMC est inférieur à 18,5 (insuffisance pondérale) ou supérieur à 30 (obésité). Un IMC entre 25 et 30 (surpoids) mérite également une attention particulière, surtout s'il s'accompagne d'autres facteurs de risque comme l'hypertension, le diabète ou un tour de taille élevé.",
   },
   {
     question: "Quelle est la différence entre IMC et IMG ?",
@@ -116,7 +116,7 @@ export default function PageCalculIMC() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Qu&apos;est-ce que l&apos;IMC ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              L&apos;<strong>Indice de Masse Corporelle</strong> (<strong>IMC</strong>, ou <em>Body Mass Index / BMI</em>) est un indicateur qui evalue la corpulence d&apos;une personne en fonction de sa taille et de son poids. Developpe par Adolphe Quetelet au XIXe siècle, il est utilise dans le monde entier comme outil de dépistage du <strong>surpoids</strong> et de l&apos;<strong>obésité</strong>. L&apos;OMS l&apos;a adopte comme référence internationale : c&apos;est un outil simple, rapide et non invasif pour évaluer les risques de santé liés au poids.
+              L&apos;<strong>Indice de Masse Corporelle</strong> (<strong>IMC</strong>, ou <em>Body Mass Index / BMI</em>) est un indicateur qui evalue la corpulence d&apos;une personne en fonction de sa taille et de son poids. Developpe par Adolphe Quetelet au XIXe siècle, il est utilisé dans le monde entier comme outil de dépistage du <strong>surpoids</strong> et de l&apos;<strong>obésité</strong>. L&apos;OMS l&apos;a adopte comme référence internationale : c&apos;est un outil simple, rapide et non invasif pour évaluer les risques de santé liés au poids.
             </p>
           </div>
 

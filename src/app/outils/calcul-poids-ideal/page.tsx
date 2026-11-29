@@ -51,7 +51,7 @@ const faqQuestions = [
   {
     question: "Quelle est la formule la plus fiable pour le poids idéal ?",
     answer:
-      "Aucune formule n'est parfaite. La formule de Lorentz est la plus utilisée en France car elle tient compte du sexe. La formule de Creff est plus complète car elle integre l'âge et la morphologie. La fourchette basée sur l'IMC (18,5 à 25) est celle recommandée par l'OMS. En pratique, la meilleure approche est de croiser plusieurs formules et de considérer le résultat comme une estimation, pas un objectif strict.",
+      "Aucune formule n'est parfaite. La formule de Lorentz est la plus utilisée en France car elle tient compte du sexe. La formule de Creff est plus complète car elle intègre l'âge et la morphologie. La fourchette basée sur l'IMC (18,5 à 25) est celle recommandée par l'OMS. En pratique, la meilleure approche est de croiser plusieurs formules et de considérer le résultat comme une estimation, pas un objectif strict.",
   },
   {
     question: "Le poids idéal est-il le même pour un homme et une femme ?",
@@ -59,14 +59,14 @@ const faqQuestions = [
       "Non, le poids idéal diffère entre hommes et femmes à taille égale. Les hommes ont généralement une masse musculaire et une ossature plus importantes, ce qui se traduit par un poids idéal plus élevé. Les formules de Lorentz et Devine appliquent des coefficients différents selon le sexe. La différence peut atteindre 5 à 10 kg pour une même taille.",
   },
   {
-    question: "Pourquoi mon poids idéal calcule ne correspond pas à mon poids réel ?",
+    question: "Pourquoi mon poids idéal calculé ne correspond pas à mon poids réel ?",
     answer:
-      "Le poids idéal calcule par les formules est une estimation statistique basée sur des moyennes de population. Votre poids réel peut être différent pour de nombreuses raisons : masse musculaire, morphologie osseuse, génétique, niveau d'activité physique. Un sportif peut légitimement peser plus que son poids idéal calcule. L'important est de se sentir bien dans son corps et d'avoir des indicateurs de santé satisfaisants.",
+      "Le poids idéal calculé par les formules est une estimation statistique basée sur des moyennes de population. Votre poids réel peut être différent pour de nombreuses raisons : masse musculaire, morphologie osseuse, génétique, niveau d'activité physique. Un sportif peut légitimement peser plus que son poids idéal calculé. L'important est de se sentir bien dans son corps et d'avoir des indicateurs de santé satisfaisants.",
   },
   {
     question: "A quel âge le poids idéal change-t-il ?",
     answer:
-      "La composition corporelle evolue tout au long de la vie. Après 30 ans, la masse musculaire tend à diminuer progressivement tandis que la masse graisseuse augmente. La formule de Creff est la seule à intégrer l'âge dans son calcul. En général, un léger surplus de poids (IMC 25-27) est considere comme normal et même protecteur après 65 ans. Il est recommande de suivre l'évolution de son poids avec un professionnel de santé.",
+      "La composition corporelle evolue tout au long de la vie. Après 30 ans, la masse musculaire tend à diminuer progressivement tandis que la masse graisseuse augmente. La formule de Creff est la seule à intégrer l'âge dans son calcul. En général, un léger surplus de poids (IMC 25-27) est considéré comme normal et même protecteur après 65 ans. Il est recommandé de suivre l'évolution de son poids avec un professionnel de santé.",
   },
 ];
 
@@ -131,7 +131,7 @@ export default function PageCalculPoidsIdeal() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Limites des formules</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Ces formules présentent des <strong>limites importantes</strong>. Elles ne tiennent pas compte de la <strong>masse musculaire</strong> : un sportif peut légitimement dépasser son poids idéal calcule. Elles sont basées sur des populations occidentales et peuvent ne pas convenir à toutes les origines ethniques. Elles ignorent la <strong>répartition des graisses</strong> (la graisse abdominale est plus risquée) et donnent un chiffre unique alors que le poids idéal est une zone large.
+              Ces formules présentent des <strong>limites importantes</strong>. Elles ne tiennent pas compte de la <strong>masse musculaire</strong> : un sportif peut légitimement dépasser son poids idéal calculé. Elles sont basées sur des populations occidentales et peuvent ne pas convenir à toutes les origines ethniques. Elles ignorent la <strong>répartition des graisses</strong> (la graisse abdominale est plus risquée) et donnent un chiffre unique alors que le poids idéal est une zone large.
             </p>
           </div>
 

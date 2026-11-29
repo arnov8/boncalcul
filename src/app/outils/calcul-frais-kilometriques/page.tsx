@@ -109,7 +109,7 @@ export default function PageCalculFraisKilometriques() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Le barème kilométrique 2026</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le <strong>barème kilométrique 2026</strong> est publie par l&apos;administration fiscale pour évaluer les frais de déplacement professionnel. Il tient compte de la <strong>puissance fiscale</strong> du véhicule et de la <strong>distance parcourue</strong>. Le barème couvre la dépréciation du véhicule, l&apos;assurance, l&apos;entretien, les pneumatiques et le carburant. Plus la puissance fiscale est élevée, plus le montant déductible par kilomètre augmente, car les coûts d&apos;utilisation sont généralement supérieurs.
+              Le <strong>barème kilométrique 2026</strong> est publié par l&apos;administration fiscale pour évaluer les frais de déplacement professionnel. Il tient compte de la <strong>puissance fiscale</strong> du véhicule et de la <strong>distance parcourue</strong>. Le barème couvre la dépréciation du véhicule, l&apos;assurance, l&apos;entretien, les pneumatiques et le carburant. Plus la puissance fiscale est élevée, plus le montant déductible par kilomètre augmente, car les coûts d&apos;utilisation sont généralement supérieurs.
             </p>
           </div>
 
@@ -137,14 +137,14 @@ export default function PageCalculFraisKilometriques() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les justificatifs nécessaires</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Pour déduire vos frais kilométriques, vous devez pouvoir justifier : la <strong>puissance fiscale</strong> de votre véhicule (carte grise), les <strong>kilomètres parcourus</strong> à titre professionnel (carnet de bord detaille avec dates, trajets et motifs), votre <strong>lieu de travail</strong> (contrat, attestation employeur) et la réalité de vos déplacements. Conservez ces documents pendant <strong>3 ans</strong> en cas de contrôle fiscal. Les applications GPS professionnelles facilitent grandement ce suivi.
+              Pour déduire vos frais kilométriques, vous devez pouvoir justifier : la <strong>puissance fiscale</strong> de votre véhicule (carte grise), les <strong>kilomètres parcourus</strong> à titre professionnel (carnet de bord détaillé avec dates, trajets et motifs), votre <strong>lieu de travail</strong> (contrat, attestation employeur) et la réalité de vos déplacements. Conservez ces documents pendant <strong>3 ans</strong> en cas de contrôle fiscal. Les applications GPS professionnelles facilitent grandement ce suivi.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Optimiser sa déclaration avec les frais réels</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Pour maximiser votre déduction, pensez à inclure <strong>tous vos frais professionnels</strong> : frais kilométriques (domicile-travail et déplacements pro), frais de repas (si cantine indisponible : 5,35 &euro; déductible par repas en 2026), frais de formation, cotisations syndicales, frais de télétravail. Additionnez le tout et comparez avec l&apos;abattement de 10 %. Attention : l&apos;option frais réels s&apos;applique a <strong>l&apos;ensemble de vos salaires</strong> du foyer, pas uniquement au déclarant principal.
+              Pour maximiser votre déduction, pensez à inclure <strong>tous vos frais professionnels</strong> : frais kilométriques (domicile-travail et déplacements pro), frais de repas (si cantine indisponible : 5,35 &euro; déductible par repas en 2026), frais de formation, cotisations syndicales, frais de télétravail. Additionnez le tout et comparez avec l&apos;abattement de 10 %. Attention : l&apos;option frais réels s&apos;applique à <strong>l&apos;ensemble de vos salaires</strong> du foyer, pas uniquement au déclarant principal.
             </p>
           </div>
         </div>

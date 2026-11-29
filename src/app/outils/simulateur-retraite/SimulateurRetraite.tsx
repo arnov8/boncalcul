@@ -34,7 +34,7 @@ export default function SimulateurRetraite() {
     // Trimestres requis pour taux plein : 172 (43 ans, pour nes apres 1965)
     const trimestresRequis = 172;
 
-    // Annees restantes jusqu'a l'age legal
+    // Annees restantes jusqu'à l'age legal
     const anneesRestantes = Math.max(0, ageLegal - ageNum);
 
     // Trimestres projetes a l'age legal (4 trimestres par an)
@@ -187,7 +187,7 @@ export default function SimulateurRetraite() {
               placeholder="Ex : 40"
             />
             <p className="text-xs text-gray-500 mt-1">
-              Consultez votre releve de carrière sur info-retraite.fr
+              Consultez votre relevé de carrière sur info-retraite.fr
             </p>
           </div>
 
@@ -237,7 +237,7 @@ export default function SimulateurRetraite() {
           <div className="bg-gray-50 rounded-xl p-5 mb-6">
             <dl className="space-y-3">
               <div className="flex items-center justify-between">
-                <dt className="text-sm text-gray-600">Âge de départ estime</dt>
+                <dt className="text-sm text-gray-600">Âge de départ estimé</dt>
                 <dd className="text-sm font-semibold text-gray-900">
                   {result.ageDepartEstime} ans
                 </dd>
@@ -302,7 +302,7 @@ export default function SimulateurRetraite() {
               simulateur fournit une estimation simplifiée à titre indicatif. Le
               calcul réel dépend de nombreux paramètres (évolution de carrière,
               revalorisations, régimes spéciaux, périodes de chômage, etc.). Pour
-              une estimation officielle, consultez votre releve de carrière sur{" "}
+              une estimation officielle, consultez votre relevé de carrière sur{" "}
               <strong>info-retraite.fr</strong> ou contactez votre caisse de
               retraite.
             </p>

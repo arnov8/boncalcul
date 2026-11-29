@@ -50,7 +50,7 @@ const faqQuestions = [
   },
   {
     question:
-      "Comment est calcule le salaire de référence pour l'indemnité de licenciement ?",
+      "Comment est calculé le salaire de référence pour l'indemnité de licenciement ?",
     answer:
       "Le salaire de référence est le montant le plus avantageux entre deux calculs : la moyenne des 12 derniers mois de salaire brut, ou le tiers des 3 derniers mois de salaire brut (en incluant les primes et gratifications au prorata). L'employeur doit retenir la formule la plus favorable au salarié. Les primes annuelles (13e mois, prime de vacances) sont incluses au prorata temporis.",
   },
@@ -64,7 +64,7 @@ const faqQuestions = [
     question:
       "L'indemnité de licenciement est-elle imposable ?",
     answer:
-      "L'indemnité légale ou conventionnelle de licenciement est totalement exonérée d'impôt sur le revenu dans la limite du montant prévu par la loi ou la convention collective. Au-delà, la fraction excédentaire est exonérée dans la limite la plus avantageuse entre : 2 fois la rémunération annuelle brute de l'année précédente, ou 50% du montant total de l'indemnité, le tout plafonne à 6 fois le plafond annuel de la Sécurité sociale (soit environ 278 208 euros en 2026).",
+      "L'indemnité légale ou conventionnelle de licenciement est totalement exonérée d'impôt sur le revenu dans la limite du montant prévu par la loi ou la convention collective. Au-delà, la fraction excédentaire est exonérée dans la limite la plus avantageuse entre : 2 fois la rémunération annuelle brute de l'année précédente, ou 50% du montant total de l'indemnité, le tout plafonné à 6 fois le plafond annuel de la Sécurité sociale (soit environ 278 208 euros en 2026).",
   },
   {
     question:
@@ -94,7 +94,7 @@ export default function PageIndemnitesLicenciement() {
             2026</>}
         lead={<>Estimez votre indemnité légale de licenciement ou de rupture
             conventionnelle en quelques secondes. Saisissez votre salaire et
-            votre ancienneté pour obtenir un calcul detaille.</>}
+            votre ancienneté pour obtenir un calcul détaillé.</>}
       />
 
       {/* Tool */}

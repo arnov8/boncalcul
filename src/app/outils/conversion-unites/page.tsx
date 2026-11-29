@@ -154,7 +154,7 @@ export default function PageConversionUnites() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Bref historique des systèmes de mesure</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le <strong>système métrique</strong> est ne en France en 1795 pendant la Révolution, avec le mètre défini comme la dix-millionième partie du quart du méridien terrestre. Il a été adopte progressivement par la quasi-totalité des pays. Le <strong>système impérial</strong> trouve ses origines dans les unités anglaises du Moyen Âge. Seuls trois pays ne l'ont pas officiellement abandonne : les États-Unis, le Liberia et la Birmanie.
+              Le <strong>système métrique</strong> est ne en France en 1795 pendant la Révolution, avec le mètre défini comme la dix-millionième partie du quart du méridien terrestre. Il a été adopté progressivement par la quasi-totalité des pays. Le <strong>système impérial</strong> trouve ses origines dans les unités anglaises du Moyen Âge. Seuls trois pays ne l'ont pas officiellement abandonne : les États-Unis, le Liberia et la Birmanie.
             </p>
           </div>
         </div>

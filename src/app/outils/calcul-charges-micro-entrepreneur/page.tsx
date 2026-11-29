@@ -152,7 +152,7 @@ export default function PageChargesMicroEntrepreneur() {
             <p className="text-sm text-gray-600 leading-relaxed">
               Le <strong>versement libératoire</strong> permet de payer
               l&apos;impôt sur le revenu en même temps que les cotisations
-              sociales, a un taux fixe applique sur le CA :{" "}
+              sociales, à un taux fixe appliqué sur le CA :{" "}
               <strong>1,0 %</strong> pour la vente,{" "}
               <strong>1,7 %</strong> pour les services BIC et{" "}
               <strong>2,2 %</strong> pour les BNC. Cette option est accessible

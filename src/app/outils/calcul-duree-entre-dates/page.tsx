@@ -70,7 +70,7 @@ const faqQuestions = [
   {
     question: "Les jours fériés sont-ils exclus du calcul des jours ouvrés ?",
     answer:
-      "Notre calculateur exclut les samedis et dimanches pour le calcul des jours ouvrés. Les jours fériés ne sont pas exclus automatiquement car ils varient selon les pays et les régions. Pour un calcul précis incluant les jours fériés, soustrayez manuellement le nombre de jours fériés du résultat des jours ouvrés affiche.",
+      "Notre calculateur exclut les samedis et dimanches pour le calcul des jours ouvrés. Les jours fériés ne sont pas exclus automatiquement car ils varient selon les pays et les régions. Pour un calcul précis incluant les jours fériés, soustrayez manuellement le nombre de jours fériés du résultat des jours ouvrés affiché.",
   },
 ];
 
@@ -120,7 +120,7 @@ export default function PageCalculDureeEntreDates() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Comment compter les jours entre deux dates ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Compter le <strong>nombre de jours entre deux dates</strong> implique de gérer des mois de longueurs différentes (28, 29, 30 ou 31 jours) et les <strong>années bissextiles</strong>. Le principe : soustraire la date de début de la date de fin. Du 1er janvier au 1er mars, le résultat varie selon l&apos;année : 59 jours en année normale, 60 en année bissextile. Notre calculateur gere automatiquement toutes ces particularités.
+              Compter le <strong>nombre de jours entre deux dates</strong> implique de gérer des mois de longueurs différentes (28, 29, 30 ou 31 jours) et les <strong>années bissextiles</strong>. Le principe : soustraire la date de début de la date de fin. Du 1er janvier au 1er mars, le résultat varie selon l&apos;année : 59 jours en année normale, 60 en année bissextile. Notre calculateur gère automatiquement toutes ces particularités.
             </p>
           </div>
 

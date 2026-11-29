@@ -55,7 +55,7 @@ const faqQuestions = [
   {
     question: "Quand est mon prochain anniversaire et dans combien de jours ?",
     answer:
-      "Notre outil calcule automatiquement la date de votre prochain anniversaire et le nombre de jours restants. Si votre anniversaire est déjà passe cette année, il affiche la date pour l'année prochaine. C'est pratique pour planifier une fete ou simplement savoir combien de temps il reste à attendre.",
+      "Notre outil calcule automatiquement la date de votre prochain anniversaire et le nombre de jours restants. Si votre anniversaire est déjà passé cette année, il affiche la date pour l'année prochaine. C'est pratique pour planifier une fete ou simplement savoir combien de temps il reste à attendre.",
   },
   {
     question: "A quel âge est-on majeur en France ?",
@@ -116,7 +116,7 @@ export default function PageCalculAge() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Comment calculer son âge exact ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Calculer son <strong>âge exact</strong> en années, mois et jours demande de tenir compte des irrégularités du calendrier : mois de 28 à 31 jours, <strong>années bissextiles</strong>, etc. Le principe : on soustrait la date de naissance de la date de référence pour obtenir les années complètes, les mois restants puis les jours restants. Notre calculateur gere automatiquement toutes ces subtilités pour un résultat fiable à la journée près.
+              Calculer son <strong>âge exact</strong> en années, mois et jours demande de tenir compte des irrégularités du calendrier : mois de 28 à 31 jours, <strong>années bissextiles</strong>, etc. Le principe : on soustrait la date de naissance de la date de référence pour obtenir les années complètes, les mois restants puis les jours restants. Notre calculateur gère automatiquement toutes ces subtilités pour un résultat fiable à la journée près.
             </p>
           </div>
 
@@ -144,14 +144,14 @@ export default function PageCalculAge() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Jour de naissance et calendrier</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Notre calculateur détermine automatiquement le <strong>jour de la semaine</strong> correspondant à votre date de naissance. Dans certaines cultures, le jour de naissance est associe à des traits de personnalité (comptine anglaise <em>Monday&apos;s child</em>). Le calcul repose sur des algorithmes calendaires (Zeller, Tomohiko Sakamoto) tenant compte des <strong>années bissextiles</strong> et de la structure irrégulière des mois.
+              Notre calculateur détermine automatiquement le <strong>jour de la semaine</strong> correspondant à votre date de naissance. Dans certaines cultures, le jour de naissance est associé à des traits de personnalité (comptine anglaise <em>Monday&apos;s child</em>). Le calcul repose sur des algorithmes calendaires (Zeller, Tomohiko Sakamoto) tenant compte des <strong>années bissextiles</strong> et de la structure irrégulière des mois.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Le signe astrologique</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Chaque date de naissance correspond à un <strong>signe du zodiaque</strong>, le zodiaque étant divise en 12 signes de 30 degrés correspondant approximativement a un mois du calendrier. Notre outil détermine automatiquement votre signe selon les dates traditionnelles de l&apos;<strong>astrologie occidentale</strong>. Les dates exactes de changement de signe peuvent varier d&apos;un jour selon les années, l&apos;année tropique ne correspondant pas exactement à 365 jours.
+              Chaque date de naissance correspond à un <strong>signe du zodiaque</strong>, le zodiaque étant divisé en 12 signes de 30 degrés correspondant approximativement a un mois du calendrier. Notre outil détermine automatiquement votre signe selon les dates traditionnelles de l&apos;<strong>astrologie occidentale</strong>. Les dates exactes de changement de signe peuvent varier d&apos;un jour selon les années, l&apos;année tropique ne correspondant pas exactement à 365 jours.
             </p>
           </div>
         </div>

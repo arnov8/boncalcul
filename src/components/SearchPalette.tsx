@@ -123,7 +123,7 @@ export default function SearchPalette() {
           aria-controls={listId}
           aria-activedescendant={results.length ? `${listId}-${current}` : undefined}
           aria-autocomplete="list"
-          placeholder="Prêt, TVA, salaire, IMC, notaire…"
+          placeholder="Prêt, TVA, salaire, IMC…"
           autoComplete="off"
           spellCheck={false}
           enterKeyHint="go"
@@ -134,6 +134,13 @@ export default function SearchPalette() {
           }}
           onKeyDown={onInputKey}
         />
+        <button
+          type="button"
+          onClick={close}
+          className="sm:hidden absolute right-3 top-1/2 -translate-y-1/2 h-9 px-3 rounded-full text-[14px] font-medium text-brand"
+        >
+          Fermer
+        </button>
       </div>
 
       <ul id={listId} role="listbox" className="palette-list" aria-label="Résultats">

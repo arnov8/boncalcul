@@ -69,12 +69,12 @@ const faqQuestions = [
   {
     question: "La règle des 35 % est-elle obligatoire ?",
     answer:
-      "Depuis janvier 2022, la recommandation du HCSF est devenue juridiquement contraignante pour les banques. Le taux d'endettement maximal est fixe à 35 % (assurance emprunteur incluse) et la durée maximale à 25 ans (27 ans pour un achat en VEFA ou avec travaux importants). Cependant, les banques peuvent déroger à ces critères pour 20 % de leur production trimestrielle, dont au moins 70 % reserves aux acquireurs de résidence principale (et 30 % aux primo-accédants).",
+      "Depuis janvier 2022, la recommandation du HCSF est devenue juridiquement contraignante pour les banques. Le taux d'endettement maximal est fixé à 35 % (assurance emprunteur incluse) et la durée maximale à 25 ans (27 ans pour un achat en VEFA ou avec travaux importants). Cependant, les banques peuvent déroger à ces critères pour 20 % de leur production trimestrielle, dont au moins 70 % reserves aux acquireurs de résidence principale (et 30 % aux primo-accédants).",
   },
   {
     question: "Comment augmenter sa capacité d'emprunt ?",
     answer:
-      "Plusieurs leviers permettent d'augmenter votre capacité d'emprunt : rembourser vos crédits en cours pour libérer de la mensualité disponible, augmenter la durée du prêt (jusqu'a 25 ans), négocier un taux d'intérêt plus bas, réduire le taux d'assurance emprunteur en faisant jouer la concurrence, intégrer un co-emprunteur pour cumuler les revenus, ou encore bénéficier d'un prêt à taux zéro (PTZ) qui n'est pas comptabilise dans le taux d'endettement.",
+      "Plusieurs leviers permettent d'augmenter votre capacité d'emprunt : rembourser vos crédits en cours pour libérer de la mensualité disponible, augmenter la durée du prêt (jusqu'à 25 ans), négocier un taux d'intérêt plus bas, réduire le taux d'assurance emprunteur en faisant jouer la concurrence, intégrer un co-emprunteur pour cumuler les revenus, ou encore bénéficier d'un prêt à taux zéro (PTZ) qui n'est pas comptabilise dans le taux d'endettement.",
   },
   {
     question: "Quelle différence entre capacité d'emprunt et capacité d'achat ?",
@@ -118,14 +118,14 @@ export default function PageCalculCapaciteEmprunt() {
         <AdBanner slot="tool-after-faq" format="horizontal" />
       </div>
 
-      {/* Article associe */}
+      {/* Article associé */}
       <div className="max-w-4xl mx-auto px-4 mb-10">
         <Link
           href="/blog/comment-calculer-capacite-emprunt-2026"
           className="block bg-brand-soft border border-blue-100 rounded-2xl p-6 hover:shadow-md transition group"
         >
           <p className="text-xs font-medium text-blue-500 uppercase tracking-wide mb-1">
-            Article associe
+            Article associé
           </p>
           <h3 className="text-lg font-bold text-gray-800 group-hover:text-blue-600 transition">
             Comment calculer sa capacité d&apos;emprunt en 2026 : le guide complet
@@ -180,7 +180,7 @@ export default function PageCalculCapaciteEmprunt() {
           <div className="card p-6 md:col-span-2">
             <h3 className="font-bold text-gray-800 mb-3">Conseils pour augmenter sa capacité d&apos;emprunt</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              <strong>Soldez vos crédits en cours</strong> : rembourser 300 euros/mois de crédit auto libere 50 000-60 000 euros de capacité sur 20 ans. <strong>Allongez la durée</strong> jusqu&apos;a 25 ans pour réduire la mensualité, même si le coût total augmente. <strong>Négociez le taux</strong> en comparant plusieurs banques ou via un courtier. <strong>Optimisez l&apos;assurance</strong> par la délégation, qui peut diviser le coût par 2 ou 3. <strong>Intégrez un co-emprunteur</strong> pour cumuler les revenus. <strong>Utilisez les prêts aides</strong> : le PTZ et le prêt Action Logement ne sont généralement pas comptabilises dans le taux d&apos;endettement, complétant votre financement sans grever votre capacité bancaire.
+              <strong>Soldez vos crédits en cours</strong> : rembourser 300 euros/mois de crédit auto libere 50 000-60 000 euros de capacité sur 20 ans. <strong>Allongez la durée</strong> jusqu&apos;à 25 ans pour réduire la mensualité, même si le coût total augmente. <strong>Négociez le taux</strong> en comparant plusieurs banques ou via un courtier. <strong>Optimisez l&apos;assurance</strong> par la délégation, qui peut diviser le coût par 2 ou 3. <strong>Intégrez un co-emprunteur</strong> pour cumuler les revenus. <strong>Utilisez les prêts aides</strong> : le PTZ et le prêt Action Logement ne sont généralement pas comptabilises dans le taux d&apos;endettement, complétant votre financement sans grever votre capacité bancaire.
             </p>
           </div>
         </div>

@@ -51,8 +51,8 @@ export default function ToolHero({
           )}
         />
       )}
-      <PageHero crumbs={crumbs} eyebrow={silo?.shortTitle ?? "Outil gratuit"} title={title} lead={lead} size="lg">
-        <ul className="flex flex-wrap gap-2" aria-label="Repères">
+      <PageHero crumbs={crumbs} eyebrow={silo?.shortTitle ?? "Outil gratuit"} title={title} lead={lead} size="lg" center>
+        <ul className="flex flex-wrap justify-center gap-2" aria-label="Repères">
           {fresh && source && (
             <li className="chip">
               <IconRefresh size={15} stroke={2} className="text-brand" aria-hidden="true" />

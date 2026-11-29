@@ -1,5 +1,7 @@
 "use client";
 
+import { IconChevronDown } from "@tabler/icons-react";
+
 import { useState, useMemo } from "react";
 import ShareResult from "@/components/ShareResult";
 
@@ -210,7 +212,7 @@ export default function SimulateurPret() {
 
           {resultats.capitalEmprunte !== parseFloat(montant) && (
             <p className="text-sm text-gray-500 mb-3">
-              Capital emprunte (après apport) : {formatEur(resultats.capitalEmprunte)}
+              Capital emprunté (après apport) : {formatEur(resultats.capitalEmprunte)}
             </p>
           )}
 
@@ -262,7 +264,7 @@ export default function SimulateurPret() {
 
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-4">
               <p className="text-sm text-gray-500 font-medium">
-                Montant total rembourse
+                Montant total remboursé
               </p>
               <p className="text-xl font-bold text-gray-800 mt-1">
                 {formatEur(resultats.montantTotalRembourse)}
@@ -283,13 +285,7 @@ export default function SimulateurPret() {
               onClick={() => setShowTableau(!showTableau)}
               className="flex items-center gap-2 text-blue-600 font-medium hover:text-blue-700 transition-colors"
             >
-              <span
-                className={`transition-transform ${
-                  showTableau ? "rotate-180" : ""
-                }`}
-              >
-                &#9660;
-              </span>
+              <IconChevronDown size={18} stroke={2.2} aria-hidden="true" className={`transition-transform duration-200 ${showTableau ? "rotate-180" : ""}`} />
               Tableau d&apos;amortissement
             </button>
 

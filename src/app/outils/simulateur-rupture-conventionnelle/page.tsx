@@ -62,7 +62,7 @@ const faqQuestions = [
     question:
       "Quelle est la fiscalité de l'indemnité de rupture conventionnelle ?",
     answer:
-      "L'indemnité de rupture conventionnelle bénéficie d'un régime fiscal avantageux. La fraction correspondant à l'indemnité légale ou conventionnelle est exonérée d'impôt sur le revenu. Au-delà, l'exonération est plafonnée au plus avantageux entre 2 fois la rémunération annuelle brute de l'année précédente ou 50 % du montant total, dans la limite de 6 PASS (environ 278 208 euros en 2026). Un forfait social de 20 % est du par l'employeur sur la part exonérée de cotisations sociales. Depuis le 1er septembre 2023, ce forfait social est passe à 30 % pour les salariés en droit de faire valoir une pension de retraite.",
+      "L'indemnité de rupture conventionnelle bénéficie d'un régime fiscal avantageux. La fraction correspondant à l'indemnité légale ou conventionnelle est exonérée d'impôt sur le revenu. Au-delà, l'exonération est plafonnée au plus avantageux entre 2 fois la rémunération annuelle brute de l'année précédente ou 50 % du montant total, dans la limite de 6 PASS (environ 278 208 euros en 2026). Un forfait social de 20 % est du par l'employeur sur la part exonérée de cotisations sociales. Depuis le 1er septembre 2023, ce forfait social est passé à 30 % pour les salariés en droit de faire valoir une pension de retraite.",
   },
 ];
 
@@ -172,7 +172,7 @@ export default function PageSimulateurRuptureConventionnelle() {
               La rupture conventionnelle ouvre droit à l&apos;
               <strong>allocation de retour à l&apos;emploi (ARE)</strong> dans
               les mêmes conditions qu&apos;un licenciement. Le montant
-              journalier est calcule à partir du{" "}
+              journalier est calculé à partir du{" "}
               <strong>salaire journalier de référence (SJR)</strong> : le plus
               élevé entre 40,4 % du SJR + 12,95 &euro; et 57 % du SJR. La durée
               d&apos;indemnisation correspond à la durée d&apos;emploi, plafonnée

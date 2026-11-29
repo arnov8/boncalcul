@@ -155,7 +155,7 @@ export default function ArticleDeclarationImpots2026() {
 
           <h2>Les nouveautés fiscales 2026</h2>
           <p>
-            Chaque année, le barème de l'impôt sur le revenu est actualise pour
+            Chaque année, le barème de l'impôt sur le revenu est actualisé pour
             tenir compte de l'inflation. Voici les principaux changements qui
             s'appliquent aux revenus 2025 déclarés en 2026.
           </p>
@@ -328,7 +328,7 @@ export default function ArticleDeclarationImpots2026() {
           <h3>Dons aux associations et organismes d'intérêt général</h3>
           <p>
             Les dons ouvrent droit à une{" "}
-            <strong>réduction d'impôt de 66%</strong> du montant verse, dans la
+            <strong>réduction d'impôt de 66%</strong> du montant versé, dans la
             limite de 20% de votre revenu imposable. Pour les dons aux
             organismes d'aide aux personnes en difficulté (Restos du Coeur,
             Secours Populaire, etc.), la réduction est de{" "}
@@ -505,7 +505,7 @@ export default function ArticleDeclarationImpots2026() {
             impôts.gouv.fr connaît des ralentissements importants les jours de
             date limite. Déclarez au moins une semaine à l'avance. De toute
             façon, vous pouvez modifier votre déclaration autant de fois que
-            vous le souhaitez jusqu'a la date limite.
+            vous le souhaitez jusqu'à la date limite.
           </p>
 
           <div className="bg-blue-50 border-l-4 border-blue-500 p-5 rounded-r-lg my-6 not-prose">

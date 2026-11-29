@@ -100,14 +100,14 @@ export default function PageSalaireBrutNet() {
         <AdBanner slot="tool-after-faq" format="horizontal" />
       </div>
 
-      {/* Article associe */}
+      {/* Article associé */}
       <div className="max-w-4xl mx-auto px-4 mb-10">
         <Link
           href="/blog/declaration-impots-2026-guide"
           className="block bg-brand-soft border border-blue-100 rounded-2xl p-6 hover:shadow-md transition group"
         >
           <p className="text-xs font-medium text-blue-500 uppercase tracking-wide mb-1">
-            Article associe
+            Article associé
           </p>
           <h3 className="text-lg font-bold text-gray-800 group-hover:text-blue-600 transition">
             Déclaration d&apos;impôts 2026 : guide complet pour bien déclarer vos revenus 2025

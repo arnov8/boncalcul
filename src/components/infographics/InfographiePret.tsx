@@ -46,7 +46,7 @@ export default function InfographiePret() {
       {/* Loan parameters */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
         {[
-          { label: "Capital emprunte", value: `${(capital / 1000).toFixed(0)}k EUR` },
+          { label: "Capital emprunté", value: `${(capital / 1000).toFixed(0)}k EUR` },
           { label: "Durée", value: `${duree} ans` },
           { label: "Taux d'intérêt", value: `${taux}%` },
           { label: "Assurance", value: `${tauxAssurance}%` },

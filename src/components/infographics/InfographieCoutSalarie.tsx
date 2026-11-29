@@ -64,7 +64,7 @@ export default function InfographieCoutSalarie() {
       {/* Key ratio */}
       <div className="bg-amber-50 rounded-xl p-5 border border-amber-200 text-center">
         <p className="text-sm text-amber-800">
-          <strong>Ratio cout/net :</strong> pour chaque 1 EUR de salaire net verse,
+          <strong>Ratio cout/net :</strong> pour chaque 1 EUR de salaire net versé,
           l&apos;employeur débourse environ <strong>{(coutTotal / net).toFixed(2)} EUR</strong> au total.
         </p>
       </div>

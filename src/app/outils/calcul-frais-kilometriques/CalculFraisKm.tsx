@@ -1,5 +1,7 @@
 "use client";
 
+import { IconChevronRight } from "@tabler/icons-react";
+
 import { useState, useMemo } from "react";
 
 function formatEuro(n: number): string {
@@ -432,7 +434,7 @@ export default function CalculFraisKm() {
               setShowBareme(!showBareme);
             }}
           >
-            <span className={`transition-transform inline-block ${showBareme ? "rotate-90" : ""}`}>&#9654;</span>
+            <IconChevronRight size={18} stroke={2.2} aria-hidden="true" className={`transition-transform duration-200 ${showBareme ? "rotate-90" : ""}`} />
             Voir le barème complet ({typeLabel.toLowerCase()})
           </summary>
         </details>
@@ -453,7 +455,7 @@ export default function CalculFraisKm() {
             Comparaison : frais réels vs abattement 10 %
           </h4>
           <p className="text-xs text-gray-500 mb-3">
-            L&apos;abattement forfaitaire de 10 % est applique automatiquement.
+            L&apos;abattement forfaitaire de 10 % est appliqué automatiquement.
             Indiquez votre salaire net imposable pour comparer.
           </p>
           <SalaireComparison montantFraisKm={result.montantTotal} />

@@ -132,7 +132,7 @@ export default function PageSimulateurAPL() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">APL accession vs APL location</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              L&apos;<strong>APL location</strong> concerne les locataires d&apos;un logement conventionné et représente la grande majorité des bénéficiaires. L&apos;<strong>APL accession</strong>, destinée aux propriétaires remboursant un prêt immobilier, a été <strong>supprimée en 2020</strong> pour les nouveaux demandeurs dans le cadre de la réforme des aides au logement. Seuls les bénéficiaires antérieurs à cette date continuent de la percevoir jusqu&apos;a la fin de leur prêt.
+              L&apos;<strong>APL location</strong> concerne les locataires d&apos;un logement conventionné et représente la grande majorité des bénéficiaires. L&apos;<strong>APL accession</strong>, destinée aux propriétaires remboursant un prêt immobilier, a été <strong>supprimée en 2020</strong> pour les nouveaux demandeurs dans le cadre de la réforme des aides au logement. Seuls les bénéficiaires antérieurs à cette date continuent de la percevoir jusqu&apos;à la fin de leur prêt.
             </p>
           </div>
 

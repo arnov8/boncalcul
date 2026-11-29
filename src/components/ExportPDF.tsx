@@ -84,7 +84,7 @@ export default function ExportPDF({ title, toolSlug }: ExportPDFProps) {
   return (
     <button
       onClick={handleExport}
-      className="no-print inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:border-blue-300 transition"
+      className="no-print btn btn-glass btn-sm !h-10"
       aria-label="Exporter en PDF"
     >
       <svg

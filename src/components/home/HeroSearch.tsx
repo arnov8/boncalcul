@@ -12,7 +12,6 @@ export default function HeroSearch() {
       onClick={openSearch}
       onPointerEnter={preloadSearch}
       onFocus={preloadSearch}
-      aria-label="Rechercher un outil de calcul"
     >
       <IconSearch size={22} stroke={2} className="text-brand shrink-0" aria-hidden="true" />
       <span className="flex-1 truncate">

@@ -263,7 +263,7 @@ export default function CalculCapaciteEmprunt() {
 
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-4">
               <p className="text-sm text-gray-500 font-medium">
-                Montant total rembourse
+                Montant total remboursé
               </p>
               <p className="text-xl font-bold text-gray-800 mt-1">
                 {formatEur(resultats.montantTotalRembourse)}

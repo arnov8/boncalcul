@@ -66,7 +66,7 @@ export default function ShareResult({
       <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
         <button
           onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand text-white text-sm font-semibold shadow hover:from-blue-700 hover:to-indigo-700 transition"
+          className="btn btn-brand btn-sm !h-10"
         >
           <svg
             className="w-4 h-4"
@@ -89,7 +89,7 @@ export default function ShareResult({
   }
 
   return (
-    <div className="mt-4 border border-gray-200 rounded-xl bg-white shadow-sm overflow-hidden">
+    <div className="mt-4 card overflow-hidden">
       {/* Header */}
       <div className="flex items-center justify-between px-5 py-3 bg-gray-50 border-b border-gray-200">
         <h4 className="text-sm font-semibold text-gray-700">

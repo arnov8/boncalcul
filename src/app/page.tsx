@@ -122,7 +122,7 @@ export default function HomePage() {
         </div>
 
         <div className="wrap hero-in flex flex-col items-center text-center">
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
             <span className="badge">
               <IconCalculator size={22} stroke={1.7} className="text-brand" aria-hidden="true" />
               <span>

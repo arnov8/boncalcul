@@ -42,12 +42,12 @@ const faqQuestions = [
   {
     question: "Quel est l'âge légal de départ à la retraite en France ?",
     answer:
-      "Depuis la réforme des retraites de 2023, l'âge légal de départ à la retraite est progressivement releve à 64 ans pour les personnes nées à partir de septembre 1961. Pour les personnes nées à partir de 1968, l'âge légal est fixe à 64 ans. Avant la réforme, l'âge légal était de 62 ans. Il est possible de partir plus tôt dans certains cas (carrière longue, handicap, pénibilité).",
+      "Depuis la réforme des retraites de 2023, l'âge légal de départ à la retraite est progressivement relevé à 64 ans pour les personnes nées à partir de septembre 1961. Pour les personnes nées à partir de 1968, l'âge légal est fixé à 64 ans. Avant la réforme, l'âge légal était de 62 ans. Il est possible de partir plus tôt dans certains cas (carrière longue, handicap, pénibilité).",
   },
   {
     question: "Combien de trimestres faut-il pour une retraite à taux plein ?",
     answer:
-      "Le nombre de trimestres requis pour le taux plein dépend de votre année de naissance. Pour les personnes nées à partir de 1965, il faut 172 trimestres, soit 43 années de cotisation. Ce nombre est progressivement releve par la réforme 2023 : 169 trimestres pour les nés en 1961, 170 pour 1962, 171 pour 1963-1964, et 172 pour 1965 et après.",
+      "Le nombre de trimestres requis pour le taux plein dépend de votre année de naissance. Pour les personnes nées à partir de 1965, il faut 172 trimestres, soit 43 années de cotisation. Ce nombre est progressivement relevé par la réforme 2023 : 169 trimestres pour les nés en 1961, 170 pour 1962, 171 pour 1963-1964, et 172 pour 1965 et après.",
   },
   {
     question: "Comment est calculée la pension de retraite de base ?",
@@ -118,35 +118,35 @@ export default function PageSimulateurRetraite() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Comment sont calculés les trimestres ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Un <strong>trimestre</strong> est valide lorsque vous avez cotise sur un revenu équivalent a <strong>150 fois le SMIC horaire</strong> au cours d&apos;une année civile. Vous pouvez valider au maximum <strong>4 trimestres par an</strong>. Les périodes de chômage indemnise, de maladie, de maternité ou de service militaire peuvent également donner droit à des trimestres assimilés. Le rachat de trimestres est possible pour les périodes d&apos;études supérieures ou les années incomplètes.
+              Un <strong>trimestre</strong> est validé lorsque vous avez cotise sur un revenu équivalent a <strong>150 fois le SMIC horaire</strong> au cours d&apos;une année civile. Vous pouvez valider au maximum <strong>4 trimestres par an</strong>. Les périodes de chômage indemnise, de maladie, de maternité ou de service militaire peuvent également donner droit à des trimestres assimilés. Le rachat de trimestres est possible pour les périodes d&apos;études supérieures ou les années incomplètes.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Le taux plein et la décote</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le <strong>taux plein de 50 %</strong> est accorde si vous réunissez le nombre de trimestres requis ou si vous atteignez 67 ans. En cas de trimestres manquants, une <strong>décote de 1,25 %</strong> par trimestre manquant s&apos;applique, dans la limite de <strong>20 trimestres</strong> (soit une décote maximale de 25 %). Le taux minimum est donc de 37,5 %. Inversement, si vous avez plus de trimestres que nécessaire, une <strong>surcote de 1,25 %</strong> par trimestre supplémentaire majore votre pension.
+              Le <strong>taux plein de 50 %</strong> est accordé si vous réunissez le nombre de trimestres requis ou si vous atteignez 67 ans. En cas de trimestres manquants, une <strong>décote de 1,25 %</strong> par trimestre manquant s&apos;applique, dans la limite de <strong>20 trimestres</strong> (soit une décote maximale de 25 %). Le taux minimum est donc de 37,5 %. Inversement, si vous avez plus de trimestres que nécessaire, une <strong>surcote de 1,25 %</strong> par trimestre supplémentaire majore votre pension.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">La retraite complémentaire AGIRC-ARRCO</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              En plus de la retraite de base, les salariés du privé cotisent obligatoirement à l&apos;<strong>AGIRC-ARRCO</strong>. Cette retraite complémentaire fonctionne par <strong>points</strong> : chaque année, vos cotisations sont converties en points selon une valeur d&apos;achat. À la retraite, le nombre total de points est multiplie par la <strong>valeur de service du point</strong> (1,4159 euros en 2026). La complémentaire représente en moyenne <strong>25 à 30 %</strong> de la pension totale pour un cadre.
+              En plus de la retraite de base, les salariés du privé cotisent obligatoirement à l&apos;<strong>AGIRC-ARRCO</strong>. Cette retraite complémentaire fonctionne par <strong>points</strong> : chaque année, vos cotisations sont converties en points selon une valeur d&apos;achat. À la retraite, le nombre total de points est multiplié par la <strong>valeur de service du point</strong> (1,4159 euros en 2026). La complémentaire représente en moyenne <strong>25 à 30 %</strong> de la pension totale pour un cadre.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">L&apos;âge légal après la réforme 2023</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              La <strong>réforme des retraites de 2023</strong> releve progressivement l&apos;âge légal de départ de 62 a <strong>64 ans</strong> et allonge la durée de cotisation a <strong>43 ans</strong> (172 trimestres). Le relèvement est progressif : 3 mois supplémentaires par génération à partir des nés en septembre 1961. Les dispositifs de départ anticipe sont maintenus pour les <strong>carrières longues</strong> (début avant 16, 18 ou 20 ans), les travailleurs handicapes et les métiers pénibles (compte professionnel de prévention C2P).
+              La <strong>réforme des retraites de 2023</strong> relève progressivement l&apos;âge légal de départ de 62 a <strong>64 ans</strong> et allonge la durée de cotisation a <strong>43 ans</strong> (172 trimestres). Le relèvement est progressif : 3 mois supplémentaires par génération à partir des nés en septembre 1961. Les dispositifs de départ anticipe sont maintenus pour les <strong>carrières longues</strong> (début avant 16, 18 ou 20 ans), les travailleurs handicapés et les métiers pénibles (compte professionnel de prévention C2P).
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les stratégies pour optimiser sa pension</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Plusieurs leviers permettent d&apos;<strong>optimiser sa retraite</strong> : valider ses trimestres chaque année, <strong>racheter des trimestres</strong> d&apos;études (déductibles fiscalement), repousser son départ pour bénéficier de la <strong>surcote</strong>, épargner via un <strong>PER (Plan d&apos;Épargne Retraite)</strong> pour compléter ses revenus, et vérifier régulièrement son <strong>releve de carrière</strong> sur info-retraite.fr pour corriger les erreurs. Le cumul emploi-retraite et la retraite progressive sont aussi des options à envisager.
+              Plusieurs leviers permettent d&apos;<strong>optimiser sa retraite</strong> : valider ses trimestres chaque année, <strong>racheter des trimestres</strong> d&apos;études (déductibles fiscalement), repousser son départ pour bénéficier de la <strong>surcote</strong>, épargner via un <strong>PER (Plan d&apos;Épargne Retraite)</strong> pour compléter ses revenus, et vérifier régulièrement son <strong>relevé de carrière</strong> sur info-retraite.fr pour corriger les erreurs. Le cumul emploi-retraite et la retraite progressive sont aussi des options à envisager.
             </p>
           </div>
         </div>

@@ -59,22 +59,22 @@ const faqQuestions = [
   {
     question: "Quelles sont les zones A, B1, B2 et C du PTZ ?",
     answer:
-      "Les zones correspondent à la tension du marche immobilier local. La zone A bis regroupe Paris et sa proche banlieue, la zone A les grandes agglomérations comme Lyon, Marseille, Lille ou Montpellier. La zone B1 comprend les villes de plus de 250 000 habitants, la zone B2 les villes de 50 000 à 250 000 habitants, et la zone C le reste du territoire. Les plafonds de ressources et la quotité du PTZ dépendent de cette classification.",
+      "Les zones correspondent à la tension du marché immobilier local. La zone A bis regroupe Paris et sa proche banlieue, la zone A les grandes agglomérations comme Lyon, Marseille, Lille ou Montpellier. La zone B1 comprend les villes de plus de 250 000 habitants, la zone B2 les villes de 50 000 à 250 000 habitants, et la zone C le reste du territoire. Les plafonds de ressources et la quotité du PTZ dépendent de cette classification.",
   },
   {
     question: "Quels sont les plafonds de revenus pour le PTZ 2026 ?",
     answer:
-      "Les plafonds varient selon la zone et la taille du foyer. Par exemple, pour un couple (2 personnes) : 73 500 euros en zone A bis/A, 51 750 euros en zone B1, 47 250 euros en zone B2, et 42 750 euros en zone C. Le revenu fiscal de référence de l'année N-2 est compare à ces seuils pour déterminer l'éligibilité.",
+      "Les plafonds varient selon la zone et la taille du foyer. Par exemple, pour un couple (2 personnes) : 73 500 euros en zone A bis/A, 51 750 euros en zone B1, 47 250 euros en zone B2, et 42 750 euros en zone C. Le revenu fiscal de référence de l'année N-2 est comparé à ces seuils pour déterminer l'éligibilité.",
   },
   {
-    question: "Comment est calcule le montant du PTZ ?",
+    question: "Comment est calculé le montant du PTZ ?",
     answer:
       "Le montant du PTZ dépend de la quotité appliquée au prix de l'opération immobilière. En zone A bis/A, la quotité est de 50 % pour un bien neuf et 40 % pour un ancien avec travaux. En zone B1, elle est de 40 % dans les deux cas. En zones B2 et C, la quotité est de 20 %. Le montant est ensuite plafonne selon la zone et la taille du foyer. Le PTZ ne peut pas financer la totalité de l'opération et doit être complète par un ou plusieurs prêts.",
   },
   {
     question: "Peut-on combiner le PTZ avec un prêt immobilier classique ?",
     answer:
-      "Oui, le PTZ doit obligatoirement être combine avec un ou plusieurs prêts (prêt bancaire classique, prêt Action Logement, prêt épargne logement, etc.). Le PTZ ne peut pas représenter plus de 50 % du coût total de l'opération. L'avantage est que le PTZ ne genere aucun intérêt ni frais de dossier : les intérêts sont pris en charge par l'État. Cela permet de réduire significativement le coût total de votre financement immobilier.",
+      "Oui, le PTZ doit obligatoirement être combine avec un ou plusieurs prêts (prêt bancaire classique, prêt Action Logement, prêt épargne logement, etc.). Le PTZ ne peut pas représenter plus de 50 % du coût total de l'opération. L'avantage est que le PTZ ne génère aucun intérêt ni frais de dossier : les intérêts sont pris en charge par l'État. Cela permet de réduire significativement le coût total de votre financement immobilier.",
   },
 ];
 
@@ -156,7 +156,7 @@ export default function SimulateurPTZ2026Page() {
               ressources, la quotité du PTZ et le plafond de l&apos;opération.
               La <strong>zone A bis</strong> (Paris et communes limitrophes) et
               la <strong>zone A</strong> (grandes métropoles) offrent les quotités
-              les plus élevées (jusqu&apos;a 50 % pour le neuf) car les prix
+              les plus élevées (jusqu&apos;à 50 % pour le neuf) car les prix
               immobiliers y sont les plus tendus. La <strong>zone B1</strong> couvre
               les grandes villes et certaines communes d&apos;Île-de-France.
               Les <strong>zones B2 et C</strong> correspondent aux villes moyennes
@@ -187,7 +187,7 @@ export default function SimulateurPTZ2026Page() {
               de diffère</strong> pendant laquelle vous ne remboursez pas le PTZ
               (seuls les autres prêts sont remboursés), suivie d&apos;une
               <strong> période de remboursement</strong>. Plus vos revenus sont
-              modestes, plus le diffère est long (jusqu&apos;a 15 ans), ce qui
+              modestes, plus le diffère est long (jusqu&apos;à 15 ans), ce qui
               allegue vos mensualités totales durant les premières années. Ce
               mécanisme de diffère est un avantage majeur du PTZ par rapport à
               un prêt classique.
@@ -202,7 +202,7 @@ export default function SimulateurPTZ2026Page() {
               prêt bancaire classique, mais vous pouvez aussi ajouter un{" "}
               <strong>prêt Action Logement</strong>, un <strong>PEL</strong> ou
               un <strong>prêt conventione</strong>. L&apos;avantage est double :
-              le PTZ réduit le montant emprunte au taux du marche, et son
+              le PTZ réduit le montant emprunté au taux du marché, et son
               diffère de remboursement allège vos mensualités initiales. Utilisez
               notre{" "}
               <a

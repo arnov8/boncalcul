@@ -132,7 +132,7 @@ export default function PageCalculCalories() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Les niveaux d&apos;activité physique</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le BMR est multiplie par un coefficient d&apos;activité pour obtenir le <strong>TDEE</strong>. <strong>Sédentaire (x 1,2)</strong> : travail de bureau sans sport. <strong>Légèrement actif (x 1,375)</strong> : 1 à 3 séances par semaine. <strong>Modérément actif (x 1,55)</strong> : 3 à 5 séances, niveau recommande par l&apos;OMS. <strong>Très actif (x 1,725)</strong> : 6 à 7 séances intenses. <strong>Extrêmement actif (x 1,9)</strong> : athlètes professionnels ou travail très physique.
+              Le BMR est multiplié par un coefficient d&apos;activité pour obtenir le <strong>TDEE</strong>. <strong>Sédentaire (x 1,2)</strong> : travail de bureau sans sport. <strong>Légèrement actif (x 1,375)</strong> : 1 à 3 séances par semaine. <strong>Modérément actif (x 1,55)</strong> : 3 à 5 séances, niveau recommande par l&apos;OMS. <strong>Très actif (x 1,725)</strong> : 6 à 7 séances intenses. <strong>Extrêmement actif (x 1,9)</strong> : athlètes professionnels ou travail très physique.
             </p>
           </div>
 
@@ -146,7 +146,7 @@ export default function PageCalculCalories() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Déficit et surplus calorique</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Pour <strong>perdre du poids</strong>, créez un <strong>déficit calorique</strong> : -500 kcal/jour pour perdre ~0,5 kg/semaine, -1 000 kcal/jour pour ~1 kg/semaine. Pour la <strong>prise de masse</strong>, un <strong>surplus calorique</strong> de 300 à 500 kcal/jour est recommande avec un entrainement de musculation. Ne descendez jamais en dessous de 1 200 kcal (femmes) ou 1 500 kcal (hommes) sans avis médical, sous peine de carences et de troubles hormonaux.
+              Pour <strong>perdre du poids</strong>, créez un <strong>déficit calorique</strong> : -500 kcal/jour pour perdre ~0,5 kg/semaine, -1 000 kcal/jour pour ~1 kg/semaine. Pour la <strong>prise de masse</strong>, un <strong>surplus calorique</strong> de 300 à 500 kcal/jour est recommandé avec un entrainement de musculation. Ne descendez jamais en dessous de 1 200 kcal (femmes) ou 1 500 kcal (hommes) sans avis médical, sous peine de carences et de troubles hormonaux.
             </p>
           </div>
 

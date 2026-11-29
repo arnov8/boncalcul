@@ -133,7 +133,7 @@ export default function PageCalculConsommationEssence() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Conseils pour réduire sa consommation</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              <strong>Conduite souple</strong> : jusqu&apos;a 20 % d&apos;économie en évitant accélérations brutales et freinages tardifs. <strong>Vitesse modérée</strong> : 110 km/h au lieu de 130 réduit la consommation de 20 %. <strong>Pression des pneus</strong> : -0,5 bar = +2,4 % de consommation. <strong>Climatisation</strong> : +10 à 15 %, à limiter en ville. <strong>Poids</strong> : 100 kg supplémentaires = +5 %. <strong>Entretien</strong> : filtres, bougies et huile adaptes évitent 5 à 10 % de surconsommation.
+              <strong>Conduite souple</strong> : jusqu&apos;à 20 % d&apos;économie en évitant accélérations brutales et freinages tardifs. <strong>Vitesse modérée</strong> : 110 km/h au lieu de 130 réduit la consommation de 20 %. <strong>Pression des pneus</strong> : -0,5 bar = +2,4 % de consommation. <strong>Climatisation</strong> : +10 à 15 %, à limiter en ville. <strong>Poids</strong> : 100 kg supplémentaires = +5 %. <strong>Entretien</strong> : filtres, bougies et huile adaptés évitent 5 à 10 % de surconsommation.
             </p>
           </div>
 

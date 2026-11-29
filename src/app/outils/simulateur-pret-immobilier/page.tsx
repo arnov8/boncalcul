@@ -61,7 +61,7 @@ const faqQuestions = [
   {
     question: "Quel taux de prêt immobilier peut-on obtenir en 2025 ?",
     answer:
-      "Les taux de prêt immobilier varient selon la durée, le profil de l'emprunteur et la banque. En 2025, les taux moyens se situent entre 3% et 4% sur 20 ans. Pour obtenir le meilleur taux, il est recommande de comparer les offres de plusieurs banques et de faire appel à un courtier. Un bon apport personnel (au moins 10% du prix du bien) et un taux d'endettement inférieur à 35% sont des atouts majeurs.",
+      "Les taux de prêt immobilier varient selon la durée, le profil de l'emprunteur et la banque. En 2025, les taux moyens se situent entre 3% et 4% sur 20 ans. Pour obtenir le meilleur taux, il est recommandé de comparer les offres de plusieurs banques et de faire appel à un courtier. Un bon apport personnel (au moins 10% du prix du bien) et un taux d'endettement inférieur à 35% sont des atouts majeurs.",
   },
   {
     question: "L'assurance emprunteur est-elle obligatoire ?",
@@ -116,14 +116,14 @@ export default function SimulateurPretImmobilierPage() {
         <AdBanner slot="tool-after-faq" format="horizontal" />
       </div>
 
-      {/* Article associe */}
+      {/* Article associé */}
       <div className="max-w-4xl mx-auto px-4 mb-10">
         <Link
           href="/blog/acheter-immobilier-printemps-2026"
           className="block bg-brand-soft border border-blue-100 rounded-2xl p-6 hover:shadow-md transition group"
         >
           <p className="text-xs font-medium text-blue-500 uppercase tracking-wide mb-1">
-            Article associe
+            Article associé
           </p>
           <h3 className="text-lg font-bold text-gray-800 group-hover:text-blue-600 transition">
             Acheter en 2026 : taux immobiliers, frais de notaire et capacité d&apos;emprunt
@@ -144,7 +144,7 @@ export default function SimulateurPretImmobilierPage() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Comment fonctionne notre simulateur ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Notre <strong>simulateur de prêt immobilier</strong> calcule en quelques secondes vos <strong>mensualités</strong> et le <strong>coût total du crédit</strong>. Renseignez le montant emprunte, le taux d&apos;intérêt, la durée et le taux d&apos;assurance emprunteur. Le calcul s&apos;effectue dans votre navigateur, sans envoi de données personnelles. L&apos;outil genere un récapitulatif complet (mensualité hors assurance, mensualité totale, coût des intérêts, coût de l&apos;assurance) ainsi qu&apos;un <strong>tableau d&apos;amortissement</strong> détaillant mois par mois la répartition entre capital, intérêts et assurance.
+              Notre <strong>simulateur de prêt immobilier</strong> calcule en quelques secondes vos <strong>mensualités</strong> et le <strong>coût total du crédit</strong>. Renseignez le montant emprunté, le taux d&apos;intérêt, la durée et le taux d&apos;assurance emprunteur. Le calcul s&apos;effectue dans votre navigateur, sans envoi de données personnelles. L&apos;outil genere un récapitulatif complet (mensualité hors assurance, mensualité totale, coût des intérêts, coût de l&apos;assurance) ainsi qu&apos;un <strong>tableau d&apos;amortissement</strong> détaillant mois par mois la répartition entre capital, intérêts et assurance.
             </p>
           </div>
 
@@ -157,7 +157,7 @@ export default function SimulateurPretImmobilierPage() {
               M = C &times; (t/12) / (1 - (1 + t/12)<sup>-n&times;12</sup>)
             </p>
             <p className="text-sm text-gray-600 leading-relaxed">
-              <strong>M</strong> = mensualité hors assurance, <strong>C</strong> = capital emprunte, <strong>t</strong> = taux annuel en décimal, <strong>n</strong> = durée en années. Au début du prêt, la part des intérêts est élevée ; elle s&apos;inverse progressivement au profit du capital rembourse, comme le montre le tableau d&apos;amortissement.
+              <strong>M</strong> = mensualité hors assurance, <strong>C</strong> = capital emprunte, <strong>t</strong> = taux annuel en décimal, <strong>n</strong> = durée en années. Au début du prêt, la part des intérêts est élevée ; elle s&apos;inverse progressivement au profit du capital remboursé, comme le montre le tableau d&apos;amortissement.
             </p>
           </div>
 
@@ -171,7 +171,7 @@ export default function SimulateurPretImmobilierPage() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">L&apos;assurance emprunteur</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              L&apos;<strong>assurance emprunteur</strong> peut représenter jusqu&apos;a <strong>30 % du coût total</strong> du crédit. Elle couvre décès, invalidité et incapacité de travail. Le taux moyen des contrats de groupe bancaires est de 0,30 à 0,40 %, mais la <strong>délégation d&apos;assurance</strong> permet d&apos;obtenir des taux inférieurs à 0,10 % pour les profils jeunes. Depuis la <strong>loi Lemoine (2022)</strong>, vous pouvez changer d&apos;assurance à tout moment, sans frais ni préavis. Notre simulateur integre ce taux pour une estimation réaliste.
+              L&apos;<strong>assurance emprunteur</strong> peut représenter jusqu&apos;à <strong>30 % du coût total</strong> du crédit. Elle couvre décès, invalidité et incapacité de travail. Le taux moyen des contrats de groupe bancaires est de 0,30 à 0,40 %, mais la <strong>délégation d&apos;assurance</strong> permet d&apos;obtenir des taux inférieurs à 0,10 % pour les profils jeunes. Depuis la <strong>loi Lemoine (2022)</strong>, vous pouvez changer d&apos;assurance à tout moment, sans frais ni préavis. Notre simulateur intègre ce taux pour une estimation réaliste.
             </p>
           </div>
 
@@ -180,7 +180,7 @@ export default function SimulateurPretImmobilierPage() {
             <p className="text-sm text-gray-600 leading-relaxed">
               Définissez votre <strong>budget global</strong> en incluant le prix du bien, les <strong>frais de notaire</strong> (7-8 % dans l&apos;ancien, 2-3 % dans le neuf), les travaux et une reserve de sécurité. Notre{" "}
               <a href="/outils/calcul-frais-de-notaire" className="text-blue-600 hover:underline">calculateur de frais de notaire</a>{" "}
-              peut vous aider. Vérifiez votre éligibilité au <strong>PTZ</strong> (primo-accédants), au prêt Action Logement ou aux aides locales pour réduire le montant emprunte au taux du marche. Conservez une marge de manoeuvre : un taux d&apos;endettement de 30 % est plus confortable que le plafond de 35 % du HCSF, pour faire face aux imprévus.
+              peut vous aider. Vérifiez votre éligibilité au <strong>PTZ</strong> (primo-accédants), au prêt Action Logement ou aux aides locales pour réduire le montant emprunté au taux du marché. Conservez une marge de manoeuvre : un taux d&apos;endettement de 30 % est plus confortable que le plafond de 35 % du HCSF, pour faire face aux imprévus.
             </p>
           </div>
         </div>

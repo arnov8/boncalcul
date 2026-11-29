@@ -59,7 +59,7 @@ const faqQuestions = [
       "Le droit de visite classique correspond à un week-end sur deux et la moitié des vacances (le parent débiteur hébergé l'enfant environ 25% du temps). La garde alternée signifie un partage égal du temps (50/50). La garde réduite correspond à un hébergement inférieur au droit de visite classique (moins de 25% du temps). Plus le parent débiteur hébergé l'enfant, moins la pension est élevée.",
   },
   {
-    question: "Le montant de la pension alimentaire peut-il être revise ?",
+    question: "Le montant de la pension alimentaire peut-il être révisé ?",
     answer:
       "Oui, la pension alimentaire peut être révisée à tout moment en cas de changement important de situation : hausse ou baisse significative des revenus, changement de mode de garde, naissance d'un nouvel enfant, etc. Il faut saisir le juge aux affaires familiales ou convenir d'un accord amiable homologue par le juge.",
   },

@@ -20,7 +20,7 @@
 /* ─────────────────────────── Base ─────────────────────────── */
 @layer base {
   :root {
-    --nav-h: 86px; /* hauteur de la barre flottante + sa marge */
+    --nav-h: 66px; /* hauteur mesurée de la barre flottante (54) + sa marge (12) */
   }
   html {
     scroll-behavior: smooth;
@@ -374,6 +374,24 @@
     color: var(--ink);
     letter-spacing: -0.01em;
     line-height: 1.25;
+  }
+
+  @media (max-width: 520px) {
+    .badge {
+      gap: 7px;
+      padding: 7px 11px 7px 9px;
+      border-radius: 12px;
+    }
+    .badge svg {
+      width: 18px;
+      height: 18px;
+    }
+    .badge small {
+      font-size: 9px;
+    }
+    .badge strong {
+      font-size: 12.5px;
+    }
   }
 
   /* Puce ronde de couleur (listes « pain points ») */
@@ -795,7 +813,6 @@
   .stat-label {
     margin-top: 12px;
     font-size: 16px;
-    opacity: 0.88;
   }
 
   /* ── Bandeau défilant (sources officielles) ── */
@@ -825,7 +842,7 @@
     font-size: clamp(18px, 2vw, 24px);
     font-weight: 700;
     letter-spacing: -0.02em;
-    color: rgba(15, 23, 42, 0.42);
+    color: var(--mute);
     white-space: nowrap;
   }
 
@@ -1030,13 +1047,21 @@
   .palette-input {
     width: 100%;
     height: 60px;
-    padding: 0 20px 0 52px;
+    padding: 0 84px 0 52px;
     border: 0;
     border-bottom: 1px solid var(--line);
     border-radius: 0 !important;
     background: transparent !important;
     font-size: 17px;
     outline: none;
+  }
+  .palette-input::-webkit-search-cancel-button {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .palette-input {
+      padding-right: 20px;
+    }
   }
   .palette-list {
     overflow-y: auto;

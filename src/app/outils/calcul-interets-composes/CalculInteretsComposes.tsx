@@ -1,5 +1,7 @@
 "use client";
 
+import { IconChevronDown } from "@tabler/icons-react";
+
 import { useState, useMemo } from "react";
 import ShareResult from "@/components/ShareResult";
 
@@ -270,13 +272,7 @@ export default function CalculInteretsComposes() {
               onClick={() => setShowTableau(!showTableau)}
               className="flex items-center gap-2 text-blue-600 font-medium hover:text-blue-700 transition-colors"
             >
-              <span
-                className={`transition-transform ${
-                  showTableau ? "rotate-180" : ""
-                }`}
-              >
-                &#9660;
-              </span>
+              <IconChevronDown size={18} stroke={2.2} aria-hidden="true" className={`transition-transform duration-200 ${showTableau ? "rotate-180" : ""}`} />
               Tableau d&apos;évolution annuel
             </button>
 

@@ -47,17 +47,17 @@ const faqQuestions = [
   {
     question: "Quel est le montant du SMIC en 2026 ?",
     answer:
-      "Le SMIC horaire brut 2026 est estime à 11,88 euros, soit un SMIC mensuel brut de 1 801,84 euros pour 35 heures par semaine (151,67 heures mensuelles). Le SMIC net avant impôt est d&apos;environ 1 405,44 euros pour un non-cadre et 1 351,38 euros pour un cadre, après déduction des cotisations salariales.",
+      "Le SMIC horaire brut 2026 est estimé à 11,88 euros, soit un SMIC mensuel brut de 1 801,84 euros pour 35 heures par semaine (151,67 heures mensuelles). Le SMIC net avant impôt est d&apos;environ 1 405,44 euros pour un non-cadre et 1 351,38 euros pour un cadre, après déduction des cotisations salariales.",
   },
   {
-    question: "Comment est calcule le SMIC mensuel à partir du SMIC horaire ?",
+    question: "Comment est calculé le SMIC mensuel à partir du SMIC horaire ?",
     answer:
       "Le SMIC mensuel se calcule en multipliant le SMIC horaire brut par le nombre d&apos;heures mensuelles. Pour un temps plein à 35h/semaine, on utilise 151,67 heures (35h x 52 semaines / 12 mois). Ainsi : 11,88 euros x 151,67 = 1 801,84 euros brut par mois.",
   },
   {
     question: "Quand le SMIC est-il revalorise ?",
     answer:
-      "Le SMIC est revalorise chaque année au 1er janvier, sur la base de l&apos;inflation et de l&apos;évolution des salaires ouvriers. Une revalorisation anticipée en cours d&apos;année est possible si l&apos;indice des prix à la consommation augmente de plus de 2% par rapport à l&apos;indice de la dernière revalorisation. Le gouvernement peut également décider d&apos;un coup de pouce supplémentaire.",
+      "Le SMIC est revalorisé chaque année au 1er janvier, sur la base de l&apos;inflation et de l&apos;évolution des salaires ouvriers. Une revalorisation anticipée en cours d&apos;année est possible si l&apos;indice des prix à la consommation augmente de plus de 2% par rapport à l&apos;indice de la dernière revalorisation. Le gouvernement peut également décider d&apos;un coup de pouce supplémentaire.",
   },
   {
     question: "Comment calculer le SMIC pour un temps partiel ?",
@@ -118,7 +118,7 @@ export default function PageSimulateurSmic() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Le SMIC en 2026 : montants et revalorisation</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le <strong>SMIC (Salaire Minimum Interprofessionnel de Croissance)</strong> est le salaire horaire minimum légal en France. En 2026, le SMIC horaire brut est estime a <strong>11,88&nbsp;&euro;</strong>, soit <strong>1&nbsp;801,84&nbsp;&euro; brut par mois</strong> pour un temps plein à 35 heures. Il est revalorise automatiquement chaque 1er janvier en fonction de l&apos;inflation et de l&apos;évolution des salaires. Environ 2 millions de salariés sont directement concernés par le SMIC en France.
+              Le <strong>SMIC (Salaire Minimum Interprofessionnel de Croissance)</strong> est le salaire horaire minimum légal en France. En 2026, le SMIC horaire brut est estimé a <strong>11,88&nbsp;&euro;</strong>, soit <strong>1&nbsp;801,84&nbsp;&euro; brut par mois</strong> pour un temps plein à 35 heures. Il est revalorisé automatiquement chaque 1er janvier en fonction de l&apos;inflation et de l&apos;évolution des salaires. Environ 2 millions de salariés sont directement concernés par le SMIC en France.
             </p>
           </div>
 
@@ -132,7 +132,7 @@ export default function PageSimulateurSmic() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">SMIC et temps partiel</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le SMIC a <strong>temps partiel</strong> se calcule proportionnellement au nombre d&apos;heures travaillées par semaine. La base de calcul est de <strong>151,67 heures mensuelles pour 35h/semaine</strong> (35 x 52 / 12). Pour un mi-temps à 17,5h, le SMIC mensuel brut est divise par deux, soit environ 900,92&nbsp;&euro;. Les salariés à temps partiel bénéficient des mêmes droits proportionnels en matière de congés payés, ancienneté et protection sociale.
+              Le SMIC a <strong>temps partiel</strong> se calcule proportionnellement au nombre d&apos;heures travaillées par semaine. La base de calcul est de <strong>151,67 heures mensuelles pour 35h/semaine</strong> (35 x 52 / 12). Pour un mi-temps à 17,5h, le SMIC mensuel brut est divisé par deux, soit environ 900,92&nbsp;&euro;. Les salariés à temps partiel bénéficient des mêmes droits proportionnels en matière de congés payés, ancienneté et protection sociale.
             </p>
           </div>
 

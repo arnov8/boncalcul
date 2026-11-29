@@ -74,7 +74,7 @@ export default function SimulateurChomage() {
       ageNum
     );
 
-    // Total estime
+    // Total estimé
     const totalEstime = areJournaliere * dureeIndemnisation * 30.42;
 
     return {
@@ -236,7 +236,7 @@ export default function SimulateurChomage() {
             </div>
             <div className="bg-gray-50 rounded-xl p-4 text-center">
               <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
-                Total estime
+                Total estimé
               </p>
               <p className="text-2xl font-bold text-gray-900">
                 {formatEuro(result.totalEstime)}&nbsp;&euro;
@@ -262,7 +262,7 @@ export default function SimulateurChomage() {
         <ShareResult
           toolName="Simulateur chômage ARE"
           result={`ARE : ${formatEuro(result.areMensuelle)} € / mois`}
-          details={`Durée : ${result.dureeIndemnisation} mois | ARE journalière : ${formatEuro(result.areJournaliere)} € | Total estime : ${formatEuro(result.totalEstime)} €`}
+          details={`Durée : ${result.dureeIndemnisation} mois | ARE journalière : ${formatEuro(result.areJournaliere)} € | Total estimé : ${formatEuro(result.totalEstime)} €`}
           toolSlug="simulateur-chomage-are"
         />
       )}

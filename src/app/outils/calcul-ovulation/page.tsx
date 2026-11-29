@@ -50,7 +50,7 @@ const faqQuestions = [
   {
     question: "Combien de jours dure la période fertile ?",
     answer:
-      "La période fertile s'étend sur environ 6 jours : les 5 jours précédant l'ovulation et le jour de l'ovulation lui-même. Les spermatozoïdes peuvent survivre jusqu'a 5 jours dans les voies génitales féminines, tandis que l'ovule n'est viable que 12 à 24 heures après sa libération. Les rapports les plus fécondants ont lieu dans les 2 jours précédant l'ovulation.",
+      "La période fertile s'étend sur environ 6 jours : les 5 jours précédant l'ovulation et le jour de l'ovulation lui-même. Les spermatozoïdes peuvent survivre jusqu'à 5 jours dans les voies génitales féminines, tandis que l'ovule n'est viable que 12 à 24 heures après sa libération. Les rapports les plus fécondants ont lieu dans les 2 jours précédant l'ovulation.",
   },
   {
     question: "Le calcul d'ovulation est-il fiable pour éviter une grossesse ?",
@@ -65,7 +65,7 @@ const faqQuestions = [
   {
     question: "Quand consulter un médecin en cas de difficulté à concevoir ?",
     answer:
-      "Il est recommande de consulter un médecin après 12 mois de rapports réguliers non protégés sans grossesse (6 mois si vous avez plus de 35 ans). Consultez plus tôt si vous présentez des cycles très irréguliers (moins de 21 jours ou plus de 35 jours), une absence de règles, des douleurs pelviennes importantes ou des antécédents de problèmes gynécologiques.",
+      "Il est recommandé de consulter un médecin après 12 mois de rapports réguliers non protégés sans grossesse (6 mois si vous avez plus de 35 ans). Consultez plus tôt si vous présentez des cycles très irréguliers (moins de 21 jours ou plus de 35 jours), une absence de règles, des douleurs pelviennes importantes ou des antécédents de problèmes gynécologiques.",
   },
 ];
 
@@ -123,14 +123,14 @@ export default function PageCalculOvulation() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Comprendre le cycle menstruel</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le cycle comporte deux phases principales. La <strong>phase folliculaire</strong> debute au premier jour des règles et dure jusqu&apos;a l&apos;ovulation (durée variable). La <strong>phase lutéale</strong> suit l&apos;ovulation et dure généralement 14 jours (12 à 16). C&apos;est cette constance qui permet d&apos;estimer la date d&apos;ovulation : cycle de 28 jours = ovulation vers J14 ; cycle de 32 jours = ovulation vers J18.
+              Le cycle comporte deux phases principales. La <strong>phase folliculaire</strong> debute au premier jour des règles et dure jusqu&apos;à l&apos;ovulation (durée variable). La <strong>phase lutéale</strong> suit l&apos;ovulation et dure généralement 14 jours (12 à 16). C&apos;est cette constance qui permet d&apos;estimer la date d&apos;ovulation : cycle de 28 jours = ovulation vers J14 ; cycle de 32 jours = ovulation vers J18.
             </p>
           </div>
 
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Identifier sa fenêtre fertile</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              La <strong>fenêtre de fertilité</strong> dure environ 6 jours : 5 jours avant l&apos;ovulation + le jour même (les spermatozoïdes survivent jusqu&apos;a 5 jours). Pour l&apos;identifier, combinez le <strong>calcul calendaire</strong> (notre méthode), la <strong>courbe de température</strong> (+0,2 à 0,5 °C après ovulation), l&apos;<strong>observation de la glaire cervicale</strong> (transparente et filante à l&apos;approche) et les <strong>tests d&apos;ovulation</strong> urinaires (détectent le pic de LH).
+              La <strong>fenêtre de fertilité</strong> dure environ 6 jours : 5 jours avant l&apos;ovulation + le jour même (les spermatozoïdes survivent jusqu&apos;à 5 jours). Pour l&apos;identifier, combinez le <strong>calcul calendaire</strong> (notre méthode), la <strong>courbe de température</strong> (+0,2 à 0,5 °C après ovulation), l&apos;<strong>observation de la glaire cervicale</strong> (transparente et filante à l&apos;approche) et les <strong>tests d&apos;ovulation</strong> urinaires (détectent le pic de LH).
             </p>
           </div>
 

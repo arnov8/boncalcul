@@ -67,7 +67,7 @@ export default function InfographieImpot() {
       {/* Intro */}
       <div className="text-center mb-8">
         <p className="text-sm text-gray-500 mb-2">
-          L&apos;impôt est calcule par tranches : chaque tranche n&apos;est imposée
+          L&apos;impôt est calculé par tranches : chaque tranche n&apos;est imposée
           qu&apos;a son propre taux
         </p>
         <div className="inline-flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-lg px-4 py-2">

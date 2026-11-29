@@ -55,7 +55,7 @@ const faqQuestions = [
   {
     question: "Quel est le pourcentage de graisse corporelle idéal ?",
     answer:
-      "Le pourcentage de graisse idéal varie selon le sexe. Pour les hommes : 14 à 18 % est considere comme normal, 6 à 14 % comme athlétique. Pour les femmes : 21 à 25 % est normal, 14 à 21 % est athlétique. Les femmes ont naturellement un taux de graisse plus élevé en raison de besoins physiologiques liés à la reproduction.",
+      "Le pourcentage de graisse idéal varie selon le sexe. Pour les hommes : 14 à 18 % est considéré comme normal, 6 à 14 % comme athlétique. Pour les femmes : 21 à 25 % est normal, 14 à 21 % est athlétique. Les femmes ont naturellement un taux de graisse plus élevé en raison de besoins physiologiques liés à la reproduction.",
   },
   {
     question: "Quelle est la différence entre l'IMG et l'IMC ?",

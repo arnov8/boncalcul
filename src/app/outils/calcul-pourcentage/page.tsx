@@ -55,7 +55,7 @@ const faqQuestions = [
   {
     question: "Comment trouver quel pourcentage représente un nombre par rapport à un autre ?",
     answer:
-      "Pour savoir quel pourcentage X représente de Y, divisez X par Y puis multipliez par 100. Par exemple, 30 représente quel pourcentage de 150 ? Le calcul est : (30 / 150) x 100 = 20 %. Cette formule est utile pour calculer un taux de réussite, une proportion ou une part de marche.",
+      "Pour savoir quel pourcentage X représente de Y, divisez X par Y puis multipliez par 100. Par exemple, 30 représente quel pourcentage de 150 ? Le calcul est : (30 / 150) x 100 = 20 %. Cette formule est utile pour calculer un taux de réussite, une proportion ou une part de marché.",
   },
   {
     question: "Comment calculer une variation en pourcentage ?",

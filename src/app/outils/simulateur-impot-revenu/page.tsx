@@ -41,14 +41,14 @@ export const metadata: Metadata = {
 
 const faqQuestions = [
   {
-    question: "Comment est calcule l'impôt sur le revenu en France ?",
+    question: "Comment est calculé l'impôt sur le revenu en France ?",
     answer:
-      "L'impôt sur le revenu est calcule selon un barème progressif compose de 5 tranches. Le revenu net imposable est d'abord divise par le nombre de parts fiscales du foyer (quotient familial). Ce quotient est ensuite soumis au barème, et l'impôt obtenu est multiplie par le nombre de parts. Ce mécanisme permet de tenir compte de la situation familiale du contribuable.",
+      "L'impôt sur le revenu est calculé selon un barème progressif compose de 5 tranches. Le revenu net imposable est d'abord divise par le nombre de parts fiscales du foyer (quotient familial). Ce quotient est ensuite soumis au barème, et l'impôt obtenu est multiplié par le nombre de parts. Ce mécanisme permet de tenir compte de la situation familiale du contribuable.",
   },
   {
     question: "Quelles sont les tranches d'imposition en 2025 ?",
     answer:
-      "Le barème progressif de l'impôt sur le revenu 2025 (applique aux revenus 2024) comporte 5 tranches : 0 % jusqu'a 11 294 euros, 11 % de 11 295 à 28 797 euros, 30 % de 28 798 à 82 341 euros, 41 % de 82 342 à 177 106 euros, et 45 % au-delà de 177 106 euros. Ces seuils sont revalorises chaque année en fonction de l'inflation.",
+      "Le barème progressif de l'impôt sur le revenu 2025 (applique aux revenus 2024) comporte 5 tranches : 0 % jusqu'à 11 294 euros, 11 % de 11 295 à 28 797 euros, 30 % de 28 798 à 82 341 euros, 41 % de 82 342 à 177 106 euros, et 45 % au-delà de 177 106 euros. Ces seuils sont revalorises chaque année en fonction de l'inflation.",
   },
   {
     question: "Qu'est-ce que le quotient familial et comment fonctionne-t-il ?",
@@ -102,14 +102,14 @@ export default function PageSimulateurImpot() {
         <AdBanner slot="tool-after-faq" format="horizontal" />
       </div>
 
-      {/* Article associe */}
+      {/* Article associé */}
       <div className="max-w-4xl mx-auto px-4 mb-10">
         <Link
           href="/blog/declaration-impots-2026-guide"
           className="block bg-brand-soft border border-blue-100 rounded-2xl p-6 hover:shadow-md transition group"
         >
           <p className="text-xs font-medium text-blue-500 uppercase tracking-wide mb-1">
-            Article associe
+            Article associé
           </p>
           <h3 className="text-lg font-bold text-gray-800 group-hover:text-blue-600 transition">
             Déclaration d&apos;impôts 2026 : guide complet pour bien déclarer vos revenus 2025
@@ -130,7 +130,7 @@ export default function PageSimulateurImpot() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Comment fonctionne l&apos;impôt sur le revenu ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              L&apos;<strong>impôt sur le revenu (IR)</strong> est un impôt direct prélève sur les revenus des personnes physiques résidant en France, calcule chaque année sur les revenus de l&apos;année précédente. Depuis 2019, le <strong>prélèvement à la source</strong> collecte l&apos;impôt directement sur les salaires et pensions chaque mois. L&apos;IR est <strong>progressif</strong> : plus vos revenus sont élevés, plus le taux augmente, contrairement aux impôts proportionnels comme la CSG.
+              L&apos;<strong>impôt sur le revenu (IR)</strong> est un impôt direct prélève sur les revenus des personnes physiques résidant en France, calculé chaque année sur les revenus de l&apos;année précédente. Depuis 2019, le <strong>prélèvement à la source</strong> collecte l&apos;impôt directement sur les salaires et pensions chaque mois. L&apos;IR est <strong>progressif</strong> : plus vos revenus sont élevés, plus le taux augmente, contrairement aux impôts proportionnels comme la CSG.
             </p>
           </div>
 
@@ -144,7 +144,7 @@ export default function PageSimulateurImpot() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Le quotient familial</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Le <strong>quotient familial</strong> adapte l&apos;impôt à la taille du foyer en divisant le revenu imposable par un nombre de <strong>parts fiscales</strong>. Célibataire : 1 part. Couple marie/pacse : 2 parts. Les 2 premiers enfants ajoutent 0,5 part chacun, puis 1 part par enfant supplémentaire. Le quotient est soumis au barème, puis l&apos;impôt est multiplie par le nombre de parts. L&apos;avantage est <strong>plafonne</strong> à 1 759 euros par demi-part supplémentaire en 2025.
+              Le <strong>quotient familial</strong> adapte l&apos;impôt à la taille du foyer en divisant le revenu imposable par un nombre de <strong>parts fiscales</strong>. Célibataire : 1 part. Couple marié/pacsé : 2 parts. Les 2 premiers enfants ajoutent 0,5 part chacun, puis 1 part par enfant supplémentaire. Le quotient est soumis au barème, puis l&apos;impôt est multiplié par le nombre de parts. L&apos;avantage est <strong>plafonné</strong> à 1 759 euros par demi-part supplémentaire en 2025.
             </p>
           </div>
 
@@ -158,7 +158,7 @@ export default function PageSimulateurImpot() {
           <div className="card p-6 md:col-span-2">
             <h3 className="font-bold text-gray-800 mb-3">Comment optimiser son impôt sur le revenu ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              <strong>Épargne retraite (PER) :</strong> versements déductibles du revenu imposable (plafond de 10% des revenus), particulièrement efficace dans les tranches à 30% ou plus. <strong>Dons aux associations :</strong> réduction de 66% du montant verse (75% pour l&apos;aide aux personnes en difficulté), dans la limite de 20% du revenu imposable. <strong>Emploi à domicile :</strong> crédit d&apos;impôt de 50% des sommes versées, plafonne à 12 000 euros/an. <strong>Investissement locatif :</strong> dispositifs Pinel ou Denormandie pour des réductions étalées sur plusieurs années. Pour une estimation complète, consultez <strong>impôts.gouv.fr</strong>.
+              <strong>Épargne retraite (PER) :</strong> versements déductibles du revenu imposable (plafond de 10% des revenus), particulièrement efficace dans les tranches à 30% ou plus. <strong>Dons aux associations :</strong> réduction de 66% du montant versé (75% pour l&apos;aide aux personnes en difficulté), dans la limite de 20% du revenu imposable. <strong>Emploi à domicile :</strong> crédit d&apos;impôt de 50% des sommes versées, plafonne à 12 000 euros/an. <strong>Investissement locatif :</strong> dispositifs Pinel ou Denormandie pour des réductions étalées sur plusieurs années. Pour une estimation complète, consultez <strong>impôts.gouv.fr</strong>.
             </p>
           </div>
         </div>
