@@ -144,7 +144,7 @@ export default function CalculOvulation() {
           </Link>
           <Link
             href="/outils/calcul-date-accouchement"
-            className="flex-1 block bg-gradient-to-r from-pink-500 to-rose-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">Date d'accouchement prévue</p>
             <p className="text-blue-100 text-sm mt-1">Calculez votre terme à partir de la date de conception ou des dernières règles</p>

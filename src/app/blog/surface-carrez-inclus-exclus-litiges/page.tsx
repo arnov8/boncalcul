@@ -153,7 +153,7 @@ export default function SurfaceCarrez() {
           </Link>
           <Link
             href="/outils/calcul-frais-de-notaire"
-            className="flex-1 block bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">Frais de notaire</p>
             <p className="text-blue-100 text-sm mt-1">Estimez les frais d'acquisition pour votre achat immobilier</p>

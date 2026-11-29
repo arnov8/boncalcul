@@ -21,23 +21,21 @@ export default function Infographic({
 
   return (
     <div className="my-10">
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-md overflow-hidden">
+      <div className="card overflow-hidden">
         {/* Header */}
-        <div className="bg-brand px-6 py-4">
-          <h3 className="text-white font-bold text-lg md:text-xl text-center">
-            {title}
-          </h3>
+        <div className="px-6 pt-6 md:px-8 md:pt-8">
+          <p className="eyebrow">Infographie</p>
+          <h3 className="t-sm mt-2">{title}</h3>
         </div>
 
         {/* Content */}
         <div className="p-6 md:p-8">{children}</div>
 
         {/* Footer / Branding */}
-        <div className="bg-gray-50 border-t border-gray-100 px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="border-t border-[var(--line)] px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-sm text-gray-500">
             <span className="font-bold text-gray-700">
-              Bon<span className="text-blue-600">Calcul</span>
-              <span className="text-gray-400">.fr</span>
+              Bon<span className="text-brand">Calcul</span>.fr
             </span>
             <span className="hidden sm:inline">|</span>
             <span className="hidden sm:inline">Outils de calcul gratuits</span>

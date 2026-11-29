@@ -148,7 +148,7 @@ export default function InteretsComposesRegle72() {
           </Link>
           <Link
             href="/outils/simulateur-retraite"
-            className="flex-1 block bg-gradient-to-r from-violet-500 to-purple-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">Simulateur retraite</p>
             <p className="text-blue-100 text-sm mt-1">Projetez votre capital à la retraite selon vos versements et votre horizon</p>

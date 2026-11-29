@@ -145,7 +145,7 @@ export default function PoidsIdeal5Formules() {
           </Link>
           <Link
             href="/outils/calcul-imc"
-            className="flex-1 block bg-gradient-to-r from-teal-500 to-cyan-600 text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
+            className="flex-1 block bg-brand text-white rounded-2xl p-6 hover:shadow-lg transition group text-center"
           >
             <p className="text-lg font-bold group-hover:underline">Calculer mon IMC</p>
             <p className="text-blue-100 text-sm mt-1">Situez-vous par rapport aux catégories OMS</p>
