@@ -23,6 +23,7 @@ export default function BlogPage() {
         title={<>Comprendre avant de <span className="accent">calculer.</span></>}
         lead="Guides et conseils pratiques pour vos finances, votre emploi et vos projets immobiliers : les règles, les barèmes et les pièges à éviter."
         size="xl"
+        wide
       />
 
       <section className="wrap pb-10">

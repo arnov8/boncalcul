@@ -4,9 +4,9 @@
 - **Framework** : Next.js 16 (App Router), TypeScript strict, React 19
 - **Styling** : Tailwind CSS 4 (PostCSS), pas de CSS modules
 - **Hébergement** : Vercel — PAS d'auto-deploy, toujours `npx vercel --prod` manuellement
-- **Repo local** : `/Users/arnaudvalere/Documents/Projects/boncalcul`
+- **Repo local** : `~/Developer/boncalcul` (depuis le 27/11/2026 ; la copie `~/Documents/Projects/boncalcul` iCloud est PÉRIMÉE)
 - **Analytics** : Google Analytics (G-1SRYNGFWJE), lazyOnload. Accès API via compte de service GA4 (`ga4-reader@boncalculbonnedemarche.iam.gserviceaccount.com`, Lecteur sur `properties/530185792`) — clé JSON hors repo, dans le scratchpad de session Claude.
-- **Monétisation** : Ezoic refusé (Incubator), AdSense en cours de re-demande — voir détail ci-dessous
+- **Monétisation** : AdSense seul (annonces automatiques via le script du `<head>`). Ezoic refusé puis **retiré du code** (branche `refonte-spira`, voir plus bas)
 
 ## Monétisation — état au 19/08/2026
 
@@ -15,9 +15,9 @@
 
 ### Ezoic Incubator
 - **Refusé** ("Not Approved", raison non détaillée par Ezoic). Ne pas retenter tant que le trafic n'a pas significativement augmenté.
-- Scripts encore intégrés dans `layout.tsx` (GateKeeper privacy + sa.min.js + ezoicanalytics) — inertes tant que non approuvé, à retirer si on abandonne définitivement la piste.
+- **Retiré le 29/11/2026** (commit `69c49b9`, branche `refonte-spira`) : les 3 scripts bloquaient l'affichage, renvoyaient « Monetization not allowed for site » (403) sur chaque page et leur bandeau de consentement floutait tout le site à la 1re visite (« 1 244 partenaires »). Le consentement publicitaire est assuré par le message Google (Funding Choices, déjà chargé par AdSense).
 - ⚠️ Le redirect `/ads.txt` vers Ezoic dans `next.config.ts` a été **supprimé** le 18/08 (pointait vers un `EZOIC_PUBLISHER_ID` placeholder jamais rempli → 404 en prod, cassait le vrai ads.txt AdSense depuis mai).
-- Placements prévus si approbation future : home-after-hero(101), home-after-tools(102), home-after-faq(103), hub-after-hero(104), hub-bottom(105), tool-after-result(106), tool-after-faq(107), tool-bottom(108) — mapping dans `lib/adsense.tsx`.
+- `lib/adsense.tsx` : `AdBanner` n'affiche un bloc que si un identifiant d'unité AdSense **numérique** est renseigné dans `AD_SLOTS` (sinon rien, pas de trou blanc). Emplacements : home-after-hero, home-after-tools, home-after-faq, hub-after-hero, hub-bottom, tool-after-result, tool-after-faq, tool-bottom.
 
 ### AdSense
 - Publisher ID : ca-pub-3309542681536044 (compte partagé avec BonneDemarche — un seul compte AdSense par personne, recommandé par Google)
@@ -35,14 +35,16 @@
 ```
 src/
 ├── app/
-│   ├── layout.tsx          # Ezoic scripts + AdSense + GA + Header/Footer
+│   ├── layout.tsx          # Inter + AdSense + GA + Header/Footer (plus d'Ezoic)
 │   ├── page.tsx            # Homepage
 │   ├── blog/               # 45 articles (listing + pages individuelles)
 │   └── outils/             # 36 calculateurs
 │
 ├── components/
-│   ├── EzoicPageView.tsx   # showAds() sur chaque navigation
-│   └── SiloHub.tsx         # Composant réutilisable hubs catégories
+│   ├── Header.tsx / Footer.tsx / Logo.tsx / SearchPalette.tsx (recherche ⌘K)
+│   ├── SiloHub.tsx         # Composant réutilisable hubs catégories
+│   ├── home/               # sections de l'accueil (HeroSearch, MiniPret, CategoryTabs, CtaSearch)
+│   └── ui/                 # PageHero, ToolHero (fil d'Ariane + JSON-LD), Faq
 │
 ├── data/
 │   ├── articles.ts         # 45 articles — ajouter ici pour tout nouvel article
@@ -50,7 +52,7 @@ src/
 │   └── silos.ts            # 5 silos SEO
 │
 └── lib/
-    └── adsense.tsx         # AdBanner → Ezoic placeholders (mapping slot → ID numérique)
+    └── adsense.tsx         # AdBanner → unités AdSense (vide tant qu'aucun ID numérique)
 ```
 
 ## Conventions
@@ -58,7 +60,8 @@ src/
 ### Nouvel outil
 1. `data/outils.ts` + `data/sources.ts` + `data/silos.ts`
 2. `outils/[slug]/Component.tsx` (use client) + `page.tsx` (server)
-3. Structure page.tsx : metadata → JsonLd → hero → composant → AdBanner(tool-after-result) → FAQ → AdBanner(tool-after-faq) → SEO → AdBanner(tool-bottom)
+3. Structure page.tsx : metadata → JsonLd → `<ToolHero slug title lead />` → composant → AdBanner(tool-after-result) → `<Faq items={faqQuestions} title=… />` → AdBanner(tool-after-faq) → SEO (`.card p-6`) → AdBanner(tool-bottom)
+4. **Texte accentué** (le site avait ~5 900 accents manquants, corrigés le 29/11/2026) ; ne jamais écrire `€` après `fmtEur()` / `fmtEurDec()` (ils l'ajoutent déjà)
 
 ### Nouvel article blog
 1. `data/articles.ts` (slug, title, description, datePublished, dateModified, readTime, tags)
@@ -70,10 +73,36 @@ src/
 npm run build        # toujours vérifier 0 erreur avant push
 git add . && git commit -m "feat: ..."
 git push origin main
-npx vercel --prod    # depuis /Users/arnaudvalere/Documents/Projects/boncalcul
+# Déployer depuis une copie SANS .git ni .env.local (blocage Vercel COMMIT_AUTHOR_REQUIRED) :
+#   git archive HEAD | tar -x -C /tmp/bc-deploy && cp -r .vercel /tmp/bc-deploy/ && cd /tmp/bc-deploy && npx vercel --prod
+# puis vérifier « ● Ready » (npx vercel ls) et le domaine servi (vercel inspect www.boncalcul.fr)
 ```
 
 ## Interdits
 - `next/dynamic` avec `ssr: false` dans les Server Components
 - Hardcoder les articles dans le sitemap (toujours passer par articles.ts)
 - Pousser sans builder
+
+## Charte « verre clair » façon spira.ai (29/11/2026, branche `refonte-spira`, PAS encore en ligne)
+
+Demande d'Arnaud : organisation, animations et charte de https://spira.ai/ adaptées, expérience fluide, rapide, sans
+« aspect site fait par IA ». Même charte que BonneDemarche (fichier commun) et proche d'AchatImmo / Salon du Mariage.
+
+- **`src/app/charte.css`** = fichier COMMUN aux 2 sites (identique dans bonnedemarche) ; seules les variables de marque
+  (`--brand*`, `--aura-*`, `--paper`, `--ink`, `--mute`) changent, dans `globals.css`. Classes dans `@layer components`.
+  Titres : `.display` + `.t-hero/.t-xl/.t-lg/.t-md/.t-sm` (PAS `h-xl`… : collision avec l'utilitaire de hauteur Tailwind).
+  `.eyebrow`, `.lead`, `.btn(-ink/-brand/-glass/-sm/-lg)`, `.cta-pill`+`.cta-dot`, `.glass`, `.card`, `.card-link`, `.panel`
+  (calculateurs), `.chip`, `.badge`, `.ico`, `.aura` (+`-soft/-fade/-fade-y/-bottom/-bleed`), `.nav*`, `.crumbs`,
+  `.page-hero`, `.under-nav`, `.steps/.step`, `.tabs/.tab`, `.stat`, `.marquee`, `.faq*`, `.footer-card`, `.tool-row`,
+  `.search-pill`, `.palette*`, `.hv*` (visuel de l'accueil), `.prose` (texte long), `.reveal`, `.hero-in`.
+- `@theme` : arrondis et ombres adoucis sur TOUT le site (les ~200 fichiers en `rounded-xl/shadow-sm/shadow-lg` en héritent).
+- Police **Inter** auto-hébergée (`next/font`), thème clair uniquement (`@custom-variant dark`).
+- Animations CSS seules : halos qui dérivent, ruban SVG (SMIL), bandeau des sources, cartes qui flottent, apparition au
+  défilement (`animation-timeline: view()` si supporté ; contenu toujours visible sans JS), tout coupé si « réduire les animations ».
+- **Corrigé au passage** : bordures noires de Tailwind 4 ; `prose` sans effet (plugin typography jamais installé → les
+  45 articles n'avaient aucune mise en forme) ; « € € » sur les pages salaire/prêt (titres Google compris) ; ~5 900 accents
+  manquants (outil AST, voir commit `05f09c1`) ; triangles ▼ ; contraste AA.
+- Mesures (téléphone simulé CPU×4/4G, médiane de 3) : accueil LCP 4,8 s → 0,9 s ; simulateur de prêt 4,1 s → 1,5 s ; CLS 0.
+- Audit automatique : 237 pages du plan du site (ordi) + 106 (téléphone) : 0 erreur JS, 0 débordement, 1 H1/page, 0 lien mort.
+- À trancher par Arnaud (non fait) : FAQ « taux … en 2025 » du simulateur de prêt ; 14 outils avec sources datées de juin 2025
+  (`data/sources.ts`, le repère « Barèmes vérifiés » n'apparaît que si la vérification a moins d'un an).
