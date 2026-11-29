@@ -2,55 +2,61 @@
 
 import { useEffect } from "react";
 
-// Mapping des slots nommés → IDs Ezoic (à assigner dans le dashboard Ezoic)
-const EZOIC_PLACEMENTS: Record<string, number> = {
-  "home-after-hero":    101,
-  "home-after-tools":   102,
-  "home-after-faq":     103,
-  "hub-after-hero":     104,
-  "hub-bottom":         105,
-  "tool-after-result":  106,
-  "tool-after-faq":     107,
-  "tool-bottom":        108,
+/**
+ * Emplacements publicitaires AdSense.
+ *
+ * Ezoic (refusé en août 2026) a été retiré le 29/11/2026 : ses scripts bloquaient
+ * l'affichage, renvoyaient « Monetization not allowed for site » (403) sur chaque
+ * page et son bandeau de consentement floutait tout le site à la première visite.
+ *
+ * Tant que le compte AdSense n'est pas validé, les annonces sont placées
+ * automatiquement par le script AdSense du <head> (annonces automatiques).
+ * Pour un bloc manuel : créer l'unité dans AdSense et reporter son identifiant
+ * numérique ci-dessous — les emplacements sans identifiant n'affichent rien
+ * (pas de trou blanc dans la page).
+ */
+const ADSENSE_CLIENT_ID = "ca-pub-3309542681536044";
+
+const AD_SLOTS: Record<string, string | undefined> = {
+  "home-after-hero": undefined,
+  "home-after-tools": undefined,
+  "home-after-faq": undefined,
+  "hub-after-hero": undefined,
+  "hub-bottom": undefined,
+  "tool-after-result": undefined,
+  "tool-after-faq": undefined,
+  "tool-bottom": undefined,
 };
 
 export function AdBanner({
   slot,
+  format = "auto",
   className = "",
 }: {
   slot: string;
   format?: string;
   className?: string;
 }) {
-  const placementId = EZOIC_PLACEMENTS[slot];
+  const adSlot = AD_SLOTS[slot];
 
   useEffect(() => {
-    if (!placementId) return;
+    if (!adSlot) return;
     try {
-      const ez = (window as any).ezstandalone;
-      if (ez?.cmd) {
-        ez.cmd.push(() => {
-          ez.showAds(placementId);
-        });
-      }
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ((window as any).adsbygoogle = (window as any).adsbygoogle || []).push({});
     } catch {}
-  }, [placementId]);
+  }, [adSlot]);
 
-  if (!placementId) return null;
-
-  if (process.env.NODE_ENV === "development") {
-    return (
-      <div
-        className={`bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center text-gray-400 text-xs py-4 ${className}`}
-      >
-        Ezoic #{placementId} ({slot})
-      </div>
-    );
-  }
+  if (!adSlot) return null;
 
   return (
-    <div className={className}>
-      <div id={`ezoic-pub-ad-placeholder-${placementId}`} />
-    </div>
+    <ins
+      className={`adsbygoogle ${className}`}
+      style={{ display: "block" }}
+      data-ad-client={ADSENSE_CLIENT_ID}
+      data-ad-slot={adSlot}
+      data-ad-format={format}
+      data-full-width-responsive="true"
+    />
   );
 }
