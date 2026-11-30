@@ -154,3 +154,10 @@ de voiture électrique, intérêts du Livret A, taux de prélèvement à la sour
   prélèvements sociaux LMNP 18,6 % (déduits, non publiés tels quels) ; formule des IJ du congé de naissance.
 - Retour arrière : `npx vercel@latest promote dpl_5rRGL8esQghr68StUXCdGemySeqB --scope arnauds-projects-84fc44a0`.
 - Les déploiements « Canceled » après chaque push = Ignored Build Step (voulu : pas d'auto-deploy).
+
+## Rapport mensuel automatique (30/11/2026) — sites « passifs »
+Arnaud n'intervient plus dans la mise à jour des 2 sites : un rapport par mail le 1er de chaque mois (serveur 2,
+`/opt/bc-bd-rapport/`) liste ce qui est à corriger, ce qui va changer et 3 idées au plus par site. Rien n'est modifié
+ni mis en ligne automatiquement. Code et mode d'emploi : dépôt **bonnedemarche**, `ops/rapport-mensuel/` et section
+« Rapport mensuel automatique » de son CLAUDE.md. « Applique le rapport de <mois> » = lire
+`ssh srv2-docurb cat /opt/bc-bd-rapport/rapports/AAAA-MM.json`, corriger sur une branche, build + audit, GO avant mise en ligne.
