@@ -155,9 +155,10 @@ de voiture électrique, intérêts du Livret A, taux de prélèvement à la sour
 - Retour arrière : `npx vercel@latest promote dpl_5rRGL8esQghr68StUXCdGemySeqB --scope arnauds-projects-84fc44a0`.
 - Les déploiements « Canceled » après chaque push = Ignored Build Step (voulu : pas d'auto-deploy).
 
-## Rapport mensuel automatique (30/11/2026) — sites « passifs »
-Arnaud n'intervient plus dans la mise à jour des 2 sites : un rapport par mail le 1er de chaque mois (serveur 2,
-`/opt/bc-bd-rapport/`) liste ce qui est à corriger, ce qui va changer et 3 idées au plus par site. Rien n'est modifié
-ni mis en ligne automatiquement. Code et mode d'emploi : dépôt **bonnedemarche**, `ops/rapport-mensuel/` et section
-« Rapport mensuel automatique » de son CLAUDE.md. « Applique le rapport de <mois> » = lire
-`ssh srv2-docurb cat /opt/bc-bd-rapport/rapports/AAAA-MM.json`, corriger sur une branche, build + audit, GO avant mise en ligne.
+## Mise à jour AUTOMATIQUE (30/11/2026) — site « passif », sans validation d'Arnaud
+Le 1er de chaque mois, le serveur 2 analyse les 2 sites, met en place SEUL les corrections et nouveautés (3 au plus par
+site), les contrôle (build, audit de toutes les pages, test des 50+ calculateurs, relecture des chiffres par un 2e agent),
+les MET EN LIGNE sans GO (exception voulue par Arnaud, pour ces 2 sites seulement) et envoie un mail par nouveauté.
+Code et mode d'emploi : dépôt **bonnedemarche**, `ops/rapport-mensuel/` et section « Mise à jour AUTOMATIQUE » de son
+CLAUDE.md. Les commits du système s'appellent `auto: <titre>` ; la liste est dans « Journal des mises à jour
+automatiques » en bas de ce fichier. Avant de travailler à la main sur ce dépôt : `git pull` (le serveur pousse sur main).
