@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { parseNombre } from "@/lib/nombre";
 
 type Zone = "Abis" | "A" | "B1" | "B2" | "C";
 type TypeBien = "neuf" | "neuf-maison" | "ancien-avec-travaux";
@@ -79,8 +80,8 @@ export default function SimulateurPTZ() {
   const [prixBien, setPrixBien] = useState<string>("250000");
 
   const resultats = useMemo(() => {
-    const rev = parseFloat(revenu);
-    const prix = parseFloat(prixBien);
+    const rev = parseNombre(revenu);
+    const prix = parseNombre(prixBien);
 
     if (!rev || rev <= 0 || !prix || prix <= 0) return null;
 

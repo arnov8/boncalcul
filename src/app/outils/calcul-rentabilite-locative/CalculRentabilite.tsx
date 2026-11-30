@@ -295,7 +295,7 @@ export default function CalculRentabilite() {
                   Rentabilit&eacute; brute
                 </p>
                 <p className="text-2xl sm:text-3xl font-extrabold">
-                  {resultats.rentaBrute.toFixed(2)}&nbsp;%
+                  {resultats.rentaBrute.toFixed(2).replace(".", ",")}&nbsp;%
                 </p>
               </div>
               <div>
@@ -303,7 +303,7 @@ export default function CalculRentabilite() {
                   Rentabilit&eacute; nette
                 </p>
                 <p className="text-2xl sm:text-3xl font-extrabold">
-                  {resultats.rentaNette.toFixed(2)}&nbsp;%
+                  {resultats.rentaNette.toFixed(2).replace(".", ",")}&nbsp;%
                 </p>
               </div>
             </div>
@@ -360,7 +360,7 @@ export default function CalculRentabilite() {
 
           <ShareResult
             toolName="Rentabilité locative"
-            result={`Brute : ${resultats.rentaBrute.toFixed(2)} % | Nette : ${resultats.rentaNette.toFixed(2)} %`}
+            result={`Brute : ${resultats.rentaBrute.toFixed(2).replace(".", ",")} % | Nette : ${resultats.rentaNette.toFixed(2).replace(".", ",")} %`}
             details={`Loyer : ${formatEuro(parseNum(loyerMensuel))} €/mois | Coût total : ${formatEuro(resultats.coutTotal)} € | Cash-flow : ${resultats.cashFlowMensuel >= 0 ? "+" : ""}${formatEuro(resultats.cashFlowMensuel)} €/mois`}
             toolSlug="calcul-rentabilite-locative"
           />

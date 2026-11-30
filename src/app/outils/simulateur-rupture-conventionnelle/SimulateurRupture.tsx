@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { parseNombre } from "@/lib/nombre";
 
 // Paramètres en vigueur (Unédic, Urssaf)
 const PARTIE_FIXE_ARE = 13.18; // €/jour depuis le 1er juillet 2025
@@ -24,7 +25,7 @@ export default function SimulateurRupture() {
     useState<string>("non");
 
   const result = useMemo(() => {
-    const salaire = parseFloat(salaireBrut) || 0;
+    const salaire = parseNombre(salaireBrut) || 0;
     const anneesVal = parseInt(annees) || 0;
     const moisVal = Math.min(Math.max(parseInt(moisComp) || 0, 0), 11);
 

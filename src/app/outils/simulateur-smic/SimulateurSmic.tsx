@@ -225,7 +225,7 @@ export default function SimulateurSmic({ horaire: SMIC_HORAIRE_BRUT, depuis, apr
               Taux cotisations
             </p>
             <p className="text-xl font-bold text-gray-800">
-              {(result.taux * 100).toFixed(0)}%
+              {(result.taux * 100).toFixed(0).replace(".", ",")}%
             </p>
           </div>
         </div>

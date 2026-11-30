@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import ShareResult from "@/components/ShareResult";
+import { parseNombre } from "@/lib/nombre";
 
 interface Room {
   id: number;
@@ -24,7 +25,7 @@ function createRoom(): Room {
 }
 
 function parseNum(val: string): number {
-  const n = parseFloat(val.replace(",", "."));
+  const n = parseNombre(val);
   return isNaN(n) || n < 0 ? 0 : n;
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { parseNombre } from "@/lib/nombre";
 
 type Activite = "vente" | "service-bic" | "service-bnc" | "liberal";
 
@@ -79,7 +80,7 @@ export default function CalculChargesMicro() {
   const [versementLiberatoire, setVersementLiberatoire] = useState(false);
 
   const result = useMemo(() => {
-    const caMensuel = parseFloat(ca) || 0;
+    const caMensuel = parseNombre(ca) || 0;
     const caAnnuel = caMensuel * 12;
 
     let tauxCotisations = TAUX_COTISATIONS[activite];
@@ -353,7 +354,7 @@ export default function CalculChargesMicro() {
                 }}
               >
                 {result.pctCharges >= 5 &&
-                  `${result.pctCharges.toFixed(1)} %`}
+                  `${result.pctCharges.toFixed(1).replace(".", ",")} %`}
               </div>
               <div
                 className="bg-green-500 flex items-center justify-center text-white transition-all duration-300"
@@ -362,17 +363,17 @@ export default function CalculChargesMicro() {
                   minWidth: result.pctNet > 0 ? "40px" : "0",
                 }}
               >
-                {result.pctNet >= 5 && `${result.pctNet.toFixed(1)} %`}
+                {result.pctNet >= 5 && `${result.pctNet.toFixed(1).replace(".", ",")} %`}
               </div>
             </div>
             <div className="flex justify-between text-xs text-gray-500 mt-2">
               <span className="flex items-center gap-1">
                 <span className="inline-block w-3 h-3 rounded bg-red-400"></span>
-                Charges ({result.pctCharges.toFixed(1)} %)
+                Charges ({result.pctCharges.toFixed(1).replace(".", ",")} %)
               </span>
               <span className="flex items-center gap-1">
                 <span className="inline-block w-3 h-3 rounded bg-green-500"></span>
-                Revenu net ({result.pctNet.toFixed(1)} %)
+                Revenu net ({result.pctNet.toFixed(1).replace(".", ",")} %)
               </span>
             </div>
           </div>
@@ -394,7 +395,7 @@ export default function CalculChargesMicro() {
                 Votre CA annuel projeté ({formatEuro(result.caAnnuel)}&nbsp;&euro;)
                 représente{" "}
                 <strong>
-                  {((result.caAnnuel / result.plafond) * 100).toFixed(1)}&nbsp;%
+                  {((result.caAnnuel / result.plafond) * 100).toFixed(1).replace(".", ",")}&nbsp;%
                 </strong>{" "}
                 de ce plafond.
                 {result.caAnnuel > result.plafond && (

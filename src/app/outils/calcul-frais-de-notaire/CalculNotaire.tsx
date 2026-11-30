@@ -354,7 +354,7 @@ export default function CalculNotaire() {
               {formatEuro(resultats.totalFrais)}
             </p>
             <p className="text-sm text-blue-500 mt-1">
-              soit {resultats.pourcentage.toFixed(2)}&nbsp;% du prix d&apos;achat
+              soit {resultats.pourcentage.toFixed(2).replace(".", ",")}&nbsp;% du prix d&apos;achat
             </p>
           </div>
 
@@ -442,7 +442,7 @@ export default function CalculNotaire() {
           <ShareResult
             toolName="Calcul frais de notaire"
             result={`Frais de notaire : ${formatEuro(resultats.totalFrais)}`}
-            details={`Pour un bien ${typeBien} à ${formatEuro(prix)} — soit ${resultats.pourcentage.toFixed(2)} % du prix d'achat`}
+            details={`Pour un bien ${typeBien} à ${formatEuro(prix)} — soit ${resultats.pourcentage.toFixed(2).replace(".", ",")} % du prix d'achat`}
             toolSlug="calcul-frais-de-notaire"
           />
 

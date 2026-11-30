@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import ShareResult from "@/components/ShareResult";
+import { parseNombre } from "@/lib/nombre";
 
 type Sexe = "homme" | "femme";
 
@@ -120,9 +121,9 @@ export default function CalculIMG() {
   const [poids, setPoids] = useState("");
 
   const result = useMemo(() => {
-    const a = parseFloat(age);
-    const t = parseFloat(taille);
-    const p = parseFloat(poids);
+    const a = parseNombre(age);
+    const t = parseNombre(taille);
+    const p = parseNombre(poids);
     if (!a || !t || !p || a <= 0 || t <= 0 || p <= 0) return null;
 
     const tailleM = t / 100;
@@ -253,7 +254,7 @@ export default function CalculIMG() {
               className="text-4xl md:text-6xl font-extrabold mb-2"
               style={{ color: result.cat.color }}
             >
-              {result.img.toFixed(1)}%
+              {result.img.toFixed(1).replace(".", ",")}%
             </p>
             <span
               className={`inline-block px-4 py-1.5 rounded-full text-sm font-semibold ${result.cat.bgColor} ${result.cat.textColor}`}
@@ -349,7 +350,7 @@ export default function CalculIMG() {
               Votre IMC (pour référence)
             </p>
             <p className="text-2xl font-bold text-blue-800">
-              {result.imc.toFixed(1)}
+              {result.imc.toFixed(1).replace(".", ",")}
             </p>
             <p className="text-xs text-blue-500 mt-1">
               IMC = Poids / Taille&sup2; (utilise dans le calcul de l&apos;IMG)
@@ -368,8 +369,8 @@ export default function CalculIMG() {
       {result && (
         <ShareResult
           toolName="Calcul IMG"
-          result={`IMG : ${result.img.toFixed(1)} % - ${result.cat.label}`}
-          details={`IMC : ${result.imc.toFixed(1)} | ${sexe === "homme" ? "Homme" : "Femme"}, ${age} ans, ${taille} cm, ${poids} kg`}
+          result={`IMG : ${result.img.toFixed(1).replace(".", ",")} % - ${result.cat.label}`}
+          details={`IMC : ${result.imc.toFixed(1).replace(".", ",")} | ${sexe === "homme" ? "Homme" : "Femme"}, ${age} ans, ${taille} cm, ${poids} kg`}
           toolSlug="calcul-img"
         />
       )}

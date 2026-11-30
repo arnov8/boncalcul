@@ -4,6 +4,7 @@ import { IconChevronDown } from "@tabler/icons-react";
 
 import { useState, useMemo } from "react";
 import ShareResult from "@/components/ShareResult";
+import { parseNombre } from "@/lib/nombre";
 
 type Frequence = "mensuelle" | "trimestrielle" | "annuelle";
 
@@ -45,10 +46,11 @@ export default function CalculInteretsComposes() {
   const [showTableau, setShowTableau] = useState(false);
 
   const resultats = useMemo(() => {
-    const P = parseFloat(capitalInitial) || 0;
-    const PMT = parseFloat(versementMensuel) || 0;
-    const r = (parseFloat(tauxAnnuel) || 0) / 100;
-    const t = parseInt(duree) || 0;
+    const P = parseNombre(capitalInitial) || 0;
+    const PMT = parseNombre(versementMensuel) || 0;
+    const r = (parseNombre(tauxAnnuel) || 0) / 100;
+    // durée bornée à 100 ans : au-delà, le tableau annuel ferait planter la page
+    const t = Math.min(Math.max(parseInt(duree) || 0, 0), 100);
     const n = getPeriodesParAn(frequence);
 
     if (t <= 0 || (P <= 0 && PMT <= 0)) return null;
@@ -196,6 +198,9 @@ export default function CalculInteretsComposes() {
               ans
             </span>
           </div>
+          {(parseInt(duree) || 0) > 100 && (
+            <p className="mt-1 text-xs text-gray-500">Le calcul est limité à 100 ans.</p>
+          )}
         </div>
 
         {/* Frequence de capitalisation */}

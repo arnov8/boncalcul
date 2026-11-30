@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import ShareResult from "@/components/ShareResult";
+import { parseNombre } from "@/lib/nombre";
 
 const TAUX_TVA = [
   { label: "20 %", value: 20, description: "Normal" },
@@ -27,10 +28,10 @@ export default function CalculTVA() {
   const [useCustom, setUseCustom] = useState(false);
 
   const taux = useCustom
-    ? parseFloat(customTaux.replace(",", ".")) || 0
+    ? parseNombre(customTaux) || 0
     : TAUX_TVA[tauxIndex].value;
 
-  const montantNum = parseFloat(montant.replace(",", ".")) || 0;
+  const montantNum = parseNombre(montant) || 0;
 
   const result = useMemo(() => {
     if (direction === "ht-to-ttc") {

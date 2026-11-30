@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import ShareResult from "@/components/ShareResult";
+import { parseNombre } from "@/lib/nombre";
 
 type Direction = "brut-to-net" | "net-to-brut";
 type Statut = "non-cadre" | "cadre";
@@ -44,7 +45,7 @@ export default function CalculSalaire() {
   const [periode, setPeriode] = useState<Periode>("mensuel");
 
   const result = useMemo(() => {
-    const val = parseFloat(montant) || 0;
+    const val = parseNombre(montant) || 0;
     const charges = CHARGES[statut];
     const tauxTotal = charges.total;
 
@@ -319,7 +320,7 @@ export default function CalculSalaire() {
             <hr className="border-gray-200" />
             <div className="flex flex-wrap justify-between gap-1 font-semibold text-gray-800">
               <span>
-                Total (~{(result.tauxTotal * 100).toFixed(0)}% du brut)
+                Total (~{(result.tauxTotal * 100).toFixed(0).replace(".", ",")}% du brut)
               </span>
               <span>
                 {formatMontant(result.totalChargesMensuel)} &euro;
@@ -331,7 +332,7 @@ export default function CalculSalaire() {
         <ShareResult
           toolName="Calcul salaire brut / net"
           result={`${convertedLabel} : ${formatMontant(convertedMensuel)} € / mois`}
-          details={`Soit ${formatMontant(convertedAnnuel)} € / an (statut ${statut}, cotisations ~${(result.tauxTotal * 100).toFixed(0)} %)`}
+          details={`Soit ${formatMontant(convertedAnnuel)} € / an (statut ${statut}, cotisations ~${(result.tauxTotal * 100).toFixed(0).replace(".", ",")} %)`}
           toolSlug="calcul-salaire-brut-net"
         />
 

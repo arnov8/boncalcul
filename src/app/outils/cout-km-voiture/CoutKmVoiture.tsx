@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import ShareResult from "@/components/ShareResult";
+import { parseNombre } from "@/lib/nombre";
 
 function formatEuro(n: number): string {
   return n.toLocaleString("fr-FR", {
@@ -39,7 +40,7 @@ export default function CoutKmVoiture() {
   // Kilometrage
   const [kmAnnuel, setKmAnnuel] = useState<string>("15000");
 
-  const parse = (v: string) => parseFloat(v.replace(",", ".")) || 0;
+  const parse = (v: string) => parseNombre(v) || 0;
 
   const result = useMemo(() => {
     const conso = parse(consommation);

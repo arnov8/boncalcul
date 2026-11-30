@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import ShareResult from "@/components/ShareResult";
+import { parseNombre } from "@/lib/nombre";
 
 function formatEur(n: number) {
   return n.toLocaleString("fr-FR", {
@@ -27,10 +28,10 @@ export default function CalculCapaciteEmprunt() {
   const [tauxAssurance, setTauxAssurance] = useState<string>("0.34");
 
   const resultats = useMemo(() => {
-    const rev = parseFloat(revenus) || 0;
-    const ch = parseFloat(charges) || 0;
-    const t = parseFloat(taux) / 100;
-    const ta = parseFloat(tauxAssurance) / 100;
+    const rev = parseNombre(revenus) || 0;
+    const ch = parseNombre(charges) || 0;
+    const t = parseNombre(taux) / 100;
+    const ta = parseNombre(tauxAssurance) / 100;
     const n = duree;
 
     if (rev <= 0 || t <= 0 || n <= 0) return null;

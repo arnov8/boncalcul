@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import ShareResult from "@/components/ShareResult";
+import { parseNombre } from "@/lib/nombre";
 
 type ModeGarde = "classique" | "alternee" | "reduite";
 
@@ -27,7 +28,7 @@ export default function CalculPension() {
   const [mode, setMode] = useState<ModeGarde>("classique");
 
   const result = useMemo(() => {
-    const revenuNet = parseFloat(revenu) || 0;
+    const revenuNet = parseNombre(revenu) || 0;
     const base = Math.max(revenuNet - MINIMUM_VITAL, 0);
     const taux = BAREME[mode][nbEnfants] / 100;
     const pensionParEnfant = base * taux;
@@ -168,7 +169,7 @@ export default function CalculPension() {
             <div className="flex flex-wrap justify-between gap-1">
               <span className="text-gray-600">Revenu net mensuel</span>
               <span className="font-medium text-gray-800">
-                {formatMontant(parseFloat(revenu) || 0)}&nbsp;&euro;
+                {formatMontant(parseNombre(revenu) || 0)}&nbsp;&euro;
               </span>
             </div>
             <div className="flex flex-wrap justify-between gap-1 text-red-600">
@@ -189,7 +190,7 @@ export default function CalculPension() {
                 Taux appliqu&eacute; ({modeLabels[mode].toLowerCase()}, {nbEnfants} enfant{nbEnfants > 1 ? "s" : ""})
               </span>
               <span className="font-medium text-gray-800">
-                {(result.taux * 100).toFixed(1)}&nbsp;%
+                {(result.taux * 100).toFixed(1).replace(".", ",")}&nbsp;%
               </span>
             </div>
             <div className="flex flex-wrap justify-between gap-1">

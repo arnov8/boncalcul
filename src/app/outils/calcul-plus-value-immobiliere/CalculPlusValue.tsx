@@ -382,7 +382,7 @@ export default function CalculPlusValue() {
                 Abattement IR
               </p>
               <p className="text-xl font-bold text-blue-700">
-                {resultats.abattementIRPct.toFixed(1)}&nbsp;%
+                {resultats.abattementIRPct.toFixed(1).replace(".", ",")}&nbsp;%
               </p>
             </div>
             <div className="bg-blue-50 rounded-xl p-4 text-center">
@@ -390,7 +390,7 @@ export default function CalculPlusValue() {
                 Abattement PS
               </p>
               <p className="text-xl font-bold text-blue-700">
-                {resultats.abattementPSPct.toFixed(1)}&nbsp;%
+                {resultats.abattementPSPct.toFixed(1).replace(".", ",")}&nbsp;%
               </p>
             </div>
             <div className="bg-gray-50 rounded-xl p-4 text-center">
@@ -493,7 +493,7 @@ export default function CalculPlusValue() {
                   <hr className="border-gray-200" />
                   <div className="flex flex-wrap justify-between gap-1">
                     <dt className="text-gray-600">
-                      PV apr&egrave;s abattement IR ({resultats.abattementIRPct.toFixed(1)}&nbsp;%)
+                      PV apr&egrave;s abattement IR ({resultats.abattementIRPct.toFixed(1).replace(".", ",")}&nbsp;%)
                     </dt>
                     <dd className="font-semibold text-gray-900">
                       {formatEuro(resultats.plusValueApresAbattIR)}&nbsp;&euro;
@@ -501,7 +501,7 @@ export default function CalculPlusValue() {
                   </div>
                   <div className="flex flex-wrap justify-between gap-1">
                     <dt className="text-gray-600">
-                      PV apr&egrave;s abattement PS ({resultats.abattementPSPct.toFixed(1)}&nbsp;%)
+                      PV apr&egrave;s abattement PS ({resultats.abattementPSPct.toFixed(1).replace(".", ",")}&nbsp;%)
                     </dt>
                     <dd className="font-semibold text-gray-900">
                       {formatEuro(resultats.plusValueApresAbattPS)}&nbsp;&euro;

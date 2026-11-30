@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import ShareResult from "@/components/ShareResult";
+import { parseNombre } from "@/lib/nombre";
 
 const HEURES_MENSUELLES = 151.67;
 const TAUX_CHARGES_SALARIALES = 0.22;
@@ -19,8 +20,8 @@ export default function CalculHeuresSup() {
   const [heuresSup, setHeuresSup] = useState<string>("5");
 
   const result = useMemo(() => {
-    const brut = parseFloat(salaireBrut) || 0;
-    const hs = parseFloat(heuresSup) || 0;
+    const brut = parseNombre(salaireBrut) || 0;
+    const hs = parseNombre(heuresSup) || 0;
 
     const tauxHoraire = brut / HEURES_MENSUELLES;
     const tauxMajore25 = tauxHoraire * 1.25;

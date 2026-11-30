@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import ShareResult from "@/components/ShareResult";
+import { parseNombre } from "@/lib/nombre";
 
 type Mode = "pourcentage-de" | "proportion" | "variation";
 
@@ -19,7 +20,7 @@ function formatNumber(n: number): string {
 }
 
 function parseInput(value: string): number {
-  return parseFloat(value.replace(",", ".")) || 0;
+  return parseNombre(value) || 0;
 }
 
 export default function CalculPourcentage() {

@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import ShareResult from "@/components/ShareResult";
+import { parseNombre } from "@/lib/nombre";
 
 type Mode = "consommation" | "cout";
 
@@ -27,7 +28,7 @@ export default function CalculConsommationEssence() {
   const [prixLitre, setPrixLitre] = useState<string>("1,75");
 
   const parseInput = (val: string) =>
-    parseFloat(val.replace(",", ".")) || 0;
+    parseNombre(val) || 0;
 
   // Resultat mode consommation
   const resultatConsommation = useMemo(() => {

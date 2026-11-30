@@ -3,6 +3,7 @@
 import { IconChevronRight } from "@tabler/icons-react";
 
 import { useState, useMemo } from "react";
+import { parseNombre } from "@/lib/nombre";
 
 function formatEuro(n: number): string {
   return n.toLocaleString("fr-FR", {
@@ -244,7 +245,7 @@ export default function CalculFraisKm() {
   };
 
   const result = useMemo(() => {
-    const d = Math.max(0, Math.round(parseFloat(km.replace(",", ".")) || 0));
+    const d = Math.max(0, Math.round(parseNombre(km) || 0));
     const tranches = getBareme(vehiculeType, puissance);
     const { montant: montantBase, trancheIndex } = calcul(d, tranches);
     const tranche = tranches[trancheIndex];
@@ -472,7 +473,7 @@ export default function CalculFraisKm() {
 function SalaireComparison({ montantFraisKm }: { montantFraisKm: number }) {
   const [salaire, setSalaire] = useState<string>("30000");
 
-  const salaireNum = Math.max(0, parseFloat(salaire.replace(",", ".")) || 0);
+  const salaireNum = Math.max(0, parseNombre(salaire) || 0);
   // Déduction forfaitaire de 10 % (revenus 2025) : minimum 509 €, maximum 14 555 €, sans dépasser le salaire
   const abattement10 = Math.min(Math.max(salaireNum * 0.1, Math.min(509, salaireNum)), 14555);
   const fraisReelsAvantage = montantFraisKm > abattement10;

@@ -4,6 +4,7 @@ import { IconChevronDown } from "@tabler/icons-react";
 
 import { useState, useMemo } from "react";
 import ShareResult from "@/components/ShareResult";
+import { parseNombre } from "@/lib/nombre";
 
 interface Amortissement {
   mois: number;
@@ -31,9 +32,9 @@ export default function SimulateurPret() {
   const [showTableau, setShowTableau] = useState(false);
 
   const resultats = useMemo(() => {
-    const C = parseFloat(montant) - (parseFloat(apport) || 0);
-    const t = parseFloat(taux) / 100;
-    const ta = parseFloat(tauxAssurance) / 100;
+    const C = parseNombre(montant) - (parseNombre(apport) || 0);
+    const t = parseNombre(taux) / 100;
+    const ta = parseNombre(tauxAssurance) / 100;
     const n = duree;
 
     if (!C || C <= 0 || !t || t <= 0 || !n || n <= 0) return null;
@@ -210,7 +211,7 @@ export default function SimulateurPret() {
             Résultats de votre simulation
           </h3>
 
-          {resultats.capitalEmprunte !== parseFloat(montant) && (
+          {resultats.capitalEmprunte !== parseNombre(montant) && (
             <p className="text-sm text-gray-500 mb-3">
               Capital emprunté (après apport) : {formatEur(resultats.capitalEmprunte)}
             </p>

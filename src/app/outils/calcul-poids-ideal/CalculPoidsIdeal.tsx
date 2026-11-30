@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import ShareResult from "@/components/ShareResult";
+import { parseNombre } from "@/lib/nombre";
 
 type Sexe = "homme" | "femme";
 type Morphologie = "mince" | "normal" | "large";
@@ -56,7 +57,7 @@ export default function CalculPoidsIdeal() {
 
   // Auto-detect morphology from wrist circumference
   const morphologieEffective = useMemo(() => {
-    const tp = parseFloat(tourPoignet);
+    const tp = parseNombre(tourPoignet);
     if (!tp || tp <= 0) return morphologie;
     if (sexe === "homme") {
       if (tp < 16) return "mince";
@@ -69,8 +70,8 @@ export default function CalculPoidsIdeal() {
   }, [tourPoignet, sexe, morphologie]);
 
   const results = useMemo(() => {
-    const t = parseFloat(taille);
-    const a = parseFloat(age);
+    const t = parseNombre(taille);
+    const a = parseNombre(age);
     if (!t || t < 100 || t > 250) return null;
     if (!a || a < 18 || a > 120) return null;
 
@@ -233,7 +234,7 @@ export default function CalculPoidsIdeal() {
             onChange={(e) => setTourPoignet(e.target.value)}
             className="w-full rounded-lg border border-gray-300 px-4 py-3 text-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition"
           />
-          {tourPoignet && parseFloat(tourPoignet) > 0 && (
+          {tourPoignet && parseNombre(tourPoignet) > 0 && (
             <p className="text-xs text-blue-600 mt-1">
               Morphologie détectée : {morphologieEffective}
             </p>
@@ -250,11 +251,11 @@ export default function CalculPoidsIdeal() {
               Synthèse — Votre poids idéal estime
             </p>
             <p className="text-3xl font-extrabold text-blue-800">
-              {results.moyennePoids.toFixed(1)} kg
+              {results.moyennePoids.toFixed(1).replace(".", ",")} kg
             </p>
             <p className="text-sm text-blue-600 mt-1">
-              Fourchette : {results.minPoids.toFixed(1)} kg &mdash;{" "}
-              {results.maxPoids.toFixed(1)} kg
+              Fourchette : {results.minPoids.toFixed(1).replace(".", ",")} kg &mdash;{" "}
+              {results.maxPoids.toFixed(1).replace(".", ",")} kg
             </p>
             <p className="text-xs text-blue-500 mt-2">
               Moyenne des 3 formules. La fourchette inclut la plage IMC sain.
@@ -271,7 +272,7 @@ export default function CalculPoidsIdeal() {
                 <div className="flex items-center justify-between flex-wrap gap-1 mb-2">
                   <h3 className="font-semibold text-gray-800">{f.nom}</h3>
                   <span className="text-xl md:text-2xl font-bold text-blue-600">
-                    {f.poids.toFixed(1)} kg
+                    {f.poids.toFixed(1).replace(".", ",")} kg
                   </span>
                 </div>
                 <p className="text-xs text-gray-500 font-mono">
@@ -285,8 +286,8 @@ export default function CalculPoidsIdeal() {
               <div className="flex items-center justify-between flex-wrap gap-1 mb-2">
                 <h3 className="font-semibold text-gray-800">Plage IMC sain</h3>
                 <span className="text-xl md:text-2xl font-bold text-green-600">
-                  {results.imcRange.min.toFixed(1)}-
-                  {results.imcRange.max.toFixed(1)} kg
+                  {results.imcRange.min.toFixed(1).replace(".", ",")}-
+                  {results.imcRange.max.toFixed(1).replace(".", ",")} kg
                 </span>
               </div>
               <p className="text-xs text-gray-500 font-mono">
@@ -319,7 +320,7 @@ export default function CalculPoidsIdeal() {
                         style={{ width: `${percent}%` }}
                       />
                       <span className="absolute inset-0 flex items-center justify-center text-xs font-semibold text-gray-800">
-                        {f.poids.toFixed(1)} kg
+                        {f.poids.toFixed(1).replace(".", ",")} kg
                       </span>
                     </div>
                   </div>
@@ -353,7 +354,7 @@ export default function CalculPoidsIdeal() {
                     );
                   })()}
                   <span className="absolute inset-0 flex items-center justify-center text-xs font-semibold text-gray-800">
-                    {results.imcRange.min.toFixed(1)} - {results.imcRange.max.toFixed(1)} kg
+                    {results.imcRange.min.toFixed(1).replace(".", ",")} - {results.imcRange.max.toFixed(1).replace(".", ",")} kg
                   </span>
                 </div>
               </div>
@@ -377,8 +378,8 @@ export default function CalculPoidsIdeal() {
       {results && (
         <ShareResult
           toolName="Poids idéal"
-          result={`${results.moyennePoids.toFixed(1)} kg`}
-          details={`Fourchette : ${results.minPoids.toFixed(1)} - ${results.maxPoids.toFixed(1)} kg | ${sexe === "homme" ? "Homme" : "Femme"}, ${taille} cm, ${age} ans | IMC sain : ${results.imcRange.min.toFixed(1)} - ${results.imcRange.max.toFixed(1)} kg`}
+          result={`${results.moyennePoids.toFixed(1).replace(".", ",")} kg`}
+          details={`Fourchette : ${results.minPoids.toFixed(1).replace(".", ",")} - ${results.maxPoids.toFixed(1).replace(".", ",")} kg | ${sexe === "homme" ? "Homme" : "Femme"}, ${taille} cm, ${age} ans | IMC sain : ${results.imcRange.min.toFixed(1).replace(".", ",")} - ${results.imcRange.max.toFixed(1).replace(".", ",")} kg`}
           toolSlug="calcul-poids-ideal"
         />
       )}

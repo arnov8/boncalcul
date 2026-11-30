@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import ShareResult from "@/components/ShareResult";
+import { parseNombre } from "@/lib/nombre";
 
 type Sexe = "homme" | "femme";
 
@@ -58,9 +59,9 @@ export default function CalculCalories() {
   const [activiteIndex, setActiviteIndex] = useState(0);
 
   const result = useMemo(() => {
-    const a = parseFloat(age);
-    const t = parseFloat(taille);
-    const p = parseFloat(poids);
+    const a = parseNombre(age);
+    const t = parseNombre(taille);
+    const p = parseNombre(poids);
     if (!a || !t || !p || a <= 0 || t <= 0 || p <= 0) return null;
 
     // Mifflin-St Jeor

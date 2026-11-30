@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import ShareResult from "@/components/ShareResult";
+import { parseNombre } from "@/lib/nombre";
 
 interface Categorie {
   label: string;
@@ -89,8 +90,8 @@ export default function CalculIMC() {
   const [taille, setTaille] = useState("");
 
   const result = useMemo(() => {
-    const p = parseFloat(poids);
-    const t = parseFloat(taille);
+    const p = parseNombre(poids);
+    const t = parseNombre(taille);
     if (!p || !t || p <= 0 || t <= 0) return null;
 
     const tailleM = t / 100;
@@ -162,7 +163,7 @@ export default function CalculIMC() {
               className="text-4xl md:text-6xl font-extrabold mb-2"
               style={{ color: result.cat.color }}
             >
-              {result.imc.toFixed(1)}
+              {result.imc.toFixed(1).replace(".", ",")}
             </p>
             <span
               className={`inline-block px-4 py-1.5 rounded-full text-sm font-semibold ${result.cat.bgColor} ${result.cat.textColor}`}
@@ -243,8 +244,8 @@ export default function CalculIMC() {
 
           <ShareResult
             toolName="Calcul IMC"
-            result={`IMC : ${result.imc.toFixed(1)} — ${result.cat.label}`}
-            details={`Poids idéal pour ${taille} cm : ${result.poidsIdealMin.toFixed(1)} kg à ${result.poidsIdealMax.toFixed(1)} kg`}
+            result={`IMC : ${result.imc.toFixed(1).replace(".", ",")} — ${result.cat.label}`}
+            details={`Poids idéal pour ${taille} cm : ${result.poidsIdealMin.toFixed(1).replace(".", ",")} kg à ${result.poidsIdealMax.toFixed(1).replace(".", ",")} kg`}
             toolSlug="calcul-imc"
           />
 
@@ -254,8 +255,8 @@ export default function CalculIMC() {
               Poids idéal pour votre taille ({taille} cm)
             </p>
             <p className="text-2xl font-bold text-blue-800">
-              {result.poidsIdealMin.toFixed(1)} kg &mdash;{" "}
-              {result.poidsIdealMax.toFixed(1)} kg
+              {result.poidsIdealMin.toFixed(1).replace(".", ",")} kg &mdash;{" "}
+              {result.poidsIdealMax.toFixed(1).replace(".", ",")} kg
             </p>
             <p className="text-xs text-blue-500 mt-1">
               Correspond à un IMC entre 18,5 et 25

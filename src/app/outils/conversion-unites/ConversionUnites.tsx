@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import ShareResult from "@/components/ShareResult";
+import { parseNombre } from "@/lib/nombre";
 
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
@@ -138,7 +139,7 @@ function formatPrecise(n: number): string {
 }
 
 function parseInput(value: string): number {
-  return parseFloat(value.replace(",", ".")) || 0;
+  return parseNombre(value) || 0;
 }
 
 /** Temperature conversions use special formulas. */

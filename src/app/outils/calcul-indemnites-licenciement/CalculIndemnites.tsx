@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import ShareResult from "@/components/ShareResult";
+import { parseNombre } from "@/lib/nombre";
 
 type Motif = "licenciement" | "rupture-conventionnelle";
 
@@ -20,8 +21,8 @@ export default function CalculIndemnites() {
   const [motif, setMotif] = useState<Motif>("licenciement");
 
   const result = useMemo(() => {
-    const moyenne12 = parseFloat(salaire12Mois) || 0;
-    const moyenne3 = parseFloat(salaire3Mois) || 0;
+    const moyenne12 = parseNombre(salaire12Mois) || 0;
+    const moyenne3 = parseNombre(salaire3Mois) || 0;
 
     // Le salaire de reference est le plus avantageux des deux
     const salaireReference = Math.max(moyenne12, moyenne3);
@@ -228,7 +229,7 @@ export default function CalculIndemnites() {
                     Moyenne des 12 derniers mois
                   </span>
                   <span className="font-medium text-gray-800">
-                    {formatMontant(parseFloat(salaire12Mois) || 0)} &euro;
+                    {formatMontant(parseNombre(salaire12Mois) || 0)} &euro;
                   </span>
                 </div>
                 <div className="flex justify-between flex-wrap gap-1">
@@ -236,7 +237,7 @@ export default function CalculIndemnites() {
                     Moyenne des 3 derniers mois
                   </span>
                   <span className="font-medium text-gray-800">
-                    {formatMontant(parseFloat(salaire3Mois) || 0)} &euro;
+                    {formatMontant(parseNombre(salaire3Mois) || 0)} &euro;
                   </span>
                 </div>
                 <hr className="border-gray-200" />
