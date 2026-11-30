@@ -38,7 +38,7 @@ src/
 │   ├── layout.tsx          # Inter + AdSense + GA + Header/Footer (plus d'Ezoic)
 │   ├── page.tsx            # Homepage
 │   ├── blog/               # 45 articles (listing + pages individuelles)
-│   └── outils/             # 36 calculateurs
+│   └── outils/             # 50 calculateurs
 │
 ├── components/
 │   ├── Header.tsx / Footer.tsx / Logo.tsx / SearchPalette.tsx (recherche ⌘K)
@@ -48,7 +48,7 @@ src/
 │
 ├── data/
 │   ├── articles.ts         # 45 articles — ajouter ici pour tout nouvel article
-│   ├── outils.ts           # 36 outils
+│   ├── outils.ts           # 50 outils
 │   └── silos.ts            # 5 silos SEO
 │
 └── lib/
@@ -136,3 +136,21 @@ Unédic, impots.gouv/BOFiP, Légifrance, Banque de France, CAF…) ; en cas de d
 - Taux cadre ramené à 22,2 % (écart réel cadre/non-cadre ≈ 0,2 point depuis la fusion Agirc-Arrco, simulateur URSSAF).
 - Restent à trancher : surface Carrez (sources fausses dans `sources.ts`, FAQ contradictoire sur le « professionnel »),
   date d'accouchement à 40 SA (usage français 41 SA), ovulation 6 vs 7 jours, forfait débours notaire (non officiel).
+
+## Nouveaux contenus du 29/11/2026 — EN LIGNE (`dpl_5JooKxvfbR9jVqjdTipWQn5XoA5c`, main `71a2f55`)
+14 calculateurs ajoutés (liste d'origine : `todo/nouveaux-calculateurs-2026-11.md`) → **50 outils** :
+congé de naissance, âge de départ à la retraite, IJ arrêt maladie, indemnité de congés payés, révision de loyer IRL,
+DPE 2027 (interdictions de location), droits de succession, LMNP micro-BIC ou réel, coût de la carte grise, recharge
+de voiture électrique, intérêts du Livret A, taux de prélèvement à la source, flat tax ou barème, seuil de franchise de TVA.
+- Rédigés par des agents dans `src/data/_nouveaux/` (dossier supprimé), fusionnés à la main dans `outils.ts`, `sources.ts`,
+  `silos.ts` ; icônes ajoutées dans `TablerIcon.tsx`. `simulateur-impot-revenu` exporte `calculerImpot()` (réutilisé par
+  flat tax) ; `simulateur-retraite/generations.ts` = tableau par génération commun aux 2 outils retraite.
+- Vérifié : build 256 pages ; audit 251 pages ordi + 121 téléphone (local ET en ligne) = 0 anomalie ; 50 calculateurs
+  manipulés = 0 anomalie ; liens croisés BC ↔ BD tous valides.
+- **Entretien** : IRL = table trimestrielle à compléter (`calcul-revision-loyer-irl/irl.ts`) ; abattement PAS contrats
+  courts 766 € lié au SMIC → à revoir après le 1/12/2026 (`calcul-taux-prelevement-source/grilles.ts`) ; plafond SS du
+  congé de naissance (3 163,95 €) chaque 1er janvier ; taux du Livret A (1er février / 1er août).
+- Doutes laissés visibles : demi-taux IDF sur la majoration de 14 € de la carte grise (les deux montants affichés) ;
+  prélèvements sociaux LMNP 18,6 % (déduits, non publiés tels quels) ; formule des IJ du congé de naissance.
+- Retour arrière : `npx vercel@latest promote dpl_5rRGL8esQghr68StUXCdGemySeqB --scope arnauds-projects-84fc44a0`.
+- Les déploiements « Canceled » après chaque push = Ignored Build Step (voulu : pas d'auto-deploy).
