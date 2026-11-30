@@ -162,3 +162,4 @@ les MET EN LIGNE sans GO (exception voulue par Arnaud, pour ces 2 sites seulemen
 Code et mode d'emploi : dépôt **bonnedemarche**, `ops/rapport-mensuel/` et section « Mise à jour AUTOMATIQUE » de son
 CLAUDE.md. Les commits du système s'appellent `auto: <titre>` ; la liste est dans « Journal des mises à jour
 automatiques » en bas de ce fichier. Avant de travailler à la main sur ce dépôt : `git pull` (le serveur pousse sur main).
+**Reprise (état au 30/11/2026, choses à faire, commandes)** : section « ▶️ REPRISE » du CLAUDE.md de bonnedemarche.
