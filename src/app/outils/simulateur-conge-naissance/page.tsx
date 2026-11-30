@@ -186,7 +186,17 @@ export default function PageSimulateurCongeNaissance() {
                 calcul de la date d&apos;accouchement
               </Link>
               . Le plafond de 3 163,95 € correspond à l&apos;année 2026 ; il est revalorisé chaque 1er janvier avec le
-              plafond de la Sécurité sociale.
+              plafond de la Sécurité sociale. Pour les démarches (prévenir l&apos;employeur, délais, fractionnement), voir le
+              guide BonneDémarche{" "}
+              <a
+                href="https://www.bonnedemarche.fr/demarches/conge-de-naissance"
+                className={lien}
+                target="_blank"
+                rel="noopener"
+              >
+                du congé de naissance
+              </a>
+              .
             </p>
           </div>
         </div>

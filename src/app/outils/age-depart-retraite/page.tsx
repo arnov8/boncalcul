@@ -214,7 +214,17 @@ export default function PageAgeDepartRetraite() {
                 calcul d&apos;âge
               </Link>{" "}
               suffit. La retraite complémentaire Agirc-Arrco peut, elle aussi, être réduite ou majorée selon l&apos;âge de
-              départ, avec ses propres règles.
+              départ, avec ses propres règles. Pour déposer votre demande (en ligne, 4 à 6 mois avant la date choisie),
+              suivez le guide BonneDémarche{" "}
+              <a
+                href="https://www.bonnedemarche.fr/demarches/demander-retraite"
+                className={lien}
+                target="_blank"
+                rel="noopener"
+              >
+                pour demander sa retraite
+              </a>
+              .
             </p>
           </div>
         </div>
