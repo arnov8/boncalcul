@@ -558,6 +558,240 @@ export const outils: OutilMeta[] = [
       "frais réels impôts",
     ],
   },
+  // --- Nouveaux outils (29/11/2026) : emploi-famille ---
+  {
+    slug: "simulateur-conge-naissance",
+    title: "Simulateur congé de naissance 2026 — Dates, délai et indemnité",
+    shortTitle: "Congé de naissance",
+    description:
+      "Congé supplémentaire de naissance : période où le prendre, date limite pour prévenir l'employeur et indemnité de la CPAM (70 % puis 60 % du salaire net).",
+    categorie: "emploi",
+    icon: "baby-bottle",
+    keywords: [
+      "congé de naissance",
+      "congé supplémentaire de naissance",
+      "indemnité congé de naissance",
+      "congé de naissance fractionné",
+      "LFSS 2026",
+    ],
+  },
+  {
+    slug: "age-depart-retraite",
+    title: "Âge de départ à la retraite 2026 — Calcul selon votre date de naissance",
+    shortTitle: "Âge de départ à la retraite",
+    description:
+      "Âge légal, trimestres requis, taux plein et décote selon votre date de naissance, après la suspension de la réforme des retraites.",
+    categorie: "emploi",
+    icon: "hourglass",
+    keywords: [
+      "âge de départ à la retraite",
+      "âge légal retraite",
+      "trimestres taux plein",
+      "suspension réforme retraites",
+      "décote retraite",
+    ],
+  },
+  {
+    slug: "calcul-indemnites-journalieres-arret-maladie",
+    title: "Calcul des indemnités journalières maladie 2026 — Arrêt de travail",
+    shortTitle: "Indemnités journalières maladie",
+    description:
+      "Indemnités journalières d'arrêt maladie : salaire journalier de base, plafond, 3 jours de carence, net après CSG-CRDS et complément de l'employeur.",
+    categorie: "emploi",
+    icon: "stethoscope",
+    keywords: [
+      "indemnités journalières",
+      "arrêt maladie",
+      "IJ maladie",
+      "jours de carence",
+      "complément employeur",
+    ],
+  },
+  {
+    slug: "calcul-indemnite-conges-payes",
+    title: "Calcul indemnité de congés payés 2026 — Dixième ou maintien de salaire",
+    shortTitle: "Indemnité de congés payés",
+    description:
+      "Jours de congés acquis (arrêt maladie compris), règle du dixième ou maintien de salaire, indemnité compensatrice de fin de contrat et report de 15 mois.",
+    categorie: "emploi",
+    icon: "sun",
+    keywords: [
+      "indemnité congés payés",
+      "règle du dixième",
+      "maintien de salaire",
+      "indemnité compensatrice de congés payés",
+      "congés payés arrêt maladie",
+    ],
+  },
+  // --- Nouveaux outils (29/11/2026) : immobilier-patrimoine ---
+  {
+    slug: "calcul-revision-loyer-irl",
+    title: "Révision de loyer IRL 2026 — Calcul du loyer révisé maximum",
+    shortTitle: "Révision de loyer (IRL)",
+    description:
+      "Loyer révisé maximum avec l'IRL de l'Insee (148,06 au 3e trimestre 2026) : métropole, Corse ou outre-mer, gel des loyers des logements F et G.",
+    categorie: "immobilier",
+    icon: "home-stats",
+    keywords: [
+      "révision loyer",
+      "calcul révision loyer IRL",
+      "indice de référence des loyers",
+      "IRL 3e trimestre 2026",
+      "gel des loyers DPE F G",
+      "augmentation loyer",
+    ],
+  },
+  {
+    slug: "simulateur-dpe-2027",
+    title: "Simulateur DPE 2027 — Nouvelle étiquette avec le coefficient 1,7",
+    shortTitle: "DPE 2027",
+    description:
+      "Recalcul indicatif de l'étiquette DPE avec l'électricité comptée 1,7 au 1er janvier 2027 : double seuil énergie et climat, petites surfaces, calendrier de location.",
+    categorie: "immobilier",
+    icon: "home-eco",
+    keywords: [
+      "simulateur DPE 2027",
+      "DPE coefficient 1,7",
+      "nouveau calcul DPE",
+      "étiquette DPE",
+      "passoire thermique",
+      "DPE petite surface",
+    ],
+  },
+  {
+    slug: "calcul-droits-succession",
+    title: "Calcul des droits de succession et de donation 2026 — Simulateur gratuit",
+    shortTitle: "Droits de succession",
+    description:
+      "Droits de succession ou de donation selon le lien de parenté : abattements, barème par tranches, handicap, rappel des donations de moins de 15 ans, dons d'argent exonérés.",
+    categorie: "finance",
+    icon: "file-certificate",
+    keywords: [
+      "calcul droits de succession",
+      "simulateur droits de succession",
+      "droits de donation",
+      "abattement succession enfant",
+      "succession frère sœur",
+      "don familial somme d'argent",
+    ],
+  },
+  {
+    slug: "simulateur-lmnp-micro-bic-reel",
+    title: "Simulateur LMNP 2026 — Micro-BIC ou régime réel, lequel choisir ?",
+    shortTitle: "LMNP micro-BIC ou réel",
+    description:
+      "Location meublée : micro-BIC (50 % ou 30 %) ou régime réel avec amortissement, revenus 2025 et 2026, impôt à votre TMI et prélèvements sociaux de 18,6 %.",
+    categorie: "immobilier",
+    icon: "bed",
+    keywords: [
+      "simulateur LMNP",
+      "LMNP micro-BIC ou réel",
+      "location meublée impôt",
+      "micro-BIC 2026",
+      "amortissement LMNP",
+      "meublé de tourisme non classé",
+    ],
+  },
+  // --- Nouveaux outils (29/11/2026) : fiscalite ---
+  {
+    slug: "calcul-taux-prelevement-source",
+    title: "Taux de prélèvement à la source 2026 — Calcul du taux neutre",
+    shortTitle: "Taux de prélèvement à la source",
+    description:
+      "Taux neutre du prélèvement à la source (grille au 1er mai 2026, métropole et outre-mer) ou taux personnalisé : impôt prélevé, net après impôt et complément à verser.",
+    categorie: "finance",
+    icon: "wallet",
+    keywords: [
+      "taux prélèvement à la source",
+      "taux neutre 2026",
+      "grille taux neutre",
+      "taux non personnalisé",
+      "net après impôt",
+    ],
+  },
+  {
+    slug: "simulateur-flat-tax-ou-bareme",
+    title: "Flat tax ou barème 2026 — Simulateur PFU 31,4 % ou option 2OP",
+    shortTitle: "Flat tax ou barème",
+    description:
+      "Dividendes, intérêts, plus-values : comparez le PFU (12,8 % + 18,6 %) et l'option pour le barème avec l'abattement de 40 % et la CSG déductible.",
+    categorie: "finance",
+    icon: "scale",
+    keywords: [
+      "flat tax ou barème",
+      "PFU 2026",
+      "option barème 2OP",
+      "abattement 40 % dividendes",
+      "CSG déductible",
+    ],
+  },
+  {
+    slug: "seuil-franchise-tva-micro-entrepreneur",
+    title: "Seuil de franchise de TVA 2026 micro-entrepreneur — Simulateur",
+    shortTitle: "Franchise de TVA",
+    description:
+      "Franchise en base de TVA 2026 : seuils de 37 500 € / 41 250 € et 85 000 € / 93 500 €, prorata de la première année, activité mixte, mention de facture et facture électronique.",
+    categorie: "emploi",
+    icon: "receipt",
+    keywords: [
+      "seuil franchise TVA 2026",
+      "franchise en base TVA",
+      "seuil TVA auto-entrepreneur",
+      "TVA non applicable article 293 B",
+      "facturation électronique micro-entreprise",
+    ],
+  },
+  // --- Nouveaux outils (29/11/2026) : auto-epargne ---
+  {
+    slug: "calcul-cout-carte-grise",
+    title: "Calcul du coût de la carte grise 2026 — Taxe régionale et malus",
+    shortTitle: "Coût de la carte grise",
+    description:
+      "Prix du certificat d'immatriculation en 2026 : cheval fiscal de chaque région, taxe fixe, redevance, malus CO2 et malus au poids, pour un véhicule neuf, d'occasion ou importé.",
+    categorie: "auto",
+    icon: "car",
+    keywords: [
+      "prix carte grise 2026",
+      "calcul carte grise",
+      "prix cheval fiscal 2026",
+      "malus écologique 2026",
+      "malus au poids",
+      "carte grise voiture électrique",
+    ],
+  },
+  {
+    slug: "cout-recharge-voiture-electrique",
+    title: "Coût de recharge d'une voiture électrique — Prix aux 100 km et par an",
+    shortTitle: "Coût de recharge électrique",
+    description:
+      "Coût de la recharge à domicile (tarif réglementé Base, Heures creuses, Tempo au 1er août 2026), sur borne publique ou rapide, aux 100 km et par an, comparé à une voiture thermique.",
+    categorie: "auto",
+    icon: "bolt",
+    keywords: [
+      "coût recharge voiture électrique",
+      "prix recharge voiture électrique",
+      "coût 100 km électrique",
+      "recharge heures creuses",
+      "tempo voiture électrique",
+    ],
+  },
+  {
+    slug: "calcul-interets-livret-a",
+    title: "Calcul des intérêts du Livret A, LDDS et LEP — Règle des quinzaines",
+    shortTitle: "Intérêts du Livret A",
+    description:
+      "Intérêts du Livret A, du LDDS ou du LEP en 2025 et 2026 avec vos versements et retraits datés : règle des quinzaines, changements de taux, capitalisation au 31 décembre.",
+    categorie: "finance",
+    icon: "pig",
+    keywords: [
+      "calcul intérêts livret A",
+      "intérêts livret A 2026",
+      "règle des quinzaines",
+      "taux livret A 2026",
+      "calcul intérêts LEP",
+      "calcul intérêts LDDS",
+    ],
+  },
 ];
 
 export function getOutil(slug: string) {

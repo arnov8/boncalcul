@@ -1,6 +1,10 @@
 "use client";
 
 import { useState, useMemo } from "react";
+// Âge légal de départ et durée d'assurance requise pour le taux plein selon l'année de naissance :
+// tableau par génération partagé avec le calcul de l'âge de départ (./generations.ts, LFSS 2026,
+// pensions prenant effet à compter du 1er septembre 2026). Comportement identique à l'ancienne version.
+import { parametresGeneration } from "./generations";
 
 function formatEuro(n: number): string {
   return n.toLocaleString("fr-FR", {
@@ -10,27 +14,6 @@ function formatEuro(n: number): string {
 }
 
 type Statut = "salarie-prive" | "fonctionnaire" | "independant";
-
-// Âge légal de départ et durée d'assurance requise pour le taux plein selon l'année
-// de naissance (articles L161-17-2 et L161-17-3 du code de la sécurité sociale, modifiés
-// par la LFSS 2026, pour les pensions prenant effet à compter du 1er septembre 2026)
-function parametresGeneration(anneeNaissance: number): {
-  ageLegal: number;
-  trimestresRequis: number;
-} {
-  if (anneeNaissance <= 1960) return { ageLegal: 62, trimestresRequis: 167 };
-  // Nés du 1er septembre au 31 décembre 1961 (62 ans et 168 trimestres avant)
-  if (anneeNaissance === 1961) return { ageLegal: 62.25, trimestresRequis: 169 };
-  if (anneeNaissance === 1962) return { ageLegal: 62.5, trimestresRequis: 169 };
-  // Nés du 1er janvier 1963 au 31 mars 1965 : 62 ans et 9 mois, 170 trimestres
-  if (anneeNaissance <= 1964) return { ageLegal: 62.75, trimestresRequis: 170 };
-  // Nés du 1er avril au 31 décembre 1965
-  if (anneeNaissance === 1965) return { ageLegal: 63, trimestresRequis: 171 };
-  if (anneeNaissance === 1966) return { ageLegal: 63.25, trimestresRequis: 172 };
-  if (anneeNaissance === 1967) return { ageLegal: 63.5, trimestresRequis: 172 };
-  if (anneeNaissance === 1968) return { ageLegal: 63.75, trimestresRequis: 172 };
-  return { ageLegal: 64, trimestresRequis: 172 };
-}
 
 function formatAge(age: number): string {
   const ans = Math.floor(age);

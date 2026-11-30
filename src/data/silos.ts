@@ -35,6 +35,11 @@ export const silos: Silo[] = [
       "simulateur-rachat-credit",
       "simulateur-apl",
       "calcul-interets-composes",
+      "calcul-revision-loyer-irl",
+      "simulateur-dpe-2027",
+      "simulateur-lmnp-micro-bic-reel",
+      "calcul-droits-succession",
+      "calcul-interets-livret-a",
     ],
   },
   {
@@ -56,6 +61,10 @@ export const silos: Silo[] = [
       "simulateur-rupture-conventionnelle",
       "simulateur-retraite",
       "calcul-charges-micro-entrepreneur",
+      "simulateur-conge-naissance",
+      "age-depart-retraite",
+      "calcul-indemnites-journalieres-arret-maladie",
+      "calcul-indemnite-conges-payes",
     ],
   },
   {
@@ -73,6 +82,11 @@ export const silos: Silo[] = [
       "calcul-frais-kilometriques",
       "calcul-charges-micro-entrepreneur",
       "calcul-plus-value-immobiliere",
+      "calcul-droits-succession",
+      "simulateur-lmnp-micro-bic-reel",
+      "calcul-taux-prelevement-source",
+      "simulateur-flat-tax-ou-bareme",
+      "seuil-franchise-tva-micro-entrepreneur",
     ],
   },
   {
@@ -91,6 +105,7 @@ export const silos: Silo[] = [
       "calcul-calories",
       "calcul-date-accouchement",
       "calcul-ovulation",
+      "simulateur-conge-naissance",
     ],
   },
   {
@@ -106,6 +121,8 @@ export const silos: Silo[] = [
       "calcul-consommation-essence",
       "cout-km-voiture",
       "calcul-frais-kilometriques",
+      "calcul-cout-carte-grise",
+      "cout-recharge-voiture-electrique",
     ],
   },
 ];

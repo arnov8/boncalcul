@@ -116,7 +116,7 @@ export function calculerImpot(revenu: number, situation: Situation, enfants: num
 
   // Décote (imposition commune pour un couple marié ou pacsé)
   const d = situation === "marie" ? DECOTE.couple : DECOTE.seul;
-  const decote = impotBrut > 0 && impotBrut < d.seuil ? Math.min(impotBrut, Math.max(0, d.forfait - DECOTE.taux * impotBrut)) : 0;
+  const decote = impotBrut > 0 && impotBrut <= d.seuil ? Math.min(impotBrut, Math.max(0, d.forfait - DECOTE.taux * impotBrut)) : 0;
 
   const impotCalcule = Math.max(0, impotBrut - decote);
   const nonRecouvre = impotCalcule > 0 && impotCalcule < SEUIL_RECOUVREMENT;

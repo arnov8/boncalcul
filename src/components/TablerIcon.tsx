@@ -43,10 +43,26 @@ import {
   IconReceipt2,
   IconContract,
   IconRoad,
+  IconBabyBottle,
+  IconHourglass,
+  IconStethoscope,
+  IconSun,
+  IconHomeStats,
+  IconHomeEco,
+  IconFileCertificate,
+  IconBed,
 } from "@tabler/icons-react";
 import type { ComponentType } from "react";
 
 const iconMap: Record<string, ComponentType<{ size?: number; stroke?: number; className?: string }>> = {
+  "bed": IconBed,
+  "file-certificate": IconFileCertificate,
+  "home-eco": IconHomeEco,
+  "home-stats": IconHomeStats,
+  "sun": IconSun,
+  "stethoscope": IconStethoscope,
+  "hourglass": IconHourglass,
+  "baby-bottle": IconBabyBottle,
   home: IconHome,
   "currency-euro": IconCurrencyEuro,
   "clipboard-list": IconClipboardList,

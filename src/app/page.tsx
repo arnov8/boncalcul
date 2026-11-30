@@ -59,13 +59,13 @@ const faqQuestions = [
 /** Une phrase par famille d'outils (reprend le texte de présentation de l'ancienne page). */
 const categoryText: Record<string, string> = {
   finance:
-    "Prêt immobilier avec tableau d'amortissement, frais de notaire, capacité d'emprunt (règle des 35 % du HCSF), salaire brut/net, impôt et TVA.",
+    "Prêt immobilier, frais de notaire, capacité d'emprunt (règle des 35 % du HCSF), impôt, taux de prélèvement à la source, flat tax ou barème, droits de succession, TVA et intérêts du Livret A.",
   emploi:
-    "Chômage (ARE), coût d'un salarié, heures supplémentaires, SMIC 2026, retraite, rupture conventionnelle et charges de micro-entrepreneur.",
+    "Chômage (ARE), indemnités journalières, congés payés, congé de naissance, âge de départ et montant de la retraite, rupture conventionnelle, SMIC, coût d'un salarié et micro-entreprise (charges, seuil de TVA).",
   immobilier:
-    "Rentabilité locative, plus-value et son impôt, surface Carrez, PTZ 2026, crédit consommation et rachat de crédit.",
+    "Rentabilité locative, location meublée (LMNP), révision du loyer (IRL), DPE 2027, plus-value, surface Carrez, PTZ 2026, crédit consommation et rachat de crédit.",
   quotidien: "Pourcentages, conversion d'unités, âge exact, durée entre deux dates et aide au logement (APL).",
-  auto: "Consommation en L/100 km, coût réel au kilomètre et frais kilométriques selon le barème fiscal 2026.",
+  auto: "Coût de la carte grise 2026 (malus compris), recharge d'une voiture électrique, consommation, coût réel au kilomètre et frais kilométriques.",
   sante: "IMC, poids idéal selon 4 formules, masse grasse, besoins caloriques, ovulation et date d'accouchement.",
 };
 
