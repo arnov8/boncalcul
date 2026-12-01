@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import SimulateurSmic from "./SimulateurSmic";
 import { AdBanner } from "@/lib/adsense";
 import ToolSourcesBadge from "@/components/ToolSourcesBadge";
@@ -145,7 +146,8 @@ export default function PageSimulateurSmic() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Droits et protections au SMIC</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Aucun employeur ne peut rémunérer un salarié en dessous du SMIC, sous peine de sanctions pénales. Le SMIC garantit un <strong>pouvoir d&apos;achat minimum</strong> et sert de référence pour de nombreux calculs : indemnités de licenciement, seuils d&apos;exonération de charges, prime d&apos;activité, etc. En cas de non-respect, le salarié peut saisir le conseil de prud&apos;hommes pour obtenir un rappel de salaire avec effet rétroactif.
+              Aucun employeur ne peut rémunérer un salarié en dessous du SMIC, sous peine de sanctions pénales. Le SMIC garantit un <strong>pouvoir d&apos;achat minimum</strong> et sert de référence pour de nombreux calculs : indemnités de licenciement, seuils d&apos;exonération de charges, prime d&apos;activité, etc. Un salaire proche du SMIC ouvre souvent droit à la prime d&apos;activité : estimez-la avec notre{" "}
+              <Link href="/outils/estimateur-prime-activite" className="text-blue-600 hover:underline">estimateur de prime d&apos;activité</Link>. En cas de non-respect, le salarié peut saisir le conseil de prud&apos;hommes pour obtenir un rappel de salaire avec effet rétroactif.
             </p>
           </div>
         </div>

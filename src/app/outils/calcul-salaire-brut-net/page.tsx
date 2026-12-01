@@ -163,7 +163,8 @@ export default function PageSalaireBrutNet() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Quand utiliser un convertisseur brut/net ?</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Un <strong>convertisseur salaire brut net</strong> est utile pour évaluer une offre d&apos;emploi exprimée en brut annuel, vérifier votre fiche de paie, préparer une demande d&apos;augmentation, ou comprendre votre coût réel pour l&apos;employeur. Notre outil est mis à jour avec les <strong>taux de cotisations 2026</strong> et fournit une estimation fiable en quelques secondes.
+              Un <strong>convertisseur salaire brut net</strong> est utile pour évaluer une offre d&apos;emploi exprimée en brut annuel, vérifier votre fiche de paie, préparer une demande d&apos;augmentation, ou comprendre votre coût réel pour l&apos;employeur. Notre outil est mis à jour avec les <strong>taux de cotisations 2026</strong> et fournit une estimation fiable en quelques secondes. Si votre salaire net est modeste, l&apos;{" "}
+              <Link href="/outils/estimateur-prime-activite" className="text-blue-600 hover:underline">estimateur de prime d&apos;activité</Link> vous dira si la CAF peut le compléter chaque mois.
             </p>
           </div>
         </div>

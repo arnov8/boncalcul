@@ -124,6 +124,20 @@ export const toolSources: ToolSource[] = [
     disclaimer: "Estimation indicative. Le montant réel est calculé par la CAF sur la base de votre déclaration de ressources.",
   },
   {
+    slug: "estimateur-prime-activite",
+    sources: [
+      { name: "Service-public.fr — Prime d'activité (F2882)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2882" },
+      { name: "Service-public.fr — RSA, forfait logement (F19778)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F19778" },
+    ],
+    baremes: [
+      "Montants revalorisés le 1er avril 2026 (décret n° 2026-222 du 30 mars 2026)",
+      "Montant forfaitaire 638,28 € ; 59,85 % des revenus d'activité ; bonification jusqu'à 240,63 €",
+      "Forfait logement 76,59 € / 153,19 € / 189,57 € (12 %, 16 %, 16,5 % du montant forfaitaire)",
+    ],
+    lastUpdated: "2026-12-01",
+    disclaimer: "Estimation indicative. Le montant exact est calculé par la CAF ou la MSA, qui prend en compte l'ensemble des ressources du foyer.",
+  },
+  {
     slug: "calcul-interets-composes",
     sources: [
       { name: "AMF", url: "https://www.amf-france.org" },

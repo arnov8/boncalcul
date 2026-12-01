@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import SimulateurAPL from "./SimulateurAPL";
 import {
   JsonLd,
@@ -146,7 +147,8 @@ export default function PageSimulateurAPL() {
           <div className="card p-6">
             <h3 className="font-bold text-gray-800 mb-3">Comment faire sa demande CAF</h3>
             <p className="text-sm text-gray-600 leading-relaxed">
-              La demande d&apos;APL se fait en ligne sur <strong>caf.fr</strong> ou via l&apos;application mobile Mon Compte CAF. Il faut fournir une <strong>attestation de loyer</strong> remplie par le bailleur, un <strong>RIB</strong>, une pièce d&apos;identité et les informations sur les revenus du foyer. Le traitement prend généralement <strong>1 à 2 mois</strong>. L&apos;aide est versée rétroactivement à compter du mois suivant l&apos;entrée dans le logement, dans la limite de 3 mois de retard.
+              La demande d&apos;APL se fait en ligne sur <strong>caf.fr</strong> ou via l&apos;application mobile Mon Compte CAF. Il faut fournir une <strong>attestation de loyer</strong> remplie par le bailleur, un <strong>RIB</strong>, une pièce d&apos;identité et les informations sur les revenus du foyer. Le traitement prend généralement <strong>1 à 2 mois</strong>. L&apos;aide est versée rétroactivement à compter du mois suivant l&apos;entrée dans le logement, dans la limite de 3 mois de retard. Si vous travaillez pour un revenu modeste, vérifiez aussi votre droit à la prime d&apos;activité avec notre{" "}
+              <Link href="/outils/estimateur-prime-activite" className="text-blue-600 hover:underline">estimateur de prime d&apos;activité</Link> : une aide au logement réduit la prime via le forfait logement.
             </p>
           </div>
         </div>

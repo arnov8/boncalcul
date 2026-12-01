@@ -65,6 +65,7 @@ export const silos: Silo[] = [
       "age-depart-retraite",
       "calcul-indemnites-journalieres-arret-maladie",
       "calcul-indemnite-conges-payes",
+      "estimateur-prime-activite",
     ],
   },
   {

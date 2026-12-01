@@ -163,3 +163,7 @@ Code et mode d'emploi : dépôt **bonnedemarche**, `ops/rapport-mensuel/` et sec
 CLAUDE.md. Les commits du système s'appellent `auto: <titre>` ; la liste est dans « Journal des mises à jour
 automatiques » en bas de ce fichier. Avant de travailler à la main sur ce dépôt : `git pull` (le serveur pousse sur main).
 **Reprise (état au 30/11/2026, choses à faire, commandes)** : section « ▶️ REPRISE » du CLAUDE.md de bonnedemarche.
+
+## Journal des mises à jour automatiques
+Écrit par `ops/rapport-mensuel/appliquer.py` (dépôt bonnedemarche) après contrôles, relecture et mise en ligne.
+- 01/12/2026 · nouveau calculateur · Estimateur de prime d'activité · /outils/estimateur-prime-activite, /outils/simulateur-apl, /outils/simulateur-smic, /outils/calcul-salaire-brut-net

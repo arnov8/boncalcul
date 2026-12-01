@@ -514,6 +514,21 @@ export const outils: OutilMeta[] = [
     ],
   },
   {
+    slug: "estimateur-prime-activite",
+    title: "Estimateur de prime d'activité 2026 — Montant mensuel CAF",
+    shortTitle: "Prime d'activité",
+    description:
+      "Estimez le montant de votre prime d'activité selon votre salaire net, votre situation familiale et votre aide au logement. Montants en vigueur depuis le 1er avril 2026.",
+    categorie: "emploi",
+    icon: "wallet",
+    keywords: [
+      "prime d'activité",
+      "estimateur prime d'activité",
+      "montant prime d'activité 2026",
+      "prime d'activité CAF",
+    ],
+  },
+  {
     slug: "calcul-charges-micro-entrepreneur",
     title: "Calcul charges micro-entrepreneur 2026 — Simulateur gratuit",
     shortTitle: "Charges micro-entrepreneur",
