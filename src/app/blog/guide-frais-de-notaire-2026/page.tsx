@@ -134,6 +134,21 @@ export default function ArticleFraisNotaire() {
             Cette différence considérable s'explique par le taux des droits de
             mutation, beaucoup plus faible dans le neuf.
           </p>
+          <p>
+            Un <strong>terrain à bâtir</strong> vendu par un particulier relève
+            en général du même régime que l'ancien (7 à 8 % de frais) ; vendu
+            par un lotisseur soumis à la TVA, les frais sont réduits. Avant de
+            signer, vérifiez{" "}
+            <a
+              href="https://www.docurbanisme.com/guide/zones-plu"
+              target="_blank"
+              rel="noopener"
+              className="text-blue-600 hover:underline font-medium"
+            >
+              la zone du PLU où se trouve le terrain (U, AU, A ou N)
+            </a>{" "}
+            : c'est elle qui dit s'il est constructible.
+          </p>
 
           <div className="bg-blue-50 border-l-4 border-blue-500 p-5 rounded-r-lg my-6 not-prose">
             <p className="font-semibold text-blue-800 mb-1">Exemple concret</p>

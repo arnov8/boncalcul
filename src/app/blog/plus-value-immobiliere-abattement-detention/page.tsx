@@ -262,6 +262,24 @@ export default function ArticlePlusValueImmobiliere() {
               de certains plafonds
             </li>
           </ul>
+
+          <h3>Vendre une partie de son terrain</h3>
+          <p>
+            Un terrain détaché de la résidence principale et vendu seul (sans la
+            maison) ne bénéficie pas de l'exonération de la résidence
+            principale : la plus-value est imposable, avec les abattements pour
+            durée de détention vus plus haut. Avant de diviser, vérifiez ce que
+            le PLU autorise sur la partie à vendre :{" "}
+            <a
+              href="https://www.docurbanisme.com/guide/division-parcellaire"
+              target="_blank"
+              rel="noopener"
+              className="text-blue-600 hover:underline font-medium"
+            >
+              guide de la division parcellaire
+            </a>
+            .
+          </p>
         </div>
 
         <AdBanner slot="blog-mid2" format="auto" className="my-8" />

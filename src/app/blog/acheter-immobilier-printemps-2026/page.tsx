@@ -631,7 +631,18 @@ export default function ArticleAcheterImmobilier2026() {
             <li>
               <strong>Signez le compromis de vente</strong> : vous disposez
               ensuite d'un délai de rétractation de 10 jours. Profitez de cette
-              période pour vérifier tous les diagnostics et documents.
+              période pour vérifier tous les diagnostics et documents. Pour un
+              terrain ou un projet d'agrandissement, regardez aussi ce que
+              permet le{" "}
+              <a
+                href="https://www.docurbanisme.com/guide/plu"
+                target="_blank"
+                rel="noopener"
+                className="text-blue-600 hover:underline font-medium"
+              >
+                plan local d'urbanisme (PLU) de la commune
+              </a>
+              .
             </li>
             <li>
               <strong>Recherchez votre financement</strong> : comparez les

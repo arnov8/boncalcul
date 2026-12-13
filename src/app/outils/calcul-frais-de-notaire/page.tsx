@@ -136,7 +136,16 @@ export default function PageFraisNotaire() {
             <div className="card p-6">
               <h3 className="font-bold text-gray-800 mb-3">Ancien vs neuf&nbsp;: quelles diff&eacute;rences&nbsp;?</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
-                Pour un <strong>bien ancien</strong> (+5 ans), les frais repr&eacute;sentent <strong>7 &agrave; 8&nbsp;%</strong> du prix, en raison des droits de mutation (taxe d&eacute;partementale de 5&nbsp;% dans la plupart des d&eacute;partements, 4,5&nbsp;% pour les primo-acc&eacute;dants, taxe communale 1,2&nbsp;%, frais d&apos;assiette de l&apos;&Eacute;tat &eacute;gaux &agrave; 2,37&nbsp;% de la part d&eacute;partementale). Pour un <strong>bien neuf</strong> (VEFA ou -5 ans), ils ne sont que de <strong>2 &agrave; 3&nbsp;%</strong> gr&acirc;ce &agrave; une taxe de publicit&eacute; fonci&egrave;re r&eacute;duite &agrave; 0,715&nbsp;% au lieu des droits de mutation classiques. C&apos;est un avantage financier majeur de l&apos;achat dans le neuf.
+                Pour un <strong>bien ancien</strong> (+5 ans), les frais repr&eacute;sentent <strong>7 &agrave; 8&nbsp;%</strong> du prix, en raison des droits de mutation (taxe d&eacute;partementale de 5&nbsp;% dans la plupart des d&eacute;partements, 4,5&nbsp;% pour les primo-acc&eacute;dants, taxe communale 1,2&nbsp;%, frais d&apos;assiette de l&apos;&Eacute;tat &eacute;gaux &agrave; 2,37&nbsp;% de la part d&eacute;partementale). Pour un <strong>bien neuf</strong> (VEFA ou -5 ans), ils ne sont que de <strong>2 &agrave; 3&nbsp;%</strong> gr&acirc;ce &agrave; une taxe de publicit&eacute; fonci&egrave;re r&eacute;duite &agrave; 0,715&nbsp;% au lieu des droits de mutation classiques. C&apos;est un avantage financier majeur de l&apos;achat dans le neuf. Un <strong>terrain &agrave; b&acirc;tir</strong> achet&eacute; &agrave; un particulier suit le r&eacute;gime de l&apos;ancien&nbsp;: avant l&apos;achat, pensez &agrave;{" "}
+                <a
+                  href="https://www.docurbanisme.com/terrain-constructible"
+                  target="_blank"
+                  rel="noopener"
+                  className="text-blue-600 hover:underline font-medium"
+                >
+                  v&eacute;rifier que le terrain est constructible
+                </a>
+                .
               </p>
             </div>
 
