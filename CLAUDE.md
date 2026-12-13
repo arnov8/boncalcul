@@ -155,6 +155,16 @@ de voiture électrique, intérêts du Livret A, taux de prélèvement à la sour
 - Retour arrière : `npx vercel@latest promote dpl_5rRGL8esQghr68StUXCdGemySeqB --scope arnauds-projects-84fc44a0`.
 - Les déploiements « Canceled » après chaque push = Ignored Build Step (voulu : pas d'auto-deploy).
 
+## 13/12/2026 — Liens vers docurbanisme.com (demande d'Arnaud, maillage entre ses sites)
+- 4 liens dans le texte, un par page, ancres et pages d'arrivée différentes, suivis (pas de nofollow), nouvel onglet :
+  `/outils/calcul-frais-de-notaire` (carte « Ancien vs neuf ») → `/terrain-constructible` ; `/blog/guide-frais-de-notaire-2026`
+  (terrain à bâtir) → `/guide/zones-plu` ; `/blog/acheter-immobilier-printemps-2026` (checklist, compromis) → `/guide/plu` ;
+  `/blog/plus-value-immobiliere-abattement-detention` (nouveau § « Vendre une partie de son terrain ») → `/guide/division-parcellaire`.
+- EN LIGNE `dpl_3vJMcEQiAR5d5QTzRypKeL6ksyRF` (main `79eba9c`). Retour arrière :
+  `npx vercel@54.7.1 promote dpl_F2Fo9JfRcHZJiR9A1MxZ69aDvy5y --scope arnauds-projects-84fc44a0`.
+- ⛔ Ne pas en ajouter sur les pages générées par paramètres (TVA, salaire, prêt, notaire) : un lien répété sur des centaines de pages
+  quasi identiques ressemble à un lien de site entier. La mise à jour automatique mensuelle ne doit pas retirer ces liens.
+
 ## Mise à jour AUTOMATIQUE (30/11/2026) — site « passif », sans validation d'Arnaud
 Le 1er de chaque mois, le serveur 2 analyse les 2 sites, met en place SEUL les corrections et nouveautés (3 au plus par
 site), les contrôle (build, audit de toutes les pages, test des 50+ calculateurs, relecture des chiffres par un 2e agent),
